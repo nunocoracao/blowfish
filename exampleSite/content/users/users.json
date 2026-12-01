@@ -1227,5 +1227,16 @@
       "Blog",
       "Technology Blog"
     ]
+  },
+  {
+    "title": "itsec.blog",
+    "url": "https://itsec.blog/",
+    "source": "n/a",
+    "tags": [
+      "Personal site",
+      "Blog",
+      "Technology Blog",
+      "Cybersecurity"
+    ]
   }
 ]
