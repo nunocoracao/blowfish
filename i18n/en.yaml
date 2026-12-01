@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Enable zen mode"
     disable: "Disable zen mode"
+  opens_new_tab: "opens in a new tab"
 
 a11y:
   title: "Accessibility settings"

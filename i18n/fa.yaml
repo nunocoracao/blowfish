@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "فعال کردن حالت تمام متن"
     disable: "غیر فعال کردن حالت تمام متن"
+  opens_new_tab: "در زبانهٔ جدید باز می‌شود"
 
 a11y:
   title: "تنظیمات دسترسی"

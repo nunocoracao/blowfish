@@ -27,6 +27,7 @@ article:
   related_articles: "관련 글"
   reply_by_email: "이메일로 답장"
   reply_to: "{{ .Title }}에 대한 답장"
+  opens_new_tab: "새 탭에서 열림"
 
 a11y:
   title: "접근성 설정"

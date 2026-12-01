@@ -27,6 +27,7 @@ article:
   related_articles: "مقالات ذات صلة"
   reply_by_email: "الرد عبر البريد الإلكتروني"
   reply_to: "رد على {{ .Title }}"
+  opens_new_tab: "يفتح في لسان جديد"
 
 a11y:
   title: "إعدادات إمكانية الوصول"

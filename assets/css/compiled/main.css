@@ -4353,6 +4353,18 @@ body.zen-mode-enable #bmc-wbtn, body.zen-mode-enable  div[id^="kofi-widget-overl
 .dark .ios-toggle::after {
   background: #f5f5f5;
 }
+a[data-new-tab-note]::after {
+  content: " (" attr(data-new-tab-note) ")";
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
 @layer components {
   :root {
     --adm-note-border: oklch(68.5% 0.169 237.323);

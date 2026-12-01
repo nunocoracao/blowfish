@@ -21,6 +21,7 @@ article:
   related_articles: "Related"
   reply_by_email: "Válasz emailben"
   reply_to: "Válasz erre: {{ .Title }}"
+  opens_new_tab: "új lapon nyílik meg"
 
 a11y:
   title: "Akadálymentességi beállítások"

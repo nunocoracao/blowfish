@@ -20,6 +20,7 @@ article:
   related_articles: "Related"
   reply_by_email: "E-posta ile yanıtla"
   reply_to: "Yanıt: {{ .Title }}"
+  opens_new_tab: "yeni sekmede açılır"
 
 a11y:
   title: "Erişilebilirlik ayarları"

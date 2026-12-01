@@ -21,6 +21,7 @@ article:
   related_articles: "Related"
   reply_by_email: "Vastaa sähköpostitse"
   reply_to: "Vastaus: {{ .Title }}"
+  opens_new_tab: "avautuu uuteen välilehteen"
 
 a11y:
   title: "Esteettömyysasetukset"

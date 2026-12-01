@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Zen-modus inschakelen"
     disable: "Zen-modus uitschakelen"
+  opens_new_tab: "opent in een nieuw tabblad"
 
 a11y:
   title: "Toegankelijkheidsinstellingen"

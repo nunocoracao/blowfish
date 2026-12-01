@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Zen-Modus aktivieren"
     disable: "Zen-Modus deaktivieren"
+  opens_new_tab: "öffnet in einem neuen Tab"
 
 a11y:
   title: "Einstellungen zur Barrierefreiheit"

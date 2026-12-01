@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Bật zen mode"
     disable: "Tắt zen mode"
+  opens_new_tab: "mở trong tab mới"
 
 a11y:
   title: "Cài đặt khả năng truy cập"

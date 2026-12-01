@@ -75,3 +75,12 @@
 .dark .ios-toggle::after {
   background: #f5f5f5;
 }
+
+/* The note on an external link that opens a new tab. render-link.html puts the
+   translated sentence in data-new-tab-note; rendering it as generated content
+   keeps it out of .Plain, .Summary, the search index, the RSS feed and the word
+   count, while it still counts towards the link's accessible name. */
+a[data-new-tab-note]::after {
+  content: " (" attr(data-new-tab-note) ")";
+  @apply sr-only;
+}

@@ -24,6 +24,7 @@ article:
   zen_mode_title:
     enable: "Activer le mode zen"
     disable: "Désactiver le mode zen"
+  opens_new_tab: "s'ouvre dans un nouvel onglet"
 
 a11y:
   title: "Paramètres d'accessibilité"

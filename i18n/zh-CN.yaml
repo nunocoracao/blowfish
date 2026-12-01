@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "啟用阅读模式"
     disable: "停用阅读模式"
+  opens_new_tab: "在新标签页中打开"
 
 a11y:
   title: "无障碍设定"

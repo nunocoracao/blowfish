@@ -21,6 +21,7 @@ article:
   related_articles: "Articoli correlati"
   reply_by_email: "Rispondi via email"
   reply_to: "Risposta a {{ .Title }}"
+  opens_new_tab: "si apre in una nuova scheda"
 
 a11y:
   title: "Impostazioni di accessibilità"

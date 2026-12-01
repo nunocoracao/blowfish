@@ -21,6 +21,7 @@ article:
   related_articles: "Related"
   reply_by_email: "השב בדוא\"ל"
   reply_to: "תגובה ל-{{ .Title }}"
+  opens_new_tab: "נפתח בלשונית חדשה"
 
 a11y:
   title: "הגדרות נגישות"
