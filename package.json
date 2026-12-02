@@ -38,7 +38,7 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "chart.js": "^4.6.1",
+    "chart.js": "^4.6.2",
     "fuse.js": "~7.5.0",
     "katex": "^0.19.1",
     "lite-youtube-embed": "^0.3.4",
