@@ -1,11 +1,17 @@
-{{- /* The note that a link opens a new tab, ready to append to an aria-label.
+{{- /* The note that a link opens a new tab, ready to append to a link's name.
 
   Links named by their own text get this note from the visually hidden ::after
   rule in assets/css/components/a11y.css, see _markup/render-link.html. A link
   with an aria-label cannot use that rule, because the label replaces the text
   the rule appends to, so there the note has to be part of the label itself.
 
+  Returns a plain, unescaped string, so a caller can build one value and use it
+  for both aria-label and title without escaping it twice.
+
   Takes a boolean: whether the link opens a new tab.
-  */
--}}
-{{- if . }}{{ printf " (%s)" (i18n "article.opens_new_tab") }}{{ end -}}
+  */ -}}
+{{- $note := "" -}}
+{{- if . -}}
+  {{- $note = printf " (%s)" (i18n "article.opens_new_tab") -}}
+{{- end -}}
+{{- return $note -}}

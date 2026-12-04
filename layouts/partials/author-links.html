@@ -3,6 +3,7 @@
     {{ range $links := . }}
       {{ range $name, $url := $links }}
         {{ $isEmail := eq $name "email" }}
+        {{ $label := printf "%s%s" ($name | title) (partial "new-tab-note.html" (not $isEmail)) }}
         <a
           class="{{ cond $isEmail "email-link" "" }} hover:text-primary-700 dark:hover:text-primary-400"
           href="{{ cond $isEmail "#" ($url | safeURL) }}"
@@ -10,8 +11,8 @@
             data-email="{{ $url | base64Encode }}"
           {{ end }}
           target="_blank"
-          aria-label="{{ $name | title }}{{ partial "new-tab-note.html" (not $isEmail) }}"
-          title="{{ $name | title }}"
+          aria-label="{{ $label }}"
+          title="{{ $label }}"
           rel="me noopener noreferrer"
           ><span class="inline-block align-text-bottom">{{ partial "icon.html" $name }}</span></a
         >
