@@ -22,7 +22,7 @@
         rel="noopener noreferrer"
         class="group relative flex w-24 flex-col items-center"
         title="{{ .username }}"
-        aria-label="Sponsor: {{ .username }}">
+        aria-label="Sponsor: {{ .username }}{{ partial "new-tab-note.html" true }}">
         <img
           class="nozoom h-16 w-16 rounded-full ring-2 ring-primary-500 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
           src="{{ .avatar_url }}"
