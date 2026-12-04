@@ -15,6 +15,7 @@
     {{- $url = (index . 0).Permalink -}}
   {{- end }}
 - [{{ $p.Title }}]({{ $p.Params.externalUrl | default $url }})
+  {{- with $p.Params.description | default $p.Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}: {{ . }}{{ end }}
   {{- end -}}
 {{- end -}}
 
@@ -44,6 +45,7 @@
     {{- $url = (index . 0).Permalink -}}
   {{- end }}
 - [{{ $p.Title }}]({{ $p.Params.externalUrl | default $url }})
+  {{- with $p.Params.description | default $p.Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}: {{ . }}{{ end }}
   {{- end -}}
 {{- end -}}
 
