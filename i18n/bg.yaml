@@ -27,6 +27,7 @@ article:
   related_articles: "Подобни"
   reply_by_email: "Отговори по имейл"
   reply_to: "Отговор на {{ .Title }}"
+  opens_new_tab: "отваря се в нов раздел"
 
 a11y:
   title: "Настройки за достъпност"

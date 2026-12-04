@@ -21,6 +21,7 @@ article:
   related_articles: "Relaterade"
   reply_by_email: "Svara via email"
   reply_to: "Svar på {{ .Title }}"
+  opens_new_tab: "öppnas i en ny flik"
 
 a11y:
   title: "Tillgänglighetsinställningar"

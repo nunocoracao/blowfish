@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Habilita el mode zen"
     disable: "Inhabilita el mode zen"
+  opens_new_tab: "s'obre en una pestanya nova"
 
 a11y:
   title: "Paràmetres d'accessibilitat"

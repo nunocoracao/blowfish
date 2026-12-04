@@ -29,6 +29,7 @@ article:
   zen_mode_title:
     enable: "Skru på zen modus"
     disable: "Skru av zen modus"
+  opens_new_tab: "åpnes i en ny fane"
 
 a11y:
   title: "Innstillinger for tilgjengelighet"

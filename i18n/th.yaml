@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "เปิดโหมดเซน"
     disable: "ปิดโหมดเซน"
+  opens_new_tab: "เปิดในแท็บใหม่"
 
 a11y:
   title: "การตั้งค่าการเข้าถึง"

@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Ŝalti zen-reĝimon"
     disable: "Malŝalti zen-reĝimon"
+  opens_new_tab: "malfermiĝas en nova langeto"
 
 a11y:
   title: "Alirebleco-agordoj"

@@ -21,6 +21,7 @@ article:
   related_articles: "Related"
   reply_by_email: "Răspunde prin email"
   reply_to: "Răspuns la {{ .Title }}"
+  opens_new_tab: "se deschide într-o filă nouă"
 
 a11y:
   title: "Setări de accesibilitate"

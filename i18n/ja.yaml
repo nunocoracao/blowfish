@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Zenモードを有効にする"
     disable: "Zenモードを無効にする"
+  opens_new_tab: "新しいタブで開きます"
 
 a11y:
   title: "アクセシビリティ設定"

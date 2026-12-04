@@ -34,6 +34,7 @@ article:
   zen_mode_title:
     enable: "Enable zen mode"
     disable: "Disable zen mode"
+  opens_new_tab: "відкриється в новій вкладці"
 
 a11y:
   title: "Налаштування доступності"

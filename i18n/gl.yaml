@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Activar modo zen"
     disable: "Desactivar modo zen"
+  opens_new_tab: "ábrese nunha nova lapela"
 
 a11y:
   title: "Axustes de accesibilidade"

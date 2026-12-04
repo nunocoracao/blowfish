@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Aktiver zen mode"
     disable: "Deaktiver zen mode"
+  opens_new_tab: "åbner i en ny fane"
 
 a11y:
   title: "Tilgængelighedsindstillinger"

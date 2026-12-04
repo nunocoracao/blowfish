@@ -25,14 +25,20 @@
 {{/* Open external links in a new tab if
   configured to do so by the page param externalLinkForceNewTab
   or site param article.externalLinkForceNewTab
-  and the link starts with http: or https:
+  and the link starts with http: or https:. A new tab is a change of
+  context the reader did not ask for, so the link also announces it: the
+  translated note rides along in data-new-tab-note and is rendered by a
+  visually hidden ::after rule in assets/css/components/a11y.css. It stays
+  an attribute on purpose, so the sentence is part of the accessible name
+  without entering the page's text, where .Plain, .Summary, the search
+  index, the RSS feed and the word count would all pick it up.
 */}}
 {{- $forceNewTab := .Page.Params.externalLinkForceNewTab | default (.Page.Site.Params.article.externalLinkForceNewTab | default true) -}}
 {{- $isExternal := or (strings.HasPrefix .Destination "http:") (strings.HasPrefix .Destination "https:") -}}
 {{- $newTab := and $forceNewTab $isExternal -}}
 
 <a href="{{ $href }}" {{ with .Title }}title="{{ . }}"{{ end }}
-  {{- if $newTab }} target="_blank" rel="noreferrer"{{ end }}>
+  {{- if $newTab }} target="_blank" rel="noreferrer" data-new-tab-note="{{ i18n "article.opens_new_tab" }}"{{ end }}>
   {{- .Text | safeHTML -}}
 </a>
 {{- /* Trim EOF */ -}}
