@@ -1246,5 +1246,15 @@
       "Technology Blog",
       "Cybersecurity"
     ]
+  },
+  {
+    "title": "solmos.dev",
+    "url": "https://solmos.dev/en/",
+    "source": "https://github.com/sebastianolmos/solmos",
+    "tags": [
+      "Personal site",
+      "Blog",
+      "Portfolio"
+    ]
   }
 ]
