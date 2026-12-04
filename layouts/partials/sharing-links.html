@@ -12,7 +12,7 @@
           target="_blank"
           href="{{ if eq .icon "mastodon" }}{{ printf .url $mastodonURL $mastodonTitle | safeURL }}{{ else }}{{ printf .url $pageURL $pageTitle | safeURL }}{{ end }}"
           title="{{ i18n .title }}"
-          aria-label="{{ i18n .title }}">
+          aria-label="{{ i18n .title }}{{ partial "new-tab-note.html" (not (hasPrefix .url "mailto:")) }}">
           {{ partial "icon.html" .icon }}
         </a>
       {{ end }}

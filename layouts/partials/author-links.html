@@ -10,7 +10,7 @@
             data-email="{{ $url | base64Encode }}"
           {{ end }}
           target="_blank"
-          aria-label="{{ $name | title }}"
+          aria-label="{{ $name | title }}{{ partial "new-tab-note.html" (not $isEmail) }}"
           title="{{ $name | title }}"
           rel="me noopener noreferrer"
           ><span class="inline-block align-text-bottom">{{ partial "icon.html" $name }}</span></a

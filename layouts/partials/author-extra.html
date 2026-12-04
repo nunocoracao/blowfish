@@ -51,7 +51,7 @@
                 data-email="{{ $link | base64Encode }}" data-subject="Contact"
               {{ end }}
               target="_blank"
-              aria-label="{{ $name | title }}"
+              aria-label="{{ $name | title }}{{ partial "new-tab-note.html" (not $isEmail) }}"
               title="{{ $name | title }}"
               rel="me noopener noreferrer">
               <span class="inline-block align-text-bottom">
