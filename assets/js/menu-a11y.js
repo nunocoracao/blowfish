@@ -32,6 +32,43 @@
     });
   }
 
+  function focusMobileMenuOpener() {
+    var opener = document.querySelector('label[role="button"][for="mobile-menu-toggle"]');
+    if (opener) opener.focus();
+  }
+
+  // A dialog takes focus when it opens and gives it back when it closes. Escape
+  // already hands it back below; this covers the open and the close button.
+  function setupMobileMenuFocus() {
+    var toggle = document.getElementById("mobile-menu-toggle");
+    var dialog = document.getElementById("mobile-menu-dialog");
+    if (!toggle || !dialog) return;
+    var closeButton = dialog.querySelector('label[role="button"][for="mobile-menu-toggle"]');
+
+    // The dialog transitions its visibility, so in the frame where the checkbox
+    // changes it is still hidden, and focusing inside a hidden subtree does
+    // nothing. Retry for at most 30 frames, and stop once the menu is closed:
+    // a fade that reverses stays visible, so a late call would steal the focus
+    // back from the opener.
+    function focusCloseButton(attempts) {
+      if (!toggle.checked) return;
+      closeButton.focus();
+      if (document.activeElement !== closeButton && attempts < 30) {
+        requestAnimationFrame(function () {
+          focusCloseButton(attempts + 1);
+        });
+      }
+    }
+
+    toggle.addEventListener("change", function () {
+      if (!toggle.checked) {
+        focusMobileMenuOpener();
+      } else if (closeButton) {
+        focusCloseButton(0);
+      }
+    });
+  }
+
   function setupMobileMenuEscape() {
     var toggle = document.getElementById("mobile-menu-toggle");
     if (!toggle) return;
@@ -39,8 +76,7 @@
       if (event.key === "Escape" && toggle.checked) {
         toggle.checked = false;
         syncCheckboxLabels(toggle);
-        var opener = document.querySelector('label[role="button"][for="mobile-menu-toggle"]');
-        if (opener) opener.focus();
+        focusMobileMenuOpener();
       }
     });
   }
@@ -90,6 +126,7 @@
 
   function init() {
     setupCheckboxLabels();
+    setupMobileMenuFocus();
     setupMobileMenuEscape();
     setupMobileMenuOutsideClick();
     setupDesktopDropdowns();
