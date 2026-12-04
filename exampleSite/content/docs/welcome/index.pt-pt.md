@@ -54,4 +54,4 @@ Também pode copiar a skill para `.claude/skills/blowfish/` no seu projeto. O ag
 - Novo no Blowfish? Comece pela [Instalação]({{< ref "docs/installation" >}}).
 - Quer dar forma ao site? Leia [Primeiros passos]({{< ref "docs/getting-started" >}}) e [Configuração]({{< ref "docs/configuration" >}}).
 - Quer ver as possibilidades? Explore [Shortcodes]({{< ref "docs/shortcodes" >}}), [Amostras]({{< ref "samples" >}}) e a [Galeria]({{< ref "examples" >}}).
-- Vai migrar um site existente? Siga o [guia de atualização para o Blowfish 3]({{< ref "guides/202608-upgrade-to-blowfish-v3" >}}).
+- Vai migrar um site existente? Siga o [guia de atualização para o Blowfish 3]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}}).

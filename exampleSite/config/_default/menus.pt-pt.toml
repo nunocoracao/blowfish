@@ -28,10 +28,9 @@
   weight = 30
 
 [[main]]
-  name = "Receitas"
-  parent = "Exemplos"
-  pageRef = "guides"
-  weight = 40
+  name = "Blogue"
+  pageRef = "blog"
+  weight = 18
 
 [[main]]
   name = "Utilizadores"

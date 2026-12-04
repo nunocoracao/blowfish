@@ -54,4 +54,4 @@ Claude Code でインストールします。
 - Blowfish が初めてなら、[インストール]({{< ref "docs/installation" >}})から始めましょう。
 - サイトを形にするなら、[はじめに]({{< ref "docs/getting-started" >}})と[設定]({{< ref "docs/configuration" >}})を読んでください。
 - 可能性を見るなら、[ショートコード]({{< ref "docs/shortcodes" >}})、[サンプル]({{< ref "samples" >}})、[ショーケース]({{< ref "examples" >}})を探索してください。
-- 既存サイトを移行するなら、[Blowfish 3 アップグレードガイド]({{< ref "guides/202608-upgrade-to-blowfish-v3" >}})に従ってください。
+- 既存サイトを移行するなら、[Blowfish 3 アップグレードガイド]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}})に従ってください。

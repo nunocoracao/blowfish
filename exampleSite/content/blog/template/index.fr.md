@@ -1,36 +1,70 @@
 ---
-title: "Modèle de recette"
-date: 1987-12-22
-draft: false
-description: "Modèle pour créer une recette pour le thème Blowfish"
-tags: ["modèle"]
+title: "Écrire pour le blog Blowfish"
+aliases: ["/guides/template/"]
+description: "Comment proposer un article pour le blog Blowfish, avec un dossier de départ à copier."
+date: 2026-12-04
+showDate: false
+build:
+  list: never
 ---
 
-Merci de vouloir contribuer à la communauté Blowfish.
+Le blog Blowfish est ouvert aux articles de la communauté : tutoriels, études de cas, astuces et récits de ce que vous avez créé avec le thème. Cette page sert à la fois de guide et de modèle. Copiez son dossier, remplacez le contenu et ouvrez une pull request.
 
-## Comment commencer ?
-Ceci est un article modèle qui explique comment créer un nouvel article pour la section guides de Blowfish.
+## Ce qui fait un bon article
 
-## Cloner Blowfish
-Clonez ce dépôt avec la commande suivante :
+- Il enseigne quelque chose de concret sur Blowfish ou Hugo.
+- C'est votre propre travail et vous souhaitez le publier ici.
+- Il est rédigé en anglais. Les traductions dans les autres langues du site sont les bienvenues, mais facultatives.
 
-```bash
-git clone https://github.com/nunocoracao/blowfish.git
+## Préparer votre article
+
+1. Forkez et clonez le dépôt :
+
+   ```bash
+   git clone https://github.com/<your-username>/blowfish.git
+   ```
+
+2. Copiez le dossier `exampleSite/content/blog/template` et nommez la copie `YYYYMM-titre-court`, en minuscules, avec des tirets et sans espaces.
+3. Conservez `index.md` et supprimez les fichiers des autres langues, sauf si vous comptez les traduire.
+
+## Remplir le front matter
+
+Remplacez le front matter de `index.md` par le vôtre :
+
+```yaml
+---
+title: "Le titre de votre article"
+description: "Une phrase sur ce que le lecteur va apprendre"
+date: 2026-12-04
+tags: ["tutorial", "hugo"]
+---
 ```
 
-## Configurer vos fichiers
-Copiez et collez le dossier entier où se trouve ce fichier `.md`.
+Cette page est masquée dans la liste du blog par son réglage `build`. Ne copiez pas ce bloc, sinon votre article n'apparaîtra pas.
 
-Nommez-le en utilisant la convention suivante `AAAAMM-titre`, les espaces ne sont pas autorisés.
+Vous avez déjà publié l'article sur votre propre site ? Ajoutez `externalUrl` avec son adresse et le blog y renverra directement.
 
-## Écrire votre guide
-Écrivez votre guide :)
+## Ajouter des images
 
-Utilisez le dossier `img` pour placer vos images et les utiliser :
+Remplacez `featured.jpg` par votre image de couverture. Elle sert de vignette dans la liste du blog et d'en-tête de l'article.
 
-![]()
+Placez les autres images dans le dossier `img` et référencez-les ainsi :
+
+```markdown
+![Exemple](img/example.jpg "Légende de l'image")
+```
 
 ![Exemple](img/example.jpg "Légende de l'image")
 
-## Ouvrir une PR
-Ouvrez une PR et merci d'avance pour votre contribution.
+## Prévisualiser
+
+Lancez le site d'exemple et vérifiez votre article sur `http://localhost:1313/blog/` :
+
+```bash
+npm install
+npm run example
+```
+
+## Ouvrir une pull request
+
+Ouvrez une pull request par article. Merci de contribuer à Blowfish.

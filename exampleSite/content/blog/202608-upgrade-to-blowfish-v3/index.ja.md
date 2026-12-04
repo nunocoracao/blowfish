@@ -1,5 +1,6 @@
 ---
 title: "既存の Hugo サイトを Blowfish 3 にアップグレードする"
+aliases: ["/guides/202608-upgrade-to-blowfish-v3/"]
 description: "互換性を損なう設定変更なしに、既存の Blowfish サイトをバージョン 3 に移行します。"
 featureimage: "featured.png"
 date: 2026-08-30

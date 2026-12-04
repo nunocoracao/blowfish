@@ -1,20 +1,21 @@
 ---
-title: "ガイド"
-description: "Blowfish で Hugo サイトを構築、移行、公開するための実践ガイド"
-lastmod: 2026-08-30
+title: "ブログ"
+aliases: ["/guides/"]
+description: "Blowfish プロジェクトとコミュニティからのお知らせ、リリースノート、チュートリアル"
+lastmod: 2026-12-04
 
 cascade:
-  showDate: false
+  showDate: true
   showAuthor: false
   invertPagination: true
 ---
 
 {{< lead >}}
-Blowfish で Hugo サイトを構築、移行、公開するための実践ガイド。
+Blowfish プロジェクトとコミュニティからのお知らせ、リリースノート、チュートリアル。
 {{< /lead >}}
 
-**Blowfish ユーザーですか?** この一覧にあなたのガイドを加える際は、[テンプレートを確認](/guides/template/)してください。
+**共有したいことはありますか?** このブログはコミュニティからの投稿を歓迎しています。[記事の書き方はこちら]({{< ref "blog/template" >}})。
 
-[インストール]({{< ref "docs/installation" >}})から始めるか、既存サイトを [Blowfish 3]({{< ref "guides/202608-upgrade-to-blowfish-v3" >}}) にアップグレードするか、[ショーケース]({{< ref "examples" >}})でアイデアを探してください。
+Blowfish は初めてですか? [インストール]({{< ref "docs/installation" >}})から始めるか、[ショーケース]({{< ref "examples" >}})でアイデアを探してください。
 
 ---

@@ -1,20 +1,21 @@
 ---
-title: "Anleitungen"
-description: "Praktische Anleitungen zum Erstellen, Migrieren und Veröffentlichen von Hugo-Websites mit Blowfish"
-lastmod: 2026-08-30
+title: "Blog"
+aliases: ["/guides/"]
+description: "Neuigkeiten, Versionshinweise und Tutorials vom Blowfish-Projekt und seiner Community"
+lastmod: 2026-12-04
 
 cascade:
-  showDate: false
+  showDate: true
   showAuthor: false
   invertPagination: true
 ---
 
 {{< lead >}}
-Praktische Anleitungen zum Erstellen, Migrieren und Veröffentlichen von Hugo-Websites mit Blowfish.
+Neuigkeiten, Versionshinweise und Tutorials vom Blowfish-Projekt und seiner Community.
 {{< /lead >}}
 
-**Blowfish-Nutzer?** Um Ihre Anleitung zu dieser Liste hinzuzufügen, [schauen Sie sich die Vorlage an](/guides/template/).
+**Möchten Sie etwas teilen?** Der Blog steht Beiträgen aus der Community offen. [So schreiben Sie einen Beitrag]({{< ref "blog/template" >}}).
 
-Beginnen Sie mit der [Installation]({{< ref "docs/installation" >}}), aktualisieren Sie eine bestehende Website auf [Blowfish 3]({{< ref "guides/202608-upgrade-to-blowfish-v3" >}}) oder lassen Sie sich im [Showcase]({{< ref "examples" >}}) inspirieren.
+Neu bei Blowfish? Beginnen Sie mit der [Installation]({{< ref "docs/installation" >}}) oder lassen Sie sich im [Showcase]({{< ref "examples" >}}) inspirieren.
 
 ---

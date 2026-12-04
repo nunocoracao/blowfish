@@ -54,4 +54,4 @@ Oder kopiere den Skill nach `.claude/skills/blowfish/` in dein Projekt. Danach k
 - Neu bei Blowfish? Beginne mit der [Installation]({{< ref "docs/installation" >}}).
 - Bereit zum Gestalten? Lies [Erste Schritte]({{< ref "docs/getting-started" >}}) und [Konfiguration]({{< ref "docs/configuration" >}}).
 - Du möchtest Möglichkeiten sehen? Entdecke [Shortcodes]({{< ref "docs/shortcodes" >}}), [Samples]({{< ref "samples" >}}) und den [Showcase]({{< ref "examples" >}}).
-- Du migrierst eine bestehende Website? Folge der [Upgrade-Anleitung für Blowfish 3]({{< ref "guides/202608-upgrade-to-blowfish-v3" >}}).
+- Du migrierst eine bestehende Website? Folge der [Upgrade-Anleitung für Blowfish 3]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}}).

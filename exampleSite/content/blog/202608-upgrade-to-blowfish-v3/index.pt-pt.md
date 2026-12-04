@@ -1,5 +1,6 @@
 ---
 title: "Atualize um site Hugo existente para o Blowfish 3"
+aliases: ["/guides/202608-upgrade-to-blowfish-v3/"]
 description: "Passe um site Blowfish existente para a versão 3 sem alterações incompatíveis na configuração."
 featureimage: "featured.png"
 date: 2026-08-30

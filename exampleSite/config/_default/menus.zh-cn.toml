@@ -37,10 +37,9 @@
   weight = 30
 
 [[main]]
-  name = "部署指南"
-  parent = "示例"
-  pageRef = "guides"
-  weight = 40
+  name = "博客"
+  pageRef = "blog"
+  weight = 18
 
 [[main]]
   name = "用户列表"

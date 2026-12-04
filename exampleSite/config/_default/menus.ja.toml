@@ -37,10 +37,9 @@
   weight = 30
 
 [[main]]
-  name = "レシピ"
-  parent = "例"
-  pageRef = "guides"
-  weight = 40
+  name = "ブログ"
+  pageRef = "blog"
+  weight = 18
 
 [[main]]
   name = "ユーザー"

@@ -1,20 +1,21 @@
 ---
-title: "Guides"
-description: "Practical guides for building, migrating, and publishing Hugo sites with Blowfish"
-lastmod: 2026-08-30
+title: "Blog"
+aliases: ["/guides/"]
+description: "News, release notes, and tutorials from the Blowfish project and its community"
+lastmod: 2026-12-04
 
 cascade:
-  showDate: false
+  showDate: true
   showAuthor: false
   invertPagination: true
 ---
 
 {{< lead >}}
-Practical guides for building, migrating, and publishing Hugo sites with Blowfish.
+News, release notes, and tutorials from the Blowfish project and its community.
 {{< /lead >}}
 
-**Blowfish user?** To add your guide to this list, [check the template](/guides/template/).
+**Have something to share?** The blog is open to posts from the community. [See how to write one]({{< ref "blog/template" >}}).
 
-Start with [installation]({{< ref "docs/installation" >}}), upgrade an existing site to [Blowfish 3]({{< ref "guides/202608-upgrade-to-blowfish-v3" >}}), or browse the [Showcase]({{< ref "examples" >}}) for inspiration.
+New to Blowfish? Start with [installation]({{< ref "docs/installation" >}}) or browse the [Showcase]({{< ref "examples" >}}) for inspiration.
 
 ---

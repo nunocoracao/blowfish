@@ -54,4 +54,4 @@ Blowfish 附带一个面向 Claude Code 等 AI 编程智能体的[智能体技�
 - 初次使用 Blowfish？从[安装]({{< ref "docs/installation" >}})开始。
 - 准备塑造网站？阅读[快速开始]({{< ref "docs/getting-started" >}})和[配置]({{< ref "docs/configuration" >}})。
 - 想了解各种可能性？浏览[短代码]({{< ref "docs/shortcodes" >}})、[示例]({{< ref "samples" >}})和[展示案例]({{< ref "examples" >}})。
-- 要迁移现有网站？请按照 [Blowfish 3 升级指南]({{< ref "guides/202608-upgrade-to-blowfish-v3" >}})操作。
+- 要迁移现有网站？请按照 [Blowfish 3 升级指南]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}})操作。
