@@ -1229,6 +1229,14 @@
     ]
   },
   {
+    "title": "ebenhofer.dev",
+    "url": "https://ebenhofer.dev",
+    "source": "https://forgejo.ebenhofer.dev/mario/ebenhofer.dev",
+    "tags": [
+      "Personal site"
+    ]
+  },
+  {
     "title": "itsec.blog",
     "url": "https://itsec.blog/",
     "source": "n/a",
