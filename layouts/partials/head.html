@@ -40,7 +40,7 @@
   {{ with .Params.robots }}
     <meta name="robots" content="{{ . }}">
   {{ end }}
-  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="canonical" href="{{ .Permalink | absURL }}">
   {{ if .IsTranslated }}
     {{ range .AllTranslations }}
       {{ $hreflang := .Language.Locale | default .Language.Lang }}
