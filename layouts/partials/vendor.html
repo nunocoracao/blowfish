@@ -6,7 +6,7 @@
   {{ $mermaidJS := slice $mermaidLib $mermaidConfig | resources.Concat "js/mermaid.bundle.js" | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
   <script
     defer
-    type="text/javascript"
+    
     src="{{ $mermaidJS.RelPermalink }}"
     integrity="{{ $mermaidJS.Data.Integrity }}"></script>
 {{ end }}
@@ -19,7 +19,7 @@
   {{ $chartJS := slice $chartLib $chartConfig | resources.Concat "js/chart.bundle.js" | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
   <script
     defer
-    type="text/javascript"
+    
     src="{{ $chartJS.RelPermalink }}"
     integrity="{{ $chartJS.Data.Integrity }}"></script>
 {{ end }}
@@ -38,7 +38,7 @@
   {{ $katexJS := slice $katexLib $katexRenderLib | resources.Concat "js/katex.bundle.js" | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
   <script
     defer
-    type="text/javascript"
+    
     src="{{ $katexJS.RelPermalink }}"
     integrity="{{ $katexJS.Data.Integrity }}"
     id="katex-render"></script>
@@ -67,14 +67,14 @@
   {{ $packeryLib = $packeryLib | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
   <script
     defer
-    type="text/javascript"
+    
     src="{{ $packeryLib.RelPermalink }}"
     integrity="{{ $packeryLib.Data.Integrity }}"></script>
 
   {{ $jsShortcodeGallery := resources.Get "js/shortcodes/gallery.js" }}
   {{ $jsShortcodeGallery = $jsShortcodeGallery | resources.Minify | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
   <script
-    type="text/javascript"
+    
     src="{{ $jsShortcodeGallery.RelPermalink }}"
     integrity="{{ $jsShortcodeGallery.Data.Integrity }}"></script>
 {{ end }}
@@ -92,7 +92,7 @@
   {{ $twelementsLib = $twelementsLib | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
   <script
     defer
-    type="text/javascript"
+    
     src="{{ $twelementsLib.RelPermalink }}"
     integrity="{{ $twelementsLib.Data.Integrity }}"></script>
 {{ end }}
@@ -109,7 +109,7 @@
   {{ $youtubeLiteLib := resources.Get "lib/lite-youtube-embed/lite-yt-embed.js" }}
   {{ $youtubeLiteLib = $youtubeLiteLib | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
   <script
-    type="text/javascript"
+    
     src="{{ $youtubeLiteLib.RelPermalink }}"
     integrity="{{ $youtubeLiteLib.Data.Integrity }}"></script>
 {{ end }}

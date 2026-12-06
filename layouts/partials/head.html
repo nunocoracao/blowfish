@@ -140,7 +140,7 @@
   {{/* JS loaded immediately */}}
   {{ $jsAppearance := resources.Get "js/appearance.js" | resources.ExecuteAsTemplate "js/appearance.js" . | resources.Minify | resources.Fingerprint $alg }}
   <script
-    type="text/javascript"
+    
     src="{{ $jsAppearance.RelPermalink }}"
     integrity="{{ $jsAppearance.Data.Integrity }}"></script>
   {{ partial "language-redirect.html" . }}
@@ -154,7 +154,7 @@
   {{ if and .IsPage $shouldIncludeZenMode }}
     {{ $jsZenMode := resources.Get "js/zen-mode.js" | resources.Minify | resources.Fingerprint $alg }}
     <script
-      type="text/javascript"
+      
       src="{{ $jsZenMode.RelPermalink }}"
       integrity="{{ $jsZenMode.Data.Integrity }}"></script>
   {{ end }}
@@ -171,7 +171,7 @@
   {{ if and .IsPage $showReadingProgress }}
     {{ $jsReadingProgress := resources.Get "js/reading-progress.js" | resources.Minify | resources.Fingerprint $alg }}
     <script
-      type="text/javascript"
+      
       src="{{ $jsReadingProgress.RelPermalink }}"
       integrity="{{ $jsReadingProgress.Data.Integrity }}"></script>
   {{ end }}
@@ -200,7 +200,7 @@
     {{ $bundleJS := $jsResources | resources.Concat "js/main.bundle.js" | resources.Minify | resources.Fingerprint $alg }}
     <script
       defer
-      type="text/javascript"
+      
       id="script-bundle"
       src="{{ $bundleJS.RelPermalink }}"
       integrity="{{ $bundleJS.Data.Integrity }}"

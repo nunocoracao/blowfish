@@ -28,7 +28,7 @@
   {{ with resources.Get "js/language-redirect.js" }}
     {{ $jsLanguageRedirect := . | resources.Minify | resources.Fingerprint $alg }}
     <script
-      type="text/javascript"
+      
       src="{{ $jsLanguageRedirect.RelPermalink }}"
       integrity="{{ $jsLanguageRedirect.Data.Integrity }}"></script>
   {{ end }}
