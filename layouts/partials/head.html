@@ -37,9 +37,6 @@
   {{ with .Site.Params.robots }}
     <meta name="robots" content="{{ . }}">
   {{ end }}
-  {{ with .Params.robots }}
-    <meta name="robots" content="{{ . }}">
-  {{ end }}
   <link rel="canonical" href="{{ .Permalink }}">
   {{ if .IsTranslated }}
     {{ range .AllTranslations }}
