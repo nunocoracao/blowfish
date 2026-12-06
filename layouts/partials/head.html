@@ -94,7 +94,7 @@
       {{ end }}
       {{ with $socialImage }}
         <meta name="twitter:image" content="{{ .RelPermalink | absURL }}">
-        <meta property="og:image" content="{{ .RelPermalink | absURL }}">
+        <meta property="og:image" content="{{ .Permalink }}">
       {{ end }}
     {{ end }}
   {{ end }}
