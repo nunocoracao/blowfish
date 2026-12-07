@@ -1256,5 +1256,16 @@
       "Blog",
       "Portfolio"
     ]
+  },
+  {
+    "title": "aeciopires.com",
+    "url": "https://aeciopires.com/en/",
+    "source": "https://github.com/aeciopires/blog-aeciopires",
+    "tags": [
+      "Personal site",
+      "Blog",
+      "Technology Blog",
+      "DevOps"
+    ]
   }
 ]
