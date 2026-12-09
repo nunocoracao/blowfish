@@ -43,7 +43,7 @@
     "katex": "^0.19.1",
     "lite-youtube-embed": "^0.4.0",
     "medium-zoom": "^1.1.2",
-    "mermaid": "^12.4.0",
+    "mermaid": "^12.4.1",
     "packery": "^3.0.0",
     "prettier": "^3.10.1",
     "prettier-plugin-go-template": "^0.0.15",
