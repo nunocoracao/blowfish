@@ -45,7 +45,7 @@
     {{ range .AllTranslations }}
       {{ $hreflang := .Language.Locale | default .Language.Lang }}
       {{ if $hreflang }}
-        <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ .Permalink }}">
+        <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ .Permalink | absURL }}">
       {{ end }}
     {{ end }}
   {{ end }}
