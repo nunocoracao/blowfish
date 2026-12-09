@@ -31,9 +31,6 @@
   {{ with $metaDescription }}
     <meta name="description" content="{{ . | plainify }}">
   {{ end }}
-  {{ with  .Params.Tags | default .Site.Params.keywords }}
-    <meta name="keywords" content="{{ range . }}{{ . }},{{ end }}">
-  {{ end }}
   {{ with .Site.Params.robots }}
     <meta name="robots" content="{{ . }}">
   {{ end }}
