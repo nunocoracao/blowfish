@@ -86,12 +86,12 @@
     {{ $submenuId := printf "fullscreen-submenu-%s" (.Identifier | default .Name | anchorize) }}
     <div class="px-2">
       <div class="flex items-center gap-4">
+        {{ $newTab := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }}
+        {{ $note := partial "new-tab-note.html" $newTab }}
         <a
           href="{{ .URL }}"
-          {{ with or .Name .Pre }}aria-label="{{ . }}"{{ end }}
-          {{ if or (strings.HasPrefix .URL "http:" ) (strings.HasPrefix .URL "https:" ) }}
-            target="_blank"
-          {{ end }}
+          {{ with or .Name .Pre }}aria-label="{{ . }}{{ $note }}"{{ end }}
+          {{ if $newTab }}target="_blank"{{ end }}
           class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
           {{ if .Pre }}
             <span class="flex items-center justify-center h-8 w-8 text-2xl">
@@ -123,12 +123,12 @@
           <div class="overflow-hidden">
             <div class="ms-7 mt-4">
               {{ range .Children }}
+                {{ $newTab := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }}
+                {{ $note := partial "new-tab-note.html" $newTab }}
                 <a
                   href="{{ .URL }}"
-                  {{ with or .Name .Pre }}aria-label="{{ . }}"{{ end }}
-                  {{ if or (strings.HasPrefix .URL "http:" ) (strings.HasPrefix .URL "https:" ) }}
-                    target="_blank"
-                  {{ end }}
+                  {{ with or .Name .Pre }}aria-label="{{ . }}{{ $note }}"{{ end }}
+                  {{ if $newTab }}target="_blank"{{ end }}
                   class="flex items-center gap-3 p-2 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
                   {{ if .Pre }}
                     <span class="flex items-center justify-center h-5 w-5">

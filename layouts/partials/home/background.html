@@ -89,6 +89,7 @@
                 {{ range $links := . }}
                   {{ range $name, $url := $links }}
                     {{ $isEmail := eq $name "email" }}
+                    {{ $label := printf "%s%s" ($name | title) (partial "new-tab-note.html" (not $isEmail)) }}
                     <a
                       class="{{ cond $isEmail "email-link" "" }} hover:text-primary-400 text-primary-800 dark:text-primary-200 px-1"
                       href="{{ cond $isEmail "#" ($url | safeURL) }}"
@@ -97,8 +98,8 @@
                         data-subject="Contact"
                       {{ end }}
                       target="_blank"
-                      aria-label="{{ $name | title }}"
-                      title="{{ $name | title }}"
+                      aria-label="{{ $label }}"
+                      title="{{ $label }}"
                       rel="me noopener noreferrer">
                       {{ partial "icon.html" $name }}
                     </a>

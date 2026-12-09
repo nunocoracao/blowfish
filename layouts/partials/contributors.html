@@ -22,7 +22,7 @@
         rel="noopener noreferrer"
         class="group"
         title="{{ .username }} ({{ .contributions }} contributions)"
-        aria-label="Contributor: {{ .username }}">
+        aria-label="Contributor: {{ .username }}{{ partial "new-tab-note.html" true }}">
         <img
           class="nozoom h-10 w-10 rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:ring-2 group-hover:ring-primary-500"
           src="{{ .avatar_url }}"
