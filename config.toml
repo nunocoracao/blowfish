@@ -1,5 +1,5 @@
 [module]
 [module.hugoVersion]
 extended = true
-min = "0.168.0"
-max = "0.171.0"
+min = "0.169.0"
+max = "0.172.0"
