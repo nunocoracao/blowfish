@@ -34,7 +34,7 @@
   {{ $jsSwitcher := resources.Get "js/layout-switcher.js" | resources.Minify | resources.Fingerprint (site.Params.fingerprintAlgorithm | default "sha512") }}
   <script
     defer
-    type="text/javascript"
+    
     src="{{ $jsSwitcher.RelPermalink }}"
     integrity="{{ $jsSwitcher.Data.Integrity }}"></script>
 </section>

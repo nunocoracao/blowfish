@@ -24,7 +24,7 @@
     {{ $heroFade := resources.Get "js/hero-scroll-fade.js" }}
     {{ $heroFade = $heroFade | resources.Minify | resources.Fingerprint (site.Params.fingerprintAlgorithm | default "sha512") }}
     <script
-      type="text/javascript"
+      
       src="{{ $heroFade.RelPermalink }}"
       integrity="{{ $heroFade.Data.Integrity }}"
       data-hero-id="landing-hero-background"

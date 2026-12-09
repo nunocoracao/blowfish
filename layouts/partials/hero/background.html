@@ -116,7 +116,7 @@
       {{ $backgroundBlur := resources.Get "js/background-blur.js" }}
       {{ $backgroundBlur = $backgroundBlur | resources.Minify | resources.Fingerprint ($.Site.Params.fingerprintAlgorithm | default "sha512") }}
       <script
-        type="text/javascript"
+        
         src="{{ $backgroundBlur.RelPermalink }}"
         integrity="{{ $backgroundBlur.Data.Integrity }}"
         data-blur-id="background-blur"></script>
@@ -124,7 +124,7 @@
       {{ $heroFade := resources.Get "js/hero-scroll-fade.js" }}
       {{ $heroFade = $heroFade | resources.Minify | resources.Fingerprint ($.Site.Params.fingerprintAlgorithm | default "sha512") }}
       <script
-        type="text/javascript"
+        
         src="{{ $heroFade.RelPermalink }}"
         integrity="{{ $heroFade.Data.Integrity }}"
         data-hero-id="hero-background"
