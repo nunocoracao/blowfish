@@ -91,7 +91,7 @@
     <header>
       <a
         {{ with $page.Params.externalUrl }}
-          href="{{ . }}" target="_blank" rel="external"
+          href="{{ . }}" target="_blank" rel="external" data-new-tab-note="{{ i18n "article.opens_new_tab" }}"
         {{ else }}
           href="{{ $page.RelPermalink }}"
         {{ end }}
