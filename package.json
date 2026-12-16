@@ -48,7 +48,7 @@
     "prettier": "^3.10.2",
     "prettier-plugin-go-template": "^0.0.15",
     "puppeteer": "^26.0.0",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "tailwind-scrollbar": "^4.0.2",
     "tailwindcss": "^4.3.5",
     "tw-elements": "2.0.0",
