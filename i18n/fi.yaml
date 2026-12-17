@@ -60,7 +60,7 @@ search:
   close_button_title: "Sulje (Esc)"
   input_placeholder: "Haku"
   no_results: "Ei tuloksia"
-  results_count: "Tulokset: %d"
+  results_count: "Tuloksia: %d"
 
 sharing:
   email: "Lähetä sähköpostilla"

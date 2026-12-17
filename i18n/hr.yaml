@@ -62,7 +62,7 @@ search:
   close_button_title: "Izađi (Esc)"
   input_placeholder: "Pretraži"
   no_results: "Nema rezultata"
-  results_count: "Rezultati: %d"
+  results_count: "Broj rezultata: %d"
 
 sharing:
   email: "Pošalji putem e-pošte"

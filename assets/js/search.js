@@ -265,27 +265,38 @@ function executeQuery(term) {
 // when a search finds nothing, so an empty list does not look like a search that
 // never ran. One element does both, so the sentence is announced once and read once.
 function updateStatus(term, count) {
-  // Every keyup runs the query again, the arrow keys and Shift included. Only a
-  // changed term is news.
+  // Every keyup runs the query again, the arrow keys and Shift included, and a
+  // trailing space finds the same results. Only a changed term is news.
+  term = term.trim();
   if (!statusMessage || term === statusTerm) {
     return;
   }
   statusTerm = term;
   clearTimeout(statusTimer);
-  statusMessage.textContent = "";
-  statusMessage.classList.add("sr-only");
-  if (term.trim() === "") {
+  // Results replace "No results" on screen at once. The line itself stays while
+  // the reader types on through a term without hits, instead of blinking per key.
+  if (term === "" || count > 0) {
+    statusMessage.classList.add("sr-only");
+  }
+  if (term === "") {
+    statusMessage.textContent = "";
     return;
   }
-  // Wait until typing pauses, or every keystroke is announced. The region was
-  // emptied above, so a second search with the same count is still a change, and a
-  // live region only speaks when its content changes.
+  // Wait until typing pauses, or every keystroke is announced.
   statusTimer = setTimeout(function () {
-    if (count === 0) {
-      statusMessage.textContent = statusMessage.dataset.noResults;
-      statusMessage.classList.remove("sr-only");
+    var text =
+      count === 0 ? statusMessage.dataset.noResults : statusMessage.dataset.resultsCount.replace("%d", count);
+    var show = function () {
+      statusMessage.textContent = text;
+      statusMessage.classList.toggle("sr-only", count > 0);
+    };
+    // A live region only speaks when its content changes, so a second search with
+    // the same count would go unannounced. Empty it first and write a task later.
+    if (statusMessage.textContent === text) {
+      statusMessage.textContent = "";
+      statusTimer = setTimeout(show, 50);
     } else {
-      statusMessage.textContent = statusMessage.dataset.resultsCount.replace("%d", count);
+      show();
     }
   }, 350);
 }
