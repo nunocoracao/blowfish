@@ -52,6 +52,7 @@ forgejoDefaultServer = "https://codeberg.org"
 
 [seo]
 # metaDescriptionOrder = ["summary", "description", "site"] # Controls the fallback order for the HTML meta description. Valid values are "summary", "description", and "site".
+# disableTitleSuffix = false # Set to true to drop the " · Site Title" suffix from page titles.
 
 [header]
   layout = "basic" # valid options: basic, fixed, fixed-fill, fixed-gradient, fixed-fill-blur, floating
