@@ -20,7 +20,13 @@
     {{ $fallbackLanguage = . }}
   {{ end }}
 
-  {{ $config := dict "enabled" true "storageKey" ($params.storageKey | default "blowfish_preferred_language") "fallbackLanguage" $fallbackLanguage "browserRedirectHomeOnly" $browserRedirectHomeOnly "storedLanguageRedirect" $storedLanguageRedirect "currentLanguage" .Language.Lang "currentLanguageCode" (.Language.Locale | default "") "isHome" .IsHome "translations" $translations }}
+  {{/* Only the default language's home page is an entry point to redirect from.
+    Every language's home page has .IsHome set, so without this check a visitor
+    following a link to /es/ (and any crawler that renders JavaScript) would be
+    sent to the browser language's home page instead. */}}
+  {{ $isEntryHome := and .IsHome (eq .Language.Lang hugo.Sites.Default.Language.Lang) }}
+
+  {{ $config := dict "enabled" true "storageKey" ($params.storageKey | default "blowfish_preferred_language") "fallbackLanguage" $fallbackLanguage "browserRedirectHomeOnly" $browserRedirectHomeOnly "storedLanguageRedirect" $storedLanguageRedirect "currentLanguage" .Language.Lang "currentLanguageCode" (.Language.Locale | default "") "isHome" $isEntryHome "translations" $translations }}
   <script>
     window.BlowfishLanguageRedirectConfig = {{ $config | jsonify | safeJS }};
   </script>
