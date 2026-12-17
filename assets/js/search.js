@@ -23,6 +23,13 @@ modal.addEventListener("click", function (event) {
   event.stopImmediatePropagation();
   return false;
 });
+// With no result to move focus to, Enter in the field submits the form around it.
+// That form has no action, so the browser reloads the page to "?" and the modal
+// is gone. Nothing here is submitted; the query runs on each keystroke.
+modal.addEventListener("submit", function (event) {
+  event.preventDefault();
+});
+
 const shortcutHint = document.getElementById("search-shortcut-hint");
 if (shortcutHint && !/Mac|iPhone|iPad/.test(navigator.platform)) {
   shortcutHint.textContent = "Ctrl K";
@@ -198,7 +205,10 @@ function executeQuery(term) {
   if (!fuse) {
     return;
   }
-  let results = fuse.search(term);
+  // Fuse answers an empty term with the whole index, so treat a blank field as no
+  // query. Opening with "/" or Ctrl K ends on a keyup in the field that just took
+  // focus, and deleting the last character is a keyup too.
+  let results = term.trim() === "" ? [] : fuse.search(term);
   let resultsHTML = "";
 
   if (results.length > 0) {
