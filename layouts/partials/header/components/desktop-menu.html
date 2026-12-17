@@ -49,16 +49,16 @@
   {{ if .HasChildren }}
     <div class="nested-menu">
       <div class="cursor-pointer flex items-center">
+        {{ $newTab := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }}
+        {{ $note := partial "new-tab-note.html" $newTab }}
         <a
           {{ if .URL }}
             href="{{ .URL }}"
-            {{ if or (strings.HasPrefix .URL "http:" ) (strings.HasPrefix .URL "https:" ) }}
-              target="_blank"
-            {{ end }}
+            {{ if $newTab }}target="_blank"{{ end }}
           {{ else }}
             tabindex="0"
           {{ end }}
-          {{ with or .Name .Pre }}aria-label="{{ . }}"{{ end }}
+          {{ with or .Name .Pre }}aria-label="{{ . }}{{ $note }}"{{ end }}
           aria-haspopup="true"
           aria-expanded="false"
           class="flex items-center text-sm font-medium bf-icon-color-hover"
@@ -80,12 +80,12 @@
         <div class="p-5 mt-2 rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95">
           <div class="flex flex-col space-y-3">
             {{ range .Children }}
+              {{ $newTab := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }}
+              {{ $note := partial "new-tab-note.html" $newTab }}
               <a
                 href="{{ .URL }}"
-                {{ if or (strings.HasPrefix .URL "http:" ) (strings.HasPrefix .URL "https:" ) }}
-                  target="_blank"
-                {{ end }}
-                {{ with or .Name .Pre }}aria-label="{{ . }}"{{ end }}
+                {{ if $newTab }}target="_blank"{{ end }}
+                {{ with or .Name .Pre }}aria-label="{{ . }}{{ $note }}"{{ end }}
                 class="flex items-center bf-icon-color-hover">
                 {{ if .Pre }}
                   <span {{ if and .Pre .Name }}class="mr-1"{{ end }}>
@@ -102,13 +102,13 @@
       </div>
     </div>
   {{ else }}
+    {{ $newTab := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }}
+    {{ $note := partial "new-tab-note.html" $newTab }}
     <a
       href="{{ .URL }}"
-      {{ if or (strings.HasPrefix .URL "http:" ) (strings.HasPrefix .URL "https:" ) }}
-        target="_blank"
-      {{ end }}
+      {{ if $newTab }}target="_blank"{{ end }}
       class="flex items-center bf-icon-color-hover"
-      {{ with or .Name .Pre }}aria-label="{{ . }}"{{ end }}
+      {{ with or .Name .Pre }}aria-label="{{ . }}{{ $note }}"{{ end }}
       title="{{ .Title }}">
       {{ if .Pre }}
         <span {{ if and .Pre .Name }}class="mr-1"{{ end }}>
