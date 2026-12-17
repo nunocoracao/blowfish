@@ -1,12 +1,12 @@
 var scriptBundle = document.getElementById("script-bundle");
 var copyText = scriptBundle?.getAttribute("data-copy") || "Copy";
 var copiedText = scriptBundle?.getAttribute("data-copied") || "Copied";
+var copyStatus;
 
 function createCopyButton(highlightWrapper) {
   const button = document.createElement("button");
   button.className = "copy-button";
   button.type = "button";
-  button.ariaLabel = copyText;
   button.innerText = copyText;
   button.addEventListener("click", () => copyCodeToClipboard(button, highlightWrapper));
   highlightWrapper.insertBefore(button, highlightWrapper.firstChild);
@@ -14,6 +14,8 @@ function createCopyButton(highlightWrapper) {
 
 async function copyCodeToClipboard(button, highlightWrapper) {
   const codeToCopy = getCodeText(highlightWrapper);
+  // The fallback moves focus to a temporary textarea; give it back afterwards.
+  const hadFocus = document.activeElement === button;
 
   function fallback(codeToCopy, highlightWrapper) {
     const textArea = document.createElement("textArea");
@@ -43,10 +45,12 @@ async function copyCodeToClipboard(button, highlightWrapper) {
   } catch (_) {
     fallback(codeToCopy, highlightWrapper);
   } finally {
-    button.blur();
+    if (hadFocus) button.focus();
     button.innerText = copiedText;
+    if (copyStatus) copyStatus.textContent = copiedText;
     setTimeout(function () {
       button.innerText = copyText;
+      if (copyStatus) copyStatus.textContent = "";
     }, 2000);
   }
 }
@@ -74,5 +78,15 @@ function getCodeText(highlightWrapper) {
 }
 
 window.addEventListener("DOMContentLoaded", (event) => {
-  document.querySelectorAll(".highlight-wrapper").forEach((highlightWrapper) => createCopyButton(highlightWrapper));
+  const wrappers = document.querySelectorAll(".highlight-wrapper");
+  if (wrappers.length === 0) return;
+
+  // A changed button label is not announced, so "Copied" goes to a live
+  // region. It has to exist before its text changes, hence created up front.
+  copyStatus = document.createElement("div");
+  copyStatus.className = "sr-only";
+  copyStatus.setAttribute("role", "status");
+  document.body.appendChild(copyStatus);
+
+  wrappers.forEach((highlightWrapper) => createCopyButton(highlightWrapper));
 });
