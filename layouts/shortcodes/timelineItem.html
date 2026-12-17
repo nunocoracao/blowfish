@@ -27,7 +27,7 @@
       {{ end }}
       <div class="mb-6">
         {{ if $md }}
-          {{- .Inner | markdownify -}}
+          {{- .Inner | .Page.RenderString -}}
         {{ else }}
           {{- .Inner -}}
         {{ end }}

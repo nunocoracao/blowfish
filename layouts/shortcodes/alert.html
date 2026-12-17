@@ -32,6 +32,6 @@
       class="min-w-0" style="color: {{ $.Scratch.Get "textColor" }}"
     {{ end }}
     >
-    {{- .Inner | markdownify -}}
+    {{- .Inner | .Page.RenderString -}}
   </span>
 </div>

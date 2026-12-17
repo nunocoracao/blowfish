@@ -1,3 +1,3 @@
 <div class="lead text-neutral-500 dark:text-neutral-400 !mb-9 text-xl">
-  {{ .Inner | markdownify }}
+  {{ .Inner | .Page.RenderString }}
 </div>

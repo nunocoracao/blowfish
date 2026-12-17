@@ -30,7 +30,7 @@
   </summary>
 <div class="px-4 pb-4 text-neutral-700 dark:text-neutral-300{{ if $align }} text-{{ $align }}{{ end }}">
     {{ if $md }}
-      {{- .Inner | markdownify -}}
+      {{- .Inner | .Page.RenderString -}}
     {{ else }}
       {{- .Inner -}}
     {{ end }}

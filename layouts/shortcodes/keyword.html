@@ -6,7 +6,7 @@
       {{- if $icon -}}
         <span class="mr-1">{{ partial "icon" $icon }}</span>
       {{- end -}}
-      <span> {{- .Inner | markdownify -}} </span>
+      <span> {{- .Inner | .Page.RenderString -}} </span>
     </span>
   </span>
 </div>
