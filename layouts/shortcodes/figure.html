@@ -12,7 +12,7 @@
   {{- $nozoom := .Get "nozoom" | default false -}}
 
   <figure{{ with $figureClass }} class="{{ . }}"{{ end }}>
-  {{- with $href }}<a href="{{ . }}" {{ with $target }}target="{{ . }}"{{ end }} class="inline-block">{{ end -}}
+  {{- with $href }}<a href="{{ . }}" {{ with $target }}target="{{ . }}"{{ end }}{{ if and $altText (eq $target "_blank") }} data-new-tab-note="{{ i18n "article.opens_new_tab" }}"{{ end }} class="inline-block">{{ end -}}
   {{- if findRE "^https?" $url.Scheme }}
       <img class="my-0 rounded-md{{ with $nozoom }} nozoom{{ end }}{{ with $class }} {{ . }}{{ end }}" src="{{ $url.String }}" alt="{{ $altText }}" />
   {{- else }}

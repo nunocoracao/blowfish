@@ -48,6 +48,7 @@
             href="{{ .URL }}"
             {{ if or (strings.HasPrefix .URL "http:" ) (strings.HasPrefix .URL "https:" ) }}
               target="_blank"
+              {{ with .Name }}data-new-tab-note="{{ i18n "article.opens_new_tab" }}"{{ end }}
             {{ end }}
             class="flex items-center bf-icon-color-hover">
             {{ if .Pre }}
