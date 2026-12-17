@@ -65,6 +65,8 @@ search:
   open_button_title: "Поиск (/)"
   close_button_title: "Закрыть (Esc)"
   input_placeholder: "Поиск"
+  no_results: "Ничего не найдено"
+  results_count: "Результатов: %d"
 
 sharing:
   email: "Отправить по электронной почте"

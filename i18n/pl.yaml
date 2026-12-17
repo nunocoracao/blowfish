@@ -66,6 +66,8 @@ search:
   open_button_title: "Szukaj (/)"
   close_button_title: "Zamknij (Esc)"
   input_placeholder: "Szukaj"
+  no_results: "Brak wyników"
+  results_count: "Wyniki: %d"
 
 sharing:
   email: "Wyślij jako email"

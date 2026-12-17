@@ -64,6 +64,8 @@ search:
   open_button_title: "Bilatu (/)"
   close_button_title: "Itxi (Esc)"
   input_placeholder: "Bilatu"
+  no_results: "Ez dago emaitzarik"
+  results_count: "Emaitzak: %d"
 
 sharing:
   email: "Bidali posta elektronikoz"

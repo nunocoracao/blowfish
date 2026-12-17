@@ -59,6 +59,8 @@ search:
   open_button_title: "חיפוש (/)"
   close_button_title: "סגירה (Esc)"
   input_placeholder: "חיפוש"
+  no_results: "אין תוצאות"
+  results_count: "תוצאות: %d"
 
 sharing:
   email: "שליחת אימייל"

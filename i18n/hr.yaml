@@ -61,6 +61,8 @@ search:
   open_button_title: "Pretraga (/)"
   close_button_title: "Izađi (Esc)"
   input_placeholder: "Pretraži"
+  no_results: "Nema rezultata"
+  results_count: "Rezultati: %d"
 
 sharing:
   email: "Pošalji putem e-pošte"

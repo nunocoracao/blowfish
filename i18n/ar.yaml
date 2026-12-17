@@ -65,6 +65,8 @@ search:
   open_button_title: "البحث (/)"
   close_button_title: "إقفل (Esc)"
   input_placeholder: "إبحث"
+  no_results: "لا توجد نتائج"
+  results_count: "النتائج: %d"
 
 sharing:
   email: "إرسال عبر البريد الإلكترونى"

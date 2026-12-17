@@ -6,6 +6,9 @@ var wrapper = document.getElementById("search-wrapper");
 var modal = document.getElementById("search-modal");
 var input = document.getElementById("search-query");
 var output = document.getElementById("search-results");
+var statusMessage = document.getElementById("search-status");
+var statusTimer = null;
+var statusTerm = "";
 var first = output.firstChild;
 var last = output.lastChild;
 var searchVisible = false;
@@ -147,6 +150,7 @@ function hideSearch() {
     wrapper.style.visibility = "hidden";
     input.value = "";
     output.innerHTML = "";
+    updateStatus("", 0);
     if (previouslyFocused && typeof previouslyFocused.focus === "function" && document.contains(previouslyFocused)) {
       previouslyFocused.focus();
     } else if (document.activeElement) {
@@ -254,4 +258,34 @@ function executeQuery(term) {
     first = output.firstChild.firstElementChild;
     last = output.lastChild.firstElementChild;
   }
+  updateStatus(term, results.length);
+}
+
+// Tell screen readers how many results there are, and show "No results" on screen
+// when a search finds nothing, so an empty list does not look like a search that
+// never ran. One element does both, so the sentence is announced once and read once.
+function updateStatus(term, count) {
+  // Every keyup runs the query again, the arrow keys and Shift included. Only a
+  // changed term is news.
+  if (!statusMessage || term === statusTerm) {
+    return;
+  }
+  statusTerm = term;
+  clearTimeout(statusTimer);
+  statusMessage.textContent = "";
+  statusMessage.classList.add("sr-only");
+  if (term.trim() === "") {
+    return;
+  }
+  // Wait until typing pauses, or every keystroke is announced. The region was
+  // emptied above, so a second search with the same count is still a change, and a
+  // live region only speaks when its content changes.
+  statusTimer = setTimeout(function () {
+    if (count === 0) {
+      statusMessage.textContent = statusMessage.dataset.noResults;
+      statusMessage.classList.remove("sr-only");
+    } else {
+      statusMessage.textContent = statusMessage.dataset.resultsCount.replace("%d", count);
+    }
+  }, 350);
 }
