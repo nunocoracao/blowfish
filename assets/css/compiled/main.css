@@ -3658,6 +3658,12 @@
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
   }
+  .\[\&\>li\]\:my-0 > li {
+    margin-block: 0px;
+  }
+  .\[\&\>li\]\:ps-0 > li {
+    padding-inline-start: 0px;
+  }
   .highlight-wrapper {
     position: relative;
     z-index: 0;
