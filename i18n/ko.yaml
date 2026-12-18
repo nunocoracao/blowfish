@@ -65,6 +65,8 @@ search:
   open_button_title: "검색하기 (/)"
   close_button_title: "닫기 (Esc)"
   input_placeholder: "검색"
+  no_results: "결과 없음"
+  results_count: "결과: %d개"
 
 sharing:
   email: "이메일로 전송"

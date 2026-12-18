@@ -59,6 +59,8 @@ search:
   open_button_title: "Caută (/)"
   close_button_title: "Închide (Esc)"
   input_placeholder: "Caută"
+  no_results: "Niciun rezultat"
+  results_count: "Rezultate: %d"
 
 sharing:
   email: "Trimite pe email"

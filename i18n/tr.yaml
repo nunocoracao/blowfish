@@ -54,6 +54,8 @@ search:
   open_button_title: "Ara (/)"
   close_button_title: "Kapat (Esc)"
   input_placeholder: "Ara"
+  no_results: "Sonuç bulunamadı"
+  results_count: "Sonuç sayısı: %d"
 
 sharing:
   email: "Email ile gönder"

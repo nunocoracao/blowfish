@@ -72,6 +72,8 @@ search:
   open_button_title: "Шукати (/)"
   close_button_title: "Закрити (Esc)"
   input_placeholder: "Введіть запит тут"
+  no_results: "Нічого не знайдено"
+  results_count: "Результатів: %d"
 
 sharing:
   email: "Надіслати електронною поштою"

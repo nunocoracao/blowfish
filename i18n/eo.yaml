@@ -68,6 +68,8 @@ search:
   open_button_title: "Serĉi (/)"
   close_button_title: "Fermi (Esc)"
   input_placeholder: "Serĉo"
+  no_results: "Neniuj rezultoj"
+  results_count: "Rezultoj: %d"
 
 sharing:
   email: "Sendi per retpoŝto"
