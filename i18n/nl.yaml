@@ -4,7 +4,7 @@ global:
 article:
   anchor_label: "Anker"
   date: "{{ .Date }}"
-  date_updated: "Bijgewerk: {{ .Date }}"
+  date_updated: "Bijgewerkt: {{ .Date }}"
   draft: "Concept"
   edit_title: "Inhoud bewerken"
   reading_time:
