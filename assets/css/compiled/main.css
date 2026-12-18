@@ -4652,6 +4652,7 @@ button, [role="button"] {
   z-index: 0;
 }
 .highlight-wrapper:hover > .copy-button, .copy-button:focus-visible {
+  pointer-events: auto;
   opacity: 90%;
 }
 .copy-button {
@@ -4671,6 +4672,7 @@ button, [role="button"] {
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
   white-space: nowrap;
+  pointer-events: none;
   color: rgba(var(--color-neutral-700), 1);
   opacity: 0%;
   &:is(.dark *) {
