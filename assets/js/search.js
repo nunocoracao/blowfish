@@ -265,9 +265,12 @@ function executeQuery(term) {
 // when a search finds nothing, so an empty list does not look like a search that
 // never ran. One element does both, so the sentence is announced once and read once.
 function updateStatus(term, count) {
-  // Every keyup runs the query again, the arrow keys and Shift included, and a
-  // trailing space finds the same results. Only a changed term is news.
-  term = term.trim();
+  // Every keyup runs the query again, the arrow keys and Shift included. Only a
+  // changed term is news. Compare it as Fuse gets it: "docs " can find fewer pages
+  // than "docs", so only a blank term is normalised.
+  if (term.trim() === "") {
+    term = "";
+  }
   if (!statusMessage || term === statusTerm) {
     return;
   }
