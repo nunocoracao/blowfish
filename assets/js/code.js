@@ -2,6 +2,7 @@ var scriptBundle = document.getElementById("script-bundle");
 var copyText = scriptBundle?.getAttribute("data-copy") || "Copy";
 var copiedText = scriptBundle?.getAttribute("data-copied") || "Copied";
 var copyStatus;
+var copyStatusTimer;
 
 function createCopyButton(highlightWrapper) {
   const button = document.createElement("button");
@@ -14,8 +15,6 @@ function createCopyButton(highlightWrapper) {
 
 async function copyCodeToClipboard(button, highlightWrapper) {
   const codeToCopy = getCodeText(highlightWrapper);
-  // The fallback moves focus to a temporary textarea; give it back afterwards.
-  const hadFocus = document.activeElement === button;
 
   function fallback(codeToCopy, highlightWrapper) {
     const textArea = document.createElement("textArea");
@@ -29,10 +28,16 @@ async function copyCodeToClipboard(button, highlightWrapper) {
     const sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
+    // The textarea takes focus for a moment; give it back if the button had it.
+    const hadFocus = document.activeElement === button;
     textArea.focus();
     textArea.setSelectionRange(0, 999999);
-    document.execCommand("copy");
-    highlightWrapper.removeChild(textArea);
+    try {
+      document.execCommand("copy");
+    } finally {
+      highlightWrapper.removeChild(textArea);
+      if (hadFocus) button.focus();
+    }
   }
 
   try {
@@ -45,14 +50,26 @@ async function copyCodeToClipboard(button, highlightWrapper) {
   } catch (_) {
     fallback(codeToCopy, highlightWrapper);
   } finally {
-    if (hadFocus) button.focus();
     button.innerText = copiedText;
-    if (copyStatus) copyStatus.textContent = copiedText;
+    if (copyStatus) announceCopied();
     setTimeout(function () {
       button.innerText = copyText;
-      if (copyStatus) copyStatus.textContent = "";
     }, 2000);
   }
+}
+
+// A live region only speaks when its text changes, so a copy within 2 s of the
+// last one would go unannounced: empty it first and write a task later. One
+// timer for the region, so an older copy cannot clear the result of a newer one.
+function announceCopied() {
+  clearTimeout(copyStatusTimer);
+  copyStatus.textContent = "";
+  copyStatusTimer = setTimeout(function () {
+    copyStatus.textContent = copiedText;
+    copyStatusTimer = setTimeout(function () {
+      copyStatus.textContent = "";
+    }, 2000);
+  }, 50);
 }
 
 function getCodeText(highlightWrapper) {
