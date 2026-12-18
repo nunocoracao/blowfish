@@ -1,0 +1,93 @@
+name: Deploy Preview
+
+# Replaces Netlify's automatic Deploy Previews. Previews run automatically only
+# for PRs that the repository owner opens from a branch of this repository. Any
+# other PR, contributor forks and Dependabot included, gets a preview only when
+# someone runs this workflow by hand from the Actions tab with its PR number.
+#
+# Requires the NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID repository secrets.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Pull request number to preview"
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  # Builds the PR's code with no secrets in reach. A PR can change the Hugo
+  # config, so its build is kept apart from the job that holds the deploy token.
+  build:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.user.login == github.repository_owner &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    outputs:
+      pr: ${{ steps.pr.outputs.number }}
+    steps:
+      - name: Resolve PR number
+        id: pr
+        run:
+          echo "number=${{ github.event.pull_request.number || inputs.pr }}" >>
+          "$GITHUB_OUTPUT"
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: refs/pull/${{ steps.pr.outputs.number }}/head
+          path: repo
+          persist-credentials: false
+      - name: Install Hugo CLI
+        run: |
+          HUGO_VERSION="$(sed -nE 's/^HUGO_VERSION = "([0-9.]+)"$/\1/p' repo/netlify.toml)"
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_Linux-64bit.deb \
+          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+      - name: Build example site
+        working-directory: repo/exampleSite
+        env:
+          HUGO_THEMESDIR: ../..
+          HUGO_THEME: repo
+        run:
+          hugo --gc --minify -D -b "https://pr-${{ steps.pr.outputs.number
+          }}--snazzy-dango-efb2ec.netlify.app"
+      - name: Upload site
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: repo/exampleSite/public
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Download site
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: public
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli deploy --no-build --dir public --alias
+          "pr-${{ needs.build.outputs.pr }}" --message "PR #${{ needs.build.outputs.pr }}"
+      - name: Comment preview URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="https://pr-${{ needs.build.outputs.pr }}--snazzy-dango-efb2ec.netlify.app"
+          gh pr comment "${{ needs.build.outputs.pr }}" -R "${{ github.repository }}" \
+            --edit-last --create-if-none --body "🔍 Deploy preview: $url"
