@@ -41,7 +41,7 @@ After installing (any method): delete the site's generated `hugo.toml` in the pr
 All config lives in the site's `config/_default/` (reference: https://blowfish.page/docs/configuration/):
 
 - `hugo.toml` — core Hugo settings, theme/module import, taxonomies, related-content config.
-- `params.toml` — theme behavior. Key areas: `colorScheme`; `defaultAppearance`/`autoSwitchAppearance` (dark mode); `defaultBackgroundImage` + `backgroundCanvas` (site-wide fixed backdrop); `[header] layout` (`basic`, `fixed`, `fixed-fill`, `fixed-gradient`, `fixed-fill-blur`, `floating`) and `mobileMenuStyle` (`fullscreen`/`dropdown`); `[homepage] layout` (`page`, `profile`, `hero`, `card`, `background`, `landing`, `custom`) + `layoutSwitcher`; `[article]`, `[list]`, `[taxonomy]`, `[term]` display flags (hero styles, TOC, reading time/progress, breadcrumbs, `cardView`, `featureImageHover`, …); `[footer]`; `[seo]` (`metaDescriptionOrder`, `disableTitleSuffix` to drop the site title suffix from page titles); search; analytics; comments; support (`[buymeacoffee]`, `[kofi]`); Firebase (views/likes).
+- `params.toml` — theme behavior. Key areas: `colorScheme`; `defaultAppearance`/`autoSwitchAppearance` (dark mode); `defaultBackgroundImage` + `backgroundCanvas` (site-wide fixed backdrop); `[header] layout` (`basic`, `fixed`, `fixed-fill`, `fixed-gradient`, `fixed-fill-blur`, `floating`) and `mobileMenuStyle` (`fullscreen`/`dropdown`); `[homepage] layout` (`page`, `profile`, `hero`, `card`, `background`, `landing`, `custom`) + `layoutSwitcher`; `[article]`, `[list]`, `[taxonomy]`, `[term]` display flags (hero styles, TOC, reading time/progress, breadcrumbs, `cardView`, `featureImageHover`, …); `[footer]`; `[seo]` (`metaDescriptionOrder`, `disableTitleSuffix` to drop the site title suffix from page titles); `[release]` (`lookup`, `version` fallback for `version="latest"` on the `button` shortcode); search; analytics; comments; support (`[buymeacoffee]`, `[kofi]`); Firebase (views/likes).
 - `languages.<code>.toml` — site title, author profile (name, image, headline, bio, `links` social icons). One file per language for multilingual sites.
 - `menus.<code>.toml` — `[[main]]`, `[[subnavigation]]`, and `[[footer]]` entries (`name`, `pageRef`/`url`, `weight`, optional `pre` icon).
 - `markup.toml` — Goldmark config; keep `unsafe = true` (the theme relies on HTML in Markdown).
@@ -55,7 +55,7 @@ Point users (and yourself) at the specific page:
 - Getting started & colour schemes: https://blowfish.page/docs/getting-started/
 - Homepage layouts (incl. `landing` hero with `heroCaption`/`heroLead`/`heroButtons`/`heroImage` front matter): https://blowfish.page/docs/homepage-layout/
 - Front matter reference: https://blowfish.page/docs/front-matter/
-- All 40+ shortcodes with examples: https://blowfish.page/docs/shortcodes/
+- All 40+ shortcodes with examples: https://blowfish.page/docs/shortcodes/ (download buttons: `button` with `icon`, `version="latest"` and `repo` as a GitHub or Forgejo/Gitea repository URL resolves the newest release or tag at build time)
 - Content examples (article features in action): https://blowfish.page/docs/content-examples/
 - Series of articles: https://blowfish.page/docs/series/
 - Multi-author setup (`data/authors/*.json` + `authors` taxonomy): https://blowfish.page/docs/multi-author/

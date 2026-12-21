@@ -458,6 +458,13 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | ------------------------ | --------- |-------------|
 | `advertisement.adsense` | _Not set_ | Your Google AdSense Publisher ID (e.g. `ca-pub-1234567890abcdef`). Set this parameter to enable AdSense ads on your site. |
 
+### Release
+
+| Name | Default | Description |
+| --- | --- | --- |
+| `release.lookup` | `true` | Whether `version="latest"` on the [`button` shortcode]({{< ref "shortcodes#button" >}}) is resolved at build time via the GitHub or Forgejo/Gitea API of `repo` (newest release, then newest tag). Set to `false` for offline builds. |
+| `release.version` | _Not set_ | Version shown by `version="latest"` when the lookup returns nothing or is disabled. |
+
 ## Other configuration files
 
 The theme also includes a `markup.toml` configuration file. This file contains some important parameters that ensure that Hugo is correctly configured to generate sites built with Blowfish.
