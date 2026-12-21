@@ -48,6 +48,7 @@ jobs:
             min_minor="$((minor - 3))"; \
             sed -i'' -E "s/(max = \")[0-9]+\.[0-9]+\.[0-9]+(\")/\1${v}\2/g" config.toml; \
             sed -i'' -E "s/(min = \")[0-9]+\.[0-9]+\.[0-9]+(\")/\10.${min_minor}.0\2/g" config.toml; \
+            sed -i'' -E "s/^(HUGO_VERSION = \")[0-9]+\.[0-9]+\.[0-9]+(\")/\1${v}\2/" netlify.toml; \
           done
 
       - name: Create Pull Request
