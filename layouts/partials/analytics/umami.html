@@ -9,6 +9,7 @@
     crossorigin="anonymous"
     {{ end }}
     data-website-id="{{ site.Params.umamiAnalytics.websiteid }}"
+    {{ with site.Params.umamiAnalytics.beforeSend }}data-before-send="{{ . }}"{{ end }}
     {{ with site.Params.umamiAnalytics.dataDomains }}data-domains="{{ . }}"{{ end }}
     data-do-not-track="{{ site.Params.umamiAnalytics.doNotTrack | default false }}"></script>
 {{ else }}
@@ -21,6 +22,7 @@
     crossorigin="anonymous"
     {{ end }}
     data-website-id="{{ site.Params.umamiAnalytics.websiteid }}"
+    {{ with site.Params.umamiAnalytics.beforeSend }}data-before-send="{{ . }}"{{ end }}
     data-do-not-track="{{ site.Params.umamiAnalytics.doNotTrack | default false }}"></script>
 {{ end }}
 {{/* prettier-ignore-end */}}

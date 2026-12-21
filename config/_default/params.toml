@@ -184,6 +184,7 @@ forgejoDefaultServer = "https://codeberg.org"
   # scriptName = ""
   # enableTrackEvent = true
   # integrity = "sha384-YOUR_HASH"
+  # beforeSend = "umamiBeforeSend"
 
 [selineAnalytics]
   # token = "XXXXXX"
