@@ -68,6 +68,8 @@ search:
   open_button_title: "Cerca (/)"
   close_button_title: "Tanca (Esc)"
   input_placeholder: "Cerca"
+  no_results: "Cap resultat"
+  results_count: "Resultats: %d"
 
 sharing:
   email: "Envia per correu electrònic"

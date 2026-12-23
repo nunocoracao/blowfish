@@ -59,6 +59,8 @@ search:
   open_button_title: "Sök (/)"
   close_button_title: "Stäng (Esc)"
   input_placeholder: "Sök"
+  no_results: "Inga resultat"
+  results_count: "Resultat: %d"
 
 sharing:
   email: "Skicka med e-post"

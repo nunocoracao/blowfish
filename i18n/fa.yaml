@@ -68,6 +68,8 @@ search:
   open_button_title: "جستجو (/)"
   close_button_title: "بستن (Esc)"
   input_placeholder: "جستجو"
+  no_results: "نتیجه‌ای یافت نشد"
+  results_count: "نتایج: %d"
 
 sharing:
   email: "ارسال از طریق ایمیل"

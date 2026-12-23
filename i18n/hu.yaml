@@ -59,6 +59,8 @@ search:
   open_button_title: "Keresés (/)"
   close_button_title: "Bezárás (Esc)"
   input_placeholder: "Keresés"
+  no_results: "Nincs találat"
+  results_count: "Találatok: %d"
 
 sharing:
   email: "Küldés emailben"
