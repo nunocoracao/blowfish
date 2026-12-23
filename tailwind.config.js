@@ -1,5 +1,7 @@
 module.exports = {
-  darkMode: "class",
+  // The class strategy's own selector, except on paper: pages print light even
+  // when the reader is in dark mode.
+  darkMode: ["variant", "@media not print { &:is(.dark *) }"],
   theme: {
     screens: {
       sm: "640px",
