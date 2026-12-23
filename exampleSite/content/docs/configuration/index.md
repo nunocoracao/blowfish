@@ -407,6 +407,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `umamiAnalytics.scriptName` | script.js | The name of the `script.js` used for anti-ad-blocking is configured by the environment variable `TRACKER_SCRIPT_NAME` |
 | `umamiAnalytics.enableTrackEvent` | true | When set to `true` track event will add automatically. If you do not want to add track event, set it to `false`. |
 | `umamiAnalytics.integrity` | _Not set_ | Optional SRI hash for the Umami tracking script. When configured, the script uses `crossorigin="anonymous"`. The script host must support CORS, and the hash must be updated whenever the script changes. |
+| `umamiAnalytics.beforeSend` | _Not set_ | Name of a global JavaScript function that Umami calls before sending data, to change or drop it. Refer to the [Analytics docs]({{< ref "partials#analytics" >}}) for an example. |
 
 ### Seline Analytics
 

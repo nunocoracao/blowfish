@@ -159,6 +159,7 @@ fingerprintAlgorithm = "sha512" # Valid values are "sha512" (default), "sha384",
   # scriptName = ""
   # enableTrackEvent = false
   # integrity = "sha384-YOUR_HASH"
+  # beforeSend = "umamiBeforeSend"
 
 [selineAnalytics]
   # token = "XXXXXX"
