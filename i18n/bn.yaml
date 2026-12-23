@@ -61,6 +61,8 @@ search:
   open_button_title: "খুঁজুন (/)"
   close_button_title: "বন্ধ করুন (Esc)"
   input_placeholder: "খুঁজুন"
+  no_results: "কোনো ফলাফল নেই"
+  results_count: "ফলাফল: %d"
 
 sharing:
   email: "ইমেল করুন"

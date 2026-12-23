@@ -68,6 +68,8 @@ search:
   open_button_title: "Tìm kiếm (/)"
   close_button_title: "Đóng (Esc)"
   input_placeholder: "Tìm kiếm"
+  no_results: "Không có kết quả"
+  results_count: "Kết quả: %d"
 
 sharing:
   email: "Gửi qua email"

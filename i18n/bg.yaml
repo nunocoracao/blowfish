@@ -65,6 +65,8 @@ search:
   open_button_title: "Търси (/)"
   close_button_title: "Затвори (Esc)"
   input_placeholder: "Търси"
+  no_results: "Няма резултати"
+  results_count: "Резултати: %d"
 
 sharing:
   email: "Изпрати чрез имейл"

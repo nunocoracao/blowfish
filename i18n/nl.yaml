@@ -64,6 +64,8 @@ search:
   open_button_title: "Zoeken (/)"
   close_button_title: "Sluiten (Esc)"
   input_placeholder: "Zoeken"
+  no_results: "Geen resultaten"
+  results_count: "Resultaten: %d"
 
 sharing:
   email: "Delen via email"
