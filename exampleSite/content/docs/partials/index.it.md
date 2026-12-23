@@ -65,6 +65,21 @@ To enable optional Subresource Integrity (SRI), set the `integrity` parameter to
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
   # integrity = "sha384-YOUR_HASH"
+  # beforeSend = "umamiBeforeSend"
+```
+
+Per modificare o scartare i dati prima che vengano inviati a Umami, imposta il parametro opzionale `beforeSend` sul nome di una funzione JavaScript globale e definisci quella funzione in `layouts/partials/extend-head.html`. Umami la chiama con il tipo e i dati di ogni richiesta e invia i dati che restituisce; se non restituisce nulla, non viene inviato nulla. Richiede Umami 2.18 o successivo; un tracker più vecchio, o un nome che non corrisponde a nessuna funzione, invia i dati invariati. Consulta la [documentazione di Umami](https://umami.is/docs/tracker-configuration) per i dettagli.
+
+Ad esempio, per escludere le query string dagli URL registrati:
+
+```html
+<!-- layouts/partials/extend-head.html -->
+<script>
+  function umamiBeforeSend(type, payload) {
+    const withoutQuery = (url) => (url ? url.split("?")[0] : url);
+    return { ...payload, url: withoutQuery(payload.url), referrer: withoutQuery(payload.referrer) };
+  }
+</script>
 ```
 
 ### Seline Analytics

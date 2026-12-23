@@ -66,6 +66,21 @@ googleAnalytics = "G-MEASUREMENT_ID"
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
   # integrity = "sha384-YOUR_HASH"
+  # beforeSend = "umamiBeforeSend"
+```
+
+如需在数据发送到 Umami 之前修改或丢弃数据，请将可选参数 `beforeSend` 设置为一个全局 JavaScript 函数的名称，并在 `layouts/partials/extend-head.html` 中定义该函数。Umami 会以每个请求的类型和数据调用它，并发送它返回的数据；如果没有返回值，则不发送任何内容。此功能需要 Umami 2.18 或更高版本；旧版跟踪器或找不到对应函数的名称会原样发送数据。详情请参阅 [Umami 文档](https://umami.is/docs/tracker-configuration)。
+
+例如，从记录的 URL 中去掉查询字符串：
+
+```html
+<!-- layouts/partials/extend-head.html -->
+<script>
+  function umamiBeforeSend(type, payload) {
+    const withoutQuery = (url) => (url ? url.split("?")[0] : url);
+    return { ...payload, url: withoutQuery(payload.url), referrer: withoutQuery(payload.referrer) };
+  }
+</script>
 ```
 
 ### Seline

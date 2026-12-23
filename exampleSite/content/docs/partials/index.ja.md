@@ -65,6 +65,21 @@ Subresource Integrity (SRI) を有効にするには、オプションの `integ
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
   # integrity = "sha384-YOUR_HASH"
+  # beforeSend = "umamiBeforeSend"
+```
+
+Umami に送信する前にデータを変更または破棄するには、オプションの `beforeSend` パラメータにグローバル JavaScript 関数の名前を設定し、その関数を `layouts/partials/extend-head.html` で定義します。Umami は各リクエストの種類とデータを引数にこの関数を呼び出し、返されたデータを送信します。何も返さない場合は何も送信されません。Umami 2.18 以降が必要です。古いトラッカーや、関数が存在しない名前の場合は、データはそのまま送信されます。詳しくは [Umami のドキュメント](https://umami.is/docs/tracker-configuration) を参照してください。
+
+例えば、記録される URL からクエリ文字列を除くには:
+
+```html
+<!-- layouts/partials/extend-head.html -->
+<script>
+  function umamiBeforeSend(type, payload) {
+    const withoutQuery = (url) => (url ? url.split("?")[0] : url);
+    return { ...payload, url: withoutQuery(payload.url), referrer: withoutQuery(payload.referrer) };
+  }
+</script>
 ```
 
 ### Seline Analytics

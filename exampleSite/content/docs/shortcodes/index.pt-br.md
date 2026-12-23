@@ -276,7 +276,16 @@ Chamada para ação
 
 **Exemplo com ícone e versão:**
 
-Com `icon`, `version="latest"` e `repo`, o botão mostra um ícone e a versão mais recente. Consulte a documentação em inglês para todos os parâmetros.
+Botões de download podem mostrar um ícone e um selo de versão ao lado do texto.
+
+<!-- prettier-ignore-start -->
+| Parâmetro | Descrição |
+| --- | --- |
+| `icon` | **Opcional.** Nome de um ícone em `assets/icons`, por exemplo `download`, `apple` ou `microsoft`. |
+| `iconPosition` | **Opcional.** `left` (padrão) ou `right`. |
+| `version` | **Opcional.** Mostra um selo de versão depois do texto. Um valor fixo como `v1.2.0` é exibido como está. `latest` é resolvido durante o build: release mais recente de `repo`, depois sua tag mais recente, depois `params.release.version`. Sem `version` nenhum selo é exibido. |
+| `repo` | **Obrigatório para `version="latest"`**, a menos que `release.version` esteja definido. URL do repositório no GitHub, Codeberg ou outro servidor Forgejo/Gitea, por exemplo `https://github.com/owner/name`. |
+<!-- prettier-ignore-end -->
 
 ```md
 {{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}

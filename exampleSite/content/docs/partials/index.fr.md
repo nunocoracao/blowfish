@@ -60,6 +60,21 @@ Si vous souhaitez que le tracker ne s'exécute que sur des domaines spécifiques
   dataDomains = "yoursite.com,yoursite2.com"
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
+  # beforeSend = "umamiBeforeSend"
+```
+
+Pour modifier ou ignorer des données avant leur envoi à Umami, définissez le paramètre facultatif `beforeSend` avec le nom d'une fonction JavaScript globale, et définissez cette fonction dans `layouts/partials/extend-head.html`. Umami l'appelle avec le type et les données de chaque requête, et envoie les données qu'elle renvoie ; si elle ne renvoie rien, rien n'est envoyé. Cela nécessite Umami 2.18 ou plus récent ; un traceur plus ancien, ou un nom qui ne correspond à aucune fonction, envoie les données inchangées. Consultez la [documentation d'Umami](https://umami.is/docs/tracker-configuration) pour plus de détails.
+
+Par exemple, pour ne pas enregistrer les paramètres de requête des URL :
+
+```html
+<!-- layouts/partials/extend-head.html -->
+<script>
+  function umamiBeforeSend(type, payload) {
+    const withoutQuery = (url) => (url ? url.split("?")[0] : url);
+    return { ...payload, url: withoutQuery(payload.url), referrer: withoutQuery(payload.referrer) };
+  }
+</script>
 ```
 
 ### Seline Analytics

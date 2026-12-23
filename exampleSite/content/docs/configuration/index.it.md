@@ -189,6 +189,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `smartTOC` | _Not set_ | Activate smart Table of Contents, items in view will be highlighted. |
 | `smartTOCHideUnfocusedChildren` | _Not set_ | When smart Table of Contents is turned on, this will hide deeper levels of the table when they are not in focus. |
 | `fingerprintAlgorithm` | `"sha512"` | Hash algorithm for CSS/JS file fingerprinting to prevent browser caching issues. Valid values are `sha512` (default), `sha384`, `sha256`. |
+| `inlineCSS` | `false` | Scrive il foglio di stile in un elemento `<style>` nell'`<head>` invece di collegarlo, eliminando una richiesta che blocca il rendering. Ogni pagina diventa più grande e il CSS non viene più messo in cache tra le pagine. Una Content Security Policy deve consentire gli stili inline, e i percorsi `url()` relativi in `custom.css` vengono risolti rispetto alla pagina. `appearance.js` resta bloccante di proposito: rinviarlo fa lampeggiare lo schema di colori sbagliato. |
 
 ### Header
 
@@ -343,6 +344,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `umamiAnalytics.scriptName` | script.js | The name of the `script.js` used for anti-ad-blocking is configured by the environment variable `TRACKER_SCRIPT_NAME` |
 | `umamiAnalytics.enableTrackEvent` | true | When set to `true` track event will add automatically. If you do not want to add track event, set it to `false`. |
 | `umamiAnalytics.integrity` | _Not set_ | Optional SRI hash for the Umami tracking script. When configured, the script uses `crossorigin="anonymous"`. The script host must support CORS, and the hash must be updated whenever the script changes. |
+| `umamiAnalytics.beforeSend` | _Not set_ | Nome di una funzione JavaScript globale che Umami chiama prima di inviare i dati, per modificarli o scartarli. Consulta la [documentazione Analytics]({{< ref "partials#analytics" >}}) per un esempio. |
 
 ### Seline Analytics
 
@@ -396,10 +398,10 @@ Many of the article defaults here can be overridden on a per article basis by sp
 
 ### Release
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `release.lookup` | `true` | Whether `version="latest"` on the [`button` shortcode]({{< ref "shortcodes#button" >}}) is resolved at build time via the GitHub or Forgejo/Gitea API of `repo` (newest release, then newest tag). Set to `false` for offline builds. |
-| `release.version` | _Not set_ | Version shown by `version="latest"` when the lookup returns nothing or is disabled. |
+| `release.lookup` | `true` | Indica se `version="latest"` nello [shortcode `button`]({{< ref "shortcodes#button" >}}) viene risolto in fase di build tramite l'API GitHub o Forgejo/Gitea di `repo` (ultima release, poi tag più recente). Imposta `false` per le build offline. |
+| `release.version` | _Not set_ | Versione mostrata da `version="latest"` quando la ricerca non restituisce nulla o è disattivata. |
 
 ## Other configuration files
 

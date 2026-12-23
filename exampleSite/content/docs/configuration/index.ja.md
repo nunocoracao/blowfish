@@ -189,6 +189,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `smartTOC` | _未設定_ | スマート目次をアクティブにします。表示されている項目が強調表示されます。 |
 | `smartTOCHideUnfocusedChildren` | _未設定_ | スマート目次がオンになっている場合、フォーカスされていないときに、テーブルのより深いレベルが非表示になります。 |
 | `fingerprintAlgorithm` | `"sha512"` | CSS/JSファイルのフィンガープリントに使用するハッシュアルゴリズム。ブラウザキャッシュの問題を防ぎます。有効値は `sha512`（デフォルト）、`sha384`、`sha256`。 |
+| `inlineCSS` | `false` | スタイルシートをリンクする代わりに `<head>` 内の `<style>` 要素に書き込み、レンダリングをブロックするリクエストを 1 つ減らします。各ページが大きくなり、CSS はページ間でキャッシュされなくなります。Content Security Policy でインラインスタイルを許可する必要があり、`custom.css` 内の相対 `url()` パスはページを基準に解決されます。`appearance.js` は意図的にブロッキングのままです: 遅延させると誤ったカラースキームが一瞬表示されます。 |
 
 ### ヘッダー(Header)
 
@@ -343,6 +344,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `umamiAnalytics.scriptName` | script.js | アンチ広告ブロックに使用される `script.js` の名前は、環境変数 `TRACKER_SCRIPT_NAME` で設定されます。 |
 | `umamiAnalytics.enableTrackEvent` | `true` | `true` に設定すると、トラックイベントが自動的に追加されます。トラックイベントを追加したくない場合は、`false` に設定してください。 |
 | `umamiAnalytics.integrity` | _未設定_ | Umami トラッキングスクリプトのオプションの SRI ハッシュ。設定すると `crossorigin="anonymous"` が追加されます。スクリプトの配信元は CORS に対応している必要があり、スクリプトが変更された場合はハッシュの更新が必要です。 |
+| `umamiAnalytics.beforeSend` | _未設定_ | Umami がデータを送信する前に呼び出すグローバル JavaScript 関数の名前。データを変更または破棄できます。例は [Analytics のドキュメント]({{< ref "partials#analytics" >}}) を参照してください。 |
 
 ### Seline Analytics
 

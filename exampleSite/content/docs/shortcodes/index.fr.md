@@ -276,7 +276,16 @@ Appel à l'action
 
 **Exemple avec icône et version :**
 
-Avec `icon`, `version="latest"` et `repo`, le bouton affiche une icône et la dernière version publiée. Consultez la documentation anglaise pour tous les paramètres.
+Les boutons de téléchargement peuvent afficher une icône et un badge de version à côté du libellé.
+
+<!-- prettier-ignore-start -->
+| Paramètre | Description |
+| --- | --- |
+| `icon` | **Facultatif.** Nom d'une icône de `assets/icons`, par ex. `download`, `apple` ou `microsoft`. |
+| `iconPosition` | **Facultatif.** `left` (par défaut) ou `right`. |
+| `version` | **Facultatif.** Affiche un badge de version après le libellé. Une valeur fixe comme `v1.2.0` est affichée telle quelle. `latest` est résolu à la compilation : dernière release de `repo`, puis son dernier tag, puis `params.release.version`. Sans `version`, aucun badge n'est affiché. |
+| `repo` | **Obligatoire pour `version="latest"`** sauf si `release.version` est défini. URL du dépôt sur GitHub, Codeberg ou un autre serveur Forgejo/Gitea, par ex. `https://github.com/owner/name`. |
+<!-- prettier-ignore-end -->
 
 ```md
 {{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}

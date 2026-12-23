@@ -193,6 +193,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `smartTOC` | 无 | 开启智能目录，视图中的项目将会被高亮显示。 |
 | `smartTOCHideUnfocusedChildren` | 无 | 当开启智能目录，如果目录级别不再被聚焦时，将会隐藏更深层次的目录。 |
 | `fingerprintAlgorithm` | `"sha512"` | CSS/JS文件指纹的哈希算法，防止浏览器缓存问题。有效值为 `sha512`（默认）、`sha384`、`sha256`。 |
+| `inlineCSS` | `false` | 将样式表写入 `<head>` 中的 `<style>` 元素，而不是通过链接引入，从而减少一个阻塞渲染的请求。每个页面都会变大，且 CSS 不再在页面之间缓存。内容安全策略（CSP）必须允许内联样式，`custom.css` 中的相对 `url()` 路径将相对于页面解析。`appearance.js` 有意保持阻塞：延迟加载会导致配色方案闪烁。 |
 
 ### 页头
 
@@ -347,6 +348,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `umamiAnalytics.scriptName` | script.js | 用于反广告屏蔽的 script.js 名称，由环境变量 `TRACKER_SCRIPT_NAME` 配置。 |
 | `umamiAnalytics.enableTrackEvent` | true | 默认会自动添加 Umami Track Event。如果你不想添加 Event，那学需要设置为 `false`。 |
 | `umamiAnalytics.integrity` | 无 | Umami 跟踪脚本的可选 SRI 哈希值。配置后会自动添加 `crossorigin="anonymous"`。脚本服务器必须支持 CORS，且脚本内容发生变化时需要更新哈希值。 |
+| `umamiAnalytics.beforeSend` | 无 | Umami 发送数据前调用的全局 JavaScript 函数名称，可用于修改或丢弃数据。示例请参阅 [Analytics 文档]({{< ref "partials#analytics" >}})。 |
 
 ### Seline Analytics
 

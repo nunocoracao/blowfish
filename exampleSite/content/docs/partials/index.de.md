@@ -63,6 +63,21 @@ Wenn Sie die Do Not Track Einstellung im Browser berücksichtigen möchten, dann
   scriptName = "TRACKER_SCRIPT_NAME"
   doNotTrack = false
   enableTrackEvent = true
+  # beforeSend = "umamiBeforeSend"
+```
+
+Um Daten zu ändern oder zu verwerfen, bevor sie an Umami gesendet werden, setzen Sie den optionalen Parameter `beforeSend` auf den Namen einer globalen JavaScript-Funktion und definieren diese Funktion in `layouts/partials/extend-head.html`. Umami ruft sie mit dem Typ und den Daten jeder Anfrage auf und sendet die Daten, die sie zurückgibt; gibt sie nichts zurück, wird nichts gesendet. Dafür ist Umami 2.18 oder neuer nötig; ein älterer Tracker oder ein Name, zu dem keine Funktion existiert, sendet die Daten unverändert. Details stehen in der [Umami-Dokumentation](https://umami.is/docs/tracker-configuration).
+
+Zum Beispiel, um Query-Strings aus den erfassten URLs herauszulassen:
+
+```html
+<!-- layouts/partials/extend-head.html -->
+<script>
+  function umamiBeforeSend(type, payload) {
+    const withoutQuery = (url) => (url ? url.split("?")[0] : url);
+    return { ...payload, url: withoutQuery(payload.url), referrer: withoutQuery(payload.referrer) };
+  }
+</script>
 ```
 
 ### Seline Analytics

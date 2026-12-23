@@ -278,7 +278,16 @@ Twitter で私を[フォロー](https://twitter.com/nunocoracao)するのを忘�
 
 **アイコンとバージョン表示の例:**
 
-`icon`、`version="latest"`、`repo` を指定すると、ボタンにアイコンと最新リリースのバージョンが表示されます。すべてのパラメータは英語版ドキュメントを参照してください。
+ダウンロードボタンには、ラベルの横にアイコンとバージョンバッジを表示できます。
+
+<!-- prettier-ignore-start -->
+| パラメータ | 説明 |
+| --- | --- |
+| `icon` | **任意。** `assets/icons` のアイコン名（例: `download`、`apple`、`microsoft`）。 |
+| `iconPosition` | **任意。** `left`（デフォルト）または `right`。 |
+| `version` | **任意。** ラベルの後ろにバージョンバッジを表示します。`v1.2.0` のような固定値はそのまま表示されます。`latest` はビルド時に解決されます: `repo` の最新リリース、次に最新タグ、最後に [`release.version`]({{< ref "configuration#release" >}})。`version` を指定しない場合、バッジは表示されません。 |
+| `repo` | `release.version` が設定されていない場合、**`version="latest"` に必須**。GitHub、Codeberg、またはその他の Forgejo/Gitea サーバー上のリポジトリ URL（例: `https://github.com/owner/name`）。 |
+<!-- prettier-ignore-end -->
 
 ```md
 {{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}

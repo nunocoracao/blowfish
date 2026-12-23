@@ -60,6 +60,21 @@ Si quieres que el rastreador solo se ejecute en dominios específicos, puedes pr
   dataDomains = "yoursite.com,yoursite2.com"
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
+  # beforeSend = "umamiBeforeSend"
+```
+
+Para modificar o descartar datos antes de enviarlos a Umami, define el parámetro opcional `beforeSend` con el nombre de una función JavaScript global y define esa función en `layouts/partials/extend-head.html`. Umami la llama con el tipo y los datos de cada petición, y envía los datos que devuelve; si no devuelve nada, no se envía nada. Requiere Umami 2.18 o posterior; un rastreador más antiguo, o un nombre que no corresponda a ninguna función, envía los datos sin cambios. Consulta la [documentación de Umami](https://umami.is/docs/tracker-configuration) para más detalles.
+
+Por ejemplo, para no registrar las cadenas de consulta de las URL:
+
+```html
+<!-- layouts/partials/extend-head.html -->
+<script>
+  function umamiBeforeSend(type, payload) {
+    const withoutQuery = (url) => (url ? url.split("?")[0] : url);
+    return { ...payload, url: withoutQuery(payload.url), referrer: withoutQuery(payload.referrer) };
+  }
+</script>
 ```
 
 ### Seline Analytics

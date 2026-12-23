@@ -281,7 +281,16 @@ Call to action
 
 **带图标和版本号的示例：**
 
-设置 `icon`、`version="latest"` 和 `repo` 后，按钮会显示图标和最新发布版本。所有参数请参阅英文文档。
+下载按钮可以在文字旁显示图标和版本徽章。
+
+<!-- prettier-ignore-start -->
+| 参数 | 描述 |
+| --- | --- |
+| `icon` | **可选。** `assets/icons` 中的图标名称，例如 `download`、`apple` 或 `microsoft`。 |
+| `iconPosition` | **可选。** `left`（默认）或 `right`。 |
+| `version` | **可选。** 在文字后显示版本徽章。固定值（如 `v1.2.0`）按原样显示。`latest` 在构建时解析：先取 `repo` 的最新发布，再取最新标签，最后使用 [`release.version`]({{< ref "configuration#release" >}})。不设置 `version` 时不显示徽章。 |
+| `repo` | **使用 `version="latest"` 时必填**，除非已设置 `release.version`。GitHub、Codeberg 或其他 Forgejo/Gitea 服务器上的仓库 URL，例如 `https://github.com/owner/name`。 |
+<!-- prettier-ignore-end -->
 
 ```md
 {{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}

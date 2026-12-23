@@ -278,7 +278,16 @@ Call to action
 
 **Esempio con icona e versione:**
 
-Con `icon`, `version="latest"` e `repo`, il pulsante mostra un'icona e l'ultima versione rilasciata. Consulta la documentazione inglese per tutti i parametri.
+I pulsanti di download possono mostrare un'icona e un badge di versione accanto all'etichetta.
+
+<!-- prettier-ignore-start -->
+| Parametro | Descrizione |
+| --- | --- |
+| `icon` | **Opzionale.** Nome di un'icona in `assets/icons`, ad es. `download`, `apple` o `microsoft`. |
+| `iconPosition` | **Opzionale.** `left` (predefinito) o `right`. |
+| `version` | **Opzionale.** Mostra un badge di versione dopo l'etichetta. Un valore fisso come `v1.2.0` viene mostrato così com'è. `latest` viene risolto in fase di build: ultima release di `repo`, poi il suo tag più recente, poi [`release.version`]({{< ref "configuration#release" >}}). Senza `version` non viene mostrato alcun badge. |
+| `repo` | **Obbligatorio per `version="latest"`** a meno che `release.version` non sia impostato. URL del repository su GitHub, Codeberg o un altro server Forgejo/Gitea, ad es. `https://github.com/owner/name`. |
+<!-- prettier-ignore-end -->
 
 ```md
 {{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
