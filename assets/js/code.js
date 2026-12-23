@@ -1,12 +1,13 @@
 var scriptBundle = document.getElementById("script-bundle");
 var copyText = scriptBundle?.getAttribute("data-copy") || "Copy";
 var copiedText = scriptBundle?.getAttribute("data-copied") || "Copied";
+var copyStatus;
+var copyStatusTimer;
 
 function createCopyButton(highlightWrapper) {
   const button = document.createElement("button");
   button.className = "copy-button";
   button.type = "button";
-  button.ariaLabel = copyText;
   button.innerText = copyText;
   button.addEventListener("click", () => copyCodeToClipboard(button, highlightWrapper));
   highlightWrapper.insertBefore(button, highlightWrapper.firstChild);
@@ -27,10 +28,16 @@ async function copyCodeToClipboard(button, highlightWrapper) {
     const sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
+    // The textarea takes focus for a moment; give it back if the button had it.
+    const hadFocus = document.activeElement === button;
     textArea.focus();
     textArea.setSelectionRange(0, 999999);
-    document.execCommand("copy");
-    highlightWrapper.removeChild(textArea);
+    try {
+      document.execCommand("copy");
+    } finally {
+      highlightWrapper.removeChild(textArea);
+      if (hadFocus) button.focus();
+    }
   }
 
   try {
@@ -43,12 +50,26 @@ async function copyCodeToClipboard(button, highlightWrapper) {
   } catch (_) {
     fallback(codeToCopy, highlightWrapper);
   } finally {
-    button.blur();
     button.innerText = copiedText;
+    if (copyStatus) announceCopied();
     setTimeout(function () {
       button.innerText = copyText;
     }, 2000);
   }
+}
+
+// A live region only speaks when its text changes, so a copy within 2 s of the
+// last one would go unannounced: empty it first and write a task later. One
+// timer for the region, so an older copy cannot clear the result of a newer one.
+function announceCopied() {
+  clearTimeout(copyStatusTimer);
+  copyStatus.textContent = "";
+  copyStatusTimer = setTimeout(function () {
+    copyStatus.textContent = copiedText;
+    copyStatusTimer = setTimeout(function () {
+      copyStatus.textContent = "";
+    }, 2000);
+  }, 50);
 }
 
 function getCodeText(highlightWrapper) {
@@ -74,5 +95,15 @@ function getCodeText(highlightWrapper) {
 }
 
 window.addEventListener("DOMContentLoaded", (event) => {
-  document.querySelectorAll(".highlight-wrapper").forEach((highlightWrapper) => createCopyButton(highlightWrapper));
+  const wrappers = document.querySelectorAll(".highlight-wrapper");
+  if (wrappers.length === 0) return;
+
+  // A changed button label is not announced, so "Copied" goes to a live
+  // region. It has to exist before its text changes, hence created up front.
+  copyStatus = document.createElement("div");
+  copyStatus.className = "sr-only";
+  copyStatus.setAttribute("role", "status");
+  document.body.appendChild(copyStatus);
+
+  wrappers.forEach((highlightWrapper) => createCopyButton(highlightWrapper));
 });
