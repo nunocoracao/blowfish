@@ -4,7 +4,7 @@ global:
 article:
   anchor_label: "Anker"
   date: "{{ .Date }}"
-  date_updated: "Bijgewerk: {{ .Date }}"
+  date_updated: "Bijgewerkt: {{ .Date }}"
   draft: "Concept"
   edit_title: "Inhoud bewerken"
   reading_time:
@@ -64,6 +64,8 @@ search:
   open_button_title: "Zoeken (/)"
   close_button_title: "Sluiten (Esc)"
   input_placeholder: "Zoeken"
+  no_results: "Geen resultaten"
+  results_count: "Resultaten: %d"
 
 sharing:
   email: "Delen via email"

@@ -153,13 +153,18 @@ button,
   @apply relative z-0;
 }
 
-.highlight-wrapper:hover > .copy-button {
-  @apply visible;
+/* Hidden with opacity, not visibility: a button with visibility: hidden cannot
+   take keyboard focus and is left out of the accessibility tree. As before, the
+   hidden button lets taps on the corner of the code block through; pointer-events
+   does not affect keyboard focus. */
+.highlight-wrapper:hover > .copy-button,
+.copy-button:focus-visible {
+  @apply opacity-90 pointer-events-auto;
 }
 
 .copy-button {
-  @apply absolute top-0 right-0 z-10 invisible w-20 py-1 font-mono text-sm cursor-pointer
-  opacity-90 bg-neutral-200 whitespace-nowrap rounded-bl-md rounded-tr-md text-neutral-700
+  @apply absolute top-0 right-0 z-10 w-20 py-1 font-mono text-sm cursor-pointer
+  opacity-0 pointer-events-none bg-neutral-200 whitespace-nowrap rounded-bl-md rounded-tr-md text-neutral-700
   dark:bg-neutral-600 dark:text-neutral-200 overflow-hidden truncate;
 }
 

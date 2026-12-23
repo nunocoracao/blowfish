@@ -59,6 +59,8 @@ search:
   open_button_title: "Hae (/)"
   close_button_title: "Sulje (Esc)"
   input_placeholder: "Haku"
+  no_results: "Ei tuloksia"
+  results_count: "Tuloksia: %d"
 
 sharing:
   email: "Lähetä sähköpostilla"

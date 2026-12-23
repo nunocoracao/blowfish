@@ -68,6 +68,8 @@ search:
   open_button_title: "搜尋 (/)"
   close_button_title: "關閉 (Esc)"
   input_placeholder: "搜尋"
+  no_results: "沒有結果"
+  results_count: "結果: %d"
 
 sharing:
   email: "以電子郵件發送"

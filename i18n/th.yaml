@@ -68,6 +68,8 @@ search:
   open_button_title: "ค้นหา (/)"
   close_button_title: "ปิด (Esc)"
   input_placeholder: "ค้นหา"
+  no_results: "ไม่พบผลลัพธ์"
+  results_count: "ผลลัพธ์: %d"
 
 sharing:
   email: "ส่งทางอีเมล"

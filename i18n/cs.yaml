@@ -65,6 +65,8 @@ search:
   open_button_title: "Vyhledat (/)"
   close_button_title: "Zavřít (Esc)"
   input_placeholder: "Hledat"
+  no_results: "Žádné výsledky"
+  results_count: "Počet výsledků: %d"
 
 sharing:
   email: "Poslat emailem"

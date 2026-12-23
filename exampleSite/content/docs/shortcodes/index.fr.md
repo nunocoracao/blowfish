@@ -274,6 +274,20 @@ Appel à l'action
 Appel à l'action
 {{< /button >}}
 
+**Exemple avec icône et version :**
+
+Avec `icon`, `version="latest"` et `repo`, le bouton affiche une icône et la dernière version publiée. Consultez la documentation anglaise pour tous les paramètres.
+
+```md
+{{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
+Download
+{{</* /button */>}}
+```
+
+{{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
+Download
+{{< /button >}}
+
 <br/><br/><br/>
 
 ## Carousel

@@ -276,6 +276,20 @@ Call to action
 Call to action
 {{< /button >}}
 
+**Esempio con icona e versione:**
+
+Con `icon`, `version="latest"` e `repo`, il pulsante mostra un'icona e l'ultima versione rilasciata. Consulta la documentazione inglese per tutti i parametri.
+
+```md
+{{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
+Download
+{{</* /button */>}}
+```
+
+{{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
+Download
+{{< /button >}}
+
 <br/><br/><br/>
 
 ## Carousel

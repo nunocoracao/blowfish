@@ -4,11 +4,29 @@
 {{- else -}}
   {{- $href = $.Get "href" -}}
 {{- end -}}
+{{- $icon := .Get "icon" -}}
+{{- $iconPosition := .Get "iconPosition" | default "left" -}}
+{{- $version := "" -}}
+{{- with .Get "version" -}}
+  {{- $args := dict "version" . "repo" ($.Get "repo") -}}
+  {{- $version = partialCached "functions/release-version.html" $args . ($.Get "repo") -}}
+{{- end -}}
+{{- $class := "!rounded-md bg-primary-600 px-4 py-2 !text-neutral !no-underline hover:!bg-primary-500 dark:bg-primary-800 dark:hover:!bg-primary-700" -}}
+{{- if or $icon $version }}{{ $class = printf "%s inline-flex items-center gap-2" $class }}{{ end -}}
 <a
-  class="!rounded-md bg-primary-600 px-4 py-2 !text-neutral !no-underline hover:!bg-primary-500 dark:bg-primary-800 dark:hover:!bg-primary-700"
+  class="{{ $class }}"
   {{ with $href }}href="{{ . }}"{{ end }}
   {{ with .Get "target" }}target="{{ . }}"{{ end }}
   {{ with .Get "rel" }}rel="{{ . }}"{{ end }}
   role="button">
+  {{- if and $icon (ne $iconPosition "right") }}
+    {{ partial "icon.html" $icon }}
+  {{- end }}
   {{ .Inner }}
+  {{- with $version }}
+    <span class="border-s border-current/35 ps-2 font-mono text-[0.9em] font-medium">{{ . }}</span>
+  {{- end }}
+  {{- if and $icon (eq $iconPosition "right") }}
+    {{ partial "icon.html" $icon }}
+  {{- end }}
 </a>

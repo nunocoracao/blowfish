@@ -65,6 +65,8 @@ search:
   open_button_title: "Cari (/)"
   close_button_title: "Tutup (Esc)"
   input_placeholder: "Pencarian"
+  no_results: "Tidak ada hasil"
+  results_count: "Hasil: %d"
 
 sharing:
   email: "Kirim lewat surel"

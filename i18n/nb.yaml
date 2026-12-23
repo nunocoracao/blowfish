@@ -67,6 +67,8 @@ search:
   open_button_title: "Søk (/)"
   close_button_title: "Steng (Esc)"
   input_placeholder: "Søk"
+  no_results: "Ingen resultater"
+  results_count: "Resultater: %d"
 
 sharing:
   email: "Send via e-post"

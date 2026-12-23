@@ -289,6 +289,29 @@ Get started
 Get started
 {{< /button >}}
 
+**Example with icon and version badge:**
+
+Download buttons can show an icon and a version badge next to the label.
+
+<!-- prettier-ignore-start -->
+| Parameter | Description |
+| --- | --- |
+| `icon` | **Optional.** Name of an icon from `assets/icons`, e.g. `download`, `apple` or `microsoft`. |
+| `iconPosition` | **Optional.** `left` (default) or `right`. |
+| `version` | **Optional.** Shows a version badge after the label. A fixed value such as `v1.2.0` is printed as is. `latest` is resolved at build time: newest release of `repo`, then its newest tag, then [`release.version`]({{< ref "configuration#release" >}}). Without `version` no badge is shown. |
+| `repo` | **Required for `version="latest"`** unless `release.version` is set. Repository URL on GitHub, Codeberg or another Forgejo/Gitea server, e.g. `https://github.com/owner/name`. |
+<!-- prettier-ignore-end -->
+
+```md
+{{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
+Download
+{{</* /button */>}}
+```
+
+{{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
+Download
+{{< /button >}}
+
 <br/><br/><br/>
 
 ## Carousel

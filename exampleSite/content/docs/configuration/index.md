@@ -235,6 +235,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `smartTOC` | _Not set_ | Activate smart Table of Contents, items in view will be highlighted. |
 | `smartTOCHideUnfocusedChildren` | _Not set_ | When smart Table of Contents is turned on, this will hide deeper levels of the table when they are not in focus. |
 | `fingerprintAlgorithm` | `"sha512"` | Hash algorithm for CSS/JS file fingerprinting to prevent browser caching issues. Valid values are `sha512` (default), `sha384`, `sha256`. |
+| `inlineCSS` | `false` | Writes the stylesheet into a `<style>` element in `<head>` instead of linking it, which removes a render-blocking request. Every page gets bigger and the CSS is no longer cached between pages. A Content Security Policy must allow inline styles, and relative `url()` paths in `custom.css` resolve against the page. `appearance.js` stays blocking on purpose: deferring it flashes the wrong color scheme. |
 | `languageRedirect.enabled` | `false` | Enables client-side language redirects for multilingual sites. Disabled by default for backwards compatibility. |
 | `languageRedirect.storageKey` | `"blowfish_preferred_language"` | The `localStorage` key used to persist manual language dropdown selections. |
 | `languageRedirect.fallbackLanguage` | Hugo's default content language | Language to redirect to when no browser language matches and that language has a translation for the current page. |
@@ -457,6 +458,13 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | Name                     | Default   | Description |
 | ------------------------ | --------- |-------------|
 | `advertisement.adsense` | _Not set_ | Your Google AdSense Publisher ID (e.g. `ca-pub-1234567890abcdef`). Set this parameter to enable AdSense ads on your site. |
+
+### Release
+
+| Name | Default | Description |
+| --- | --- | --- |
+| `release.lookup` | `true` | Whether `version="latest"` on the [`button` shortcode]({{< ref "shortcodes#button" >}}) is resolved at build time via the GitHub or Forgejo/Gitea API of `repo` (newest release, then newest tag). Set to `false` for offline builds. |
+| `release.version` | _Not set_ | Version shown by `version="latest"` when the lookup returns nothing or is disabled. |
 
 ## Other configuration files
 

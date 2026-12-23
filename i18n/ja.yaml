@@ -68,6 +68,8 @@ search:
   open_button_title: "検索 (/)"
   close_button_title: "閉じる (Esc)"
   input_placeholder: "検索"
+  no_results: "結果が見つかりません"
+  results_count: "結果: %d 件"
 
 sharing:
   email: " Eメールを送る"
