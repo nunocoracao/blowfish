@@ -1,0 +1,63 @@
+{{- /*
+  Resolves a version label. Any version other than "latest" is returned
+  unchanged. "latest" resolves in this order, first hit wins:
+
+  1. Newest release of repo, via the REST API of github.com or of a
+  Forgejo/Gitea server such as codeberg.org.
+  2. Newest tag of the same repo, for repos without releases.
+  3. site.Params.release.version.
+
+  Steps 1 and 2 run at build time and are skipped without repo or with
+  params.release.lookup = false. Failed requests only warn.
+
+  Input: dict with version and repo, e.g. "https://github.com/owner/name".
+  */
+-}}
+{{- $version := .version -}}
+{{- if eq $version "latest" -}}
+  {{- $version = "" -}}
+  {{- $cfg := site.Params.release | default dict -}}
+  {{- if and .repo (not (in (slice false "false") $cfg.lookup)) -}}
+    {{- $u := urls.Parse .repo -}}
+    {{- $path := strings.TrimSuffix ".git" (strings.Trim $u.Path "/") -}}
+    {{- if or (not $u.Host) (ne (len (split $path "/")) 2) -}}
+      {{- warnf "release-version: repo %q is not a repository URL like https://github.com/owner/name" $.repo -}}
+    {{- else -}}
+      {{- $github := eq $u.Host "github.com" -}}
+      {{- $base := cond $github "https://api.github.com" (printf "%s://%s/api/v1" $u.Scheme $u.Host) -}}
+      {{- $base = printf "%s/repos/%s" $base $path -}}
+      {{- $urls := slice
+        (printf "%s/releases/latest" $base)
+        (printf "%s/tags?%s=1" $base (cond $github "per_page" "limit"))
+      -}}
+      {{- range $url := $urls -}}
+        {{- /* The getresource cache may never expire, so the key rotates daily to pick up new releases. */ -}}
+        {{- $opts := dict "key" (printf "%s@%s" $url (now.Format "2006-01-02")) "headers" (dict "Accept" "application/json") -}}
+        {{- $res := try (resources.GetRemote $url $opts) -}}
+        {{- with $res.Err -}}
+          {{- warnf "release-version: failed to fetch %s: %s" $url . -}}
+        {{- else -}}
+          {{- /* GetRemote returns nil on 404, e.g. a repo without releases. */ -}}
+          {{- with $res.Value -}}
+            {{- $data := try (transform.Unmarshal .) -}}
+            {{- with $data.Err -}}
+              {{- warnf "release-version: unexpected response from %s: %s" $url . -}}
+            {{- else -}}
+              {{- if reflect.IsSlice $data.Value -}}
+                {{- range first 1 $data.Value }}{{ $version = .name }}{{ end -}}
+              {{- else if reflect.IsMap $data.Value -}}
+                {{- $version = $data.Value.tag_name -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if $version }}{{ break }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $version = $version | default $cfg.version -}}
+  {{- if not $version -}}
+    {{- warnf "release-version: no version found for %q; set params.release.version" (.repo | default "latest") -}}
+  {{- end -}}
+{{- end -}}
+{{- return $version -}}

@@ -1879,6 +1879,12 @@
     --tw-border-style: solid;
     border-style: solid;
   }
+  .border-current\/35 {
+    border-color: currentcolor;
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, currentcolor 35%, transparent);
+    }
+  }
   .border-neutral-100 {
     border-color: rgba(var(--color-neutral-100), 1);
   }
@@ -2327,6 +2333,9 @@
   .align-top {
     vertical-align: top;
   }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
   .font-sans {
     font-family: var(--font-sans);
   }
@@ -2368,6 +2377,9 @@
   }
   .text-\[0\.6rem\] {
     font-size: 0.6rem;
+  }
+  .text-\[0\.9em\] {
+    font-size: 0.9em;
   }
   .text-\[16rem\] {
     font-size: 16rem;

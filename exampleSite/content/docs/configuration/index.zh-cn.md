@@ -399,6 +399,13 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | ------------------------ | --------- |-------------|
 | `advertisement.adsense` | _无_ | 您的 Google AdSense 发布商 ID (例如 `ca-pub-1234567890abcdef`)。设置此参数可在您的网站上启用 AdSense 广告。 |
 
+### Release
+
+| 名称 | 默认值 | 描述 |
+| --- | --- | --- |
+| `release.lookup` | `true` | 是否在构建时通过 `repo` 的 GitHub 或 Forgejo/Gitea API 解析 [`button` 短代码]({{< ref "shortcodes#button" >}}) 的 `version="latest"`（先取最新发布，再取最新标签）。离线构建时设为 `false`。 |
+| `release.version` | _无_ | 查询无结果或已禁用查询时，`version="latest"` 显示的版本。 |
+
 ## 其他配置文件
 
 Blowfish 主题还包括 `markup.toml` 配置文件。这个文件包含了一些重要参数，来确保 Hugo 正确配置以生成使用 Blowfish 创建的网站。

@@ -276,6 +276,20 @@ Twitter で私を[フォロー](https://twitter.com/nunocoracao)するのを忘�
 アクションを呼び出す
 {{< /button >}}
 
+**アイコンとバージョン表示の例:**
+
+`icon`、`version="latest"`、`repo` を指定すると、ボタンにアイコンと最新リリースのバージョンが表示されます。すべてのパラメータは英語版ドキュメントを参照してください。
+
+```md
+{{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
+Download
+{{</* /button */>}}
+```
+
+{{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
+Download
+{{< /button >}}
+
 <br/><br/><br/>
 
 ## カルーセル

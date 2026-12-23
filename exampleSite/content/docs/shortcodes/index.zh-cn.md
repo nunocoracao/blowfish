@@ -279,6 +279,20 @@ Call to action
 Call to action
 {{< /button >}}
 
+**带图标和版本号的示例：**
+
+设置 `icon`、`version="latest"` 和 `repo` 后，按钮会显示图标和最新发布版本。所有参数请参阅英文文档。
+
+```md
+{{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
+Download
+{{</* /button */>}}
+```
+
+{{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
+Download
+{{< /button >}}
+
 <br/><br/><br/>
 
 ## 滑动画册

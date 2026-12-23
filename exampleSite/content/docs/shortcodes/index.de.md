@@ -275,6 +275,20 @@ Handlungsaufforderung
 Handlungsaufforderung
 {{< /button >}}
 
+**Beispiel mit Icon und Versions-Badge:**
+
+Mit `icon`, `version="latest"` und `repo` zeigt der Button ein Icon und die neueste Release-Version. Details zu allen Parametern stehen in der englischen Dokumentation.
+
+```md
+{{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
+Download
+{{</* /button */>}}
+```
+
+{{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
+Download
+{{< /button >}}
+
 <br/><br/><br/>
 
 ## Carousel
