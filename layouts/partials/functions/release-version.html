@@ -11,8 +11,7 @@
   params.release.lookup = false. Failed requests only warn.
 
   Input: dict with version and repo, e.g. "https://github.com/owner/name".
-  */
--}}
+  */ -}}
 {{- $version := .version -}}
 {{- if eq $version "latest" -}}
   {{- $version = "" -}}
