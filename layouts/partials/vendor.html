@@ -41,6 +41,7 @@
     type="text/javascript"
     src="{{ $katexJS.RelPermalink }}"
     integrity="{{ $katexJS.Data.Integrity }}"
+    data-single-dollar="{{ .Site.Params.katex.enableSingleDollar | default false }}"
     id="katex-render"></script>
   {{ $katexFonts := resources.Match "lib/katex/fonts/*" }}
   {{ range $katexFonts }}
