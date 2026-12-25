@@ -792,6 +792,8 @@ Blowfish 还支持使用标准 Markdown 语法自动转换图像。只需使用�
 {{< katex >}}
 \(f(a,b,c) = (a^2+b^2+c^2)^3\)
 
+要用 `$x_i$` 这样的写法输入行内公式，请在 `config/_default/params.toml` 的 `[katex]` 下设置 `enableSingleDollar = true`，并在 `config/_default/markup.toml` 的 `[goldmark.extensions.passthrough.delimiters]` 下，将 `['$', '$']` 追加到 `inline` 列表。请保留原有分隔符，并确保已启用 passthrough。同一句话中的两个美元金额可能被误识别为公式，因此该选项默认关闭。
+
 查看 [数学符号示例]({{< ref "mathematical-notation" >}}) 页面以获取更多示例。
 
 <br/><br/><br/>

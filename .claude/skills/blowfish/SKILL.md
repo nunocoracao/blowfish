@@ -56,6 +56,7 @@ Point users (and yourself) at the specific page:
 - Homepage layouts (incl. `landing` hero with `heroCaption`/`heroLead`/`heroButtons`/`heroImage` front matter): https://blowfish.page/docs/homepage-layout/
 - Front matter reference: https://blowfish.page/docs/front-matter/
 - All 40+ shortcodes with examples: https://blowfish.page/docs/shortcodes/ (download buttons: `button` with `icon`, `version="latest"` and `repo` as a GitHub or Forgejo/Gitea repository URL resolves the newest release or tag at build time)
+- For `$...$` inline math on pages with `{{< katex >}}`, set `enableSingleDollar = true` under `[katex]` in `params.toml` and append `['$', '$']` to Goldmark's passthrough `inline` delimiters in `markup.toml`. Leave it off (the default) if dollar amounts could be mistaken for math.
 - Content examples (article features in action): https://blowfish.page/docs/content-examples/
 - Series of articles: https://blowfish.page/docs/series/
 - Multi-author setup (`data/authors/*.json` + `authors` taxonomy): https://blowfish.page/docs/multi-author/

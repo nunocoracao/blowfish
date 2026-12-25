@@ -784,6 +784,8 @@ Inline-Notation kann durch Einschließen des Ausdrucks in `\(` und `\)` Trennzei
 {{< katex >}}
 \(f(a,b,c) = (a^2+b^2+c^2)^3\)
 
+Für Formeln im Fließtext wie `$x_i$` setzen Sie in `config/_default/params.toml` unter `[katex]` die Option `enableSingleDollar = true`. Ergänzen Sie in `config/_default/markup.toml` unter `[goldmark.extensions.passthrough.delimiters]` die Liste `inline` um `['$', '$']`. Behalten Sie die bisherigen Trennzeichen bei und stellen Sie sicher, dass Passthrough aktiviert ist. Die Option ist standardmäßig deaktiviert, da zwei Dollarbeträge in einem Satz als Formel interpretiert werden können.
+
 Weitere Beispiele finden Sie auf der Seite [Mathematische Notation-Beispiele]({{< ref "mathematical-notation" >}}).
 
 <br/><br/><br/>
