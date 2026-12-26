@@ -159,9 +159,10 @@ function hideSearch() {
     ) {
       previouslyFocused.focus();
     } else {
-      // Opened with "/" or Ctrl/Cmd+K while nothing had focus. Focusing <body> does
-      // nothing, so use the search button. Only one of the two is displayed, and
-      // focus() skips the other. The reader may be halfway down the page: don't scroll.
+      // Nothing had focus when search opened: a keyboard shortcut, or a click in a
+      // browser that does not focus buttons. Focusing <body> does nothing, so use the
+      // search button. Only one of the two is displayed, and focus() skips the other.
+      // The reader may be halfway down the page: don't scroll.
       if (document.activeElement) {
         document.activeElement.blur();
       }
