@@ -105,7 +105,8 @@
         setExpanded(true);
       });
       menu.addEventListener("mouseleave", function () {
-        setExpanded(false);
+        // The CSS keeps the menu open while focus is inside it
+        setExpanded(menu.contains(document.activeElement));
       });
       menu.addEventListener("focusin", function () {
         setExpanded(true);

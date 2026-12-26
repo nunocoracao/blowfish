@@ -1,9 +1,9 @@
 {{ if .IsTranslated }}
   <div class="translation nested-menu">
-    {{/* The visible text is only a code such as "EN". Keep it in the name, after what the button is for */}}
+    {{/* The visible text only names the current language. Keep it in the name, after what the button is for */}}
     <button
       type="button"
-      aria-label="{{ i18n "global.language_menu" }}: {{ i18n "global.language" | plainify }}"
+      {{ with i18n "global.language_menu" }}aria-label="{{ . }}: {{ i18n "global.language" | plainify }}"{{ end }}
       aria-expanded="false"
       class="cursor-pointer flex items-center">
       <span class="me-1">
