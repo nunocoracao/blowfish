@@ -1,5 +1,6 @@
 global:
   language: "RU"
+  language_menu: "Язык"
 
 article:
   anchor_label: "Якорь"

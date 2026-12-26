@@ -1,5 +1,6 @@
 global:
   language: "EU"
+  language_menu: "Hizkuntza"
 
 article:
   anchor_label: "Aingura"

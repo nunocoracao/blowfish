@@ -1,5 +1,6 @@
 global:
   language: "JA"
+  language_menu: "言語"
 
 article:
   anchor_label: "アンカー"

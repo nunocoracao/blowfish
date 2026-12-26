@@ -1,5 +1,6 @@
 global:
   language: "繁體中文"
+  language_menu: "語言"
 
 article:
   anchor_label: "定位點"

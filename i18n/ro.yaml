@@ -1,5 +1,6 @@
 global:
   language: "RO"
+  language_menu: "Limbă"
 
 article:
   anchor_label: "Link"

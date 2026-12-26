@@ -1,5 +1,6 @@
 global:
   language: "NB"
+  language_menu: "Språk"
 
 article:
   anchor_label: "Anker"

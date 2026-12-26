@@ -1,5 +1,6 @@
 global:
   language: "UK"
+  language_menu: "Мова"
 
 article:
   anchor_label: "Закладка"

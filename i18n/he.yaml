@@ -1,5 +1,6 @@
 global:
   language: "HE"
+  language_menu: "שפה"
 
 article:
   anchor_label: "עוגן"

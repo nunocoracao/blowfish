@@ -1,5 +1,6 @@
 global:
   language: "IT"
+  language_menu: "Lingua"
 
 article:
   anchor_label: "Ancora"

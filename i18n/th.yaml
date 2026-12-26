@@ -1,5 +1,6 @@
 global:
   language: "TH"
+  language_menu: "ภาษา"
 
 article:
   anchor_label: "จุดยึด"

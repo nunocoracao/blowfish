@@ -1,5 +1,6 @@
 global:
   language: "简体中文"
+  language_menu: "语言"
 
 article:
   anchor_label: "锚点"

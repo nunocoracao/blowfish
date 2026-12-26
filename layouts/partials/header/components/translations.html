@@ -1,6 +1,11 @@
 {{ if .IsTranslated }}
   <div class="translation nested-menu">
-    <button class="cursor-pointer flex items-center">
+    {{/* The visible text is only a code such as "EN". Keep it in the name, after what the button is for */}}
+    <button
+      type="button"
+      aria-label="{{ i18n "global.language_menu" }}: {{ i18n "global.language" | plainify }}"
+      aria-expanded="false"
+      class="cursor-pointer flex items-center">
       <span class="me-1">
         {{ partial "icon.html" "language" }}
       </span>
@@ -11,7 +16,11 @@
     <ul class="menuhide">
       <li class="rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95 p-2 flex flex-col gap-1">
         {{ range .AllTranslations }}
-          <a href="{{ .RelPermalink }}" class="flex items-center bf-icon-color-hover px-3 py-1">
+          <a
+            href="{{ .RelPermalink }}"
+            lang="{{ .Language.Locale | default .Language.Lang }}"
+            {{ if eq .Language.Lang $.Language.Lang }}aria-current="true"{{ end }}
+            class="flex items-center bf-icon-color-hover px-3 py-1">
             <span class="text-sm font-sm" title="{{ .Title }}">
               {{ .Language.Params.displayName | emojify }}
             </span>

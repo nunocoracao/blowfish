@@ -1,5 +1,6 @@
 global:
   language: "EO"
+  language_menu: "Lingvo"
 
 article:
   anchor_label: "Ankro"

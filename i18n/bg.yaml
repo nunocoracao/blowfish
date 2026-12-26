@@ -1,5 +1,6 @@
 global:
   language: "BG"
+  language_menu: "Език"
 
 article:
   anchor_label: "Котва"

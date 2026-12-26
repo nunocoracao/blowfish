@@ -1,5 +1,6 @@
 global:
   language: "FI"
+  language_menu: "Kieli"
 
 article:
   anchor_label: "Ankkuri"

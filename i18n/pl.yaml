@@ -1,5 +1,6 @@
 global:
   language: "PL"
+  language_menu: "Język"
 
 article:
   anchor_label: "Kotwica"

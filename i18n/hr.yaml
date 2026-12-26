@@ -1,5 +1,6 @@
 global:
   language: "HR"
+  language_menu: "Jezik"
 
 article:
   anchor_label: "Sidro"

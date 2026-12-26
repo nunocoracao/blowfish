@@ -1,5 +1,6 @@
 global:
   language: "PT-PT"
+  language_menu: "Idioma"
 
 article:
   anchor_label: "Etiqueta"

@@ -1,5 +1,6 @@
 global:
   language: "HU"
+  language_menu: "Nyelv"
 
 article:
   anchor_label: "Horgony"

@@ -1,5 +1,6 @@
 global:
   language: "ID"
+  language_menu: "Bahasa"
 
 article:
   anchor_label: "Anchor"

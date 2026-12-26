@@ -1,5 +1,6 @@
 global:
   language: "DA"
+  language_menu: "Sprog"
 
 article:
   anchor_label: "Anker"
