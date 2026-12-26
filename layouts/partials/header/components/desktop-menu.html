@@ -51,9 +51,11 @@
       <div class="cursor-pointer flex items-center">
         {{ $newTab := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }}
         {{ $note := partial "new-tab-note.html" $newTab }}
+        {{ $current := partial "menu-current.html" . }}
         <a
           {{ if .URL }}
             href="{{ .URL }}"
+            {{ with $current }}aria-current="{{ . }}"{{ end }}
             {{ if $newTab }}target="_blank"{{ end }}
           {{ else }}
             tabindex="0"
@@ -82,8 +84,10 @@
             {{ range .Children }}
               {{ $newTab := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }}
               {{ $note := partial "new-tab-note.html" $newTab }}
+              {{ $current := partial "menu-current.html" . }}
               <a
                 href="{{ .URL }}"
+                {{ with $current }}aria-current="{{ . }}"{{ end }}
                 {{ if $newTab }}target="_blank"{{ end }}
                 {{ with or .Name .Pre }}aria-label="{{ . }}{{ $note }}"{{ end }}
                 class="flex items-center bf-icon-color-hover">
@@ -104,8 +108,10 @@
   {{ else }}
     {{ $newTab := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }}
     {{ $note := partial "new-tab-note.html" $newTab }}
+    {{ $current := partial "menu-current.html" . }}
     <a
       href="{{ .URL }}"
+      {{ with $current }}aria-current="{{ . }}"{{ end }}
       {{ if $newTab }}target="_blank"{{ end }}
       class="flex items-center bf-icon-color-hover"
       {{ with or .Name .Pre }}aria-label="{{ . }}{{ $note }}"{{ end }}

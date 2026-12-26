@@ -88,8 +88,10 @@
       <div class="flex items-center gap-4">
         {{ $newTab := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }}
         {{ $note := partial "new-tab-note.html" $newTab }}
+        {{ $current := partial "menu-current.html" . }}
         <a
           href="{{ .URL }}"
+          {{ with $current }}aria-current="{{ . }}"{{ end }}
           {{ with or .Name .Pre }}aria-label="{{ . }}{{ $note }}"{{ end }}
           {{ if $newTab }}target="_blank"{{ end }}
           class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
@@ -125,8 +127,10 @@
               {{ range .Children }}
                 {{ $newTab := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }}
                 {{ $note := partial "new-tab-note.html" $newTab }}
+                {{ $current := partial "menu-current.html" . }}
                 <a
                   href="{{ .URL }}"
+                  {{ with $current }}aria-current="{{ . }}"{{ end }}
                   {{ with or .Name .Pre }}aria-label="{{ . }}{{ $note }}"{{ end }}
                   {{ if $newTab }}target="_blank"{{ end }}
                   class="flex items-center gap-3 p-2 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
@@ -152,8 +156,10 @@
   {{ if .Site.Menus.subnavigation }}
     <div class="flex flex-wrap gap-4 mt-8 pt-8 border-t bf-border-color">
       {{ range .Site.Menus.subnavigation }}
+        {{ $current := partial "menu-current.html" . }}
         <a
           href="{{ .URL }}"
+          {{ with $current }}aria-current="{{ . }}"{{ end }}
           {{ with or .Name .Pre }}aria-label="{{ . }}"{{ end }}
           class="inline-flex items-center gap-2 px-2 py-2 bf-icon-color-hover rounded-full text-sm">
           {{ if .Pre }}

@@ -1,0 +1,23 @@
+{{- /* The aria-current value for a link in a menu.
+
+  "page" for a link to the page being rendered, "true" for a link to a section
+  that page is in, and an empty string otherwise. The home page contains every
+  page, so a link to it only counts on the home page itself.
+
+  Takes a menu entry. An entry defined with url instead of pageRef has no page to
+  look up, so it is only recognised when it links to the page itself.
+
+  Assign the result to a variable first. Hugo treats "with partial" as a partial
+  decorator, which writes ZgotmplZ into the tag when the result is empty.
+  */ -}}
+{{- $current := "" -}}
+{{- if eq .URL page.RelPermalink -}}
+  {{- $current = "page" -}}
+{{- else -}}
+  {{- with .Page -}}
+    {{- if and (not .IsHome) (.IsAncestor page) -}}
+      {{- $current = "true" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $current -}}

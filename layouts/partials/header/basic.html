@@ -44,8 +44,10 @@
       {{ end }}">
       <div class="hidden md:flex items-center space-x-5">
         {{ range .Site.Menus.subnavigation }}
+          {{ $current := partial "menu-current.html" . }}
           <a
             href="{{ .URL }}"
+            {{ with $current }}aria-current="{{ . }}"{{ end }}
             {{ if or (strings.HasPrefix .URL "http:" ) (strings.HasPrefix .URL "https:" ) }}
               target="_blank"
               {{ with .Name }}data-new-tab-note="{{ i18n "article.opens_new_tab" }}"{{ end }}
