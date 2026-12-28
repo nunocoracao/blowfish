@@ -26,7 +26,7 @@
     {{ end }}
   {{ end }}
 
-  {{ if $shouldShowDate }}
+  {{ if and $shouldShowDate (not .Date.IsZero) }}
     {{ $meta.Add "partials" (slice (partial "meta/date.html" .Date)) }}
   {{ end }}
 
