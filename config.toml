@@ -1,5 +1,6 @@
+# No max: Hugo warns on every release above it, and fails with --panicOnWarning.
+# Raise min only when a template needs a newer Hugo (now: .RawSummary in head.html).
+# CI builds on min and on the latest release.
 [module]
 [module.hugoVersion]
-extended = true
-min = "0.170.0"
-max = "0.173.1"
+min = "0.169.0"

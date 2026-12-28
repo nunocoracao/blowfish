@@ -7,7 +7,7 @@ description: Install, configure, and build sites with the Blowfish Hugo theme �
 
 Blowfish is a lightweight Hugo theme built with Tailwind CSS. Docs: https://blowfish.page/ · Repo: https://github.com/nunocoracao/blowfish
 
-Requires Hugo **extended** edition, within the version range declared in the theme's `config.toml` under `[module.hugoVersion]` (check that file — the range is a rolling window that tracks recent Hugo releases).
+Requires at least the Hugo version in the theme's `config.toml` under `[module.hugoVersion]`. There is no maximum. The standard Hugo binary is enough: Hugo dropped the separate extended edition in 0.170.
 
 ## Installing
 
@@ -89,8 +89,8 @@ Understanding the theme's structure makes searching much faster:
 
 ## Troubleshooting
 
-- Blank styling / missing classes → Hugo isn't the extended edition, or `themesDir`/module import is misconfigured.
+- Blank styling / missing classes → `themesDir` or the module import is misconfigured.
 - New config not applying → the file must be in the **site's** `config/_default/`, not inside the theme.
-- Version warnings → keep Hugo within the `[module.hugoVersion]` range in the theme's `config.toml`.
+- Version warnings → update Hugo to at least the `min` in the theme's `config.toml`.
 - A Tailwind class "not working" in a custom override → the compiled CSS is generated from the theme's sources; site-level classes need the site's own CSS (e.g. `assets/css/custom.css`, loaded automatically) or the class must already exist in the theme's compiled output.
 - Images not appearing as thumbnails → the image must be a page-bundle resource matching `*feature*`, `*cover*`, or `*thumbnail*`, or set `featureimage` in front matter.
