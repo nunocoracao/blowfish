@@ -292,6 +292,14 @@ Use `steps` and `step` for onboarding, processes, roadmaps, and tutorials.
 
 The `tabs` shortcode is commonly used to present different variants of a particular step. For example, it can be used to show how to install VS Code on different platforms.
 
+| Parametro | Descrizione |
+| --- | --- |
+| `group` | **Opzionale.** Nome del gruppo. Tutte le schede con lo stesso gruppo cambiano insieme. |
+| `default` | **Opzionale.** Etichetta della scheda attiva all'inizio. Senza valore è la prima. |
+| `label` | **Obbligatorio.** Il testo della scheda. |
+| `icon` | **Opzionale.** Nome dell'icona prima dell'etichetta. |
+| `md` | **Opzionale.** Elabora il contenuto come Markdown (predefinito `true`). Usa `md=false` se il contenuto è già HTML. |
+
 **Example**
 
 `````md

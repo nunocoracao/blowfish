@@ -234,6 +234,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `hotlinkFeatureImage` | `false` | Hotlink external images in article feature images and article cards. Those images will not be processed by Hugo. |
 | `imagePosition` | _Not set_ | Sets the position of the default image using `object-position` attribute. Valid values are as specified in the [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
 | `imageFit` | `cover` | How the hero image fills its box. `cover` crops the image to fill it, `contain` shows the whole image. |
+| `thumbnailAspectRatio` | `"1.5"` | Aspect ratio of thumbnails in cards, as a number. For example `"1.0"` for squares or `"1.777"` for 16:9. |
 | `imagePositionFeature` | `imagePosition` | Same as `imagePosition`, for thumbnails in lists and cards. |
 | `imageFitFeature` | `cover` | Same as `imageFit`, for thumbnails in lists and cards. |
 | `highlightCurrentMenuArea` | _Not set_ | Marks menu entries in the main menu when selected |

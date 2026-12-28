@@ -18,6 +18,7 @@ Les valeurs par défaut des paramètres front matter sont héritées de la [conf
 | Nom | Défaut | Description |
 | --- | --- | --- |
 | `title` | _Non défini_ | Le nom de l'article. |
+| `seoTitle` | `title` | Remplace, si vous le souhaitez, le titre HTML de la page (`<title>`) et la balise `<meta name="title">`, sauf sur la page d'accueil. Sans valeur, le titre normal est utilisé. |
 | `description` | _Non défini_ | La description textuelle de l'article. Elle est utilisée dans les métadonnées HTML. |
 | `externalUrl` | _Non défini_ | Si cet article est publié sur un site tiers, l'URL vers cet article. Fournir une URL empêchera la génération d'une page de contenu et toutes les références à cet article pointeront directement vers le site tiers. |
 | `editURL` | `article.editURL` | Lorsque `showEdit` est actif, l'URL du lien d'édition. |
@@ -50,6 +51,7 @@ Les valeurs par défaut des paramètres front matter sont héritées de la [conf
 | `showPagination` | `article.showPagination` | Si les liens article suivant/précédent sont affichés dans le pied de page de l'article. |
 | `invertPagination` | `article.invertPagination` | Si la direction des liens article suivant/précédent doit être inversée. |
 | `showReadingTime` | `article.showReadingTime` | Si le temps de lecture de l'article est affiché. |
+| `showReadingProgress` | `article.showReadingProgress` | Indique si la barre de progression de lecture est affichée sur cet article. |
 | `showTaxonomies` | `article.showTaxonomies` | Si les taxonomies liées à cet article sont affichées. |
 | `showTableOfContents` | `article.showTableOfContents` | Si la table des matières est affichée sur cet article. |
 | `showWordCount` | `article.showWordCount` | Si le nombre de mots de l'article est affiché. |

@@ -192,6 +192,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `hotlinkFeatureImage` | `false` | 在文章特色图片和文章卡片中外链图片。这些图片不会被 Hugo 处理。 |
 | `imagePosition` | 无 | 使用 `object-position` 属性设置默认图像的位置。有效值如 [MDN 文档](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it) 所示。 |
 | `imageFit` | `cover` | hero 图片填充区域的方式。`cover` 会裁剪图片以填满区域，`contain` 显示完整图片。 |
+| `thumbnailAspectRatio` | `"1.5"` | 卡片缩略图的宽高比，用数字表示。例如正方形为 `"1.0"`，16:9 为 `"1.777"`。 |
 | `imagePositionFeature` | `imagePosition` | 与 `imagePosition` 相同，用于列表和卡片中的缩略图。 |
 | `imageFitFeature` | `cover` | 与 `imageFit` 相同，用于列表和卡片中的缩略图。 |
 | `highlightCurrentMenuArea` | 无 | 当菜单被选择时，标记主菜单中的菜单项。 |

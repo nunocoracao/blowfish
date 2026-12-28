@@ -298,6 +298,7 @@ Accessible defaults, responsive layouts, and dark mode included.
 | `default` | **可选。** 默认激活的标签页的标签。如果未设置，默认激活第一个标签页。   |
 | `label`   | **必填。** 显示在标签按钮上的文本标签。                  |
 | `icon`    | **可选。** 在标签前显示的图标名称。                    |
+| `md`      | **可选。** 将内容按 Markdown 渲染（默认 `true`）。内容已是 HTML 时使用 `md=false`。 |
 
 **示例 1：基本用法**
 

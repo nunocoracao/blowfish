@@ -292,6 +292,14 @@ Verwenden Sie `steps` und `step` für Onboarding, Prozesse, Roadmaps und Tutoria
 
 Der `tabs`-Shortcode wird häufig verwendet, um verschiedene Varianten eines bestimmten Schritts zu präsentieren. Zum Beispiel kann er verwendet werden, um zu zeigen, wie VS Code auf verschiedenen Plattformen installiert wird.
 
+| Parameter | Beschreibung |
+| --- | --- |
+| `group` | **Optional.** Gruppenname. Alle Tabs mit demselben Gruppennamen wechseln gemeinsam. |
+| `default` | **Optional.** Beschriftung des Tabs, der zuerst aktiv ist. Ohne Wert ist es der erste. |
+| `label` | **Erforderlich.** Der Text auf dem Tab. |
+| `icon` | **Optional.** Name des Symbols vor der Beschriftung. |
+| `md` | **Optional.** Den Inhalt als Markdown rendern (Standard `true`). Verwende `md=false`, wenn der Inhalt bereits HTML ist. |
+
 **Beispiel**
 
 `````md

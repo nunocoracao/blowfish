@@ -292,6 +292,14 @@ Utiliza `steps` y `step` para procesos de incorporación, flujos de trabajo, hoj
 
 El shortcode `tabs` se usa comúnmente para presentar diferentes variantes de un paso en particular. Por ejemplo, puede usarse para mostrar cómo instalar VS Code en diferentes plataformas.
 
+| Parámetro | Descripción |
+| --- | --- |
+| `group` | **Opcional.** Nombre del grupo. Todas las pestañas con el mismo grupo cambian a la vez. |
+| `default` | **Opcional.** Etiqueta de la pestaña activa al principio. Sin valor es la primera. |
+| `label` | **Obligatorio.** El texto de la pestaña. |
+| `icon` | **Opcional.** Nombre del icono que va antes de la etiqueta. |
+| `md` | **Opcional.** Procesa el contenido como Markdown (por defecto `true`). Usa `md=false` si el contenido ya es HTML. |
+
 **Ejemplo**
 
 `````md

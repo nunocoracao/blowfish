@@ -292,6 +292,14 @@ Utilisez `steps` et `step` pour l'intégration, les processus, les feuilles de r
 
 Le shortcode `tabs` est couramment utilisé pour présenter différentes variantes d'une étape particulière. Par exemple, il peut être utilisé pour montrer comment installer VS Code sur différentes plateformes.
 
+| Paramètre | Description |
+| --- | --- |
+| `group` | **Facultatif.** Nom du groupe. Tous les onglets du même groupe changent ensemble. |
+| `default` | **Facultatif.** Libellé de l'onglet actif au départ. Sans valeur, c'est le premier. |
+| `label` | **Obligatoire.** Le texte de l'onglet. |
+| `icon` | **Facultatif.** Nom de l'icône placée avant le libellé. |
+| `md` | **Facultatif.** Rend le contenu en Markdown (`true` par défaut). Utilisez `md=false` si le contenu est déjà en HTML. |
+
 **Exemple**
 
 `````md

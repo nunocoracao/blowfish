@@ -18,6 +18,7 @@ Os valores predefinidos dos parâmetros de front matter são herdados da [config
 | Nome | Predefinição | Descrição |
 | --- | --- | --- |
 | `title` | _Não definido_ | O nome do artigo. |
+| `seoTitle` | `title` | Substitui, se definido, o título HTML da página (`<title>`) e a etiqueta `<meta name="title">`, exceto na página inicial. Sem valor, é usado o título normal. |
 | `description` | _Não definido_ | A descrição de texto do artigo. É utilizada nos metadados HTML. |
 | `externalUrl` | _Não definido_ | Se este artigo está publicado num site de terceiros, o URL para este artigo. Fornecer um URL impedirá a geração de uma página de conteúdo e quaisquer referências a este artigo vincularão diretamente ao site de terceiros. |
 | `editURL` | `article.editURL` | Quando `showEdit` está ativo, o URL para a ligação de edição. |
@@ -50,6 +51,7 @@ Os valores predefinidos dos parâmetros de front matter são herdados da [config
 | `showPagination` | `article.showPagination` | Se as ligações do artigo anterior/próximo são apresentadas no rodapé do artigo. |
 | `invertPagination` | `article.invertPagination` | Se a direção das ligações do artigo anterior/próximo deve ser invertida. |
 | `showReadingTime` | `article.showReadingTime` | Se o tempo de leitura do artigo é apresentado. |
+| `showReadingProgress` | `article.showReadingProgress` | Se a barra de progresso de leitura é apresentada neste artigo. |
 | `showTaxonomies` | `article.showTaxonomies` | Se as taxonomias relacionadas com este artigo são apresentadas. |
 | `showTableOfContents` | `article.showTableOfContents` | Se o índice é apresentado neste artigo. |
 | `showWordCount` | `article.showWordCount` | Se a contagem de palavras do artigo é apresentada. |

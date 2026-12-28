@@ -292,6 +292,14 @@ Use `steps` e `step` para onboarding, processos, roteiros e tutoriais.
 
 O shortcode `tabs` é comumente usado para apresentar diferentes variantes de uma etapa específica. Por exemplo, pode ser usado para mostrar como instalar o VS Code em diferentes plataformas.
 
+| Parâmetro | Descrição |
+| --- | --- |
+| `group` | **Opcional.** Nome do grupo. Todas as abas com o mesmo grupo mudam juntas. |
+| `default` | **Opcional.** Rótulo da aba ativa no início. Sem valor, é a primeira. |
+| `label` | **Obrigatório.** O texto da aba. |
+| `icon` | **Opcional.** Nome do ícone antes do rótulo. |
+| `md` | **Opcional.** Processa o conteúdo como Markdown (padrão `true`). Use `md=false` se o conteúdo já for HTML. |
+
 **Exemplo**
 
 `````md

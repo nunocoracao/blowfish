@@ -16,6 +16,7 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "documentation"]
 | Paramètre | Description |
 | --- | --- |
 | `images` | **Requis.** Une chaîne regex pour correspondre aux noms ou URLs des images. |
+| `captions` | **Facultatif.** Une liste de paires `clé:légende`. Les clés sont des noms de fichier (images locales) ou des URL complètes (images distantes). Markdown est accepté. |
 | `aspectRatio` | **Optionnel.** Le ratio d'aspect pour le carrousel. Par défaut `16-9`. |
 | `interval` | **Optionnel.** Temps entre les diapositives, en millisecondes. Par défaut `2000` (2 s). Utilisez `0` pour désactiver la lecture automatique. Elle s'arrête aussi quand le lecteur choisit une diapositive ou préfère réduire les animations. |
 <!-- prettier-ignore-end -->
@@ -51,6 +52,7 @@ Le shortcode `figure` accepte six paramètres :
 | `alt` | [Description textuelle alternative](https://moz.com/learn/seo/alt-text) pour l'image. |
 | `caption` | Markdown pour la légende de l'image, qui sera affichée sous l'image. |
 | `class` | Classes CSS supplémentaires à appliquer à l'image. |
+| `figureClass` | Classes CSS supplémentaires pour l'élément `<figure>` qui entoure l'image. Utile dans les galeries. |
 | `href` | URL vers laquelle l'image doit être liée. |
 | `target` | L'attribut cible pour l'URL `href`. |
 | `nozoom` | `nozoom=true` désactive la fonctionnalité de "zoom" de l'image. C'est particulièrement utile en combinaison avec un lien `href`. |

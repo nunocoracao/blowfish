@@ -16,6 +16,7 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "dokumentation"]
 | Parameter | Beschreibung |
 | --- | --- |
 | `images` | **Erforderlich.** Ein Regex-String zum Abgleichen von Bildnamen oder URLs. |
+| `captions` | **Optional.** Eine Liste von `Schlüssel:Bildunterschrift`-Paaren. Schlüssel sind Dateinamen (lokale Bilder) oder vollständige URLs (externe Bilder). Markdown ist möglich. |
 | `aspectRatio` | **Optional.** Das Seitenverhältnis für das Karussell. Standardmäßig auf `16-9` eingestellt. |
 | `interval` | **Optional.** Zeit zwischen den Bildern in Millisekunden. Standard ist `2000` (2 s). Mit `0` wird das automatische Abspielen deaktiviert. Es stoppt auch, wenn Leser selbst ein Bild wählen oder reduzierte Bewegung bevorzugen. |
 <!-- prettier-ignore-end -->
@@ -51,6 +52,7 @@ Der `figure`-Shortcode akzeptiert sechs Parameter:
 | `alt` | [Alternativer Textbeschreibung](https://moz.com/learn/seo/alt-text) für das Bild. |
 | `caption` | Markdown für die Bildunterschrift, die unter dem Bild angezeigt wird. |
 | `class` | Zusätzliche CSS-Klassen, die auf das Bild angewendet werden sollen. |
+| `figureClass` | Zusätzliche CSS-Klassen für das umgebende `<figure>`-Element. Nützlich für Galerien. |
 | `href` | URL, mit der das Bild verlinkt werden soll. |
 | `target` | Das Zielattribut für die `href`-URL. |
 | `nozoom` | `nozoom=true` deaktiviert die Bild-"Zoom"-Funktionalität. Dies ist besonders nützlich in Kombination mit einem `href`-Link. |

@@ -18,6 +18,7 @@ Die Standardwerte der Front-Matter-Parameter werden von der [Basiskonfiguration]
 | Name | Standard | Beschreibung |
 | --- | --- | --- |
 | `title` | _Nicht gesetzt_ | Der Name des Artikels. |
+| `seoTitle` | `title` | Überschreibt optional den HTML-Seitentitel (`<title>`) und das Tag `<meta name="title">`, außer auf der Startseite. Ohne Wert gilt der normale Seitentitel. |
 | `description` | _Nicht gesetzt_ | Die Textbeschreibung für den Artikel. Wird in den HTML-Metadaten verwendet. |
 | `externalUrl` | _Nicht gesetzt_ | Wenn dieser Artikel auf einer Drittanbieter-Website veröffentlicht wird, die URL zu diesem Artikel. Die Angabe einer URL verhindert die Generierung einer Inhaltsseite und alle Verweise auf diesen Artikel verlinken direkt zur Drittanbieter-Website. |
 | `editURL` | `article.editURL` | Wenn `showEdit` aktiv ist, die URL für den Bearbeitungslink. |
@@ -50,6 +51,7 @@ Die Standardwerte der Front-Matter-Parameter werden von der [Basiskonfiguration]
 | `showPagination` | `article.showPagination` | Ob die Links zum nächsten/vorherigen Artikel in der Artikelfußzeile angezeigt werden. |
 | `invertPagination` | `article.invertPagination` | Ob die Richtung der Links zum nächsten/vorherigen Artikel umgekehrt werden soll. |
 | `showReadingTime` | `article.showReadingTime` | Ob die Artikel-Lesezeit angezeigt wird. |
+| `showReadingProgress` | `article.showReadingProgress` | Ob bei diesem Artikel der Lesefortschrittsbalken angezeigt wird. |
 | `showTaxonomies` | `article.showTaxonomies` | Ob die mit diesem Artikel verbundenen Taxonomien angezeigt werden. |
 | `showTableOfContents` | `article.showTableOfContents` | Ob das Inhaltsverzeichnis bei diesem Artikel angezeigt wird. |
 | `showWordCount` | `article.showWordCount` | Ob die Artikel-Wortanzahl angezeigt wird. |

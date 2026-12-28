@@ -18,6 +18,7 @@ series_order: 7
 | 名前 | デフォルト | 説明 |
 | --- | --- | --- |
 | `title` | _未設定_ | 記事の名前。 |
+| `seoTitle` | `title` | HTML のページタイトル（`<title>`）と `<meta name="title">` タグを上書きします（ホームページを除く）。未設定の場合は通常のタイトルが使われます。 |
 | `description` | _未設定_ | 記事のテキスト説明。HTML メタデータで使用されます。 |
 | `externalUrl` | _未設定_ | この記事がサードパーティのウェブサイトで公開されている場合、この記事への URL。URL を指定すると、コンテンツページの生成が妨げられ、この記事への参照はすべてサードパーティのウェブサイトに直接リンクされます。 |
 | `editURL` | `article.editURL` | `showEdit` がアクティブな場合の、編集リンクの URL。 |
@@ -50,6 +51,7 @@ series_order: 7
 | `showPagination` | `article.showPagination` | 記事のフッターに次/前の記事へのリンクを表示するかどうか。 |
 | `invertPagination` | `article.invertPagination` | 次/前の記事へのリンクの方向を反転するかどうか。 |
 | `showReadingTime` | `article.showReadingTime` | 記事の閲覧時間を表示するかどうか。 |
+| `showReadingProgress` | `article.showReadingProgress` | この記事に読書の進捗バーを表示するかどうか。 |
 | `showTaxonomies` | `article.showTaxonomies` | この記事に関連するタクソノミーを表示するかどうか。 |
 | `showTableOfContents` | `article.showTableOfContents` | この記事に目次を表示するかどうか。 |
 | `showWordCount` | `article.showWordCount` | 記事の単語数を表示するかどうか。 |
@@ -63,6 +65,7 @@ series_order: 7
 | `series_order` | _未設定_ | シリーズ内の記事の番号。 |
 | `summary` | `summaryLength` を使用して自動生成されます ([サイト設定]({{< ref "configuration#サイト設定" >}})を参照) | `showSummary` が有効な場合、この記事の要約として使用される Markdown 文字列。 |
 | `xml` | `sitemap.excludedKinds` によって除外されない限り `true` | この記事が生成された `/sitemap.xml` ファイルに含まれるかどうか。 |
+| `excludeFromSearch` | `false` | この記事をサイトマップと検索インデックスから除外するかどうか。`true` にすると、`sitemap.xml` と `index.json` に含まれません。 |
 | `layoutBackgroundBlur` | `true` | background heroStyle の背景画像をスクロールでぼかします |
 | `layoutBackgroundHeaderSpace` | `true` | ヘッダーと本文の間にスペースを追加します |
 | `externalLinkForceNewTab` | `article.externalLinkForceNewTab` | マークダウン内の外部リンクを新しいタブで開くかどうかです。 |

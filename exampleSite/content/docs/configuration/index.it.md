@@ -137,11 +137,11 @@ Il file predefinito può essere utilizzato come modello per creare lingue aggiun
 
 | Name | Default | Description |
 | --- | --- | --- |
-| `author.name` | _Not set_ | The author's name. This will be displayed in article footers, and on the homepage when the profile layout is used. |
-| `author.image` | _Not set_ | Path to the image file of the author. The image should be a 1:1 aspect ratio. The image can be placed in the site's `assets/` folder or can be external url. |
-| `author.headline` | _Not set_ | A Markdown string containing the author's headline. It will be displayed on the profile homepage under the author's name. |
-| `author.bio` | _Not set_ | A Markdown string containing the author's bio. It will be displayed in article footers. |
-| `author.links` | _Not set_ | The links to display alongside the author's details. The config file contains example links which can simply be uncommented to enable. The order that the links are displayed is determined by the order they appear in the array. Custom links can be added by providing corresponding SVG icon assets in `assets/icons/`. |
+| `params.author.name` | _Not set_ | The author's name. This will be displayed in article footers, and on the homepage when the profile layout is used. |
+| `params.author.image` | _Not set_ | Path to the image file of the author. The image should be a 1:1 aspect ratio. The image can be placed in the site's `assets/` folder or can be external url. |
+| `params.author.headline` | _Not set_ | A Markdown string containing the author's headline. It will be displayed on the profile homepage under the author's name. |
+| `params.author.bio` | _Not set_ | A Markdown string containing the author's bio. It will be displayed in article footers. |
+| `params.author.links` | _Not set_ | The links to display alongside the author's details. The config file contains example links which can simply be uncommented to enable. The order that the links are displayed is determined by the order they appear in the array. Custom links can be added by providing corresponding SVG icon assets in `assets/icons/`. |
 <!-- prettier-ignore-end -->
 
 ### Menus
@@ -188,6 +188,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `hotlinkFeatureImage` | `false` | Hotlink external images in article feature images and article cards. Those images will not be processed by Hugo. |
 | `imagePosition` | _Not set_ | Sets the position of the default image using `object-position` attribute. Valid values are as specified in the [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
 | `imageFit` | `cover` | Come l'immagine hero riempie il suo spazio. `cover` ritaglia l'immagine, `contain` la mostra intera. |
+| `thumbnailAspectRatio` | `"1.5"` | Proporzioni delle miniature nelle schede, come numero. Ad esempio `"1.0"` per i quadrati o `"1.777"` per il formato 16:9. |
 | `imagePositionFeature` | `imagePosition` | Come `imagePosition`, per le miniature in elenchi e schede. |
 | `imageFitFeature` | `cover` | Come `imageFit`, per le miniature in elenchi e schede. |
 | `highlightCurrentMenuArea` | _Not set_ | Marks menu entries in the main menu when selected |

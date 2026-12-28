@@ -176,7 +176,7 @@ Use `cta` for a clear, accessible call to action inside documentation, landing p
 | Parameter | Description |
 | --- | --- |
 | `url` | Destination URL. Defaults to `#`. |
-| `label` | Button text. Defaults to `Learn more`. |
+| `label` | Button text. Defaults to `Learn more` in the language of the site. |
 | `style` | `primary` (default) or `outline`. |
 <!-- prettier-ignore-end -->
 

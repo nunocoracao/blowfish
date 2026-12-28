@@ -18,6 +18,7 @@ front matter 参数中的默认值是从[基础配置]({{< ref "configuration" >
 | 名称 | 默认值 | 描述 |
 | --- | --- | --- |
 | `title` | 无 | 文章名称。 |
+| `seoTitle` | `title` | 可选，覆盖页面的 HTML 标题（`<title>`）和 `<meta name="title">` 标签，主页除外。未设置时使用页面的普通标题。 |
 | `description` | 无 | 文章的描述信息，它会被添加在 HTML 的 `<meta>`  元数据中。 |
 | `externalUrl` | 无 | 如果文章发布在第三方网站上，这里提供只想对应文章的 URL 地址。提供 URL 将会组织生成内容页面，对这篇文章的任何引用都会直接跳转到第三方网站的 URL 上面。 |
 | `editURL` | `article.editURL` | 当激活 `showEdit` 参数时，此参数用来设置编辑文章的 URL。 |
@@ -50,6 +51,7 @@ front matter 参数中的默认值是从[基础配置]({{< ref "configuration" >
 | `showPagination` | `article.showPagination` | 是否在文章页脚显示下一篇/上一篇链接。 |
 | `invertPagination` | `article.invertPagination` | 是否翻转下一篇/上一篇的链接方向。 |
 | `showReadingTime` | `article.showReadingTime` | 是否显示文章的预估阅读时间。 |
+| `showReadingProgress` | `article.showReadingProgress` | 是否在本文中显示阅读进度条。 |
 | `showTaxonomies` | `article.showTaxonomies` | 是否显示文章关联的分类/标签。 |
 | `showTableOfContents` | `article.showTableOfContents` | 是否显示文章目录。 |
 | `showWordCount` | `article.showWordCount` | 是否显示文章字数统计。如果你的语言属于 CJK 语言，需要在 `hugo.toml` 中开启 `hasCJKLanguage` 参数。 |
@@ -63,6 +65,7 @@ front matter 参数中的默认值是从[基础配置]({{< ref "configuration" >
 | `series_order` | 无 | 文章在系列中的编号。 |
 | `summary` | Auto generated using `summaryLength` (see [site configuration]({{< ref "configuration#网站配置" >}})) | 当启用 `showSummary` 时，这是作为这篇文章摘要的Markdown字符串。 |
 | `xml` | `true` unless excluded by `sitemap.excludedKinds` | 是否将这篇文章包含在生成的 `/sitemap.xml` 文件中。 |
+| `excludeFromSearch` | `false` | 是否将本文从站点地图和搜索索引中排除。设为 `true` 时，页面不会出现在 `sitemap.xml` 和 `index.json` 中。 |
 | `layoutBackgroundBlur` | `true` | 向下滚动主页时，是否模糊背景图。 |
 | `layoutBackgroundHeaderSpace` | `true` | 在标题和正文之间添加空白区域间隔。 |
 | `externalLinkForceNewTab` | `article.externalLinkForceNewTab` | 是否强制 Markdown 中的外部链接在新标签页中打开。 |

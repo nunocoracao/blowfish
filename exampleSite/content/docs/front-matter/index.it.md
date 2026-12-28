@@ -18,6 +18,7 @@ I valori predefiniti dei parametri del front metter vengono ereditati dalla [con
 | Name | Default | Description |
 | --- | --- | --- |
 | `title` | _Not set_ | Il nome dell'articolo. |
+| `seoTitle` | `title` | Sostituisce, se impostato, il titolo HTML della pagina (`<title>`) e il tag `<meta name="title">`, tranne nella homepage. Senza valore si usa il titolo normale. |
 | `description` | _Not set_ | La descrizione testuale dell'articolo. Viene utilizzato nei metadati HTML. |
 | `externalUrl` | _Not set_ | Se questo articolo è pubblicato su un sito Web di terze parti, l'URL di questo articolo. Fornire un URL impedirà la generazione di una pagina di contenuto e qualsiasi riferimento a questo articolo si collegherà direttamente al sito Web di terze parti. |
 | `editURL` | `article.editURL` | Quando "showEdit" è attivo, l'URL per il collegamento di modifica. |
@@ -29,6 +30,7 @@ I valori predefiniti dei parametri del front metter vengono ereditati dalla [con
 | `robots` | _Not set_ | Stringa che indica come i robots dovrebbero gestire questo articolo. Se impostato, verrà visualizzato nell'intestazione della pagina. Fare riferimento ai [documenti di Google](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives) per i valori validi. |
 | `sharingLinks` | `article.sharingLinks` | Quali link di condivisione visualizzare alla fine di questo articolo. Se non fornito o impostato su "false", non verrà visualizzato alcun collegamento. |
 | `showAuthor` | `article.showAuthor` | Se la casella dell'autore predefinito viene visualizzata o meno nel piè di pagina dell'articolo. |
+| `showAuthorBottom` | `article.showAuthorBottom` | I riquadri degli autori vengono mostrati in fondo alla pagina invece che in cima. |
 | `authors` | _Not set_ | Matrice di valori per gli autori, se impostata sovrascrive le impostazioni di "showAuthor" per la pagina o il sito. Utilizzato nella funzionalità per più autori, controlla [questa pagina]({{< ref "multi-author" >}}) per maggiori dettagli su come configurare tale funzionalità. |
 | `showAuthorsBadges` | `article.showAuthorsBadges` | Se le tassonomie degli "autori" vengono visualizzate nell'articolo o nell'intestazione dell'elenco. Ciò richiede l'impostazione di "autori multipli" e la tassonomia degli "autori". Controlla [questa pagina]({{< ref "multi-author" >}}) per maggiori dettagli su come configurare questa funzione. |
 | `featureimage` | _Not set_ | Link per l'immagine in primo piano |
@@ -49,6 +51,7 @@ I valori predefiniti dei parametri del front metter vengono ereditati dalla [con
 | `showPagination` | `article.showPagination` | Se i collegamenti all'articolo successivo/precedente vengono visualizzati o meno nel piè di pagina dell'articolo. |
 | `invertPagination` | `article.invertPagination` | Se invertire o meno la direzione dei collegamenti all'articolo successivo/precedente. |
 | `showReadingTime` | `article.showReadingTime` | Se viene visualizzato o meno il tempo di lettura dell'articolo. |
+| `showReadingProgress` | `article.showReadingProgress` | Se mostrare la barra di avanzamento della lettura in questo articolo. |
 | `showTaxonomies` | `article.showTaxonomies` | Se vengono visualizzate o meno le tassonomie correlate a questo articolo. |
 | `showTableOfContents` | `article.showTableOfContents` | Se il sommario viene visualizzato o meno in questo articolo. |
 | `showWordCount` | `article.showWordCount` | Se viene visualizzato o meno il conteggio delle parole dell'articolo. |
@@ -62,6 +65,7 @@ I valori predefiniti dei parametri del front metter vengono ereditati dalla [con
 | `series_order` | _Not set_ | Numero dell'articolo all'interno della serie. |
 | `summary` | Auto generated using `summaryLength` (see [site configuration]({{< ref "configuration#configurazioni-del-sito" >}})) | Quando "showSummary" è abilitato, questa è la stringa Markdown da utilizzare come riepilogo per questo articolo. |
 | `xml` | `true` unless excluded by `sitemap.excludedKinds` | Se questo articolo è incluso o meno nel file `/sitemap.xml` generato. |
+| `excludeFromSearch` | `false` | Se escludere questo articolo dalla sitemap e dall'indice di ricerca. Con `true` la pagina non compare in `sitemap.xml` né in `index.json`. |
 | `layoutBackgroundBlur` | `true` | Rende l'immagine di sfondo sullo sfondo heroStyle sfocata con lo scorrimento. |
 | `layoutBackgroundHeaderSpace` | `true` | Aggiungi spazio tra l'intestazione e il body. |
 | `externalLinkForceNewTab` | `article.externalLinkForceNewTab` | Flag per aprire i link esterni nel markdown in una nuova scheda. |
