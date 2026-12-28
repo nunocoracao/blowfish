@@ -56,15 +56,28 @@ Blowfish foi projetado para ser um tema poderoso e leve para [Hugo](https://gohu
 - Embeds do Youtube com melhorias de performance
 - Notação matemática usando KaTeX
 - Ícones SVG do FontAwesome 6
-- Redimensionamento automático de imagens usando Hugo Pipes
+- Redimensionamento automático de imagens e conversão para WebP usando Hugo Pipes
 - Âncoras de cabeçalho, Índices, Cópia de código, Botões, Badges e mais
 - Suporte a HTML e Emoji em artigos 🎉
 - SEO amigável com links para compartilhamento em redes sociais
 - Suporte a Fathom Analytics e Google Analytics
 - Suporte a feeds RSS, Favicons e comentários
 - Personalização avançada usando definições simples de cores e estilos do Tailwind
-- Otimizado para performance e acessibilidade com pontuações perfeitas no Lighthouse
+- Rápido e acessível: de 98 a 100 em performance móvel e 100 em acessibilidade nos nossos [testes com o Lighthouse](#performance)
 - Totalmente documentado com atualizações regulares
+
+## Performance
+
+O Blowfish converte suas imagens para WebP e entrega a cada tela um tamanho adequado, sem configurar nada. Pontuação de performance móvel do Lighthouse, tempo até o maior elemento ficar visível (LCP) e tamanho do download, 3.15 comparado com 3.16:
+
+| Página | Pontuação | LCP | Download |
+| --- | --- | --- | --- |
+| Documentação, início | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 191 KB |
+| Documentação, Primeiros Passos | 75 → 99 | 9,8 s → 2,1 s | 1,6 MB → 165 KB |
+| Blog pequeno, início | 100 → 100 | 1,7 s → 1,7 s | 1,4 MB → 472 KB |
+| Blog pequeno, artigo | 99 → 100 | 1,8 s → 1,4 s | 115 KB → 71 KB |
+
+Medianas de três execuções locais, com analytics e Firebase bloqueados. As suas pontuações dependem das suas imagens, da hospedagem e de scripts de terceiros. O [artigo sobre a versão 3.16](https://blowfish.page/pt-br/blog/202612-blowfish-v3-16/) explica o teste.
 
 ---
 

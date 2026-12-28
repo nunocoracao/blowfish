@@ -56,15 +56,28 @@ Blowfish is designed to be a powerful, lightweight theme for [Hugo](https://gohu
 - Youtube embeds with performance improvements
 - Mathematical notation using KaTeX
 - SVG icons from [Font Awesome Free](https://fontawesome.com) 6 ([CC BY 4.0](https://fontawesome.com/license/free))
-- Automatic image resizing using Hugo Pipes
+- Automatic image resizing and WebP conversion using Hugo Pipes
 - Heading anchors, Tables of Contents, Code copy, Buttons, Badges and more
 - HTML and Emoji support in articles 🎉
 - SEO friendly with links for sharing to social media
 - Fathom Analytics and Google Analytics support
 - RSS feeds, Favicons and comments support
 - Advanced customisation using simple Tailwind colour definitions and styles
-- Optimised for performance and accessibility with perfect Lighthouse scores
+- Fast and accessible: 98 to 100 for mobile performance and 100 for accessibility in our [Lighthouse tests](#performance)
 - Fully documented with regular updates
+
+## Performance
+
+Blowfish converts your images to WebP and serves each screen a size that fits, without any setup. Lighthouse mobile performance score, time until the largest element is visible (LCP) and download size, 3.15 compared with 3.16:
+
+| Page | Score | LCP | Download |
+| --- | --- | --- | --- |
+| Docs, home | 75 → 98 | 12.9 s → 2.3 s | 2.2 MB → 191 KB |
+| Docs, Getting Started | 75 → 99 | 9.8 s → 2.1 s | 1.6 MB → 165 KB |
+| Small blog, home | 100 → 100 | 1.7 s → 1.7 s | 1.4 MB → 472 KB |
+| Small blog, article | 99 → 100 | 1.8 s → 1.4 s | 115 KB → 71 KB |
+
+Medians of three local runs with analytics and Firebase blocked. Your scores depend on your images, hosting and third-party scripts. The [3.16 release post](https://blowfish.page/blog/202612-blowfish-v3-16/) explains the test.
 
 ---
 

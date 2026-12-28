@@ -54,15 +54,28 @@ Blowfish dirancang sebagai tema yang kuat dan ringan untuk [Hugo](https://gohugo
 - Sematan YouTube dengan peningkatan kinerja  
 - Notasi matematika menggunakan KaTeX  
 - Ikon SVG dari FontAwesome 6  
-- Pengubahan ukuran gambar otomatis menggunakan Hugo Pipes  
+- Pengubahan ukuran gambar otomatis dan konversi ke WebP menggunakan Hugo Pipes
 - Anchor heading, daftar isi, salin kode, tombol, lencana, dan lainnya  
 - Dukungan HTML dan emoji dalam artikel 🎉  
 - SEO-friendly dengan tautan berbagi ke media sosial  
 - Dukungan untuk Fathom Analytics dan Google Analytics  
 - Dukungan RSS feed, favicon, dan komentar  
 - Kustomisasi tingkat lanjut dengan definisi warna dan gaya Tailwind yang sederhana  
-- Dioptimalkan untuk kinerja dan aksesibilitas dengan skor Lighthouse sempurna  
+- Cepat dan aksesibel: 98 hingga 100 untuk kinerja seluler dan 100 untuk aksesibilitas dalam [pengujian Lighthouse](#kinerja) kami
 - Dokumentasi lengkap dengan pembaruan rutin  
+
+## Kinerja
+
+Blowfish mengubah gambar Anda menjadi WebP dan menyajikan ukuran yang sesuai untuk setiap layar, tanpa pengaturan apa pun. Skor kinerja seluler Lighthouse, waktu hingga elemen terbesar terlihat (LCP), dan ukuran unduhan, 3.15 dibandingkan dengan 3.16:
+
+| Halaman | Skor | LCP | Unduhan |
+| --- | --- | --- | --- |
+| Dokumentasi, beranda | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 191 KB |
+| Dokumentasi, Getting Started | 75 → 99 | 9,8 s → 2,1 s | 1,6 MB → 165 KB |
+| Blog kecil, beranda | 100 → 100 | 1,7 s → 1,7 s | 1,4 MB → 472 KB |
+| Blog kecil, artikel | 99 → 100 | 1,8 s → 1,4 s | 115 KB → 71 KB |
+
+Median dari tiga pengujian lokal dengan analitik dan Firebase diblokir. Skor Anda bergantung pada gambar, hosting, dan skrip pihak ketiga. [Artikel rilis 3.16 (dalam bahasa Inggris)](https://blowfish.page/blog/202612-blowfish-v3-16/) menjelaskan pengujiannya.
 
 ---
 

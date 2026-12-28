@@ -51,15 +51,28 @@ Blowfish là một theme mạnh mẽ và nhẹ cho [Hugo](https://gohugo.io). Th
 - Nhúng YouTube với cải thiện hiệu năng
 - Ký hiệu toán học bằng KaTeX
 - Biểu tượng SVG từ FontAwesome 6
-- Tự động đổi kích thước ảnh bằng Hugo Pipes
+- Tự động đổi kích thước ảnh và chuyển sang WebP bằng Hugo Pipes
 - Neo tiêu đề, mục lục, nút sao chép mã, nút bấm, huy hiệu và nhiều hơn nữa
 - Hỗ trợ HTML và Emoji trong bài viết 🎉
 - Thân thiện với SEO, có liên kết chia sẻ lên mạng xã hội
 - Hỗ trợ Fathom Analytics và Google Analytics
 - RSS feed, favicon và hỗ trợ bình luận
 - Tùy biến nâng cao bằng các định nghĩa màu và style Tailwind đơn giản
-- Tối ưu hiệu năng và khả năng truy cập, đạt điểm Lighthouse tuyệt đối
+- Nhanh và dễ tiếp cận: 98 đến 100 về hiệu năng di động và 100 về khả năng truy cập trong [các bài kiểm tra Lighthouse](#hiệu-năng) của chúng tôi
 - Tài liệu đầy đủ, cập nhật thường xuyên
+
+## Hiệu năng
+
+Blowfish chuyển ảnh của bạn sang WebP và gửi kích thước phù hợp cho từng màn hình mà không cần cấu hình. So sánh 3.15 với 3.16 về điểm hiệu năng di động Lighthouse, thời gian đến khi phần tử lớn nhất hiển thị (LCP) và dung lượng tải:
+
+| Trang | Điểm | LCP | Dung lượng tải |
+| --- | --- | --- | --- |
+| Tài liệu, trang chủ | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 191 KB |
+| Tài liệu, Getting Started | 75 → 99 | 9,8 s → 2,1 s | 1,6 MB → 165 KB |
+| Blog nhỏ, trang chủ | 100 → 100 | 1,7 s → 1,7 s | 1,4 MB → 472 KB |
+| Blog nhỏ, bài viết | 99 → 100 | 1,8 s → 1,4 s | 115 KB → 71 KB |
+
+Giá trị trung vị của ba lần chạy trên máy cục bộ, đã chặn công cụ phân tích và Firebase. Điểm của bạn phụ thuộc vào hình ảnh, dịch vụ lưu trữ và script của bên thứ ba. [Bài viết về bản 3.16 (tiếng Anh)](https://blowfish.page/blog/202612-blowfish-v3-16/) giải thích cách kiểm tra.
 
 ---
 
