@@ -783,6 +783,8 @@ A notação inline pode ser gerada envolvendo a expressão com os delimitadores 
 {{< katex >}}
 \(f(a,b,c) = (a^2+b^2+c^2)^3\)
 
+Para escrever fórmulas em linha como `$x_i$`, defina `enableSingleDollar = true` na seção `[katex]` de `config/_default/params.toml`. Em `config/_default/markup.toml`, adicione `['$', '$']` à lista `inline` de `[goldmark.extensions.passthrough.delimiters]`. Mantenha os delimitadores existentes e verifique se o passthrough está ativado. A opção vem desativada por padrão porque dois preços em dólares na mesma frase podem ser interpretados como uma fórmula.
+
 Confira a página de [exemplos de notação matemática]({{< ref "mathematical-notation" >}}) para mais exemplos.
 
 <br/><br/><br/>

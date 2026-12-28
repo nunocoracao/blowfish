@@ -782,6 +782,8 @@ Blowfish も、標準の Markdown 構文を使用して含まれる画像の自�
 {{< katex >}}
 \(f(a,b,c) = (a^2+b^2+c^2)^3\)
 
+行内数式を `$x_i$` のように書くには、`config/_default/params.toml` の `[katex]` で `enableSingleDollar = true` を設定します。`config/_default/markup.toml` の `[goldmark.extensions.passthrough.delimiters]` で、既存の区切り文字を残したまま `inline` のリストに `['$', '$']` を追加し、passthrough が有効であることを確認してください。同じ文にドル表記の金額が 2 つあると数式と誤認されることがあるため、この機能はデフォルトで無効です。
+
 [数式表記のサンプル]({{< ref "mathematical-notation" >}})ページで、その他の例を確認できます。
 
 <br/><br/><br/>
