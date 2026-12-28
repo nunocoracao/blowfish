@@ -21,6 +21,7 @@ Blowfish là một theme mạnh mẽ và nhẹ cho [Hugo](https://gohugo.io). Th
 - Nhiều bảng màu (hoặc tự tùy biến hoàn toàn)
 - Chế độ tối (bật/tắt cố định hoặc tự động chuyển đổi kèm nút chuyển cho người dùng)
 - Nhiều bố cục trang chủ, gồm cả trang đích kiểu sản phẩm với ảnh hero, số liệu thống kê và lưới tính năng
+- Trang chủ kiểu biên tập và danh sách bài viết kiểu tạp chí
 - Header kính nổi với phím tắt tìm kiếm ⌘K / Ctrl+K
 - Canvas nền toàn cục, các hero mờ dần hòa vào nền khi cuộn trang
 - Thanh tiến độ đọc cho bài viết
@@ -44,7 +45,7 @@ Blowfish là một theme mạnh mẽ và nhẹ cho [Hugo](https://gohugo.io). Th
 - Hơn 40 shortcode, gồm Gallery, Timeline, thẻ GitHub, Carousel, Stats, lưới tính năng, Steps và nút CTA
 - Cú pháp GitHub Alerts, 15 loại, hỗ trợ thu gọn
 - Tích hợp Buymeacoffee
-- Tìm kiếm phía client trên toàn site, chạy bằng Fuse.js
+- Tìm kiếm phía client trên toàn site, chạy bằng Fuse.js hoặc chỉ mục tìm kiếm có sẵn của Hugo
 - Sơ đồ và trực quan hóa bằng Mermaid
 - Biểu đồ bằng Chart.js
 - Tích hợp TypeIt
@@ -55,7 +56,7 @@ Blowfish là một theme mạnh mẽ và nhẹ cho [Hugo](https://gohugo.io). Th
 - Neo tiêu đề, mục lục, nút sao chép mã, nút bấm, huy hiệu và nhiều hơn nữa
 - Hỗ trợ HTML và Emoji trong bài viết 🎉
 - Thân thiện với SEO, có liên kết chia sẻ lên mạng xã hội
-- Hỗ trợ Fathom Analytics và Google Analytics
+- Hỗ trợ Fathom, Umami và Google Analytics
 - RSS feed, favicon và hỗ trợ bình luận
 - Tùy biến nâng cao bằng các định nghĩa màu và style Tailwind đơn giản
 - Nhanh và dễ tiếp cận: 98 đến 100 về hiệu năng di động và 100 về khả năng truy cập trong [các bài kiểm tra Lighthouse](#hiệu-năng) của chúng tôi
@@ -103,7 +104,7 @@ Hoặc đơn giản là sao chép thư mục skill vào repository site của b�
 
 ### Bắt đầu nhanh với Blowfish Tools
 
-> **Lưu ý:** Hãy bảo đảm bạn đã cài **Node.js**, **Git** và **Hugo**, và đã tạo một dự án Hugo mới trước khi tiếp tục.
+> **Lưu ý:** Hãy bảo đảm bạn đã cài **Node.js**, **Git** và **Hugo**.
 
 Blowfish Tools là một CLI giúp bạn bắt đầu với Blowfish. Nó sẽ tạo dự án Hugo mới, cài theme và thiết lập các tệp cấu hình theme cho bạn. Vui lòng [báo cáo mọi vấn đề bạn gặp](https://github.com/nunocoracao/blowfish-tools).
 

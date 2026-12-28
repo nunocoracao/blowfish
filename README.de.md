@@ -26,6 +26,7 @@ Blowfish ist ein leistungsstarkes, schlankes Theme für [Hugo](https://gohugo.io
 - Mehrere Farbschemata (oder vollständig anpassbar)
 - Dark Mode (erzwungen ein/aus oder automatisch mit Benutzerumschaltung)
 - Mehrere Homepage-Layouts einschließlich einer produktartigen Landingpage mit Hero-Bild, Statistiken und Feature-Rastern
+- Startseite im Editorial-Stil und Artikellisten im Magazin-Stil
 - Schwebender Header im Glas-Look mit ⌘K / Ctrl+K Suchkürzel
 - Globale Hintergrund-Leinwand mit Hero-Bereichen, die sich beim Scrollen darin auflösen
 - Lesefortschrittsbalken für Artikel
@@ -49,7 +50,7 @@ Blowfish ist ein leistungsstarkes, schlankes Theme für [Hugo](https://gohugo.io
 - Über 40 Shortcodes einschließlich Gallery, Timeline, GitHub-Karten, Carousels, Stats, Feature-Rastern, Steps und CTA-Buttons
 - GitHub Alerts-Syntax, 15 Typen, zusammenklappbar
 - Buy Me a Coffee- und Ko-fi-Integration
-- Clientseitige Website-Suche mit Fuse.js
+- Clientseitige Website-Suche mit Fuse.js oder dem in Hugo eingebauten Suchindex
 - Diagramme und Visualisierungen mit Mermaid
 - Charts mit Chart.js
 - TypeIt-Integration
@@ -60,7 +61,7 @@ Blowfish ist ein leistungsstarkes, schlankes Theme für [Hugo](https://gohugo.io
 - Überschriften-Anker, Inhaltsverzeichnisse, Code-Kopieren, Buttons, Badges und mehr
 - HTML- und Emoji-Unterstützung in Artikeln 🎉
 - SEO-freundlich mit Links zum Teilen in sozialen Medien
-- Unterstützung für Fathom Analytics und Google Analytics
+- Unterstützung für Fathom, Umami und Google Analytics
 - RSS-Feeds, Favicons und Kommentare
 - Erweiterte Anpassung mit einfachen Tailwind-Farbdefinitionen und -Stilen
 - Schnell und barrierefrei: 98 bis 100 bei der mobilen Leistung und 100 bei der Barrierefreiheit in unseren [Lighthouse-Tests](#leistung)
@@ -108,7 +109,7 @@ Oder kopieren Sie einfach den Skill-Ordner in Ihr Website-Repository unter `.cla
 
 ### Schnellstart mit Blowfish Tools
 
-> **Hinweis:** Stellen Sie sicher, dass Sie **Node.js**, **Git** und **Hugo** installiert haben und dass Sie ein neues Hugo-Projekt erstellt haben, bevor Sie fortfahren.
+> **Hinweis:** Stellen Sie sicher, dass Sie **Node.js**, **Git** und **Hugo** installiert haben.
 
 Blowfish Tools ist ein CLI-Tool, das Ihnen beim Einstieg in Blowfish hilft. Es erstellt ein neues Hugo-Projekt, installiert das Theme und richtet die Theme-Konfigurationsdateien für Sie ein. Bitte [melden Sie alle Probleme, die Sie finden](https://github.com/nunocoracao/blowfish-tools).
 

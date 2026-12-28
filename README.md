@@ -6,7 +6,7 @@ English | [Français](https://github.com/nunocoracao/blowfish/blob/main/README.f
 [![Blowfish](https://img.shields.io/badge/Hugo--Themes-@Blowfish-blue)](https://themes.gohugo.io/themes/blowfish/)
 ![code-size](https://img.shields.io/github/languages/code-size/nunocoracao/blowfish)
 
-Blowfish is designed to be a powerful, lightweight theme for [Hugo](https://gohugo.io). It's built using Tailwind CSS with a clean and minimalist design that prioritises to your content.
+Blowfish is designed to be a powerful, lightweight theme for [Hugo](https://gohugo.io). It's built using Tailwind CSS with a clean and minimalist design that prioritises your content.
 
 ![blowfish screenshot](https://github.com/nunocoracao/blowfish/blob/main/images/screenshot.png?raw=true)
 
@@ -26,6 +26,7 @@ Blowfish is designed to be a powerful, lightweight theme for [Hugo](https://gohu
 - Multiple colour schemes (or fully customise your own)
 - Dark mode (forced on/off or auto-switching with user toggle)
 - Multiple homepage layouts including a product-style landing page with hero image, stats, and feature grids
+- Editorial homepage and magazine-style article lists
 - Floating glass header with ⌘K / Ctrl+K search shortcut
 - Global background canvas with heroes that dissolve into it on scroll
 - Reading progress bar for articles
@@ -49,7 +50,7 @@ Blowfish is designed to be a powerful, lightweight theme for [Hugo](https://gohu
 - 40+ shortcodes including Gallery, Timeline, GitHub cards, Carousels, Stats, Feature grids, Steps, and CTA buttons
 - GitHub Alerts syntax, 15 types, collapsible support
 - Buy Me a Coffee & Ko-fi integration
-- Client-side site search powered by Fuse.js
+- Client-side site search powered by Fuse.js, or by Hugo's built-in search index
 - Diagrams and visualisations using Mermaid
 - Charts using Chart.js
 - TypeIt integration
@@ -60,7 +61,7 @@ Blowfish is designed to be a powerful, lightweight theme for [Hugo](https://gohu
 - Heading anchors, Tables of Contents, Code copy, Buttons, Badges and more
 - HTML and Emoji support in articles 🎉
 - SEO friendly with links for sharing to social media
-- Fathom Analytics and Google Analytics support
+- Fathom, Umami and Google Analytics support
 - RSS feeds, Favicons and comments support
 - Advanced customisation using simple Tailwind colour definitions and styles
 - Fast and accessible: 98 to 100 for mobile performance and 100 for accessibility in our [Lighthouse tests](#performance)
@@ -108,7 +109,7 @@ Or simply copy the skill folder into your site repository at `.claude/skills/blo
 
 ### Quick start using Blowfish Tools
 
-> **Note:** Ensure you have **Node.js**, **Git** and **Hugo** installed, and that you have created a new Hugo project before proceeding.
+> **Note:** Ensure you have **Node.js**, **Git** and **Hugo** installed.
 
 Blowfish Tools is a CLI that helps you get started with Blowfish. It will create a new Hugo project, install the theme and set up the theme configuration files for you. Please [report any issues you find](https://github.com/nunocoracao/blowfish-tools).
 

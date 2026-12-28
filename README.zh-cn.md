@@ -26,6 +26,7 @@ Blowfish 是一个轻量有力的 Hugo 主题。它使用 Tailwind CSS 构建，
 - 多种配色方案，亦可完全由你定义
 - 夜间模式支持（手动开启/关闭或根据用户设备自动切换）
 - 多种主页布局，包括带有主视觉图、数据统计和功能网格的产品风格着陆页
+- 编辑风格主页和杂志风格的文章列表
 - 悬浮玻璃质感页眉，支持 ⌘K / Ctrl+K 搜索快捷键
 - 全局背景画布，主视觉区域随滚动溶入其中
 - 文章阅读进度条
@@ -47,7 +48,7 @@ Blowfish 是一个轻量有力的 Hugo 主题。它使用 Tailwind CSS 构建，
 - 内置 40 多种简码，包括图库、时间轴、GitHub 卡片、轮播、数据统计、功能网格、步骤和 CTA 按钮
 - 支持 GitHub Alerts 语法、15 种类型和可折叠功能
 - 支持 Buy Me a Coffee 和 Ko-fi
-- 拥有由 Fuse.js 支持的客户端一侧网站搜索功能
+- 拥有由 Fuse.js 或 Hugo 内置搜索索引支持的客户端一侧网站搜索功能
 - 植入了基于 Mermaid 的图表功能
 - 植入了基于 Chart.js 的图表功能
 - 集成逼真的自动打字效果
@@ -58,7 +59,7 @@ Blowfish 是一个轻量有力的 Hugo 主题。它使用 Tailwind CSS 构建，
 - 拥有标题锚点、目录、代码复制、按钮、分类徽章等功能
 - 文章内部支持 HTML 和 Emoji 🎉
 - 便于搜索引擎优化，文章可一键分享到社交媒体 
-- 支持 Fathom Analytics 和 Google Analytics
+- 支持 Fathom、Umami 和 Google Analytics
 - 支持 RSS 订阅、网站图标和评论功能
 - 可使用简单的 Tailwind 对颜色和样式进行高级定制
 - 快速且无障碍：在我们的 [Lighthouse 测试](#性能)中，移动端性能为 98 至 100，无障碍为 100
@@ -105,7 +106,7 @@ Blowfish 内置了一个[代理技能（agent skill）](https://github.com/nunoc
 
 ### 使用 Blowfish Tools 快速开始
 
-> **注：** 请确保你已安装 **Node.js**、 **Git** 和 **Hugo** ，且已经创建了一个 Hugo 工程。
+> **注：** 请确保你已安装 **Node.js**、 **Git** 和 **Hugo**。
 
 Blowfish Tools 是一个帮助你开始使用 Blowfish 的 CLI 工具。它将为你创建一个新的 Hugo 项目、安装主题并设置主题配置文件。请 [报告你发现的任何问题](https://github.com/nunocoracao/blowfish-tools)。
 
@@ -173,7 +174,7 @@ blowfish-tools new mynewsite
 
 5. 按照[入门指南](https://blowfish.page/zh-cn/docs/getting-started/)来配置你的网站
 
-### Installing theme updates
+### 更新主题
 
 当新的主题版本发布，你可以在你网站的根目录使用 Hugo 命令`hugo mod get -u`来简单地把主题更新到最新版本。
 
