@@ -1,6 +1,6 @@
 ---
 title: "Getting Started"
-weight: 3
+weight: 30
 draft: false
 description: "All the front matter variables available in Blowfish."
 featureimage: "images/v3/publishing.png"

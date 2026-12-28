@@ -1,6 +1,6 @@
 ---
 title: "Instalação"
-weight: 2
+weight: 20
 draft: false
 description: "Como instalar o tema Blowfish."
 slug: "installation"

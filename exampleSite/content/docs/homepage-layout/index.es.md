@@ -1,7 +1,7 @@
 ---
 title: "Diseño de página de inicio"
 featureimage: "images/v3/homepage-layout.png"
-weight: 5
+weight: 50
 draft: false
 description: "Configuración del diseño de la página de inicio en el tema Blowfish."
 slug: "homepage-layout"
@@ -86,7 +86,7 @@ heroButtons:
 | ------------ | ----------- |
 | `heroCaption` | Pequeño eyebrow en mayúsculas encima del título. Por defecto usa `params.Author.name`. |
 | `heroLead` | Párrafo introductorio renderizado bajo el título. Admite Markdown. |
-| `heroButtons` | Lista de botones de llamada a la acción (`label`, `url` y `style` opcional). Usa el mismo estilo que el [shortcode `cta`]({{< ref "shortcodes#cta-button" >}}). |
+| `heroButtons` | Lista de botones de llamada a la acción (`label`, `url` y `style` opcional). Usa el mismo estilo que el [shortcode `cta`]({{< ref "shortcodes-layout#cta-button" >}}). |
 
 El cuerpo Markdown de `_index.md` se renderiza debajo del hero, de modo que estadísticas, cuadrículas de características, pasos y cualquier otro shortcode pueden construir el resto de la página. El diseño Landing combina bien con la opción `backgroundCanvas` de todo el sitio descrita en la [documentación de configuración]({{< ref "configuration" >}}).
 

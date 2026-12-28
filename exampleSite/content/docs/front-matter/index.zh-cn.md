@@ -1,7 +1,7 @@
 ---
 title: "Front Matter(文件头信息)"
 featureimage: "images/v3/front-matter.png"
-weight: 7
+weight: 70
 draft: false
 description: "文本主要介绍 Blowfish 中页面中可以添加的所有的 Front Matter 参数。"
 slug: "front-matter"

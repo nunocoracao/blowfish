@@ -1,7 +1,7 @@
 ---
 title: "系列"
 featureimage: "images/v3/series.png"
-weight: 12
+weight: 120
 draft: false
 description: "了解如何将文章分组到系列中。"
 slug: "series"

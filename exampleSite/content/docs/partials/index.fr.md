@@ -1,7 +1,7 @@
 ---
 title: "Partials"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
 description: "Tous les partials disponibles dans Blowfish."
 slug: "partials"
@@ -144,7 +144,7 @@ Alternativement, vous pouvez également remplacer complètement le comportement 
 
 ## Icon
 
-Similaire au [shortcode icon]({{< ref "shortcodes#icon" >}}), vous pouvez inclure des icônes dans vos propres templates et partials en utilisant le partial `icon.html` de Blowfish. Le partial prend un paramètre qui est le nom de l'icône à inclure.
+Similaire au [shortcode icon]({{< ref "shortcodes-text#icon" >}}), vous pouvez inclure des icônes dans vos propres templates et partials en utilisant le partial `icon.html` de Blowfish. Le partial prend un paramètre qui est le nom de l'icône à inclure.
 
 **Exemple :**
 
@@ -156,7 +156,7 @@ Les icônes sont remplies à l'aide des pipelines Hugo, ce qui les rend très fl
 
 Des icônes personnalisées peuvent être ajoutées en fournissant vos propres ressources d'icônes dans le répertoire `assets/icons/` de votre projet. L'icône peut ensuite être référencée dans le partial en utilisant le nom du fichier SVG sans l'extension `.svg`.
 
-Les icônes peuvent également être utilisées dans le contenu des articles en appelant le [shortcode icon]({{< ref "shortcodes#icon" >}}).
+Les icônes peuvent également être utilisées dans le contenu des articles en appelant le [shortcode icon]({{< ref "shortcodes-text#icon" >}}).
 
 ## Extensions
 
@@ -164,7 +164,7 @@ Blowfish fournit également un certain nombre de partials d'extension qui permet
 
 ### Lien d'article
 
-Si vous souhaitez insérer du code supplémentaire après les liens d'articles, créez un fichier `layouts/partials/extend-article-link.html`. C'est particulièrement puissant en combinaison avec le shortcode [`badge`]({{< ref "shortcodes#badge" >}}) qui peut être utilisé pour mettre en évidence les métadonnées de certains articles.
+Si vous souhaitez insérer du code supplémentaire après les liens d'articles, créez un fichier `layouts/partials/extend-article-link.html`. C'est particulièrement puissant en combinaison avec le shortcode [`badge`]({{< ref "shortcodes-text#badge" >}}) qui peut être utilisé pour mettre en évidence les métadonnées de certains articles.
 
 ### Head et Footer
 

@@ -1,7 +1,7 @@
 ---
 title: "Hosting & Deployment"
 featureimage: "images/v3/publishing-system.png"
-weight: 14
+weight: 140
 draft: false
 description: "Learn how to deploy a Blowfish site."
 slug: "hosting-deployment"

@@ -1,6 +1,6 @@
 ---
 title: "設定"
-weight: 4
+weight: 40
 draft: false
 description: "Blowfish で使えるすべての設定変数"
 featureimage: "images/v3/configuration-system.png"
@@ -415,7 +415,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 
 | 名前 | デフォルト | 説明 |
 | --- | --- | --- |
-| `release.lookup` | `true` | [`button` ショートコード]({{< ref "shortcodes#button" >}}) の `version="latest"` をビルド時に `repo` の GitHub または Forgejo/Gitea API で解決するかどうか（最新リリース、次に最新タグ）。オフラインビルドでは `false` に設定します。 |
+| `release.lookup` | `true` | [`button` ショートコード]({{< ref "shortcodes-layout#button" >}}) の `version="latest"` をビルド時に `repo` の GitHub または Forgejo/Gitea API で解決するかどうか（最新リリース、次に最新タグ）。オフラインビルドでは `false` に設定します。 |
 | `release.version` | _未設定_ | 検索結果がない場合、または検索が無効な場合に `version="latest"` で表示されるバージョン。 |
 
 ## その他の設定ファイル

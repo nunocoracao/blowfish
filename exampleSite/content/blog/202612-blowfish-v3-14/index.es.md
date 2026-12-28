@@ -43,7 +43,7 @@ Descargar
 Descargar
 {{< /button >}}
 
-Define `params.release.version` como alternativa, o `params.release.lookup = false` para compilaciones sin conexión. Consulta la [documentación del shortcode `button`]({{< ref "docs/shortcodes#button" >}}) para ver todas las opciones.
+Define `params.release.version` como alternativa, o `params.release.lookup = false` para compilaciones sin conexión. Consulta la [documentación del shortcode `button`]({{< ref "docs/shortcodes-layout#button" >}}) para ver todas las opciones.
 
 Gracias a [head1328](https://github.com/head1328) por esta función.
 

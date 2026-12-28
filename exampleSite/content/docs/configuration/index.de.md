@@ -1,6 +1,6 @@
 ---
 title: "Konfiguration"
-weight: 4
+weight: 40
 draft: false
 description: "Alle in Blowfish verfügbaren Konfigurationsvariablen."
 featureimage: "images/v3/configuration-system.png"

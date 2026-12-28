@@ -1,6 +1,6 @@
 ---
 title: "インストール"
-weight: 2
+weight: 20
 draft: false
 description: "Blowfish テーマのインストール方法"
 slug: "installation"

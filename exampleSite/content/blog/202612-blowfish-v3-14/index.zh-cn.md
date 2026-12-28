@@ -43,7 +43,7 @@ GitHub 上的发行说明
 下载
 {{< /button >}}
 
-可以设置 `params.release.version` 作为备用值，离线构建时可设置 `params.release.lookup = false`。全部选项请参阅 [`button` 短代码文档]({{< ref "docs/shortcodes#button" >}})。
+可以设置 `params.release.version` 作为备用值，离线构建时可设置 `params.release.lookup = false`。全部选项请参阅 [`button` 短代码文档]({{< ref "docs/shortcodes-layout#button" >}})。
 
 感谢 [head1328](https://github.com/head1328) 贡献这一功能。
 

@@ -1,7 +1,7 @@
 ---
 title: "Front Matter"
 featureimage: "images/v3/front-matter.png"
-weight: 7
+weight: 70
 draft: false
 description: "Toutes les variables front matter disponibles dans Blowfish."
 slug: "front-matter"

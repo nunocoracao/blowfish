@@ -1,7 +1,7 @@
 ---
 title: "Hospedagem e implantação"
 featureimage: "images/v3/publishing-system.png"
-weight: 14
+weight: 140
 draft: false
 description: "Aprenda como implantar um site Blowfish."
 slug: "hosting-deployment"

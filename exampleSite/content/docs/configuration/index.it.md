@@ -1,7 +1,7 @@
 ---
 date: 2020-08-14
 title: "Configurazione"
-weight: 4
+weight: 40
 draft: false
 description: "Tutte le configurazioni disponibili in Blowfish."
 featureimage: "images/v3/configuration-system.png"
@@ -415,7 +415,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 
 | Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `release.lookup` | `true` | Indica se `version="latest"` nello [shortcode `button`]({{< ref "shortcodes#button" >}}) viene risolto in fase di build tramite l'API GitHub o Forgejo/Gitea di `repo` (ultima release, poi tag più recente). Imposta `false` per le build offline. |
+| `release.lookup` | `true` | Indica se `version="latest"` nello [shortcode `button`]({{< ref "shortcodes-layout#button" >}}) viene risolto in fase di build tramite l'API GitHub o Forgejo/Gitea di `repo` (ultima release, poi tag più recente). Imposta `false` per le build offline. |
 | `release.version` | _Not set_ | Versione mostrata da `version="latest"` quando la ricerca non restituisce nulla o è disattivata. |
 
 ## Other configuration files

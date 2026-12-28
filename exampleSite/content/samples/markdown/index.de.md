@@ -133,13 +133,13 @@ Die meisten <mark>Salamander</mark> sind nachtaktiv und jagen nach Insekten, Wü
 
 ## Bilder
 
-Zusätzlich zum [Figure-Shortcode]({{< ref "../../docs/shortcodes#figure" >}}) können Sie Bilder mit der folgenden Markdown-Syntax definieren:
+Zusätzlich zum [Figure-Shortcode]({{< ref "../../docs/shortcodes-media#figure" >}}) können Sie Bilder mit der folgenden Markdown-Syntax definieren:
 
 ```md
 ![Alt-Text](image.jpg "Bildunterschrift")
 ```
 
-![Alt-Text](../../docs/shortcodes/abstract.jpg "Bildunterschrift")
+![Alt-Text](../../docs/shortcodes-media/abstract.jpg "Bildunterschrift")
 
 Sie können auch Hugos ['Markdown-Attribute'](https://gohugo.io/content-management/markdown-attributes/) nutzen, um benutzerdefinierte Attribute zum erstellten HTML-Element hinzuzufügen.
 Um beispielsweise die Breite eines Bildes auf 50% zu setzen:
@@ -149,7 +149,7 @@ Um beispielsweise die Breite eines Bildes auf 50% zu setzen:
 {style="width:50%;"}
 ```
 
-![Alt-Text](../../docs/shortcodes/abstract.jpg "Bildunterschrift halbe Breite")
+![Alt-Text](../../docs/shortcodes-media/abstract.jpg "Bildunterschrift halbe Breite")
 {style="width:50%;"}
 
 Beachten Sie, dass die 'Markdown-Attribute'-Funktion eine Konfiguration des Goldmark-Renderers erfordert.

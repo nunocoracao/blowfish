@@ -1,7 +1,7 @@
 ---
 title: "Hosting & Bereitstellung"
 featureimage: "images/v3/publishing-system.png"
-weight: 14
+weight: 140
 draft: false
 description: "Erfahren Sie, wie Sie eine Blowfish-Website bereitstellen."
 slug: "hosting-deployment"

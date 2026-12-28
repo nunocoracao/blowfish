@@ -1,7 +1,7 @@
 ---
 title: "ホスティングとデプロイ"
 featureimage: "images/v3/publishing-system.png"
-weight: 14
+weight: 140
 draft: false
 description: "Blowfish サイトのデプロイ方法について説明します。"
 slug: "hosting-deployment"

@@ -1,7 +1,7 @@
 ---
 title: "Partials"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
 description: "Todos los partials disponibles en Blowfish."
 slug: "partials"
@@ -144,7 +144,7 @@ Alternativamente, también puedes sobrescribir completamente el comportamiento p
 
 ## Icon
 
-Similar al [shortcode icon]({{< ref "shortcodes#icon" >}}), puedes incluir iconos en tus propios templates y partials usando el partial `icon.html` de Blowfish. El partial toma un parámetro que es el nombre del icono a incluir.
+Similar al [shortcode icon]({{< ref "shortcodes-text#icon" >}}), puedes incluir iconos en tus propios templates y partials usando el partial `icon.html` de Blowfish. El partial toma un parámetro que es el nombre del icono a incluir.
 
 **Ejemplo:**
 
@@ -156,7 +156,7 @@ Los iconos se rellenan usando pipelines de Hugo, lo que los hace muy flexibles. 
 
 Se pueden añadir iconos personalizados proporcionando tus propios recursos de iconos en el directorio `assets/icons/` de tu proyecto. El icono puede luego referenciarse en el partial usando el nombre del archivo SVG sin la extensión `.svg`.
 
-Los iconos también pueden usarse en el contenido de artículos llamando al [shortcode icon]({{< ref "shortcodes#icon" >}}).
+Los iconos también pueden usarse en el contenido de artículos llamando al [shortcode icon]({{< ref "shortcodes-text#icon" >}}).
 
 ## Extensiones
 
@@ -164,7 +164,7 @@ Blowfish también proporciona varios partials de extensión que permiten ampliar
 
 ### Enlace de artículo
 
-Si deseas insertar código adicional después de los enlaces de artículos, crea un archivo `layouts/partials/extend-article-link.html`. Esto es especialmente poderoso cuando se combina con el shortcode [`badge`]({{< ref "shortcodes#badge" >}}) que puede usarse para resaltar metadatos de ciertos artículos.
+Si deseas insertar código adicional después de los enlaces de artículos, crea un archivo `layouts/partials/extend-article-link.html`. Esto es especialmente poderoso cuando se combina con el shortcode [`badge`]({{< ref "shortcodes-text#badge" >}}) que puede usarse para resaltar metadatos de ciertos artículos.
 
 ### Head y Footer
 

@@ -1,7 +1,7 @@
 ---
 title: "Series"
 featureimage: "images/v3/series.png"
-weight: 12
+weight: 120
 draft: false
 description: "Learn how to group articles under a series."
 slug: "series"

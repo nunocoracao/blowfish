@@ -1,7 +1,7 @@
 ---
 title: "Partials"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
 description: "All the partials available in Blowfish."
 slug: "partials"
@@ -152,7 +152,7 @@ Alternatively, you can also completely override the default favicon behaviour an
 
 ## Icon
 
-Similar to the [icon shortcode]({{< ref "shortcodes#icon" >}}), you can include icons in your own templates and partials by using Blowfish's `icon.html` partial. The partial takes one parameter which is the name of the icon to be included.
+Similar to the [icon shortcode]({{< ref "shortcodes-text#icon" >}}), you can include icons in your own templates and partials by using Blowfish's `icon.html` partial. The partial takes one parameter which is the name of the icon to be included.
 
 **Example:**
 
@@ -164,7 +164,7 @@ Icons are populated using Hugo pipelines which makes them very flexible. Blowfis
 
 Custom icons can be added by providing your own icon assets in the `assets/icons/` directory of your project. The icon can then be referenced in the partial by using the SVG filename without the `.svg` extension.
 
-Icons can also be used in article content by calling the [icon shortcode]({{< ref "shortcodes#icon" >}}).
+Icons can also be used in article content by calling the [icon shortcode]({{< ref "shortcodes-text#icon" >}}).
 
 ## Extensions
 
@@ -172,7 +172,7 @@ Blowfish also provides for a number of extension partials that allow for expandi
 
 ### Article link
 
-If you wish to insert additional code after article links, create a `layouts/partials/extend-article-link.html` file. This is especially powerful when combined with the [`badge`]({{< ref "shortcodes#badge" >}}) shortcode which can be used to highlight metadata for certain articles.
+If you wish to insert additional code after article links, create a `layouts/partials/extend-article-link.html` file. This is especially powerful when combined with the [`badge`]({{< ref "shortcodes-text#badge" >}}) shortcode which can be used to highlight metadata for certain articles.
 
 ### Head and Footer
 

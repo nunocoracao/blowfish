@@ -1,7 +1,7 @@
 ---
 title: "欢迎来到 Blowfish"
 featureimage: "images/v3/welcome.png"
-weight: 1
+weight: 10
 draft: false
 description: "借助灵活的布局、丰富的内容工具和面向智能体的工作流，构建快速且富有表现力的 Hugo 网站。"
 lastmod: 2026-08-30

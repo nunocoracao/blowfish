@@ -1,7 +1,7 @@
 ---
 title: "Personalización avanzada"
 featureimage: "images/v3/advanced-customisation.png"
-weight: 13
+weight: 130
 draft: false
 description: "Aprende cómo construir Blowfish manualmente."
 slug: "advanced-customisation"

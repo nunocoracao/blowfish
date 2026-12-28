@@ -1,7 +1,7 @@
 ---
 title: "Partials"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
 description: "Todos os partials disponíveis no Blowfish."
 slug: "partials"
@@ -144,7 +144,7 @@ Alternativamente, você também pode sobrescrever completamente o comportamento 
 
 ## Icon
 
-Similar ao [shortcode icon]({{< ref "shortcodes#icon" >}}), você pode incluir ícones em seus próprios templates e partials usando o partial `icon.html` do Blowfish. O partial recebe um parâmetro que é o nome do ícone a ser incluído.
+Similar ao [shortcode icon]({{< ref "shortcodes-text#icon" >}}), você pode incluir ícones em seus próprios templates e partials usando o partial `icon.html` do Blowfish. O partial recebe um parâmetro que é o nome do ícone a ser incluído.
 
 **Exemplo:**
 
@@ -156,7 +156,7 @@ Os ícones são preenchidos usando pipelines do Hugo, o que os torna muito flex�
 
 Ícones personalizados podem ser adicionados fornecendo seus próprios recursos de ícones no diretório `assets/icons/` do seu projeto. O ícone pode então ser referenciado no partial usando o nome do arquivo SVG sem a extensão `.svg`.
 
-Os ícones também podem ser usados no conteúdo de artigos chamando o [shortcode icon]({{< ref "shortcodes#icon" >}}).
+Os ícones também podem ser usados no conteúdo de artigos chamando o [shortcode icon]({{< ref "shortcodes-text#icon" >}}).
 
 ## Extensões
 
@@ -164,7 +164,7 @@ O Blowfish também fornece vários partials de extensão que permitem expandir a
 
 ### Link de artigo
 
-Se você deseja inserir código adicional após links de artigos, crie um arquivo `layouts/partials/extend-article-link.html`. Isso é especialmente poderoso quando combinado com o shortcode [`badge`]({{< ref "shortcodes#badge" >}}) que pode ser usado para destacar metadados de certos artigos.
+Se você deseja inserir código adicional após links de artigos, crie um arquivo `layouts/partials/extend-article-link.html`. Isso é especialmente poderoso quando combinado com o shortcode [`badge`]({{< ref "shortcodes-text#badge" >}}) que pode ser usado para destacar metadados de certos artigos.
 
 ### Head e Footer
 

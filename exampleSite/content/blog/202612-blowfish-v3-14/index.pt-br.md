@@ -43,7 +43,7 @@ Baixar
 Baixar
 {{< /button >}}
 
-Defina `params.release.version` como alternativa, ou `params.release.lookup = false` para builds offline. Veja todas as opções na [documentação do shortcode `button`]({{< ref "docs/shortcodes#button" >}}).
+Defina `params.release.version` como alternativa, ou `params.release.lookup = false` para builds offline. Veja todas as opções na [documentação do shortcode `button`]({{< ref "docs/shortcodes-layout#button" >}}).
 
 Obrigado a [head1328](https://github.com/head1328) por este recurso.
 

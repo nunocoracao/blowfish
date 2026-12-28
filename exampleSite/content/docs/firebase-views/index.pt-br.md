@@ -1,7 +1,7 @@
 ---
 title: "Firebase: Visualizações & Curtidas"
 featureimage: "images/v3/content-network.png"
-weight: 15
+weight: 150
 draft: false
 description: "Aprenda como integrar o Firebase e obter dados dinâmicos para visualizações e curtidas."
 slug: "firebase-views"

@@ -1,7 +1,7 @@
 ---
 title: "Willkommen bei Blowfish"
 featureimage: "images/v3/welcome.png"
-weight: 1
+weight: 10
 draft: false
 description: "Erstelle eine schnelle, ausdrucksstarke Hugo-Website mit flexiblen Layouts, Werkzeugen für reichhaltige Inhalte und einem agentenfähigen Workflow."
 lastmod: 2026-08-30

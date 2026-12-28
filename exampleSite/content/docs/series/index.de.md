@@ -1,7 +1,7 @@
 ---
 title: "Serien"
 featureimage: "images/v3/series.png"
-weight: 12
+weight: 120
 draft: false
 description: "Erfahren Sie, wie Sie Artikel zu einer Serie gruppieren."
 slug: "series"

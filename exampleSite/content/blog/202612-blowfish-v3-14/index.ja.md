@@ -43,7 +43,7 @@ GitHub のリリースノート
 ダウンロード
 {{< /button >}}
 
-フォールバックとして `params.release.version` を、オフラインビルドには `params.release.lookup = false` を設定できます。すべてのオプションは [`button` ショートコードのドキュメント]({{< ref "docs/shortcodes#button" >}}) を参照してください。
+フォールバックとして `params.release.version` を、オフラインビルドには `params.release.lookup = false` を設定できます。すべてのオプションは [`button` ショートコードのドキュメント]({{< ref "docs/shortcodes-layout#button" >}}) を参照してください。
 
 この機能を作ってくれた [head1328](https://github.com/head1328) さん、ありがとうございます。
 

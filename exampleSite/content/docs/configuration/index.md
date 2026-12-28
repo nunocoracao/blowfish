@@ -1,6 +1,6 @@
 ---
 title: "Configuration"
-weight: 4
+weight: 40
 draft: false
 description: "All the configuration variables available in Blowfish."
 featureimage: "images/v3/configuration-system.png"
@@ -479,7 +479,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 
 | Name | Default | Description |
 | --- | --- | --- |
-| `release.lookup` | `true` | Whether `version="latest"` on the [`button` shortcode]({{< ref "shortcodes#button" >}}) is resolved at build time via the GitHub or Forgejo/Gitea API of `repo` (newest release, then newest tag). Set to `false` for offline builds. |
+| `release.lookup` | `true` | Whether `version="latest"` on the [`button` shortcode]({{< ref "shortcodes-layout#button" >}}) is resolved at build time via the GitHub or Forgejo/Gitea API of `repo` (newest release, then newest tag). Set to `false` for offline builds. |
 | `release.version` | _Not set_ | Version shown by `version="latest"` when the lookup returns nothing or is disabled. |
 
 ## Other configuration files

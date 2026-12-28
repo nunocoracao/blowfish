@@ -1,7 +1,7 @@
 ---
 title: "Homepage Layout"
 featureimage: "images/v3/homepage-layout.png"
-weight: 5
+weight: 50
 draft: false
 description: "Configuring the homepage layout in the Blowfish theme."
 slug: "homepage-layout"
@@ -86,7 +86,7 @@ heroButtons:
 | ------------ | ----------- |
 | `heroCaption` | Small uppercase eyebrow above the title. Defaults to `params.Author.name`. |
 | `heroLead` | Lead paragraph rendered under the title. Supports Markdown. |
-| `heroButtons` | List of call-to-action buttons (`label`, `url`, and optional `style`). Uses the same styling as the [`cta` shortcode]({{< ref "shortcodes#cta-button" >}}). |
+| `heroButtons` | List of call-to-action buttons (`label`, `url`, and optional `style`). Uses the same styling as the [`cta` shortcode]({{< ref "shortcodes-layout#cta-button" >}}). |
 
 The Markdown body of `_index.md` renders below the hero, so stats, feature grids, steps, and any other shortcodes can build out the rest of the page. The Landing layout pairs well with the site-wide `backgroundCanvas` option described in the [Configuration docs]({{< ref "configuration" >}}).
 

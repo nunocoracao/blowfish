@@ -1,7 +1,7 @@
 ---
 title: "Firebase: Vistas & Likes"
 featureimage: "images/v3/content-network.png"
-weight: 15
+weight: 150
 draft: false
 description: "Aprende cómo integrar Firebase y obtener datos dinámicos para vistas y likes."
 slug: "firebase-views"

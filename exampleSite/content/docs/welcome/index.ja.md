@@ -1,7 +1,7 @@
 ---
 title: "Blowfish へようこそ"
 featureimage: "images/v3/welcome.png"
-weight: 1
+weight: 10
 draft: false
 description: "柔軟なレイアウト、豊かなコンテンツ機能、エージェント対応のワークフローで、高速で表現力ある Hugo サイトを作りましょう。"
 lastmod: 2026-08-30

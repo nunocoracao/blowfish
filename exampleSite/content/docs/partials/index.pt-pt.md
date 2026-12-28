@@ -1,7 +1,7 @@
 ---
 title: "Partials"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
 description: "Todos os partials disponíveis no Blowfish."
 slug: "partials"
@@ -144,7 +144,7 @@ Alternativamente, pode também substituir completamente o comportamento predefin
 
 ## Icon
 
-Semelhante ao [shortcode icon]({{< ref "shortcodes#icon" >}}), pode incluir ícones nos seus próprios templates e partials utilizando o partial `icon.html` do Blowfish. O partial recebe um parâmetro que é o nome do ícone a incluir.
+Semelhante ao [shortcode icon]({{< ref "shortcodes-text#icon" >}}), pode incluir ícones nos seus próprios templates e partials utilizando o partial `icon.html` do Blowfish. O partial recebe um parâmetro que é o nome do ícone a incluir.
 
 **Exemplo:**
 
@@ -156,7 +156,7 @@ Os ícones são preenchidos utilizando pipelines do Hugo, o que os torna muito f
 
 Ícones personalizados podem ser adicionados fornecendo os seus próprios recursos de ícones no diretório `assets/icons/` do seu projeto. O ícone pode então ser referenciado no partial utilizando o nome do ficheiro SVG sem a extensão `.svg`.
 
-Os ícones também podem ser utilizados no conteúdo de artigos chamando o [shortcode icon]({{< ref "shortcodes#icon" >}}).
+Os ícones também podem ser utilizados no conteúdo de artigos chamando o [shortcode icon]({{< ref "shortcodes-text#icon" >}}).
 
 ## Extensões
 
@@ -164,7 +164,7 @@ O Blowfish também fornece vários partials de extensão que permitem expandir a
 
 ### Ligação de artigo
 
-Se deseja inserir código adicional após ligações de artigos, crie um ficheiro `layouts/partials/extend-article-link.html`. Isto é especialmente poderoso quando combinado com o shortcode [`badge`]({{< ref "shortcodes#badge" >}}) que pode ser utilizado para destacar metadados de certos artigos.
+Se deseja inserir código adicional após ligações de artigos, crie um ficheiro `layouts/partials/extend-article-link.html`. Isto é especialmente poderoso quando combinado com o shortcode [`badge`]({{< ref "shortcodes-text#badge" >}}) que pode ser utilizado para destacar metadados de certos artigos.
 
 ### Head e Footer
 

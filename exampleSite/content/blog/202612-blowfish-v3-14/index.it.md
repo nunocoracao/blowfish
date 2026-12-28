@@ -43,7 +43,7 @@ Scarica
 Scarica
 {{< /button >}}
 
-Imposta `params.release.version` come valore di riserva, oppure `params.release.lookup = false` per le build offline. Tutte le opzioni sono nella [documentazione dello shortcode `button`]({{< ref "docs/shortcodes#button" >}}).
+Imposta `params.release.version` come valore di riserva, oppure `params.release.lookup = false` per le build offline. Tutte le opzioni sono nella [documentazione dello shortcode `button`]({{< ref "docs/shortcodes-layout#button" >}}).
 
 Grazie a [head1328](https://github.com/head1328) per questa funzione.
 

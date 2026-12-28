@@ -402,6 +402,9 @@
   .my-3 {
     margin-block: calc(var(--spacing) * 3);
   }
+  .my-4 {
+    margin-block: calc(var(--spacing) * 4);
+  }
   .my-6 {
     margin-block: calc(var(--spacing) * 6);
   }
@@ -1593,6 +1596,9 @@
   .resize {
     resize: both;
   }
+  .scroll-mt-28 {
+    scroll-margin-top: calc(var(--spacing) * 28);
+  }
   .list-none {
     list-style-type: none;
   }
@@ -1997,6 +2003,12 @@
     background-color: color-mix(in srgb, rgba(rgba(var(--color-neutral), 1), 1) 75%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, rgba(var(--color-neutral), 1) 75%, transparent);
+    }
+  }
+  .bg-neutral\/80 {
+    background-color: color-mix(in srgb, rgba(rgba(var(--color-neutral), 1), 1) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, rgba(var(--color-neutral), 1) 80%, transparent);
     }
   }
   .bg-neutral\/85 {
@@ -2891,6 +2903,13 @@
   .first\:mt-8:first-child {
     margin-top: calc(var(--spacing) * 8);
   }
+  .target\:ring-2:target {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .target\:ring-primary-500:target {
+    --tw-ring-color: rgba(var(--color-primary-500), 1);
+  }
   .empty\:hidden:empty {
     display: none;
   }
@@ -3425,6 +3444,12 @@
         background-color: color-mix(in oklab, rgba(var(--color-neutral-800), 1) 70%, transparent);
       }
     }
+    .dark\:bg-neutral-800\/80:is(.dark *) {
+      background-color: color-mix(in srgb, rgba(rgba(var(--color-neutral-800), 1), 1) 80%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, rgba(var(--color-neutral-800), 1) 80%, transparent);
+      }
+    }
     .dark\:bg-neutral-800\/85:is(.dark *) {
       background-color: color-mix(in srgb, rgba(rgba(var(--color-neutral-800), 1), 1) 85%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
@@ -3559,6 +3584,9 @@
     @media (hover: hover) {
       :is(:where(.group):hover .dark\:group-hover\:text-primary-400:is(.dark *)) {
         color: rgba(var(--color-primary-400), 1);
+      }
+      .dark\:hover\:border-primary-500:is(.dark *):hover {
+        border-color: rgba(var(--color-primary-500), 1);
       }
       .dark\:hover\:border-primary-700:is(.dark *):hover {
         border-color: rgba(var(--color-primary-700), 1);

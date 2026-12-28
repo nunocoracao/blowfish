@@ -1,7 +1,7 @@
 ---
 title: "Miniaturas"
 featureimage: "images/v3/thumbnails.png"
-weight: 10
+weight: 100
 draft: false
 description: "Activa las miniaturas para tus artículos."
 slug: "thumbnails"

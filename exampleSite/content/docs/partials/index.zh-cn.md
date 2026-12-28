@@ -1,7 +1,7 @@
 ---
 title: "局部模板(Partials)"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
 description: "所有 Blowfish 可以配置的 Partials"
 slug: "partials"
@@ -151,7 +151,7 @@ static/
 
 ## Icon 图标
 
-与 [图标简码]（{{< ref "shortcodes#icon" >}}）类似，您也可以通过使用 Blowfish 的 `icon.html` partial，在自己的模板和 partial 中加入图标。该部分包含一个参数，即要包含的图标名称。
+与 [图标简码]（{{< ref "shortcodes-text#icon" >}}）类似，您也可以通过使用 Blowfish 的 `icon.html` partial，在自己的模板和 partial 中加入图标。该部分包含一个参数，即要包含的图标名称。
 
 **示例：**
 
@@ -163,7 +163,7 @@ static/
 
 可以通过在项目的 `assets/icons/` 目录中提供自己的图标资源来添加自定义图标。然后，可以通过使用 SVG 文件名（不含`.svg`扩展名）在局部中引用图标。
 
-图标还可通过调用[图标简码]（{{< ref "shortcodes#icon" >}}）在文章内容中使用。
+图标还可通过调用[图标简码]（{{< ref "shortcodes-text#icon" >}}）在文章内容中使用。
 
 ## 扩展
 
@@ -171,7 +171,7 @@ Blowfish 还提供了许多扩展 partial，可以扩展基本功能。
 
 ### 文章链接
 
-如果您希望在文章链接后插入附加代码，请创建一个 `layouts/partials/extend-article-link.html` 文件。如果与[`badge`]({{< ref "shortcodes#badge" >}})简码结合使用，该功能将尤为强大，可用于突出显示某些文章的元数据。
+如果您希望在文章链接后插入附加代码，请创建一个 `layouts/partials/extend-article-link.html` 文件。如果与[`badge`]({{< ref "shortcodes-text#badge" >}})简码结合使用，该功能将尤为强大，可用于突出显示某些文章的元数据。
 
 ### 头部和尾部
 

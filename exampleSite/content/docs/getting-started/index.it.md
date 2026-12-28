@@ -1,6 +1,6 @@
 ---
 title: "Per iniziare"
-weight: 3
+weight: 30
 draft: false
 description: "Tutte le variabili del front matter sono disponibili in Blowfish."
 slug: "per-iniziare"

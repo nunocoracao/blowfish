@@ -1,7 +1,7 @@
 ---
 title: "Firebase: Visualizações & Gostos"
 featureimage: "images/v3/content-network.png"
-weight: 15
+weight: 150
 draft: false
 description: "Aprenda como integrar o Firebase e obter dados dinâmicos para visualizações e gostos."
 slug: "firebase-views"

@@ -1,0 +1,18 @@
+{{- /*
+  Lists the shortcodes documented on another page. Each entry has the id that the
+  shortcode had when all of them were on one page, so old links still arrive.
+  */ -}}
+{{- with site.GetPage (.Get 0) }}
+  {{- $page := . }}
+  <ul class="not-prose my-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+    {{- range .Fragments.Headings }}
+      {{- range .Headings }}
+        <li id="{{ .ID }}" class="scroll-mt-28 rounded-md target:ring-2 target:ring-primary-500">
+          <a
+            class="block h-full rounded-md border border-neutral-200 bg-neutral/80 px-3 py-2 font-medium text-neutral-800 transition-colors hover:border-primary-400 hover:text-primary-700 dark:border-neutral-700 dark:bg-neutral-800/80 dark:text-neutral-200 dark:hover:border-primary-500 dark:hover:text-primary-400"
+            href="{{ $page.RelPermalink }}#{{ .ID }}">{{ .Title | safeHTML }}</a>
+        </li>
+      {{- end }}
+    {{- end }}
+  </ul>
+{{- end -}}

@@ -1,7 +1,7 @@
 ---
 title: "Auteurs multiples"
 featureimage: "images/v3/multiple-authors.png"
-weight: 8
+weight: 80
 draft: false
 description: "Configurez plusieurs auteurs pour vos articles."
 slug: "multi-author"

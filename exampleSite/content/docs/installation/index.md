@@ -1,7 +1,7 @@
 ---
 title: "Installation"
 featureimage: "images/v3/installation.png"
-weight: 2
+weight: 20
 draft: false
 description: "How to install the Blowfish theme."
 slug: "installation"

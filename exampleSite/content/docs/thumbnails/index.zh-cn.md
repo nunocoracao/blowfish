@@ -1,7 +1,7 @@
 ---
 title: "缩略图"
 featureimage: "images/v3/thumbnails.png"
-weight: 10
+weight: 100
 draft: false
 description: "为你的文章配置缩略图。"
 slug: "thumbnails"

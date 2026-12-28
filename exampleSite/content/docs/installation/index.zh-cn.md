@@ -1,6 +1,6 @@
 ---
 title: "安装和配置"
-weight: 2
+weight: 20
 draft: false
 description: "如何安装 Blowfish 主题。"
 slug: "installation"

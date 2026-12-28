@@ -1,6 +1,6 @@
 ---
 title: "始める"
-weight: 3
+weight: 30
 draft: false
 description: "Blowfish で利用可能なすべてのフロントマター変数。"
 slug: "getting-started"

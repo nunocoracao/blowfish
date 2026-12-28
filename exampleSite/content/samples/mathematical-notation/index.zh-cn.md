@@ -12,7 +12,7 @@ KaTeX 可用于在文章中呈现数学表达式。
 
 {{< katex >}}
 
-如果您想要使用数学符号，Blowfish 会将 KaTeX 自动加入到您的项目中。只需在文章中包含 [`katex` 短代码]({{< ref "docs/shortcodes#katex" >}}) 即可。参考下面的例子：
+如果您想要使用数学符号，Blowfish 会将 KaTeX 自动加入到您的项目中。只需在文章中包含 [`katex` 短代码]({{< ref "docs/shortcodes-code#katex" >}}) 即可。参考下面的例子：
 
 ```md
 {{</* katex */>}}

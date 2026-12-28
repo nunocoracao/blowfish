@@ -1,6 +1,6 @@
 ---
 title: "Primeiros Passos"
-weight: 3
+weight: 30
 draft: false
 description: "Todas as variáveis de front matter disponíveis no Blowfish."
 slug: "getting-started"

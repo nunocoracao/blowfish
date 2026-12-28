@@ -1,7 +1,7 @@
 ---
 title: "フロントマター"
 featureimage: "images/v3/front-matter.png"
-weight: 7
+weight: 70
 draft: false
 description: "Blowfish で利用可能なすべてのフロントマター変数。"
 slug: "front-matter"

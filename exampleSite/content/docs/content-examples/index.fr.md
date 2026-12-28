@@ -1,7 +1,7 @@
 ---
 title: "Exemples de contenu"
 featureimage: "images/v3/content-examples.png"
-weight: 11
+weight: 110
 draft: false
 description: "Tous les partials disponibles dans Blowfish."
 slug: "content-examples"
