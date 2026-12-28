@@ -18,7 +18,7 @@ Admonition 的用途与 alert shortcode 类似，但其实现方式是通过 Hug
 > [!TIP]
 > 一个 Tip 类型的提示块。
 
-> [!TIP]+ 自定义标题
+> [!TIP]+ 自定义标题 + 自定义图标
 > 一个带有自定义标题的可折叠提示块。
 {icon="twitter"}
 ```
@@ -26,7 +26,7 @@ Admonition 的用途与 alert shortcode 类似，但其实现方式是通过 Hug
 > [!TIP]
 > 一个 Tip 类型的提示块。
 
-> [!TIP]+ 自定义标题
+> [!TIP]+ 自定义标题 + 自定义图标
 > 一个带有自定义标题的可折叠提示块。
 {icon="twitter"}
 
@@ -48,7 +48,7 @@ Admonition 的用途与 alert shortcode 类似，但其实现方式是通过 Hug
 <!-- prettier-ignore-start -->
 | 参数 | 功能 |
 | --- | --- |
-| `icon`      | **可选** 显示在左侧的图标。<br>**默认：** `exclaimation triangle icon` (查看[图标简码](#图标)，了解有关使用图标的更多详细信息。) |
+| `icon`      | **可选** 显示在左侧的图标。<br>**默认：** `triangle-exclamation` (查看[图标简码](#图标)，了解有关使用图标的更多详细信息。) |
 | `iconColor` | **可选** 基本 CSS 样式中图标的颜色。<br>可以是十六进制值 (`#FFFFFF`) 或颜色名称 (`white`)<br>默认情况下由当前配色方案决定。      |
 | `cardColor` | **可选** 基本 CSS 样式中卡片背景的颜色。<br>可以是十六进制值 (`#FFFFFF`) 或颜色名称 (`white`)<br>默认情况下由当前配色方案决定。  |
 | `textColor` | **可选** 基本 CSS 样式中文本的颜色。<br>可以是十六进制值 (`#FFFFFF`) 或颜色名称 (`white`)<br>默认情况下由当前配色方案决定。      |
@@ -60,36 +60,36 @@ Admonition 的用途与 alert shortcode 类似，但其实现方式是通过 Hug
 
 ```md
 {{</* alert */>}}
-**警告！**此操作具有破坏性！
+**警告！** 此操作具有破坏性！
 {{</* /alert */>}}
 ```
 
 {{< alert >}}
-**警告！**此操作具有破坏性！
+**警告！** 此操作具有破坏性！
 {{< /alert >}}
 
 **例2:** 未命名参数
 
 ```md
 {{</* alert "twitter" */>}}
-Don't forget to [follow me](https://twitter.com/nunocoracao) on Twitter.
+别忘了在 Twitter 上[关注我](https://twitter.com/nunocoracao)。
 {{</* /alert */>}}
 ```
 
 {{< alert "twitter" >}}
-Don't forget to [follow me](https://twitter.com/nunocoracao) on Twitter.
+别忘了在 Twitter 上[关注我](https://twitter.com/nunocoracao)。
 {{< /alert >}}
 
 **例3:** 命名参数
 
 ```md
 {{</* alert icon="fire" cardColor="#e63946" iconColor="#1d3557" textColor="#f1faee" */>}}
-This is an error!
+这是一个错误！
 {{</* /alert */>}}
 ```
 
 {{< alert icon="fire" cardColor="#e63946" iconColor="#1d3557" textColor="#f1faee" >}}
-This is an error!
+这是一个错误！
 {{< /alert >}}
 
 ## 徽章
@@ -100,12 +100,12 @@ This is an error!
 
 ```md
 {{</* badge */>}}
-New article!
+新文章！
 {{</* /badge */>}}
 ```
 
 {{< badge >}}
-New article!
+新文章！
 {{< /badge >}}
 
 ## 电子邮件
@@ -113,10 +113,10 @@ New article!
 创建一个经过混淆处理的 mailto 链接:
 
 ```md
-{{</* email email="mailto:hello@test.com" text="text" subject="Reply to awesome article" */>}}
+{{</* email email="mailto:hello@test.com" text="发送邮件" subject="回复精彩文章" */>}}
 ```
 
-{{< email email="mailto:hello@test.com" text="text" subject="Reply to awesome article" >}}
+{{< email email="mailto:hello@test.com" text="发送邮件" subject="回复精彩文章" >}}
 
 ## 图标
 
@@ -128,13 +128,13 @@ New article!
 {{</* icon "github" */>}}
 ```
 
-**Output:** {{< icon "github" >}}
+**输出：** {{< icon "github" >}}
 
 图标使用 Hugo Pipeline 填充，这使得它们非常灵活。 Blowfish 包含许多用于社交、链接和其他内置图标。参考 [图标示例]({{< ref "samples/icons" >}}) 页面以获取支持的图标的完整列表。
 
 可以通过在项目的 `assets/icons/` 目录中提供您自己的图标来添加自定义图标。然后可以使用不带 `.svg` 扩展名的 SVG 文件名在简码中引用该图标。
 
-还可以通过调用 [iconpartial]({{< ref "partials#icon-图标" >}}) 在 partials 中使用图标。
+还可以通过调用 [图标 partial]({{< ref "partials#icon-图标" >}}) 在 partials 中使用图标。
 
 ## 重点突出
 
@@ -153,27 +153,27 @@ New article!
 **例1 :**
 
 ```md
-{{</* keyword */>}} Super skill {{</* /keyword */>}}
+{{</* keyword */>}} *超级*技能 {{</* /keyword */>}}
 ```
 
-{{< keyword >}} *Standalone* skill {{< /keyword >}}
+{{< keyword >}} *超级*技能 {{< /keyword >}}
 
 **例2 :**
 
 ```md
 {{</* keywordList */>}}
 {{</* keyword icon="github" */>}} Lorem ipsum dolor. {{</* /keyword */>}}
-{{</* keyword icon="code" */>}} **Important** skill {{</* /keyword */>}}
+{{</* keyword icon="code" */>}} **重要**技能 {{</* /keyword */>}}
 {{</* /keywordList */>}}
 
-{{</* keyword */>}} *Standalone* skill {{</* /keyword */>}}
+{{</* keyword */>}} *独立*技能 {{</* /keyword */>}}
 ```
 
 {{< keywordList >}}
 {{< keyword icon="github" >}} Lorem ipsum dolor {{< /keyword >}}
-{{< keyword icon="code" >}} **Important** skill {{< /keyword >}}
+{{< keyword icon="code" >}} **重要**技能 {{< /keyword >}}
 {{< /keywordList >}}
-{{< keyword >}} *Standalone* skill {{< /keyword >}}
+{{< keyword >}} *独立*技能 {{< /keyword >}}
 
 ## 开篇语
 
@@ -183,31 +183,31 @@ New article!
 
 ```md
 {{</* lead */>}}
-When life gives you lemons, make lemonade.
+生活给了你柠檬，就把它做成柠檬水。
 {{</* /lead */>}}
 ```
 
 {{< lead >}}
-When life gives you lemons, make lemonade.
+生活给了你柠檬，就把它做成柠檬水。
 {{< /lead >}}
 
 ## 文字书写方向 
 
-`ltr` 和 `rtl` 允许您混排内容。许多从左往右书写语言的用户希望在文章中包含部分从右往左的书写内容。使用此简码可以让您做到这一点，并利用 `%` 作为简码中最外层的标识符 [Hugo Shortcodes](https://gohugo.io/content-management/shortcodes/#shortcodes-with-markdown)，其中任何 markdown 内容都会正常渲染。
+`ltr` 和 `rtl` 允许您混排内容。许多使用从右往左书写语言的用户希望在文章中包含部分从左往右书写的内容。使用此简码可以让您做到这一点，并利用 `%` 作为简码中最外层的标识符 [Hugo Shortcodes](https://gohugo.io/content-management/shortcodes/#shortcodes-with-markdown)，其中任何 markdown 内容都会正常渲染。
 
 **例如：**
 
 ```md
-- This is an markdown list.
-- Its per default a LTR direction
+- 这是一个 Markdown 列表。
+- 默认方向为从左到右
 {{%/* rtl */%}}
 - هذه القائمة باللغة العربية
 - من اليمين الى اليسار
 {{%/* /rtl */%}}
 ```
 
-- This is an markdown list.
-- Its per default a LTR direction
+- 这是一个 Markdown 列表。
+- 默认方向为从左到右
 {{% rtl %}}
 - هذه القائمة باللغة العربية
 - من اليمين الى اليسار
@@ -306,8 +306,9 @@ consectetur adipiscing elit.
   breakLines=false
   loop=true
 */>}}
-Lorem ipsum dolor sit amet, 
-consectetur adipiscing elit. 
+"Frankly, my dear, I don't give a damn." Gone with the Wind (1939)
+"I'm gonna make him an offer he can't refuse." The Godfather (1972)
+"Toto, I've a feeling we're not in Kansas anymore." The Wizard of Oz (1939)
 {{</* /typeit */>}}
 ```
 

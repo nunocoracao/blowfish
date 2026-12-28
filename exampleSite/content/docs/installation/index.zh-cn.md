@@ -1,5 +1,6 @@
 ---
 title: "安装和配置"
+featureimage: "images/v3/installation.png"
 weight: 20
 draft: false
 description: "如何安装 Blowfish 主题。"
@@ -99,7 +100,7 @@ git init
 git submodule add -b main https://github.com/nunocoracao/blowfish.git themes/blowfish
 ```
 
-然后 [设置主题的配置文件](#手动复制文件)。
+然后 [设置主题的配置文件](#设置主题的配置文件)。
 
 #### 使用 Hugo 模板安装
 
@@ -130,7 +131,7 @@ git submodule add -b main https://github.com/nunocoracao/blowfish.git themes/blo
    ```
 
 4. 使用`hugo server` 命令后，主题将会自动下载。
-5. 然后 [设置主题的配置文件](#手动复制文件).
+5. 然后 [设置主题的配置文件](#设置主题的配置文件).
 
 #### 手动复制文件
 
@@ -139,7 +140,7 @@ git submodule add -b main https://github.com/nunocoracao/blowfish.git themes/blo
    {{< button href="https://github.com/nunocoracao/blowfish/releases/latest" target="_blank" >}}从 Github 下载{{< /button >}}
 
 2. 解压缩, 并将文件夹重命名为  `blowfish`，将其移动到你的 Hugo 项目根目录下的 `themes/` 目录中。
-3. 然后 [设置主题的配置文件](#手动复制文件).
+3. 然后 [设置主题的配置文件](#设置主题的配置文件).
 
 #### 设置主题的配置文件
 
@@ -151,7 +152,7 @@ git submodule add -b main https://github.com/nunocoracao/blowfish.git themes/blo
 
 根据你安装主题的不同方式，你可以在以下地方找到主题的配置文件：
 
-- **Hugo 模块:** 在 Hugo 的缓存目录, 或者从 Github [下载副本](https://github.com/nunocoracao/blowfish/releases/latest/download/config-default.zip) from GitHub
+- **Hugo 模块:** 在 Hugo 的缓存目录, 或者从 Github [下载副本](https://github.com/nunocoracao/blowfish/releases/latest/download/config-default.zip)
 - **Git 子模块 或 本地复制文件:** `themes/blowfish/config/_default`
 
 一旦你复制了这些文件，你的 config 目录看起来应该是这样：
@@ -194,7 +195,7 @@ Git 子模块的方式，可以使用 `git` 命令更新。只需执行以下命
 git submodule update --remote --merge
 ```
 
-一旦子模块更新完毕，请检查你的确实是否一切正常。
+子模块更新完毕后，请重新构建网站，并检查是否一切正常。
 
 ### 使用 Hugo 更新
 

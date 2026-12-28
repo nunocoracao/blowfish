@@ -35,33 +35,33 @@ tags: ["简码", "mermaid", "图标", "lead", "docs"]
 
 ```md
 {{</* accordion mode="open" separated=true */>}}
-  {{</* accordionItem title="Markdown example" icon="code" open=true */>}}
-  This item demonstrates Markdown rendering:
-  - **Bold text**
-  - Lists
-  - `inline code`
+  {{</* accordionItem title="Markdown 示例" icon="code" open=true */>}}
+  此条目演示 Markdown 渲染：
+  - **粗体文本**
+  - 列表
+  - `行内代码`
   {{</* /accordionItem */>}}
 
-  {{</* accordionItem title="Shortcode example" md=false */>}}
-  This item demonstrates shortcode rendering with <code>md=false</code>:
+  {{</* accordionItem title="简码示例" md=false */>}}
+  此条目演示使用 <code>md=false</code> 渲染简码：
   
-  {{</* alert */>}}This is an inline alert.{{</* /alert */>}}
+  {{</* alert */>}}这是一个行内提示。{{</* /alert */>}}
   {{</* /accordionItem */>}}
 {{</* /accordion */>}}
 ```
 
 {{< accordion mode="open" separated=true >}}
-  {{< accordionItem title="Markdown example" icon="code" open=true >}}
-  This item demonstrates Markdown rendering:
-  - **Bold text**
-  - Lists
-  - `inline code`
+  {{< accordionItem title="Markdown 示例" icon="code" open=true >}}
+  此条目演示 Markdown 渲染：
+  - **粗体文本**
+  - 列表
+  - `行内代码`
   {{< /accordionItem >}}
 
-  {{< accordionItem title="Shortcode example" md=false >}}
-  This item demonstrates shortcode rendering with <code>md=false</code>:
+  {{< accordionItem title="简码示例" md=false >}}
+  此条目演示使用 <code>md=false</code> 渲染简码：
   
-  {{< alert >}}This is an inline alert.{{< /alert >}}
+  {{< alert >}}这是一个行内提示。{{< /alert >}}
   {{< /accordionItem >}}
 {{< /accordion >}}
 
@@ -69,37 +69,37 @@ tags: ["简码", "mermaid", "图标", "lead", "docs"]
 
 ```md
 {{</* accordion mode="collapse" */>}}
-  {{</* accordionItem title="First item" open=true */>}}
-  This item uses Markdown with a short list:
-  1. One
-  2. Two
-  3. Three
+  {{</* accordionItem title="第一项" open=true */>}}
+  此条目使用 Markdown 编写了一个简短列表：
+  1. 一
+  2. 二
+  3. 三
   {{</* /accordionItem */>}}
 
-  {{</* accordionItem title="Second item" md=false */>}}
-  This item includes another shortcode:
-  {{</* badge */>}}Tip{{</* /badge */>}}
+  {{</* accordionItem title="第二项" md=false */>}}
+  此条目包含另一个简码：
+  {{</* badge */>}}提示{{</* /badge */>}}
   {{</* /accordionItem */>}}
 {{</* /accordion */>}}
 ```
 
 {{< accordion mode="collapse" >}}
-  {{< accordionItem title="First item" open=true >}}
-  This item uses Markdown with a short list:
-  1. One
-  2. Two
-  3. Three
+  {{< accordionItem title="第一项" open=true >}}
+  此条目使用 Markdown 编写了一个简短列表：
+  1. 一
+  2. 二
+  3. 三
   {{< /accordionItem >}}
 
-  {{< accordionItem title="Second item" md=false >}}
-  This item includes another shortcode:
-  {{< badge >}}Tip{{< /badge >}}
+  {{< accordionItem title="第二项" md=false >}}
+  此条目包含另一个简码：
+  {{< badge >}}提示{{< /badge >}}
   {{< /accordionItem >}}
 {{< /accordion >}}
 
 ## 文章嵌入
 
-`Article` 将把一篇文章嵌入到一个 markdown 文件中。 参数中的 `link`应该是要嵌入的文件的 `.RelPermalink`。请注意，如果简码引用其父级文件，则它不会显示任何内容。 *注意：如果您在 Blowfish（即 /blowfish/）等子文件夹中运行网站，请在链接中包含该路径。*
+`Article` 将把一篇文章嵌入到一个 markdown 文件中。 参数中的 `link`应该是要嵌入的文件的 `.RelPermalink`。请注意，如果简码引用其父级文件，则它不会显示任何内容。 _注意：如果您在子文件夹（例如 /blowfish/）中运行网站，链接中可以省略该路径。_
 
 <!-- prettier-ignore-start -->
 | 参数   | 功能                                  |
@@ -112,25 +112,37 @@ tags: ["简码", "mermaid", "图标", "lead", "docs"]
 **例如：**
 
 ```md
-{{</* article link="/zh-cn/docs/welcome/" showSummary=true compactSummary=true */>}}
+{{</* article link="/docs/welcome/" showSummary=true compactSummary=true */>}}
 ```
 
-{{< article link="/zh-cn/docs/welcome/" showSummary=true compactSummary=true >}}
+{{< article link="/docs/welcome/" showSummary=true compactSummary=true >}}
 
 ## 按钮
 
-`button` 输出一个样式化的按钮组件，可用于突出显示主要操作。它有三个可选变量 `href`、`target` 和 `rel`，可用于指定链接的 URL、目标和关系。
+`button` 输出一个样式化的按钮组件，可用于突出显示主要操作。它有四个可选变量 `pageRef`、`href`、`target` 和 `rel`。`pageRef` 会根据当前页面上下文解析内部页面引用，生成的 URL 会考虑语言和末尾斜杠，与主题的导航菜单保持一致。`href` 接受任何 URL 或路径。两者同时设置时，以 `pageRef` 为准。
 
 **例如：**
 
 ```md
 {{</* button href="#按钮" target="_self" */>}}
-Call to action
+立即行动
 {{</* /button */>}}
 ```
 
 {{< button href="#按钮" target="_self" >}}
-Call to action
+立即行动
+{{< /button >}}
+
+**使用 `pageRef` 的示例：**
+
+```md
+{{</* button pageRef="docs/getting-started" */>}}
+开始使用
+{{</* /button */>}}
+```
+
+{{< button pageRef="docs/getting-started" >}}
+开始使用
 {{< /button >}}
 
 **带图标和版本号的示例：**
@@ -148,12 +160,12 @@ Call to action
 
 ```md
 {{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
-Download
+下载
 {{</* /button */>}}
 ```
 
 {{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
-Download
+下载
 {{< /button >}}
 
 ## CTA 按钮
@@ -164,58 +176,58 @@ Download
 | 参数 | 功能 |
 | --- | --- |
 | `url` | 目标 URL。默认为 `#`。 |
-| `label` | 按钮文字。默认为 `Learn more`。 |
+| `label` | 按钮文字。默认为网站语言对应的 `Learn more`。 |
 | `style` | `primary`(默认)或 `outline`。 |
 <!-- prettier-ignore-end -->
 
 ```md
-{{</* cta url="/docs/installation/" label="Start building" */>}}
-{{</* cta url="/docs/configuration/" label="Explore configuration" style="outline" */>}}
+{{</* cta url="/docs/installation/" label="开始构建" */>}}
+{{</* cta url="/docs/configuration/" label="了解配置" style="outline" */>}}
 ```
 
-{{< cta url="/docs/installation/" label="Start building" >}}
+{{< cta url="/docs/installation/" label="开始构建" >}}
 &nbsp;
-{{< cta url="/docs/configuration/" label="Explore configuration" style="outline" >}}
+{{< cta url="/docs/configuration/" label="了解配置" style="outline" >}}
 
 ## 功能网格
 
-无需重复编写展示用的标记,即可构建精致、响应式的功能介绍区块。使用 `feature-grid` 作为容器,然后为每个条目添加一个 `feature` 简码。网格在大屏幕上默认为三列,也可以设置为四列。
+无需重复编写展示用的标记,即可构建精致、响应式的功能介绍区块。使用 `feature-grid` 作为容器,然后为每个条目添加一个 `feature` 简码。网格默认最多三列，可设置为一到五列。周围空间较窄时，列数会减少。
 
 <!-- prettier-ignore-start -->
 | 参数 | 功能 |
 | --- | --- |
-| `columns` | 可选的大屏幕列数:`3`(默认)或 `4`。 |
+| `columns` | 可选的最大列数：`1`、`2`、`3`（默认）、`4` 或 `5`。其他值会使用默认的 `3`。 |
 | `icon` | 功能的图标名称。默认为 `wand-magic-sparkles`。 |
 | `title` | 功能标题。支持 Markdown。 |
 | `url` | 功能链接的可选目标地址。 |
-| `label` | 链接文字。默认为 `Learn more`。 |
+| `label` | 链接文字。默认为网站语言对应的 `Learn more`。 |
 <!-- prettier-ignore-end -->
 
 **例:**
 
 ```md
 {{</* feature-grid columns="3" */>}}
-{{</* feature icon="wand-magic-sparkles" title="Make it yours" url="/docs/configuration/" */>}}
-Start from a thoughtful default, then adjust every meaningful detail.
+{{</* feature icon="wand-magic-sparkles" title="打造你的风格" url="/docs/configuration/" */>}}
+从贴心的默认配置开始，再调整每一个重要细节。
 {{</* /feature */>}}
-{{</* feature icon="file-lines" title="Publish faster" url="/docs/shortcodes/" label="Browse shortcodes" */>}}
-Compose rich content with small, reusable building blocks.
+{{</* feature icon="file-lines" title="更快地发布" url="/docs/shortcodes/" label="浏览简码" */>}}
+用小巧、可复用的组件创作丰富的内容。
 {{</* /feature */>}}
-{{</* feature icon="heart" title="Built for people" */>}}
-Accessible defaults, responsive layouts, and dark mode included.
+{{</* feature icon="heart" title="以人为本" */>}}
+内置无障碍默认配置、响应式布局和深色模式。
 {{</* /feature */>}}
 {{</* /feature-grid */>}}
 ```
 
 {{< feature-grid >}}
-{{< feature icon="wand-magic-sparkles" title="Make it yours" url="/docs/configuration/" >}}
-Start from a thoughtful default, then adjust every meaningful detail.
+{{< feature icon="wand-magic-sparkles" title="打造你的风格" url="/docs/configuration/" >}}
+从贴心的默认配置开始，再调整每一个重要细节。
 {{< /feature >}}
-{{< feature icon="file-lines" title="Publish faster" url="/docs/shortcodes/" label="Browse shortcodes" >}}
-Compose rich content with small, reusable building blocks.
+{{< feature icon="file-lines" title="更快地发布" url="/docs/shortcodes/" label="浏览简码" >}}
+用小巧、可复用的组件创作丰富的内容。
 {{< /feature >}}
-{{< feature icon="heart" title="Built for people" >}}
-Accessible defaults, responsive layouts, and dark mode included.
+{{< feature icon="heart" title="以人为本" >}}
+内置无障碍默认配置、响应式布局和深色模式。
 {{< /feature >}}
 {{< /feature-grid >}}
 
@@ -249,27 +261,27 @@ Accessible defaults, responsive layouts, and dark mode included.
 **例 2:**
 
 ```md
-{{</* list title="Samples" cardView=true limit=6 where="Type" value="sample" */>}}
+{{</* list title="示例" cardView=true limit=6 where="Type" value="sample" */>}}
 ```
 
-{{< list title="Samples" cardView=true limit=6 where="Type" value="sample">}}
+{{< list title="示例" cardView=true limit=6 where="Type" value="sample">}}
 
 ## 统计数据
 
-使用 `stats` 和 `stat` 可以在响应式网格中展示简洁、醒目的指标数据。网格在大屏幕上默认为三列,使用 `columns="4"` 可设置为四列。
+使用 `stats` 和 `stat` 可以在响应式网格中展示简洁、醒目的指标数据。网格最多三列，使用 `columns="4"` 时最多四列，具体取决于周围的空间。
 
 ```md
 {{</* stats */>}}
-{{</* stat value="40+" label="Shortcodes" */>}}Compose pages without bespoke templates.{{</* /stat */>}}
-{{</* stat value="100%" label="Portable" */>}}Keep your content in Markdown.{{</* /stat */>}}
-{{</* stat value="0" label="Required plugins" */>}}Start with Hugo and Blowfish.{{</* /stat */>}}
+{{</* stat value="40+" label="简码" */>}}无需定制模板即可创作页面。{{</* /stat */>}}
+{{</* stat value="100%" label="可移植" */>}}内容始终保存为 Markdown。{{</* /stat */>}}
+{{</* stat value="0" label="必需插件" */>}}有 Hugo 和 Blowfish 就能开始。{{</* /stat */>}}
 {{</* /stats */>}}
 ```
 
 {{< stats >}}
-{{< stat value="40+" label="Shortcodes" >}}Compose pages without bespoke templates.{{< /stat >}}
-{{< stat value="100%" label="Portable" >}}Keep your content in Markdown.{{< /stat >}}
-{{< stat value="0" label="Required plugins" >}}Start with Hugo and Blowfish.{{< /stat >}}
+{{< stat value="40+" label="简码" >}}无需定制模板即可创作页面。{{< /stat >}}
+{{< stat value="100%" label="可移植" >}}内容始终保存为 Markdown。{{< /stat >}}
+{{< stat value="0" label="必需插件" >}}有 Hugo 和 Blowfish 就能开始。{{< /stat >}}
 {{< /stats >}}
 
 ## 步骤
@@ -278,14 +290,14 @@ Accessible defaults, responsive layouts, and dark mode included.
 
 ```md
 {{</* steps */>}}
-{{</* step number="1" title="Configure the theme" */>}}Choose a colour scheme and homepage layout.{{</* /step */>}}
-{{</* step number="2" title="Write your content" */>}}Use standard Markdown and shortcodes.{{</* /step */>}}
+{{</* step number="1" title="配置主题" */>}}选择配色方案和主页布局。{{</* /step */>}}
+{{</* step number="2" title="撰写内容" */>}}使用标准 Markdown 和简码。{{</* /step */>}}
 {{</* /steps */>}}
 ```
 
 {{< steps >}}
-{{< step number="1" title="Configure the theme" >}}Choose a colour scheme and homepage layout.{{< /step >}}
-{{< step number="2" title="Write your content" >}}Use standard Markdown and shortcodes.{{< /step >}}
+{{< step number="1" title="配置主题" >}}选择配色方案和主页布局。{{< /step >}}
+{{< step number="2" title="撰写内容" >}}使用标准 Markdown 和简码。{{< /step >}}
 {{< /steps >}}
 
 ## Tabs
@@ -326,7 +338,7 @@ Accessible defaults, responsive layouts, and dark mode included.
     {{</* /tab */>}}
 
     {{</* tab label="Linux" */>}}
-    参见[文档](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux)。
+    {{</* alert */>}}参见[文档](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux)。{{</* /alert */>}}
     {{</* /tab */>}}
 
 {{</* /tabs */>}}
@@ -357,9 +369,35 @@ Accessible defaults, responsive layouts, and dark mode included.
     {{< /tab >}}
 
     {{< tab label="Linux" >}}
-    参见[文档](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux)。
+    {{< alert >}}参见[文档](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux)。{{< /alert >}}
     {{< /tab >}}
 
+{{< /tabs >}}
+
+默认的 Markdown 模式支持嵌套简码。例如，可以在标签页中放置手风琴，其生成的 HTML 不会被再次当作 Markdown 渲染：
+
+`````md
+{{</* tabs */>}}
+{{</* tab label="详情" */>}}
+{{</* accordion mode="open" */>}}
+{{</* accordionItem title="包含哪些内容？" */>}}
+- 响应式行为
+- 无障碍标记
+{{</* /accordionItem */>}}
+{{</* /accordion */>}}
+{{</* /tab */>}}
+{{</* /tabs */>}}
+`````
+
+{{< tabs >}}
+{{< tab label="详情" >}}
+{{< accordion mode="open" >}}
+{{< accordionItem title="包含哪些内容？" >}}
+- 响应式行为
+- 无障碍标记
+{{< /accordionItem >}}
+{{< /accordion >}}
+{{< /tab >}}
 {{< /tabs >}}
 
 **示例 2：使用 Group、Default 和 Icon**
@@ -406,7 +444,7 @@ Accessible defaults, responsive layouts, and dark mode included.
 {{</* /tabs */>}}
 `````
 
-**Output**
+**输出**
 
 {{< tabs group="lang" default="Python" >}}
     {{< tab label="JavaScript" icon="code" >}}
@@ -470,22 +508,22 @@ Accessible defaults, responsive layouts, and dark mode included.
 ```md
 {{</* timeline */>}}
 
-{{</* timelineItem icon="github" header="header" badge="badge test" subheader="subheader" */>}}
+{{</* timelineItem icon="github" header="标题" badge="徽章测试" subheader="副标题" */>}}
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus non magna ex. Donec sollicitudin ut lorem quis lobortis. Nam ac ipsum libero. Sed a ex eget ipsum tincidunt venenatis quis sed nisl. Pellentesque sed urna vel odio consequat tincidunt id ut purus. Nam sollicitudin est sed dui interdum rhoncus. 
 {{</* /timelineItem */>}}
 
 
-{{</* timelineItem icon="code" header="Another Awesome Header" badge="date - present" subheader="Awesome Subheader" */>}}
-With html code
+{{</* timelineItem icon="code" header="另一个精彩的标题" badge="日期 - 至今" subheader="精彩的副标题" */>}}
+使用 HTML 代码
 <ul>
-  <li>Coffee</li>
-  <li>Tea</li>
-  <li>Milk</li>
+  <li>咖啡</li>
+  <li>茶</li>
+  <li>牛奶</li>
 </ul>
 {{</* /timelineItem */>}}
 
-{{</* timelineItem icon="star" header="Shortcodes" badge="AWESOME" */>}}
-With other shortcodes
+{{</* timelineItem icon="star" header="简码" badge="超赞" */>}}
+使用其他简码
 {{</* gallery */>}}
   <img src="gallery/01.jpg" class="grid-w33" />
   <img src="gallery/02.jpg" class="grid-w33" />
@@ -493,7 +531,7 @@ With other shortcodes
 {{</* /gallery */>}}
 {{</* /timelineItem */>}}
 
-{{</* timelineItem icon="code" header="Another Awesome Header"*/>}}
+{{</* timelineItem icon="code" header="另一个精彩的标题"*/>}}
 {{</* github repo="nunocoracao/blowfish" */>}}
 {{</* /timelineItem */>}}
 
@@ -503,22 +541,22 @@ With other shortcodes
 
 {{< timeline >}}
 
-{{< timelineItem icon="github" header="header" badge="badge test" subheader="subheader" >}}
+{{< timelineItem icon="github" header="标题" badge="徽章测试" subheader="副标题" >}}
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus non magna ex. Donec sollicitudin ut lorem quis lobortis. Nam ac ipsum libero. Sed a ex eget ipsum tincidunt venenatis quis sed nisl. Pellentesque sed urna vel odio consequat tincidunt id ut purus. Nam sollicitudin est sed dui interdum rhoncus. 
 {{< /timelineItem >}}
 
 
-{{< timelineItem icon="code" header="Another Awesome Header" badge="date - present" subheader="Awesome Subheader" >}}
-With html code
+{{< timelineItem icon="code" header="另一个精彩的标题" badge="日期 - 至今" subheader="精彩的副标题" >}}
+使用 HTML 代码
 <ul>
-  <li>Coffee</li>
-  <li>Tea</li>
-  <li>Milk</li>
+  <li>咖啡</li>
+  <li>茶</li>
+  <li>牛奶</li>
 </ul>
 {{< /timelineItem >}}
 
-{{< timelineItem icon="star" header="Shortcodes" badge="AWESOME" >}}
-With other shortcodes
+{{< timelineItem icon="star" header="简码" badge="超赞" >}}
+使用其他简码
 {{< gallery >}}
   <img alt="" src="gallery/01.jpg" class="grid-w33" />
   <img alt="" src="gallery/02.jpg" class="grid-w33" />
@@ -526,7 +564,7 @@ With other shortcodes
 {{< /gallery >}}
 {{< /timelineItem >}}
 
-{{< timelineItem icon="code" header="Another Awesome Header">}}
+{{< timelineItem icon="code" header="另一个精彩的标题">}}
 {{< github repo="nunocoracao/blowfish" >}}
 {{< /timelineItem >}}
 

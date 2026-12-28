@@ -3,7 +3,7 @@ title: "配置"
 featureimage: "images/v3/configuration-system.png"
 weight: 40
 draft: false
-description: "介绍 Blowfish 中所有可用的的配置变量。"
+description: "介绍 Blowfish 中所有可用的配置变量。"
 slug: "configuration"
 tags: ["配置", "文档"]
 series: ["部署教程"]
@@ -30,7 +30,7 @@ Blowfish 是一个高度定制化的主题，使用到了一些 Hugo 中最新�
 
 Blowfish 主题支持了 Hugo 框架中定义的所有标准配置变量。但如果希望有更好的体验，需要设置一些特定的配置。
 
-网站配置是通过 `config/_default/hugo.toml` 文件管理的。下面的表格展示了 Blowfish 中的所有设置.
+网站配置是通过 `config/_default/hugo.toml` 文件管理的。下面的表格展示了 Blowfish 用到的所有设置。
 
 值得注意的是，表格中提供的变量名可以使用点表示法来简化 TOML 数据结构，例如 `outputs.home` 指的是 `[outputs] home`。
 
@@ -50,7 +50,7 @@ Blowfish 主题支持了 Hugo 框架中定义的所有标准配置变量。但�
 
 ## 缩略图
 
-Blowfish 的创立开端旨在便于为文章添加视觉效果。如果你熟悉 Hugo 的文章结构，只需要在你文章所在的文件夹中，放置一个以`feature*`开头的图像文件（Blowfish支持所有格式的文件，但更推荐使用 `.png` 或 `.jpg`）。就这样，Blowfish 就能够将图像文件作为文章的缩略图，而且能够在社交平台的 `<a target="_blank" href="https://oembed.com/">oEmbed</a>` 卡片中使用。
+Blowfish 的创立开端旨在便于为文章添加视觉效果。如果你熟悉 Hugo 的文章结构，只需要在你文章所在的文件夹中，放置一个以`feature*`开头的图像文件（Blowfish支持所有格式的文件，但更推荐使用 `.png` 或 `.jpg`）。就这样，Blowfish 就能够将图像文件作为文章的缩略图，而且能够在社交平台的 <a target="_blank" href="https://oembed.com/">oEmbed</a> 卡片中使用。
 
 [这里]({{< ref "thumbnails" >}}) 可以看到更多内容，同时我们提供了一个[示例]({{< ref "thumbnail_sample" >}})，以便你具体看看如何操作。
 
@@ -58,11 +58,33 @@ Blowfish 的创立开端旨在便于为文章添加视觉效果。如果你熟�
 
 Blowfish 针对多语言网站进行了优化，主题的资源素材目前已经翻译成了多个语言版本。语言配置允许你生成多个版本的内容介绍，为网站的访问者提供他们母语的定制化体验。
 
+### 404 页面名言
+
+404 页面会以网站当前语言随机显示一句电影台词。你可以在网站中添加 `data/quotes404.json` 文件来替换内置的台词。每一项都需要包含 `line` 和 `source`；使用 `lang` 指定语言。语言代码可以是完整代码（例如 `pt-PT`），也可以是基础代码（例如 `pt`）。为了向后兼容，没有 `lang` 的台词会被视为英语。
+
+```json
+[
+  {
+    "lang": "en",
+    "line": "You shall not pass!",
+    "source": "The Fellowship of the Ring (2001)"
+  },
+  {
+    "lang": "pt-PT",
+    "line": "Não passarás!",
+    "source": "The Fellowship of the Ring (2001)"
+  }
+]
+```
+
+Blowfish 会先尝试精确匹配语言，然后是基础语言，最后是英语。如果都没有，则从所有已配置的台词中选择一句。
+
 Blowfish 主题目前默认支持了以下语言：
 
 | 语言                         | 代码    |
 | ---------------------------- | ------- |
 | Arabic                       | `ar`    |
+| Basque                       | `eu`    |
 | Bulgarian                    | `bg`    |
 | Bengali                      | `bn`    |
 | Catalan                      | `ca`    |
@@ -73,6 +95,7 @@ Blowfish 主题目前默认支持了以下语言：
 | Spanish (Spain)              | `es`    |
 | Finnish                      | `fi`    |
 | French                       | `fr`    |
+| Galician                     | `gl`    |
 | Hebrew                       | `he`    |
 | Croatian                     | `hr`    |
 | Hungarian                    | `hu`    |
@@ -81,6 +104,7 @@ Blowfish 主题目前默认支持了以下语言：
 | Japanese                     | `ja`    |
 | Korean                       | `ko`    |
 | Dutch                        | `nl`    |
+| Persian                      | `fa`    |
 | Polish                       | `pl`    |
 | Portuguese (Brazil)          | `pt-br` |
 | Portuguese (Portugal)        | `pt-pt` |
@@ -92,11 +116,11 @@ Blowfish 主题目前默认支持了以下语言：
 | Simplified Chinese (China)   | `zh-cn` |
 | Traditional Chinese (Taiwan) | `zh-tw` |
 
-组件和静态资源的默认翻译在 `i18n/[code].yaml` 文件中，当然如果你想自定义，覆盖对应的文件即可。你也可以使用这种方法添加新的语言。如果你想与社区分享心得翻译，请[提交PR](https://github.com/nunocoracao/blowfish/pulls)。
+组件和静态资源的默认翻译在 `i18n/[code].yaml` 文件中，当然如果你想自定义，覆盖对应的文件即可。你也可以使用这种方法添加新的语言。如果你想与社区分享新的翻译，请[提交PR](https://github.com/nunocoracao/blowfish/pulls)。
 
 ### 配置
 
-为了让 Blowfish 尽可能的灵活，每个网站都至少语言创建一个语言配置文件。默认情况下，Blowfish 提供了 `config/_default/languages.en.toml` 文件以默认支持英语。
+为了让 Blowfish 尽可能的灵活，需要为网站上的每种语言创建一个语言配置文件。默认情况下，Blowfish 提供了 `config/_default/languages.en.toml` 文件以默认支持英语。
 
 默认的文件可以用来作为创建其他语言的一个模板，如果你希望用英语以外的语言撰写网站，也可以对其重命名。只需要格式遵循 `languages.[language-code].toml` 的命名即可。
 
@@ -109,7 +133,7 @@ Blowfish 主题目前默认支持了以下语言：
 <!-- prettier-ignore-start -->
 | 名称 | 默认值 | 描述 |
 | --- | --- | --- |
-| `locale` | `"en"` | Hugo 中的默认语言代码。他可以是一个高层级语言（例如 `en`），也可以是一个变体子语言（例如 `en-au`），但一定需要和语言配置文件中的语言代码相匹配。为了符合 HTML 的规范并设置设置大小写敏感的 `isoCode`，Hugo希望这个值最好是小写。 |
+| `locale` | `"en"` | 该文件对应的 Hugo 语言代码。它可以是一个高层级语言（例如 `en`），也可以是一个变体子语言（例如 `en-au`），并且应与文件名中的语言代码相匹配。Hugo 要求这个值始终为小写。为了符合 HTML 规范，请设置区分大小写的 `isoCode` 参数。 |
 | `label` | `"English"` | 语言名称。 |
 | `weight` | `1` | 权重决定了在构建多语言时的语言顺序。 |
 | `title` | `"Blowfish"` | 网站的标题。它将在网站头部和底部进行展示。 |
@@ -122,27 +146,42 @@ Blowfish 主题目前默认支持了以下语言：
 | --- | --- | --- |
 | `params.displayName` | `"EN"` | 语言在网站中的展示名。 |
 | `params.isoCode` | `"en"` | 用于 HTML 元数据的 ISO 语言代码。他可以是一个高层级语言（例如 `en`），也可以是一个变体子语言（例如 `en-au`）。 |
-| `params.rtl` | `false` | 用于指定是否是 RTL 语言。设置为 `true` 则网站会从右向左重拍内容。Blowfish 完全支持同时使用 RTL 和 LTR 语言，并将动态调整。 |
+| `params.rtl` | `false` | 用于指定是否是 RTL 语言。设置为 `true` 则网站会从右向左重排内容。Blowfish 完全支持同时使用 RTL 和 LTR 语言，并将动态调整。 |
 | `params.dateFormat` | `"2 January 2006"` | 用于指定如何日期格式化。参考 [Hugo 文档](https://gohugo.io/functions/time/format/#layout-string) 了解可以支持的格式。 |
 | `params.logo` | 无 | `assets/` 文件夹中站点 logo 的相对路径。该 logo 文件需要提供 2x 分辨率并支持任何图像尺寸。 |
 | `params.secondaryLogo` | 无 | `assets/` 文件夹中站点次要 logo 的相对路径。该 logo 文件需要提供 2x 分辨率并支持任何图像尺寸。这个 logo 的颜色方案应该是和上面的是相反或对比的。如果设置了这个值，当用户从 `defaultAppearance` 模式切换时，将会显示这个 logo。 |
-| `params.description` | 无 | 网站表述。此参数将会被用作站点元数据。 |
+| `params.description` | 无 | 网站描述。此参数将会被用作站点元数据。 |
 | `params.copyright` | 无 | 此参数是一个 Markdown，用于网站页脚的版权声明。此参数可以包含占位符 { year } ，以此动态插入当前年份。 如果没有提供，Blowfish 将会使用网站 `title` 自动生成版权信息。 |
 
 <!-- prettier-ignore-end -->
 
-#### 作者
+##### 作者
 
 | 名称 | 默认值 | 描述 |
 | --- | --- | --- |
 | `params.author.name` | 无 | 作者名。此参数将展示在文章页脚。并且如果主页使用了个人资料布局，也会展示此值。 |
-| `params.author.email` | 无 | 作者邮箱。如果启用了“通过邮件回复”功能，则会启用此值。 |
+| `params.author.email` | 无 | 作者邮箱。如果启用了“通过邮件回复”功能，则会使用此值。 |
 | `params.author.image` | 无 | 作者头像的文件路径。图像应该是 1:1 的宽高比。可以放在网站的 `assets/` 文件夹中，也可以是外部 URL。 |
 | `params.author.imageQuality` | `96` | 作者的头像将被视为“高质量”图像，以最小化首页上的瑕疵。值的范围是 1-100。 |
-| `params.author.headline` | 无 | 包含作者头衔的 Markdown。它将展示在主页中作者姓名打分下方。 |
+| `params.author.headline` | 无 | 包含作者头衔的 Markdown。它将展示在主页中作者姓名的下方。 |
 | `params.author.bio` | 无 | 包含作者简介的 Markdown。它将展示在文章页脚。 |
 | `params.author.links` | 无 | 与作者详细信息一起显示的链接。配置文件中包含示例链接，取消注释即可启用。链接展示的顺序由他们在数组中定义的顺序决定。如果你想自定义链接，可以在 `assets/icons/` 中提供相应的SVG图片。 |
 <!-- prettier-ignore-end -->
+
+### 客户端语言重定向
+
+Blowfish 可以完全在浏览器中将访问者重定向到对应的翻译页面。此功能默认禁用，不需要任何服务端组件，并使用 `localStorage` 而不是 cookie 来记住访问者通过语言下拉菜单选择的语言。
+
+启用后，默认只在主页上根据浏览器语言重定向。如果访问者的浏览器语言都没有对应的翻译，Blowfish 可以在存在相应翻译时重定向到 `fallbackLanguage`。如果没有设置 `fallbackLanguage`，则使用 Hugo 的默认内容语言。访问者从下拉菜单中手动选择的语言会被保存，之后再次访问时，只要当前页面有对应的翻译 URL，就会优先使用该语言。
+
+```toml
+[languageRedirect]
+  enabled = false
+  storageKey = "blowfish_preferred_language"
+  # fallbackLanguage = "en"
+  browserRedirectHomeOnly = true
+  storedLanguageRedirect = true
+```
 
 ### 菜单
 
@@ -169,26 +208,29 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `autoSwitchAppearance` | `true` | 主题外观是否根据访问者操作系统的偏好自动切换。设置为 `false` 会强制网站始终使用 `defaultAppearance`。 |
 | `enableA11y`                   | `false`      | 是否启用无障碍切换按钮。 |
 | `enableSearch` | `false` | 是否开启网站的搜索功能，设为 `true` 即为启用。注意，搜索功能依赖于[站点设置](#网站配置)中的 `outputs.home` 设置，请确保此值配置正确。 如需改用 Hugo 自带的索引，请在 `hugo.toml` 的 `[search]` 下设置 `enable = true`。它分块加载，适合大型站点，需要 Hugo 0.173 或更高版本，在 Hugo 中仍是实验性功能，并且只搜索当前语言。设置了 `excludeFromSearch` 的页面不会出现在结果中，但其文本仍保留在索引文件里。 |
-| `requireConsent` | `false` | 在读者同意之前不加载分析服务和 Firebase。参见[局部模板]({{< ref "partials" >}})。 |
+| `requireConsent` | `false` | 在读者同意之前不加载分析服务和 Firebase。参见[征求同意]({{< ref "partials#征求同意" >}})。 |
 | `enableCodeCopy` | `false` | 是否可以将`<code>`代码块复制到剪贴板。想要使用代码复制功能，需要将 `highlight.noClasses` 参数设置为 `false`。 阅读 [其他配置文件](#其他配置文件) 以获取更多信息。 |
 | `enableStructuredBreadcrumbs` | `false` | 是否为 SEO 添加 [BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)。如果内容路径与 URL 不一致例如复杂的 [URL 设置](https://gohugo.io/content-management/urls/) 则不要启用。 |
-| `replyByEmail` | `false` | 是否在发布后启用“通过邮件回复”的链接。如果使用，则必须设置 `config/_default/languages.en.toml` 中的 `params.author.email` 参数。 |
-| `forgejoDefaultServer` | _Not set_ | 短代码 `forgejo` 的默认 `server` 参数。 |
-| `giteaDefaultServer` | _Not set_ | 短代码 `gitea` 的默认 `server` 参数。 |
+| `enableStyledScrollbar` | `true` | 是否通过 tailwind-scrollbar 启用自定义滚动条样式。设置为 `false` 则使用浏览器默认的滚动条样式。 |
+| `replyByEmail` | `false` | 是否在文章末尾启用“通过邮件回复”的链接。如果使用，则必须设置 `config/_default/languages.en.toml` 中的 `params.author.email` 参数。 |
+| `forgejoDefaultServer` | 无 | 短代码 `forgejo` 的默认 `server` 参数。 |
+| `giteaDefaultServer` | 无 | 短代码 `gitea` 的默认 `server` 参数。 |
 | `mainSections` | 无 | 指定最近文章中应该展示的模块。 如果没有指定，则使用文章数量最多的板块。 |
 | `showViews` | 无 | 是否显示文章和列表页面的阅读量。这需要集成 firebase ，具体可以看下面。 |
 | `showLikes` | 无 | 是否显示文章和列表页面的点赞量。这需要集成 firebase ，具体可以看下面。 |
 | `robots` | 无 | 用于支持搜索引擎爬虫如何处理你的网站。如果设置了该值，它将被输出在页面头部。具体的参数值请参考 [Google 文档](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives)。 |
+| `seo.metaDescriptionOrder` | `["summary", "description", "site"]` | 控制 HTML meta 描述的回退顺序。合法的值有 `summary`、`description` 和 `site`。如果希望扉页参数中的 `description` 优先于 `summary`，请使用 `["description", "summary", "site"]`。 |
+| `seo.disableTitleSuffix` | `false` | 从非主页页面的 HTML `<title>` 和 `<meta name="title">` 中移除网站标题后缀（` · 网站标题`），只保留页面标题。 |
 | `disableImageZoom` | `false` | 禁用网站上所有图片缩放功能。 |
-| `disableImageOptimization` | `false` | 禁用图片上所有图片的调整大小和优化功能，使用 Markdown 语法插入的图片（`![](image.jpg)`）除外。 |
+| `disableImageOptimization` | `false` | 禁用网站上所有图片的调整大小和优化功能，使用 Markdown 语法插入的图片（`![](image.jpg)`）除外。 |
 | `disableImageOptimizationMD` | `false` | 所有以 Markdown 语法（`![](image.jpg)`）插入的图片，禁用其调整大小和优化功能。 |
 | `enableWebP` | `true` | 将调整大小后的 JPEG、PNG、TIFF 和 BMP 图片转换为 WebP。设为 `false` 可保留原始格式。 |
 | `backgroundImageWidth` | `1200` | 宽度（以像素为单位）用于缩放背景图像。 |
-| `disableTextInHeader` | `false` | 禁用文本类型的标题，对基于 logo 的标题很有用。 |
-| `defaultBackgroundImage` | 无 | 设置默认背景图，用于 `background` 和 `hero` 布局下的主页。 |
+| `disableTextInHeader` | `false` | 禁用页头中的文本，适合使用 logo 的页头。 |
+| `defaultBackgroundImage` | 无 | 设置默认背景图，用于 `background` 主页布局和 `background` hero 样式。 |
 | `backgroundCanvas` | `false` | 当设置为 `true` 时，将 `defaultBackgroundImage` 渲染为固定的全视口背景，显示在每个页面之后。如果页面的 hero 自身绘制了固定背景（例如使用特色图片的 `background` hero 样式），则会自动隐藏该背景画布；同时 hero 也不再回退使用 `defaultBackgroundImage`，因为背景画布已经显示了它。 |
 | `defaultFeaturedImage` | 无 | 设置默认背景图片，用于所有文章的`featured`图片，可以通过文章目录中的 `featured` 图片替换。 |
-| `defaultSocialImage` | 无 | 社交媒体分享（Open Graph 和 Twitter）使用的默认图片，可以通过文章目录中的 `featured` 图片替换。 |
+| `defaultSocialImage` | 无 | 社交媒体分享（Open Graph 和 Twitter）使用的默认图片，可以通过文章目录中的 `feature` 图片替换。 |
 | `hotlinkFeatureImage` | `false` | 在文章特色图片和文章卡片中外链图片。这些图片不会被 Hugo 处理。 |
 | `imagePosition` | 无 | 使用 `object-position` 属性设置默认图像的位置。有效值如 [MDN 文档](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it) 所示。 |
 | `imageFit` | `cover` | hero 图片填充区域的方式。`cover` 会裁剪图片以填满区域，`contain` 显示完整图片。 |
@@ -200,6 +242,11 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `smartTOCHideUnfocusedChildren` | 无 | 当开启智能目录，如果目录级别不再被聚焦时，将会隐藏更深层次的目录。 |
 | `fingerprintAlgorithm` | `"sha512"` | CSS/JS文件指纹的哈希算法，防止浏览器缓存问题。有效值为 `sha512`（默认）、`sha384`、`sha256`。 |
 | `inlineCSS` | `false` | 将样式表写入 `<head>` 中的 `<style>` 元素，而不是通过链接引入，从而减少一个阻塞渲染的请求。每个页面都会变大，且 CSS 不再在页面之间缓存。内容安全策略（CSP）必须允许内联样式，`custom.css` 中的相对 `url()` 路径将相对于页面解析。`appearance.js` 有意保持阻塞：延迟加载会导致配色方案闪烁。 |
+| `languageRedirect.enabled` | `false` | 为多语言网站启用客户端语言重定向。为了向后兼容，默认禁用。 |
+| `languageRedirect.storageKey` | `"blowfish_preferred_language"` | 用于保存访问者在语言下拉菜单中手动选择的语言的 `localStorage` 键名。 |
+| `languageRedirect.fallbackLanguage` | Hugo 的默认内容语言 | 当浏览器语言均不匹配，且当前页面有该语言的翻译时，重定向到的语言。 |
+| `languageRedirect.browserRedirectHomeOnly` | `true` | 仅在默认语言的主页上根据浏览器语言重定向，避免打开深层链接（包括指向其他语言主页的链接）的访问者感到意外。 |
+| `languageRedirect.storedLanguageRedirect` | `true` | 当存在对应的翻译时，允许根据已保存的手动语言选择重定向到翻译页面。 |
 
 ### 页头
 
@@ -216,7 +263,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `footer.showMenu` | `true` | 显示/隐藏页面底部菜单，该菜单可以在 `config/_default/menus.en.toml` 文件中的 `[[footer]]` 部分进行配置。 |
 | `footer.showCopyright` | `true` | 是否在底部显示 copyright 版权信息。请注意，如果你想定制，可以在[语言配置](#语言和i18n)中使用 `copyright` 参数。 |
 | `footer.showThemeAttribution` | `true` | 是否在网站底部中显示"powered by" 的主题归属信息。如果禁用此参数，请考虑在你网站的其他位置设置主题归属信息，例如在关于页面。 |
-| `footer.showAppearanceSwitcher` | `false` | 是否在也页面底部显示外观切换器。浏览器的本地存储会缓存访问者的偏好设置。 |
+| `footer.showAppearanceSwitcher` | `false` | 是否在页面底部显示外观切换器。浏览器的本地存储会保存访问者的偏好设置。 |
 | `footer.showScrollToTop` | `true` | 当设置为 `true` 时，显示返回顶部的箭头按钮。 |
 
 ### 主页
@@ -228,14 +275,14 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `homepage.homepageImage` | 无 | 在 `hero` 和 `card` 布局中使用的图像。图片可以来自于本地的资源目录，也可以是外部图像 URL。参考 [主页布局]({{< ref "homepage-layout" >}}) 来获取更多信息。 |
 | `homepage.showRecent` | `false` | 是否在主页展示最新文章列表。 |
 | `homepage.showRecentItems` | 5 | 如果将 `showRecent` 设置为 `true`，此参数用于显示多少篇文章。如果没有设置或者为0，则默认显示5篇文章。 |
-| `homepage.showMoreLink` | `false` | 是否在主页底部添加“显示更多”，该链接会降会用带到一个预定义位置。 |
+| `homepage.showMoreLink` | `false` | 是否在文章列表末尾显示“显示更多”链接，该链接会将用户带到一个预定义位置。 |
 | `homepage.showMoreLinkDest` | `/posts` | 更多按钮所指向的位置。 |
-| `homepage.cardView` | `false` | 将列表展示为卡片容器。 |
-| `homepage.cardViewScreenWidth` | `false` | 增强列表中卡片的宽度，使其可以占据可用的全部宽度。 |
+| `homepage.cardView` | `false` | 将最近文章展示为卡片画廊。 |
+| `homepage.cardViewScreenWidth` | `false` | 增加最近文章卡片画廊的宽度，使其占据可用的全部宽度。 |
 | `homepage.magazineView` | `false` | 先显示一篇大幅头条文章，再显示卡片网格。优先于 `cardView`，且不按年份分组。 |
 | `homepage.showRecentTitle` | `true` | 在最近文章上方显示标题。关闭后屏幕阅读器仍会朗读该标题。 |
 | `homepage.layoutBackgroundBlur` | `false` | 向下滚动主页时，是否模糊背景图。 |
-| `homepage.disableHeroImageFilter` | `false` | 主页背景是否套用图片滤镜。 |
+| `homepage.disableHeroImageFilter` | `false` | 禁用主页背景图片上的滤镜。 |
 
 ### 文章页
 
@@ -250,24 +297,29 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `article.showAuthorBottom` | `false` | 作者框显示在每页的底部而不是顶部。 |
 | `article.showHero` | `false` | 缩略图是否会在每个页面中作为 hero 图像显示。 |
 | `article.heroStyle` | 无 | hero 图像的展示样式，可选的参数值有：`basic`、`big`、`background`、`thumbAndBackground`。仅在 `article.showHero = true` 时生效。 |
-| `article.layoutBackgroundBlur` | `true` | 向下滚动文章页时，是否模糊背景图。 |
-| `article.layoutBackgroundHeaderSpace` | `true` | 在标题和正文之间添加空白区域间隔。 |
+| `article.layoutBackgroundBlur` | `true` | 向下滚动文章页时，是否模糊背景图。仅在 `heroStyle` 为 `background` 或 `thumbAndBackground` 时使用。 |
+| `article.layoutBackgroundBlurStyle` | `fade` | 可选值为 `fade`（hero 图片随滚动淡出）或 `classic`（模糊面板固定在整个页面后方）。仅在 `heroStyle` 为 `background` 且启用 `layoutBackgroundBlur` 时使用。 |
+| `article.layoutBackgroundHeaderSpace` | `true` | 在标题和正文之间添加空白区域间隔。仅在 `heroStyle` 为 `background` 时使用。 |
 | `article.contentWidth` | `prose` | 文章正文的宽度。合法的值有：`prose`（适合阅读的宽度）、`wide`、`full`。 |
 | `article.contentAlign` | `center` | 没有目录的页面上文章正文的位置。合法的值有：`center`、`start`。 |
 | `article.showBreadcrumbs` | `false` | 是否在标题栏显示面包屑导航。 |
-| `article.showDraftLabel` | `true` | 当使用 `--buildDrafts` 构建网站时，是否在文章旁边显示草稿。 |
+| `article.showDraftLabel` | `true` | 当使用 `--buildDrafts` 构建网站时，是否在文章旁边显示草稿标识。 |
 | `article.showEdit` | `false` | 是否展示编辑文章的链接。 |
 | `article.editURL` | 无 | 当激活 `article.showEdit` 参数，此参数用于设置文章的编辑链接。 |
 | `article.editAppendPath` | `true` | 当激活 `article.showEdit` 参数，是否将文章的路径附加到 `article.editURL` 参数所设置的 URL 后面。 |
-| `article.seriesOpened` | `false` | 是否默认显示打开系列模块、 |
+| `article.seriesOpened` | `false` | 是否默认展开系列模块。 |
 | `article.showHeadingAnchors` | `true` | 是否在文章标题旁添加锚点。 |
 | `article.showPagination` | `true` | 是否在文章末尾展示上一篇/下一篇的文章链接。 |
 | `article.invertPagination` | `false` | 是否翻转下一篇/上一篇文章链接的方向。 |
 | `article.showReadingTime` | `true` | 是否展示文章的阅读时间。如果你的语言包含 CJK 语言，需要在 `hugo.toml` 中开启 `hasCJKLanguage` 参数。 |
+| `article.showReadingProgress` | `false` | 设置为 `true` 时，在文章顶部显示阅读进度条。 |
 | `article.showTableOfContents` | `false` | 是否展示文章的目录。 |
 | `article.showRelatedContent` | `false` | 为文章显示相关内容。如果你想要启用此功能，请检查 `hugo.toml` 文件并复制所有 _related_ 相关的参数，如果你想自定义，也可以对 `hugo.toml` 添加额外配置。更多内容请参考 [Hugo 文档](https://gohugo.io/content-management/related/) 中关于 _related_ 的内容。 |
 | `article.relatedContentLimit` | `3` | 如果启用`showRelatedContent`，则限制显示相关文章的数量。 |
 | `article.showTaxonomies` | `false` | 是否显示文章的分类或标签信息。 |
+| `article.showCategories` | `true` | 是否显示 `category` 分类。需要将 `showTaxonomies` 设置为 `true`。 |
+| `article.showTags` | `true` | 是否显示 `tag` 标签。需要将 `showTaxonomies` 设置为 `true`。 |
+| `article.showCategoriesInSecondaryColor` | `false` | 使用次要颜色显示 `category` 分类徽章，方便读者区分分类和标签。需要将 `showTaxonomies` 设置为 `true`。 |
 | `article.showAuthorsBadges` | `false` | 是否在文章或列表中显示 `authors` 分类。这需要开启多个作者 `multiple authors` 和 `authors` 分类法。 请阅读 [这个网页]({{< ref "multi-author" >}}) 来获取更多内容。 |
 | `article.showWordCount` | `false` | 是否显示文章的字数。 如果你的语言属于 CJK 语言，需要在 `hugo.toml` 中开启 `hasCJKLanguage` 参数。 |
 | `article.showComments` | `false` | 是否在文章末尾添加 [评论部分]({{< ref "partials#评论" >}})。 |
@@ -281,10 +333,11 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | --- | --- | --- |
 | `list.showHero` | `false` | 缩略图是否会在每个页面中作为 hero 图像显示。 |
 | `list.heroStyle` | 无 | hero 图像的展示样式，可选的参数值有：`basic`、`big`、`background`、`thumbAndBackground`。仅在 `list.showHero = true` 时生效。 |
+| `list.layoutBackgroundBlur` | `true` | 向下滚动列表页时，是否模糊背景图。仅在 `heroStyle` 为 `background` 或 `thumbAndBackground` 时使用。 |
+| `list.layoutBackgroundBlurStyle` | `fade` | 可选值为 `fade`（hero 图片随滚动淡出）或 `classic`（模糊面板固定在整个页面后方）。仅在 `heroStyle` 为 `background` 且启用 `layoutBackgroundBlur` 时使用。 |
+| `list.layoutBackgroundHeaderSpace` | `true` | 在标题和正文之间添加空白区域间隔。仅在 `heroStyle` 为 `background` 时使用。 |
 | `list.showBreadcrumbs` | `false` | 是否在标题栏显示面包屑导航。 |
-| `list.layoutBackgroundBlur` | `true` | 向下滚动列表页时，是否模糊背景图。 |
-| `list.layoutBackgroundHeaderSpace` | `true` | 在标题和正文之间添加空白区域间隔。 |
-| `list.showTableOfContents` | `false` | 是否展示目录。 |
+| `list.showTableOfContents` | `false` | 是否在列表页显示目录。 |
 | `list.showSummary` | `false` | 是否在列表页显示文章摘要。如果在[扉页参数]({{< ref "front-matter" >}})中没有提供摘要，那么将会使用[站点配置](#网站配置) 中的 `summaryLength` 参数自动生成一个。 |
 | `list.showDescription` | `false` | 显示文章的 `description` 而不是摘要。没有描述的文章在启用 `showSummary` 时显示摘要。 |
 | `list.showViews` | `false` | 是否显示文章阅读量。这需要集成 firebase ，具体可以看下面。 |
@@ -309,9 +362,12 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 
 | 名称 | 默认值 | 描述 |
 | --- | --- | --- |
-| `taxonomy.showTermCount` | `true` | 是否在分类列表总显示对应的数量。 |
+| `taxonomy.showTermCount` | `true` | 是否在分类列表中显示每个术语下的文章数量。 |
 | `taxonomy.showHero` | `false` | 缩略图是否会在每个页面中作为 hero 图像显示。 |
 | `taxonomy.heroStyle` | 无 | hero 图像的展示样式，可选的参数值有：`basic`、`big`、`background`、`thumbAndBackground`。仅在 `taxonomy.showHero = true` 时生效。 |
+| `taxonomy.layoutBackgroundBlur` | `true` | 向下滚动分类法页面时，是否模糊背景图。仅在 `heroStyle` 为 `background` 或 `thumbAndBackground` 时使用。 |
+| `taxonomy.layoutBackgroundBlurStyle` | `fade` | 可选值为 `fade`（hero 图片随滚动淡出）或 `classic`（模糊面板固定在整个页面后方）。仅在 `heroStyle` 为 `background` 且启用 `layoutBackgroundBlur` 时使用。 |
+| `taxonomy.layoutBackgroundHeaderSpace` | `true` | 在标题和正文之间添加空白区域间隔。仅在 `heroStyle` 为 `background` 时使用。 |
 | `taxonomy.showBreadcrumbs` | `false` | 是否在标题栏显示面包屑导航。 |
 | `taxonomy.showViews` | `false` | 是否显示文章阅读量。这需要集成 firebase ，具体可以看下面。 |
 | `taxonomy.showLikes` | `false` | 是否显示文章点赞量。这需要集成 firebase ，具体可以看下面。 |
@@ -326,6 +382,9 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | --- | --- | --- |
 | `term.showHero` | `false` | 缩略图是否会在每个页面中作为 hero 图像显示。 |
 | `term.heroStyle` | 无 | hero 图像的展示样式，可选的参数值有： `basic`、`big`、`background`、`thumbAndBackground`。仅在 `term.showHero = true` 时生效。 |
+| `term.layoutBackgroundBlur` | `true` | 向下滚动术语页面时，是否模糊背景图。仅在 `heroStyle` 为 `background` 或 `thumbAndBackground` 时使用。 |
+| `term.layoutBackgroundBlurStyle` | `fade` | 可选值为 `fade`（hero 图片随滚动淡出）或 `classic`（模糊面板固定在整个页面后方）。仅在 `heroStyle` 为 `background` 且启用 `layoutBackgroundBlur` 时使用。 |
+| `term.layoutBackgroundHeaderSpace` | `true` | 在标题和正文之间添加空白区域间隔。仅在 `heroStyle` 为 `background` 时使用。 |
 | `term.showBreadcrumbs` | `false` | 是否在标题栏显示面包屑导航。 |
 | `term.showViews`           | `false` | 是否显示文章阅读量。这需要集成 firebase ，具体可以看下面。                                 |
 | `term.showLikes`           | `false` | 是否显示文章点赞量。这需要集成 firebase ，具体可以看下面。                                 |
@@ -356,22 +415,22 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 
 ### Umami Analytics(一种网站分析工具)
 
-| Name | Default | Description |
+| 名称 | 默认值 | 描述 |
 | --- | --- | --- |
 | `umamiAnalytics.websiteid` | 无 | 支持 Umami 站点分析平台。更多详细内容请参考 [分析文档]({{< ref "partials#站点分析" >}})。 |
 | `umamiAnalytics.domain` | 无 | 如果使用自定义域名的 Umami Analytics，请在此提供，以便从自定义域名获取 `script.js`。 |
 | `umamiAnalytics.dataDomains` | 无 | 如果你只想在特别的数个域名中使用 tracker 功能，那么你需要设置它。这个参数的值是逗号分隔的域名列表，如：yoursite.com,yoursite2.com。 |
 | `umamiAnalytics.scriptName` | script.js | 用于反广告屏蔽的 script.js 名称，由环境变量 `TRACKER_SCRIPT_NAME` 配置。 |
-| `umamiAnalytics.enableTrackEvent` | true | 默认会自动添加 Umami Track Event。如果你不想添加 Event，那学需要设置为 `false`。 |
+| `umamiAnalytics.enableTrackEvent` | true | 设置为 `true` 时会自动添加事件追踪。如果你不想添加事件追踪，则需要设置为 `false`。 |
 | `umamiAnalytics.integrity` | 无 | Umami 跟踪脚本的可选 SRI 哈希值。配置后会自动添加 `crossorigin="anonymous"`。脚本服务器必须支持 CORS，且脚本内容发生变化时需要更新哈希值。 |
 | `umamiAnalytics.beforeSend` | 无 | Umami 发送数据前调用的全局 JavaScript 函数名称，可用于修改或丢弃数据。示例请参阅 [Analytics 文档]({{< ref "partials#站点分析" >}})。 |
 
 ### Seline Analytics
 
-| Name | Default | Description |
+| 名称 | 默认值 | 描述 |
 | --- | --- | --- |
 | `selineAnalytics.token` | 无 | Seline 站点分析平台的 token。更多详细内容请参考 [分析文档]({{< ref "partials#站点分析" >}})。 |
-| `selineAnalytics.enableTrackEvent` | true | 默认会自动添加 Umami Track Event。如果你不想添加 Event，那学需要设置为 `false`。 |
+| `selineAnalytics.enableTrackEvent` | true | 设置为 `true` 时会自动添加事件追踪。如果你不想添加事件追踪，则需要设置为 `false`。 |
 
 ### Buy Me a Coffee(赞助平台)
 
@@ -389,8 +448,8 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | --- | --- | --- |
 | `kofi.identifier` | 无 | kofi 账户的用户名。 |
 | `kofi.globalWidget` | 无 | 激活全局的 kofi 组件。 |
-| `kofi.globalWidgetText` | `"支持我"` | 悬浮组件按钮上显示的文本。 |
-| `kofi.globalWidgetBackgroundColor` | `#00B9FE` | 组件颜色，使用 HEX 格式。 |
+| `kofi.globalWidgetText` | `"Support me"` | 悬浮组件按钮上显示的文本。 |
+| `kofi.globalWidgetBackgroundColor` | `#00B9FE` | 组件背景颜色，使用 HEX 格式。 |
 | `kofi.globalWidgetTextColor` | `#FFFFFF` | 组件文字颜色，使用 HEX 格式。 |
 
 ### 验证
@@ -408,8 +467,8 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 
 | 名称 | 默认值 | 描述 |
 | --- | --- | --- |
-| `rssnext.feedId` | _无_ | [RSSNext/Follow](https://follow.is) 提供的 `feeId`，这将被自动添加在 `rss.xml` 中以便完成订阅源所有权验证，证明该源属于你自己。 |
-| `rssnext.userId` | _无_ | [RSSNext/Follow](https://follow.is) 提供的 `userId`，这将被自动添加在 `rss.xml` 中以便完成订阅源所有权验证，证明该源属于你自己 |
+| `rssnext.feedId` | _无_ | [RSSNext/Follow](https://follow.is) 提供的 `feedId`，这将被自动添加在 `rss.xml` 中以便完成订阅源所有权验证，证明该源属于你自己。 |
+| `rssnext.userId` | _无_ | [RSSNext/Follow](https://follow.is) 提供的 `userId`，这将被自动添加在 `rss.xml` 中以便完成订阅源所有权验证，证明该源属于你自己。 |
 
 ### Advertisement
 
@@ -428,4 +487,4 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 
 Blowfish 主题还包括 `markup.toml` 配置文件。这个文件包含了一些重要参数，来确保 Hugo 正确配置以生成使用 Blowfish 创建的网站。
 
-需要确保次文件在 `config` 目录中，并设置所需要的值。否则某些功能可能无法正确启用，并可能导致意外行为。
+需要确保此文件在 `config` 目录中，并设置所需要的值。否则某些功能可能无法正确启用，并可能导致意外行为。

@@ -41,57 +41,40 @@ tags: ["简码", "mermaid", "图标", "lead", "docs"]
 
 ## Codeberg Card
 
-`codeberg` 允许您通过 Codeberg API 快速链接 Codeberg 存储库，提供星号和分叉等统计信息的实时更新.
+`codeberg` 允许您通过 Codeberg API 快速链接 Codeberg 存储库，提供星号和分叉等统计信息的实时更新。
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                           |
+| 参数 | 功能 |
 | --------- | ----------------------------------------------------- |
 | `repo`    | [String] Codeberg 存储库的格式为 `username/repo` |
 <!-- prettier-ignore-end -->
 
-**Example 1:**
+**例1:**
 
 ```md
 {{</* codeberg repo="forgejo/forgejo" */>}}
 ```
+
 {{< codeberg repo="forgejo/forgejo" >}}
 
 ## Forgejo 卡片
 
-`forgejo` allows you to quickly link a Forgejo repository via the forgejo API, providing real-time updates on stats such as stars and forks.
+`forgejo` 允许您通过 Forgejo API 快速链接 Forgejo 存储库，提供星号和分叉等统计信息的实时更新。
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                           |
+| 参数 | 功能 |
 | --------- | ----------------------------------------------------- |
-| `repo`    | [String] forgejo repo in the format of `username/repo`|
-| `server`  | [String] server URL like `https://codeberg.org`|
+| `repo`    | [String] Forgejo 存储库，格式为 `username/repo` |
+| `server`  | [String] 服务器 URL，例如 `https://codeberg.org` |
 <!-- prettier-ignore-end -->
 
-**Example 1:**
+**例1:**
 
 ```md
 {{</* forgejo server="https://codeberg.org" repo="forgejo/forgejo" */>}}
 ```
+
 {{< forgejo server="https://codeberg.org" repo="forgejo/forgejo" >}}
-
-<br/><br/><br/>
-
-
-**例如：**
-
-```md
-{{</* figure
-    src="abstract.jpg"
-    alt="Abstract purple artwork"
-    caption="Photo by [Jr Korpa](https://unsplash.com/@jrkorpa) on [Unsplash](https://unsplash.com/)"
-    */>}}
-
-<!-- OR -->
-
-![Abstract purple artwork](abstract.jpg "Photo by [Jr Korpa](https://unsplash.com/@jrkorpa) on [Unsplash](https://unsplash.com/)")
-```
-
-{{< figure src="abstract.jpg" alt="Abstract purple artwork" caption="Photo by [Jr Korpa](https://unsplash.com/@jrkorpa) on [Unsplash](https://unsplash.com/)" >}}
 
 ## Gitea 卡片
 
@@ -126,10 +109,10 @@ tags: ["简码", "mermaid", "图标", "lead", "docs"]
 **例1:**
 
 ```md
-{{</* github repo="nunocoracao/blowfish" */>}}
+{{</* github repo="nunocoracao/blowfish" showThumbnail=true */>}}
 ```
 
-{{< github repo="nunocoracao/blowfish" >}}
+{{< github repo="nunocoracao/blowfish" showThumbnail=true >}}
 
 ## GitLab 卡片
 

@@ -49,7 +49,7 @@ data: {
 此短代码用于轻松从外部源导入代码，无需复制和粘贴
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                        |
+| 参数      | 功能                               |
 | --------- | ---------------------------------- |
 | `url`     | **必需的** 外部托管代码文件的 URL. |
 | `type`    | 用于语法突出显示的代码类型.        |
@@ -60,7 +60,7 @@ data: {
 <!-- prettier-ignore-end -->
 
 
-**Example:**
+**例如：**
 
 ```md
 {{</* codeimporter url="https://raw.githubusercontent.com/nunocoracao/blowfish/main/layouts/shortcodes/mdimporter.html" type="go" */>}}

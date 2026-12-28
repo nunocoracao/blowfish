@@ -3,6 +3,7 @@ title: "简码"
 weight: 60
 draft: false
 description: "所有 Blowfish 中可用的简码"
+featureimage: "images/v3/shortcodes.png"
 slug: "shortcodes"
 tags: ["简码", "mermaid", "图标", "lead", "docs"]
 series: ["部署教程"]

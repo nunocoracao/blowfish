@@ -10,21 +10,23 @@ tags: ["简码", "mermaid", "图标", "lead", "docs"]
 
 ## 滑动画册
 
-`carousel` 用于生成可交互且具有视觉吸引力的方式展示多个图像的画廊。这允许用户滑动浏览多个图像，同时仅占用单个图像的垂直空间。 所有图像均使用父组件的完整宽度并使用预定义的宽高比 `16:9` 、 `21:9` 或 `32:9` 之一显示。
+`carousel` 用于生成可交互且具有视觉吸引力的方式展示多个图像的画廊。这允许用户滑动浏览多个图像，同时仅占用单个图像的垂直空间。 所有图像均使用父组件的完整宽度并使用您设置的宽高比显示，默认为 `16:9`。
 
 <!-- prettier-ignore-start -->
 | 参数          | 功能                                                                  |
 | ------------- | --------------------------------------------------------------------- |
 | `images`      | **必填** 用于匹配图像名称的正则表达式或 URL。                         |
 | `captions` | **可选。** `键:说明` 对的列表。键可以是图片文件名（本地图片）或完整的 URL（远程图片）。支持 Markdown。 |
-| `aspectRatio` | **可选** 画廊的纵横比。`16-9` 、`21-9` 或`32-9` 。默认设置为`16-9` 。 |
+| `aspectRatio` | **可选** 画廊的宽高比。默认设置为 `16-9`。 |
 | `interval` | **可选。** 幻灯片之间的间隔，单位为毫秒。默认为 `2000`（2 秒）。设为 `0` 可关闭自动播放。读者手动选择幻灯片或偏好减少动态效果时，自动播放也会停止。 |
 <!-- prettier-ignore-end -->
+
+图片说明通过键进行匹配。本地图片使用文件名（例如 `01.jpg`），远程图片使用完整的 URL。
 
 **例1:** 16:9 宽高比和 URL 图像列表
 
 ```md
-{{</* carousel images="{https://cdn.pixabay.com/photo/2016/12/11/12/02/mountains-1899264_960_720.jpg, gallery/03.jpg, gallery/01.jpg, gallery/02.jpg, gallery/04.jpg}" */>}}
+{{</* carousel images="{https://cdn.pixabay.com/photo/2016/12/11/12/02/mountains-1899264_960_720.jpg,gallery/03.jpg,gallery/01.jpg,gallery/02.jpg,gallery/04.jpg}" */>}}
 ```
 
 {{< carousel images="{https://cdn.pixabay.com/photo/2016/12/11/12/02/mountains-1899264_960_720.jpg,gallery/03.jpg,gallery/01.jpg,gallery/02.jpg,gallery/04.jpg}" >}}
@@ -36,6 +38,14 @@ tags: ["简码", "mermaid", "图标", "lead", "docs"]
 ```
 
 {{< carousel images="gallery/*" aspectRatio="21-9" interval="2500" >}}
+
+**例3:** 添加图片说明
+
+```md
+{{</* carousel images="gallery/*" captions="{01.jpg:第一张图片，带有*格式*,02.jpg:第二张图片，带有[链接](https://example.com)}" */>}}
+```
+
+{{< carousel images="gallery/*" captions="{01.jpg:第一张图片，带有*格式*,02.jpg:第二张图片，带有[链接](https://example.com)}" >}}
 
 ## Figure
 
@@ -62,14 +72,32 @@ Blowfish 包含一个 `figure` 简码，用于将图像添加到内容中。该�
 Blowfish 还支持使用标准 Markdown 语法自动转换图像。只需使用以下格式，主题将自动处理：
 
 ```md
-![Alt text](image.jpg "Image caption")
+![替代文本](image.jpg "图片说明")
 ```
+
+**例如：**
+
+```md
+{{</* figure
+    src="abstract.jpg"
+    alt="紫色抽象艺术作品"
+    caption="照片由 [Jr Korpa](https://unsplash.com/@jrkorpa) 拍摄，来自 [Unsplash](https://unsplash.com/)"
+    */>}}
+
+<!-- OR -->
+
+![紫色抽象艺术作品](abstract.jpg "照片由 [Jr Korpa](https://unsplash.com/@jrkorpa) 拍摄，来自 [Unsplash](https://unsplash.com/)")
+```
+
+{{< figure src="abstract.jpg" alt="紫色抽象艺术作品" caption="照片由 [Jr Korpa](https://unsplash.com/@jrkorpa) 拍摄，来自 [Unsplash](https://unsplash.com/)" >}}
 
 ## 排布画册
 
 `gallery` 允许您以响应式一次展示多个图像，并具有更加多样化和有趣的布局的图库。
 
 为了将图像添加到图库中，请为每个图像使用`img`标签并添加`class ="grid-wXX"`，以便图库能够识别每个图像的列宽。默认情况下可用的宽度从 10% 开始，以 5% 的增量一直达到 100%。例如，要将宽度设置为 65%，请将类设置为`grid-w65`。此外，还可以使用 33% 和 66% 的宽度来构建 3 列的画廊。您还可以利用 Tailwind 的响应指示器来构建响应网格。
+
+如果需要图片说明，可以在图库中使用 `figure` 简码。此时请通过 `figureClass` 为 `figure` 设置网格宽度，并使用 `caption` 填写说明文字。
 
 要展示整个文件夹的图片，可使用 `images` 代替 `img` 标签。图片说明取自[页面资源](https://gohugo.io/content-management/page-resources/#metadata)中图片的 `title`，替代文本取自 `params.alt`。
 
@@ -112,7 +140,6 @@ Blowfish 还支持使用标准 Markdown 语法自动转换图像。只需使用�
 
 <br/><br/><br/>
 
-
 **例2: 响应式图库**
 
 ```md
@@ -135,6 +162,24 @@ Blowfish 还支持使用标准 Markdown 语法自动转换图像。只需使用�
   <img alt="" src="gallery/05.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
   <img alt="" src="gallery/06.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
   <img alt="" src="gallery/07.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
+{{< /gallery >}}
+
+<br/><br/><br/>
+
+**例3: 带说明的图库（使用 `figure`）**
+
+```md
+{{</* gallery */>}}
+  {{</* figure src="gallery/01.jpg" alt="图库图片 1" caption="第一条说明" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/02.jpg" alt="图库图片 2" caption="第二条说明" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/03.jpg" alt="图库图片 3" caption="第三条说明" figureClass="grid-w33" */>}}
+{{</* /gallery */>}}
+```
+
+{{< gallery >}}
+  {{< figure src="gallery/01.jpg" alt="图库图片 1" caption="第一条说明" figureClass="grid-w33" >}}
+  {{< figure src="gallery/02.jpg" alt="图库图片 2" caption="第二条说明" figureClass="grid-w33" >}}
+  {{< figure src="gallery/03.jpg" alt="图库图片 3" caption="第三条说明" figureClass="grid-w33" >}}
 {{< /gallery >}}
 
 ## Video
@@ -192,13 +237,35 @@ Blowfish 提供 `video` 简码，用于在内容中嵌入本地或外部视频�
 | ------- | ----------------------------------- |
 | `id`    | [String] 要嵌入的 YouTube 视频 ID。 |
 | `label` | [String] 视频的标签                 |
+| `params` | [String] 视频播放的额外参数 |
 <!-- prettier-ignore-end -->
 
 **例1:**
 
 ```md
 {{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" */>}}
-
 ```
 
 {{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" >}}
+
+**例2:**
+
+`params` 变量可以使用 YouTube 的所有[播放器参数](https://developers.google.com/youtube/player_parameters#Parameters)，如下所示：
+
+> 此视频将从第 130 秒（2 分 10 秒）开始播放
+
+```md
+{{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130" */>}}
+```
+
+> 此视频不显示界面控件，从第 130 秒开始播放，并在 10 秒后停止。
+
+要像下面这样组合多个选项，需要在它们之间添加 `&` 字符。
+
+```md
+{{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" */>}}
+```
+
+{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" >}}
+
+更多信息请参阅 [youtubeLite 的 GitHub 仓库](https://github.com/paulirish/lite-youtube-embed/blob/master/readme.md#custom-player-parameters)和 YouTube 的[播放器参数](https://developers.google.com/youtube/player_parameters#Parameters)页面。

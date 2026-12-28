@@ -5,7 +5,7 @@ draft: false
 description: "五分钟内从零搭建一个可运行的网站。"
 featureimage: "images/v3/quick-start.jpg"
 slug: "quick-start"
-tags: ["installation", "docs"]
+tags: ["安装", "文档"]
 ---
 
 你需要 [Git](https://git-scm.com/) 和 [Hugo](https://gohugo.io/installation/) 0.169.0 或更高版本。想要向导式安装？请改为运行 `npx blowfish-tools new mysite` 并回答提示的问题。
@@ -64,7 +64,7 @@ hugo server -D
 
 ## 接下来
 
-所有设置都可以写在这一个文件中，因为主题提供了默认值。大型网站通常会[将配置拆分为多个文件]({{< ref "docs/installation" >}})。
+所有设置都可以写在这一个文件中，因为主题提供了默认值。大型网站通常会[将配置拆分为多个文件]({{< ref "docs/installation#设置主题的配置文件" >}})。
 
 - 选择[主页布局]({{< ref "docs/homepage-layout" >}})。
 - 在[配置]({{< ref "docs/configuration" >}})中查找设置项。

@@ -3,6 +3,7 @@ title: "入门指南"
 weight: 30
 draft: false
 description: "所有在你要使用 Blowfish 主题搭建网站之前的准备工作"
+featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["安装", "文档"]
 series: ["部署教程"]
@@ -30,7 +31,7 @@ baseURL = "https://your_domain.com/"
 locale = "en"
 ```
 
-下一步是设置语言。尽管 Blowfish 支持多语言，但是 `hugo.toml` 只能配置一个主语言。
+下一步是设置语言。尽管 Blowfish 支持多语言，但目前只需要配置主语言。
 
 在 `config/_default` 文件夹中找到 `languages.en.toml`。如果你的主语言是英语，你可以直接使用此文件。否则需要重命名为主语言对应的文件名。例如，如果主语言是法语，那么需要将文件命名为 `languages.fr.toml`。
 
@@ -55,7 +56,7 @@ links = [
 
 `[params.author]` 属性决定了作者信息的展示方式。 作者的图片信息应该放在 `assets/` 文件夹中。作者相关的链接将会按照排列顺序依次展示。
 
-如果你还需要额外属性，在配置部分会有详细说明。
+如果你还需要额外属性，在[配置]({{< ref "configuration" >}})部分会有详细说明。
 
 ## 颜色方案
 
@@ -93,7 +94,7 @@ Blowfish 中的每个配色方案均基于三色调色板，并在整个主题�
     └── blowfish
 ```
 
-一定要熟练掌握在 Hugo 中组织你想要的内容，此主题也旨在充分利用 Hugo 中页面页面捆绑的逻辑。请阅读  [Hugo 官方文档](https://gohugo.io/content-management/organization/) 以获取更多内容。
+一定要熟练掌握在 Hugo 中组织你想要的内容，此主题也旨在充分利用 Hugo 中页面捆绑的逻辑。请阅读  [Hugo 官方文档](https://gohugo.io/content-management/organization/) 以获取更多内容。
 
 Blowfish 在分类方法上面也非常灵活。有的人喜欢使用标签（_tags_）和类别（_categories_）来分组内容，而有的人喜欢用话题（_topics_）。
 
@@ -147,9 +148,9 @@ Blowfish 有两个可以定制的菜单，以此来适配网站中的内容和�
 
 `name` 参数用于指定菜单中的文本。你还可以选择性的提供一个 `title` 标题，它将会被填充到链接的 HTML 代码的 `title` 属性中。
 
-`pageRef` 参数用于引用 Hugo 的分类。这是配置菜单最简单的方法，你无需引用任何 Hugo 内容项，它会自动构建正确的链接。如果你需要链接到外部 URL，那么可以使用 `url` 参数。
+`pageRef` 参数用于引用 Hugo 的内容页面和分类。这是配置菜单最简单的方法，你只需引用任意 Hugo 内容项，它就会自动构建正确的链接。如果你需要链接到外部 URL，那么可以使用 `url` 参数。
 
-`pre` 参数用于设置菜单条目上的图标，这个图标需要是 [Blowfish 图标集]({{< ref "samples/icons" >}})中的一个。这个参与可以和 `name` 一起使用，也可以单独使用。如果你指向展示图标，请设置 `identifier` 参数，否则 Hugo 将默认使用 `name` 作为 id，可能不会显示所有菜单项。
+`pre` 参数用于设置菜单条目上的图标，这个图标需要是 [Blowfish 图标集]({{< ref "samples/icons" >}})中的一个。这个参数可以和 `name` 一起使用，也可以单独使用。如果你只想展示图标，请设置 `identifier` 参数，否则 Hugo 将默认使用 `name` 作为 id，可能不会显示所有菜单项。
 
 菜单中的多个链接将会根据 `weight` 权重参数进行从低到高排序，如果权重值一样那么会按照 `name` 字母顺序排序。
 
@@ -209,7 +210,7 @@ Blowfish 还支持嵌套菜单。你需要在`menu.toml` 中定义一个父级�
 
 ## 缩略图 & 背景
 
-Blowfish 的创立开端旨在便于为文章添加视觉效果。如果你熟悉 Hugo 的文章结构，只需要在你文章所在的文件夹中，放置一个以`feature*`开头的图像文件（Blowfish支持所有格式的文件，但更推荐使用 `.png` 或 `.jpg`）。就这样，Blowfish 就能够将图像文件作为文章的缩略图，而且能够在社交平台的 `<a target="_blank" href="https://oembed.com/">oEmbed</a>` 卡片中使用。
+Blowfish 的创立开端旨在便于为文章添加视觉效果。如果你熟悉 Hugo 的文章结构，只需要在你文章所在的文件夹中，放置一个以`feature*`开头的图像文件（Blowfish支持所有格式的文件，但更推荐使用 `.png` 或 `.jpg`）。就这样，Blowfish 就能够将图像文件作为文章的缩略图，而且能够在社交平台的 <a target="_blank" href="https://oembed.com/">oEmbed</a> 卡片中使用。
 
 [缩略图指南]({{< ref "thumbnails" >}})提供了更多内容和[示例]({{< ref "thumbnail_sample" >}})。如果你想看看具体如何操作可以看这里。
 

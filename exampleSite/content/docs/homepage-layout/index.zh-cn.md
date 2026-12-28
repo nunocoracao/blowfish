@@ -12,7 +12,7 @@ series_order: 5
 
 Blowfish 提供了灵活的主页布局，每种设计都有相应的参数可以调整。当然，你也可以提供自己的模板，完全控制主页的内容。
 
-主页布局由 `params.toml` 配置文件中的 `homepage.layout` 参数来控制的。此外所有布局都默认包括 [最近文章](#最近文章)。
+主页布局由 `params.toml` 配置文件中的 `homepage.layout` 参数来控制的。此外，所有布局都可以选择显示[最近文章](#最近文章)。
 
 ## 个人资料布局 (profile)
 
@@ -40,11 +40,11 @@ Blowfish 提供了灵活的主页布局，每种设计都有相应的参数可�
 
 {{< figure src="img/home-hero.png" class="thumbnailshadow" >}}
 
-如果想要启用 hero 布局，请在 `params.toml` 配置文件中设置 `homepage.layout = "hero"`。
+如果想要启用 hero 布局，请在 `params.toml` 配置文件中设置 `homepage.layout = "hero"` 和 `homepage.homepageImage`。
 
 ## 背景布局（background）
 
-背景布局（background）相对于英雄布局（hero）更叫平滑。和英雄布局（hero）类似，它也显示了网站作者的信息，并在其下方加载 markdown 内容。
+背景布局（background）相对于英雄布局（hero）更加平滑。和英雄布局（hero）类似，它也显示了网站作者的信息，并在其下方加载 markdown 内容。
 
 {{< figure src="img/home-background.png" class="thumbnailshadow" >}}
 
@@ -118,7 +118,7 @@ heroButtons:
 
 配置好参数后，在  `layouts/partials/home` 目录下创建一个 `custom.html` 文件。 `custom.html` 文件中定义的任何内容都会被放置在网站主页的内容区域。你可以使用 HTML、Tailwind 或 Hugo 模板函数来定义你的布局。
 
-如果你想在自定义布局上添加 [最近文章](#最近文章)，请使用 `recent-articles/main.html` 中的内容。
+如果你想在自定义布局上添加 [最近文章](#最近文章)，请使用 `recent-articles/main.html` 局部模板。
 
 主题附带的示例站点使用了内置的着陆页布局（landing）和标准内容短代码。可以访问 [GitHub 仓库](https://github.com/nunocoracao/blowfish/tree/main/exampleSite)查看它的具体配置方式。
 
@@ -134,7 +134,7 @@ heroButtons:
 
 Blowfish 为你的文章提供了视觉支持。如果你熟悉 Hugo 的文章结构，只需要在你的文章对应的文件夹中放置一个以`feature*`开头的图像文件即可，图像类型几乎支持所有格式，更推荐使用`.png` 或者 `.jpg`。这样一来，Blowfish 将会在你的网站内使用该图片作为缩略图，并用在社交媒体平台上的 <a target="_blank" href="https://oembed.com/">oEmbed</a> 卡片中。 
 
-[这是]({{< ref "thumbnails" >}})有更多详细内容，并且有一个便于理解的[示例]({{< ref "thumbnail_sample" >}})。
+[这里]({{< ref "thumbnails" >}})有更多详细内容，并且有一个便于理解的[示例]({{< ref "thumbnail_sample" >}})。
 
 ## 卡片画廊
 

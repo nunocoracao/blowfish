@@ -87,8 +87,8 @@ GitHub 上的发行说明
 ## 帮你快速上手的文档
 
 - [快速开始]({{< ref "docs/quick-start" >}})带你在五分钟内从零写出第一篇文章。
-- [配方（英文）]({{< ref path="docs/recipes" lang="en" >}})是可以直接复制的完整配置：博客、文档、作品集、照片页面等。
-- [更换主题指南（英文）]({{< ref path="docs/switching-themes" lang="en" >}})帮助你从 PaperMod、Congo 或 Stack 迁移过来。
+- [配方]({{< ref "docs/recipes" >}})是可以直接复制的完整配置：博客、文档、作品集、照片页面等。
+- [更换主题指南]({{< ref "docs/switching-themes" >}})帮助你从 PaperMod、Congo 或 Stack 迁移过来。
 - 原本很长的短代码页面现在分为五页，旧链接仍然有效。
 - [用户页面]({{< ref "users" >}})现在可以按网站类型筛选，添加你的网站只需填写一个简短的表单，无需提交 pull request。
 

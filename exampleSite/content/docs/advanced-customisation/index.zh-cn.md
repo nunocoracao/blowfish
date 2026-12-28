@@ -217,4 +217,4 @@ Tailwind 将自动检查项目中的所有内容和布局，并构建新的 `mai
 
 现在，当您想要设计站点时，可以调用 `npm run dev` ，编译器将以监视模式运行。当您准备好部署时，运行 `npm run build` ，您将生成一个编译好的 Tailwind CSS。
 
-🙋‍♀️ 如果您需要帮助，请随时在 [GitHub Discusions](https://github.com/nunocoracao/blowfish/discussions) 上提问。
+🙋‍♀️ 如果您需要帮助，请随时在 [GitHub Discussions](https://github.com/nunocoracao/blowfish/discussions) 上提问。

@@ -16,8 +16,8 @@ Blowfish 支持了 Fathom、Google 和 Umami。Fathom 和 Umami 都是开源、�
 
 ### Fathom
 
-要启用 Fathom Analytics 支持，只需在 `config/_default/params.toml` 文件中提供您的 Fathom 站点代码。如果您还使用 Fathom 的自定义域功能，并希望从您的域中提供脚本，还可以额外提供 `domain` 配置值。如果不提供 `domain` 值，脚本将直接从 Fath只需要在 `config/_default/params.toml` 文件提供你的 Fathom 站点代码，就可以快速支持 Fathom 站点分析。
-如果你想使用自定义域名来获取跟踪脚本， 那么需要提供 `domain` 参数，否则会从 Fathom 云服务版的地址 (＜cdn.usefathom.com＞) 获取脚本。
+只需要在 `config/_default/params.toml` 文件提供你的 Fathom 站点代码，就可以快速支持 Fathom 站点分析。
+如果你想使用自定义域名来获取跟踪脚本， 那么需要提供 `domain` 参数，否则会从 Fathom 的 DNS 直接加载脚本。
 
 ```toml
 # config/_default/params.toml
@@ -48,6 +48,8 @@ googleAnalytics = "G-MEASUREMENT_ID"
 如果你想使用自定义域名来获取跟踪脚本， 那么需要提供 `domain` 参数，否则会从 Umami 云服务版的地址 (analytics.umami.is) 获取脚本。
 如果你只想在特别的数个域名中使用 tracker 功能，那么需要提供 `dataDomains` 参数。否则任何一个匹配了 `websiteid` 和 `domain` 参数值的网站，Umami 脚本都会执行。如果环境变量配置了 `TRACKER_SCRIPT_NAME` 可以填写自定义的脚本名称 `scriptName`，如果没有配置就注释掉或者填写默认的 `script.js` 。
 
+如果你想遵循用户浏览器的“请勿跟踪”（Do Not Track）设置，需要将 `doNotTrack` 设置为 `true`。Blowfish 默认不遵循该设置。
+
 要启用子资源完整性（SRI），可以通过可选的 `integrity` 参数设置 SHA-256、SHA-384 或 SHA-512 哈希值。Blowfish 会自动添加 `crossorigin="anonymous"` 属性。
 
 {{< alert >}}
@@ -65,6 +67,7 @@ googleAnalytics = "G-MEASUREMENT_ID"
   dataDomains = "yoursite.com,yoursite2.com"
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
+  doNotTrack = false
   # integrity = "sha384-YOUR_HASH"
   # beforeSend = "umamiBeforeSend"
 ```
@@ -151,7 +154,7 @@ static/
 
 ## Icon 图标
 
-与 [图标简码]（{{< ref "shortcodes-text#图标" >}}）类似，您也可以通过使用 Blowfish 的 `icon.html` partial，在自己的模板和 partial 中加入图标。该部分包含一个参数，即要包含的图标名称。
+与 [图标简码]({{< ref "shortcodes-text#图标" >}})类似，您也可以通过使用 Blowfish 的 `icon.html` partial，在自己的模板和 partial 中加入图标。该部分包含一个参数，即要包含的图标名称。
 
 **示例：**
 
@@ -159,11 +162,11 @@ static/
   {{ partial "icon.html" "github" }}
 ```
 
-图标使用 Hugo 管道填充，因此非常灵活。Blowfish 内置了大量用于社交、链接和其他用途的图标。请查看[图标示例]（{{< ref "samples/icons" >}}）页面，查看支持图标的完整列表。
+图标使用 Hugo 管道填充，因此非常灵活。Blowfish 内置了大量用于社交、链接和其他用途的图标。请查看[图标示例]({{< ref "samples/icons" >}})页面，查看支持图标的完整列表。
 
 可以通过在项目的 `assets/icons/` 目录中提供自己的图标资源来添加自定义图标。然后，可以通过使用 SVG 文件名（不含`.svg`扩展名）在局部中引用图标。
 
-图标还可通过调用[图标简码]（{{< ref "shortcodes-text#图标" >}}）在文章内容中使用。
+图标还可通过调用[图标简码]({{< ref "shortcodes-text#图标" >}})在文章内容中使用。
 
 ## 扩展
 
