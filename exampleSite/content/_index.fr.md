@@ -1,8 +1,8 @@
 ---
 title: "Créez un site qui vous ressemble vraiment."
 description: "Un thème Hugo moderne et flexible pour les blogs, la documentation, les portfolios et plus encore."
-lastmod: 2026-08-30
-heroLead: "Blowfish vous offre des layouts expressifs, des réglages par défaut bien pensés et des blocs de contenu pratiques, pour vous concentrer sur ce que vous voulez dire."
+lastmod: 2026-12-28
+heroLead: "Blowfish vous offre des pages rapides, des layouts expressifs, des réglages par défaut bien pensés et des blocs de contenu pratiques, pour vous concentrer sur ce que vous voulez dire."
 heroButtons:
   - label: "Commencer"
     url: "/fr/docs/installation/"
@@ -16,7 +16,8 @@ heroButtons:
 heroImage: "images/v3/welcome.png"
 ---
 
-{{< stats >}}
+{{< stats columns="4" >}}
+{{< stat value="98" label="Performance Lighthouse" >}}Score mobile médian de cette page dans nos tests locaux, contre 75 avant, grâce aux images WebP automatiques. <a class="underline" href="/fr/blog/202612-blowfish-v3-16/">Voir les chiffres</a>{{< /stat >}}
 {{< stat value="7" label="Layouts d'accueil" >}}Choisissez la structure qui convient au site que vous créez.{{< /stat >}}
 {{< stat value="40+" label="Shortcodes" >}}Composez un contenu expressif sans maintenir de templates sur mesure.{{< /stat >}}
 {{< stat value="100%" label="Votre contenu" >}}Markdown portable, configuration Hugo familière et aucune dépendance.{{< /stat >}}

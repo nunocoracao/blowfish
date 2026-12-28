@@ -1,8 +1,8 @@
 ---
 title: "Baue eine Website, die unverwechselbar deine ist."
 description: "Ein modernes, flexibles Hugo-Theme für Blogs, Dokumentation, Portfolios und mehr."
-lastmod: 2026-08-30
-heroLead: "Blowfish bietet ausdrucksstarke Layouts, durchdachte Voreinstellungen und praktische Bausteine für deine Inhalte — damit du dich auf das konzentrieren kannst, was du sagen möchtest."
+lastmod: 2026-12-28
+heroLead: "Blowfish bietet schnelle Seiten, ausdrucksstarke Layouts, durchdachte Voreinstellungen und praktische Bausteine für deine Inhalte — damit du dich auf das konzentrieren kannst, was du sagen möchtest."
 heroButtons:
   - label: "Loslegen"
     url: "/de/docs/installation/"
@@ -16,7 +16,8 @@ heroButtons:
 heroImage: "images/v3/welcome.png"
 ---
 
-{{< stats >}}
+{{< stats columns="4" >}}
+{{< stat value="98" label="Lighthouse-Leistung" >}}Mittlerer mobiler Wert dieser Seite in unseren lokalen Tests, zuvor 75. Der Grund: automatische WebP-Bilder. <a class="underline" href="/de/blog/202612-blowfish-v3-16/">Zahlen ansehen</a>{{< /stat >}}
 {{< stat value="7" label="Homepage-Layouts" >}}Wähle die Struktur, die zu deiner Website passt.{{< /stat >}}
 {{< stat value="40+" label="Shortcodes" >}}Gestalte ausdrucksstarke Inhalte, ohne eigene Templates zu pflegen.{{< /stat >}}
 {{< stat value="100%" label="Deine Inhalte" >}}Portables Markdown, vertraute Hugo-Konfiguration, kein Lock-in.{{< /stat >}}

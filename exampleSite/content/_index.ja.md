@@ -1,8 +1,8 @@
 ---
 title: "まぎれもなく自分らしいサイトを。"
 description: "ブログ、ドキュメント、ポートフォリオなどに使える、モダンで柔軟な Hugo テーマ。"
-lastmod: 2026-08-30
-heroLead: "Blowfish は表現力豊かなレイアウト、行き届いたデフォルト設定、実用的なコンテンツ部品を提供します。あなたは伝えたいことに集中するだけです。"
+lastmod: 2026-12-28
+heroLead: "Blowfish は高速なページ、表現力豊かなレイアウト、行き届いたデフォルト設定、実用的なコンテンツ部品を提供します。あなたは伝えたいことに集中するだけです。"
 heroButtons:
   - label: "はじめる"
     url: "/ja/docs/installation/"
@@ -16,7 +16,8 @@ heroButtons:
 heroImage: "images/v3/welcome.png"
 ---
 
-{{< stats >}}
+{{< stats columns="4" >}}
+{{< stat value="98" label="Lighthouse パフォーマンス" >}}ローカルテストでの、このページのモバイルスコアの中央値です。WebP への自動変換により、75 から向上しました。<a class="underline" href="/ja/blog/202612-blowfish-v3-16/">数値を見る</a>{{< /stat >}}
 {{< stat value="7" label="ホームページレイアウト" >}}作りたいサイトに合った構成を選べます。{{< /stat >}}
 {{< stat value="40+" label="ショートコード" >}}独自テンプレートを管理せずに、表現力豊かなコンテンツを作成できます。{{< /stat >}}
 {{< stat value="100%" label="あなたのコンテンツ" >}}ポータブルな Markdown、おなじみの Hugo 設定、ロックインなし。{{< /stat >}}

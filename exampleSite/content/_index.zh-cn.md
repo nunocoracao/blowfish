@@ -1,8 +1,8 @@
 ---
 title: "打造一个独一无二、真正属于你的网站。"
 description: "一款现代、灵活的 Hugo 主题，适用于博客、文档、作品集等。"
-lastmod: 2026-08-30
-heroLead: "Blowfish 提供富有表现力的布局、贴心的默认配置和实用的内容组件，让你专注于想要表达的内容。"
+lastmod: 2026-12-28
+heroLead: "Blowfish 提供快速的页面、富有表现力的布局、贴心的默认配置和实用的内容组件，让你专注于想要表达的内容。"
 heroButtons:
   - label: "快速开始"
     url: "/zh-cn/docs/installation/"
@@ -16,7 +16,8 @@ heroButtons:
 heroImage: "images/v3/welcome.png"
 ---
 
-{{< stats >}}
+{{< stats columns="4" >}}
+{{< stat value="98" label="Lighthouse 性能" >}}本页面在本地测试中的移动端评分中位数。得益于自动生成的 WebP 图片，从 75 提升至此。<a class="underline" href="/zh-cn/blog/202612-blowfish-v3-16/">查看数据</a>{{< /stat >}}
 {{< stat value="7" label="首页布局" >}}选择最适合你网站的结构。{{< /stat >}}
 {{< stat value="40+" label="短代码" >}}无需维护一次性模板，即可创作富有表现力的内容。{{< /stat >}}
 {{< stat value="100%" label="内容完全属于你" >}}可移植的 Markdown、熟悉的 Hugo 配置、没有锁定。{{< /stat >}}

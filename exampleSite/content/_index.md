@@ -1,8 +1,8 @@
 ---
 title: "Build a site that feels unmistakably yours."
 description: "A modern, flexible Hugo theme for blogs, documentation, portfolios, and more."
-lastmod: 2026-08-30
-heroLead: "Blowfish gives you expressive layouts, thoughtful defaults, and practical content building blocks, so you can focus on the thing you want to say."
+lastmod: 2026-12-28
+heroLead: "Blowfish gives you fast pages, expressive layouts, thoughtful defaults, and practical content building blocks, so you can focus on the thing you want to say."
 heroButtons:
   - label: "Get started"
     url: "/docs/installation/"
@@ -16,7 +16,8 @@ heroButtons:
 heroImage: "images/v3/welcome.png"
 ---
 
-{{< stats >}}
+{{< stats columns="4" >}}
+{{< stat value="98" label="Lighthouse performance" >}}Median mobile score of this page in our local tests, up from 75 thanks to automatic WebP images. <a class="underline" href="/blog/202612-blowfish-v3-16/">See the numbers</a>{{< /stat >}}
 {{< stat value="7" label="Homepage layouts" >}}Choose the structure that suits the site you are making.{{< /stat >}}
 {{< stat value="40+" label="Shortcodes" >}}Compose expressive content without maintaining one-off templates.{{< /stat >}}
 {{< stat value="100%" label="Your content" >}}Portable Markdown, familiar Hugo configuration, and no lock-in.{{< /stat >}}
