@@ -56,7 +56,7 @@ Blowfish は Congo をもとに始まったため、`config/_default` フォル�
 | `homepage.recentLimit` | `homepage.showRecentItems` |
 | `header.logo` | 言語ファイルの `logo` |
 | `plausibleAnalytics` | `layouts/partials/extend-head.html` にスクリプトを追加します |
-| `profile` ショートコード | ありません。`profile` ホームページレイアウトを使用します |
+| `profile` ショートコード | ありません。`profile` トップページのレイアウトを使用します |
 
 `alert`、`badge`、`button`、`chart`、`figure`、`gist`、`icon`、`katex`、`lead`、`mermaid` のショートコードは、どちらのテーマにもあります。
 

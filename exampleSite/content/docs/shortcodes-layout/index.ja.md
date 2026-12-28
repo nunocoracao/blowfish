@@ -290,13 +290,13 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ```md
 {{</* steps */>}}
-{{</* step number="1" title="テーマを設定する" */>}}カラースキームとホームページレイアウトを選びます。{{</* /step */>}}
+{{</* step number="1" title="テーマを設定する" */>}}カラースキームとトップページのレイアウトを選びます。{{</* /step */>}}
 {{</* step number="2" title="コンテンツを書く" */>}}標準の Markdown とショートコードを使います。{{</* /step */>}}
 {{</* /steps */>}}
 ```
 
 {{< steps >}}
-{{< step number="1" title="テーマを設定する" >}}カラースキームとホームページレイアウトを選びます。{{< /step >}}
+{{< step number="1" title="テーマを設定する" >}}カラースキームとトップページのレイアウトを選びます。{{< /step >}}
 {{< step number="2" title="コンテンツを書く" >}}標準の Markdown とショートコードを使います。{{< /step >}}
 {{< /steps >}}
 
