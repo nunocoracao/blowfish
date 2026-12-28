@@ -78,7 +78,7 @@ Um bloco de código `mermaid` agora aparece como diagrama, assim como no GitHub.
 
 ## Busca para sites grandes
 
-O Fuse.js continua sendo a busca padrão. Se o seu site for grande, agora você pode usar a busca do próprio Hugo na mesma janela: ela carrega o índice em partes pequenas, em vez de tudo de uma vez. Ela precisa do Hugo 0.173 ou posterior e ainda é experimental no Hugo. A [documentação de configuração (em inglês)]({{< ref path="docs/configuration#theme-parameters" lang="en" >}}) explica como ativá-la.
+O Fuse.js continua sendo a busca padrão. Se o seu site for grande, agora você pode usar a busca do próprio Hugo na mesma janela: ela carrega o índice em partes pequenas, em vez de tudo de uma vez. Ela precisa do Hugo 0.173 ou posterior e ainda é experimental no Hugo. A [documentação de configuração]({{< ref "docs/configuration#parâmetros-do-tema" >}}) explica como ativá-la.
 
 ## Analytics que espera o consentimento
 
@@ -87,8 +87,8 @@ Com `requireConsent = true`, o Blowfish segura o analytics e o Firebase até o l
 ## Documentação para começar
 
 - O [início rápido]({{< ref "docs/quick-start" >}}) leva você do zero ao primeiro artigo em cinco minutos.
-- As [receitas (em inglês)]({{< ref path="docs/recipes" lang="en" >}}) são configurações completas para copiar: um blog, documentação, um portfólio, uma página de fotos e mais.
-- O [guia para trocar de tema (em inglês)]({{< ref path="docs/switching-themes" lang="en" >}}) ajuda você a vir do PaperMod, do Congo ou do Stack.
+- As [receitas]({{< ref "docs/recipes" >}}) são configurações completas para copiar: um blog, documentação, um portfólio, uma página de fotos e mais.
+- O [guia para trocar de tema]({{< ref "docs/switching-themes" >}}) ajuda você a vir do PaperMod, do Congo ou do Stack.
 - A página de shortcodes era muito longa e agora são cinco. Os links antigos continuam funcionando.
 - A [página de usuários]({{< ref "users" >}}) pode ser filtrada por tipo de site, e você adiciona o seu com um formulário curto em vez de um pull request.
 

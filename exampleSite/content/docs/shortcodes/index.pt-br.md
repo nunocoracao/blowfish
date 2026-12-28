@@ -3,6 +3,7 @@ title: "Shortcodes"
 weight: 60
 draft: false
 description: "Todos os shortcodes disponíveis no Blowfish."
+featureimage: "images/v3/shortcodes.png"
 slug: "shortcodes"
 tags: ["shortcodes", "mermaid", "icon", "lead", "documentação"]
 series: ["Documentação"]

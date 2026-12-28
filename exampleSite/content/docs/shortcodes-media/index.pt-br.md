@@ -21,6 +21,8 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "documentação"]
 | `interval` | **Opcional.** Tempo entre os slides, em milissegundos. O padrão é `2000` (2 s). Use `0` para desativar a reprodução automática. Ela também para quando o leitor escolhe um slide ou prefere menos movimento. |
 <!-- prettier-ignore-end -->
 
+As legendas são associadas pela chave. Para imagens locais, use o nome do arquivo (por exemplo, `01.jpg`). Para imagens remotas, use a URL completa.
+
 **Exemplo 1:** Proporção de aspecto 16:9 e lista de imagens detalhada
 
 ```md
@@ -36,6 +38,14 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "documentação"]
 ```
 
 {{< carousel images="gallery/*" aspectRatio="21-9" interval="2500" >}}
+
+**Exemplo 3:** Adicionar legendas
+
+```md
+{{</* carousel images="gallery/*" captions="{01.jpg:Primeira imagem com *formatação*,02.jpg:Segunda imagem com um [link](https://example.com)}" */>}}
+```
+
+{{< carousel images="gallery/*" captions="{01.jpg:Primeira imagem com *formatação*,02.jpg:Segunda imagem com um [link](https://example.com)}" >}}
 
 ## Figure
 
@@ -79,13 +89,15 @@ O Blowfish também suporta conversão automática de imagens incluídas usando s
 ![Arte abstrata roxa](abstract.jpg "Foto por [Jr Korpa](https://unsplash.com/@jrkorpa) no [Unsplash](https://unsplash.com/)")
 ```
 
-{{< figure src="abstract.jpg" alt="Abstract purple artwork" caption="Foto por [Jr Korpa](https://unsplash.com/@jrkorpa) no [Unsplash](https://unsplash.com/)" >}}
+{{< figure src="abstract.jpg" alt="Arte abstrata roxa" caption="Foto por [Jr Korpa](https://unsplash.com/@jrkorpa) no [Unsplash](https://unsplash.com/)" >}}
 
 ## Gallery
 
 `gallery` permite que você exiba múltiplas imagens de uma vez, de forma responsiva com layouts mais variados e interessantes.
 
 Para adicionar imagens à galeria, use tags `img` para cada imagem e adicione `class="grid-wXX"` para que a galeria possa identificar a largura da coluna para cada imagem. As larguras disponíveis por padrão começam em 10% e vão até 100% em incrementos de 5%. Por exemplo, para definir a largura em 65%, defina a classe como `grid-w65`. Além disso, larguras para 33% e 66% também estão disponíveis para construir galerias de 3 colunas. Você também pode aproveitar os indicadores responsivos do Tailwind para ter uma grade responsiva.
+
+Se precisar de legendas, você pode usar o shortcode `figure` dentro da galeria. Nesse caso, defina a largura na grade com `figureClass` no `figure` e use `caption` para o texto.
 
 Para mostrar uma pasta inteira de imagens, use `images` em vez de tags `img`. As legendas vêm do `title` da imagem nos [recursos da página](https://gohugo.io/content-management/page-resources/#metadata) e o texto alternativo de `params.alt`.
 
@@ -152,6 +164,24 @@ Para mostrar uma pasta inteira de imagens, use `images` em vez de tags `img`. As
   <img alt="" src="gallery/07.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
 {{< /gallery >}}
 
+<br/><br/><br/>
+
+**Exemplo 3: Galeria com legendas (usando `figure`)**
+
+```md
+{{</* gallery */>}}
+  {{</* figure src="gallery/01.jpg" alt="Imagem 1 da galeria" caption="Primeira legenda" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/02.jpg" alt="Imagem 2 da galeria" caption="Segunda legenda" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/03.jpg" alt="Imagem 3 da galeria" caption="Terceira legenda" figureClass="grid-w33" */>}}
+{{</* /gallery */>}}
+```
+
+{{< gallery >}}
+  {{< figure src="gallery/01.jpg" alt="Imagem 1 da galeria" caption="Primeira legenda" figureClass="grid-w33" >}}
+  {{< figure src="gallery/02.jpg" alt="Imagem 2 da galeria" caption="Segunda legenda" figureClass="grid-w33" >}}
+  {{< figure src="gallery/03.jpg" alt="Imagem 3 da galeria" caption="Terceira legenda" figureClass="grid-w33" >}}
+{{< /gallery >}}
+
 ## Video
 
 Blowfish inclui um shortcode `video` para incorporar vídeos locais ou externos no conteúdo. O shortcode renderiza um contêiner `<figure>` com um player de vídeo responsivo e uma legenda opcional.
@@ -216,7 +246,7 @@ Um atalho para incorporar vídeos do YouTube usando a biblioteca [lite-youtube-e
 {{</* youtubeLite id="SgXhGb-7QbU" label="Demo do Blowfish-tools" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Demo do Blowfish-tools" >}}
 
 **Exemplo 2:**
 
@@ -236,6 +266,6 @@ Para concatenar múltiplas opções como mostrado abaixo, você precisa adiciona
 {{</* youtubeLite id="SgXhGb-7QbU" label="Demo do Blowfish-tools" params="start=130&end=10&controls=0" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Demo do Blowfish-tools" params="start=130&end=10&controls=0" >}}
 
 Mais informações podem ser encontradas no [repo do GitHub do youtubeLite](https://github.com/paulirish/lite-youtube-embed/blob/master/readme.md#custom-player-parameters) e na página de [parâmetros do player](https://developers.google.com/youtube/player_parameters#Parameters) do YouTube.

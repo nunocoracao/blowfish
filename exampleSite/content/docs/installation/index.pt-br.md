@@ -3,6 +3,7 @@ title: "Instalação"
 weight: 20
 draft: false
 description: "Como instalar o tema Blowfish."
+featureimage: "images/v3/installation.png"
 slug: "installation"
 tags: ["instalação", "documentação"]
 series: ["Documentação"]

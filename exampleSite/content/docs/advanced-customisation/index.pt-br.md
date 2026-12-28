@@ -157,65 +157,16 @@ Veja todos os estilos disponíveis na [documentação do Hugo](https://gohugo.io
 
 ## Construir o CSS do tema a partir da fonte
 
-Se você quiser fazer uma alteração maior, pode aproveitar o compilador JIT do Tailwind CSS e reconstruir todo o CSS do tema do zero. Isso é útil se você quiser ajustar a configuração do Tailwind ou adicionar classes extras do Tailwind à folha de estilos principal.
+Se você quiser fazer uma alteração maior, pode reconstruir todo o CSS do tema do zero. Isso é útil se você quiser ajustar a configuração do Tailwind ou adicionar classes extras do Tailwind à folha de estilos principal.
 
-{{< alert >}}
-**Nota:** Construir o tema manualmente é destinado a usuários avançados.
-{{< /alert >}}
+> [!INFO]
+> Construir o tema manualmente é destinado a usuários avançados.
 
-Vamos ver como funciona a construção do Tailwind CSS.
+### Como funciona
 
-### Configuração do Tailwind
+O Tailwind [escaneia os arquivos do seu projeto](https://tailwindcss.com/docs/detecting-classes-in-source-files#which-files-are-scanned) como texto simples para encontrar trechos que parecem nomes de classes e gera CSS apenas para os utilitários que reconhece e que realmente aparecem nesses arquivos.
 
-Para gerar um arquivo CSS que contenha apenas as classes do Tailwind que estão realmente sendo usadas, o compilador JIT precisa escanear todos os templates HTML e arquivos de conteúdo Markdown para verificar quais estilos estão presentes no markup. O compilador faz isso olhando o arquivo `tailwind.config.js` que está incluído na raiz do diretório do tema:
-
-```js
-// themes/blowfish/tailwind.config.js
-
-module.exports = {
-  content: [
-    "./layouts/**/*.html",
-    "./content/**/*.{html,md}",
-    "./themes/blowfish/layouts/**/*.html",
-    "./themes/blowfish/content/**/*.{html,md}",
-  ],
-
-  // e mais...
-};
-```
-
-Esta configuração padrão foi incluída com esses caminhos de conteúdo para que você possa facilmente gerar seu próprio arquivo CSS sem precisar modificá-la, desde que siga uma estrutura de projeto particular. Ou seja, **você tem que incluir o Blowfish no seu projeto como um subdiretório em `themes/blowfish/`**. Isso significa que você não pode facilmente usar os módulos Hugo para instalar o tema e deve optar pela instalação por submódulo git (recomendado) ou instalação manual. Os [docs de instalação]({{< ref "installation" >}}) explicam como instalar o tema usando qualquer um desses métodos.
-
-### Estrutura do projeto
-
-Para aproveitar a configuração padrão, seu projeto deve se parecer com algo assim...
-
-```shell
-.
-├── assets
-│   └── css
-│       └── compiled
-│           └── main.css  # este é o arquivo que vamos gerar
-├── config  # config do site
-│   └── _default
-├── content  # conteúdo do site
-│   ├── _index.md
-│   ├── projects
-│   │   └── _index.md
-│   └── blog
-│       └── _index.md
-├── layouts  # layouts personalizados para seu site
-│   ├── partials
-│   │   └── extend-article-link/simple.html
-│   ├── projects
-│   │   └── list.html
-│   └── shortcodes
-│       └── disclaimer.html
-└── themes
-    └── blowfish  # submódulo git ou instalação manual do tema
-```
-
-Esta estrutura de exemplo adiciona um novo tipo de conteúdo `projects` com seu próprio layout personalizado junto com um shortcode personalizado e partial estendido. Desde que o projeto siga esta estrutura, tudo o que é necessário é recompilar o arquivo `main.css`.
+Os passos a seguir mostram como instalar e configurar o Tailwind para que os arquivos-fonte do tema sejam incluídos corretamente nesse escaneamento. Todos os comandos são demonstrados para quem instalou o tema como [submódulo Git]({{< ref "installation" >}}). Quem usa módulos Hugo deve primeiro copiar o código-fonte do tema para o diretório `_vendor` com `hugo mod vendor` e ajustar os caminhos dos comandos.
 
 ### Instalar dependências
 
@@ -235,9 +186,7 @@ cd ../..
 node ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit
 ```
 
-É um comando um pouco feio devido aos caminhos envolvidos, mas essencialmente você está chamando o Tailwind CLI e passando a localização do arquivo de config do Tailwind (o que vimos acima), onde encontrar o arquivo `main.css` do tema e então onde você quer que o arquivo CSS compilado seja colocado (ele vai para a pasta `assets/css/compiled/` do seu projeto Hugo).
-
-O arquivo de config escaneará automaticamente todo o conteúdo e layouts no seu projeto assim como todos os do tema e construirá um novo arquivo CSS que contém todo o CSS necessário para seu site. Devido à forma como o Hugo lida com a hierarquia de arquivos, este arquivo no seu projeto agora substituirá automaticamente o que vem com o tema.
+É um comando um pouco feio devido aos caminhos envolvidos, mas essencialmente você está chamando o Tailwind CLI e passando a localização do arquivo de configuração do Tailwind, onde encontrar o arquivo `main.css` do tema e onde você quer que o arquivo CSS compilado seja colocado. Devido à forma como o Hugo lida com a hierarquia de arquivos, o arquivo CSS compilado no seu projeto agora substituirá automaticamente o que vem com o tema.
 
 Cada vez que você fizer uma alteração nos seus layouts e precisar de novos estilos do Tailwind CSS, você pode simplesmente executar o comando novamente e gerar o novo arquivo CSS. Você também pode adicionar `-w` ao final do comando para executar o compilador JIT em modo watch.
 
