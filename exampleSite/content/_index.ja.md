@@ -17,7 +17,7 @@ heroImage: "images/v3/welcome.png"
 ---
 
 {{< stats >}}
-{{< stat value="5" label="ホームページレイアウト" >}}作りたいサイトに合った構成を選べます。{{< /stat >}}
+{{< stat value="5" label="トップページのレイアウト" >}}作りたいサイトに合った構成を選べます。{{< /stat >}}
 {{< stat value="40+" label="ショートコード" >}}独自テンプレートを管理せずに、表現力豊かなコンテンツを作成できます。{{< /stat >}}
 {{< stat value="100%" label="あなたのコンテンツ" >}}ポータブルな Markdown、おなじみの Hugo 設定、ロックインなし。{{< /stat >}}
 {{< /stats >}}
