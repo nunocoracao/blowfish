@@ -863,6 +863,31 @@ When life gives you lemons, make lemonade.
 
 <br/><br/><br/>
 
+## Link Card
+
+`linkCard` mostra una pagina di un altro sito come scheda di anteprima. Titolo, descrizione e immagine vengono letti dai tag Open Graph della pagina quando il sito viene generato, quindi i lettori non caricano nulla da lì.
+
+<!-- prettier-ignore-start -->
+| Parametro | Descrizione |
+| --- | --- |
+| `url` | **Obbligatorio.** Indirizzo della pagina |
+| `title` | Sostituisce il titolo della pagina |
+| `description` | Sostituisce la sua descrizione |
+| `image` | Sostituisce la sua immagine con un file del page bundle, un file in `assets/` o un URL. Con `"false"` non viene mostrata alcuna immagine |
+<!-- prettier-ignore-end -->
+
+Se la pagina non è raggiungibile, la build mostra un avviso e la scheda riporta ciò che hai scritto, altrimenti l'indirizzo.
+
+**Esempio:**
+
+```md
+{{</* linkCard url="https://gohugo.io/" */>}}
+```
+
+{{< linkCard url="https://gohugo.io/" >}}
+
+<br/><br/><br/>
+
 ## List
 
 `List` will display a list of recent articles. This shortcode requires a limit value to constraint the list. Additionally, it supports a `where` and a `value` in order to filter articles by their parameters. Note that this shortcode will not display its parent page but it will count for the limit value.
@@ -981,6 +1006,26 @@ B-->C[Profit]
 ````
 
 You can see some additional Mermaid examples on the [diagrams and flowcharts samples]({{< ref "diagrams-flowcharts" >}}) page.
+
+<br/><br/><br/>
+
+## Sidenote
+
+`sidenote` mette una nota dietro un piccolo pulsante nel testo. Si apre e si chiude senza JavaScript, funziona con la tastiera e viene stampata tra parentesi.
+
+<!-- prettier-ignore-start -->
+| Parametro | Descrizione |
+| --- | --- |
+| `label` | Testo del pulsante, `+` per impostazione predefinita |
+<!-- prettier-ignore-end -->
+
+**Esempio:**
+
+```md
+La ricetta è più antica di quanto sembri{{</* sidenote */>}}Apparve per la prima volta in un ricettario del *1747*.{{</* /sidenote */>}} e funziona ancora.
+```
+
+La ricetta è più antica di quanto sembri{{< sidenote >}}Apparve per la prima volta in un ricettario del *1747*.{{< /sidenote >}} e funziona ancora.
 
 <br/><br/><br/>
 

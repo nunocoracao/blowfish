@@ -873,6 +873,31 @@ When life gives you lemons, make lemonade.
 
 <br/><br/><br/> 
 
+## 链接卡片
+
+`linkCard` 将其他网站的页面显示为预览卡片。标题、描述和图片在构建站点时从该页面的 Open Graph 标签中读取，因此读者不会从该网站加载任何内容。
+
+<!-- prettier-ignore-start -->
+| 参数 | 描述 |
+| --- | --- |
+| `url` | **必填。** 页面地址 |
+| `title` | 替换页面标题 |
+| `description` | 替换页面描述 |
+| `image` | 用页面包中的文件、`assets/` 中的文件或 URL 替换图片。设为 `"false"` 则不显示图片 |
+<!-- prettier-ignore-end -->
+
+如果无法访问该页面，构建时会输出警告，卡片将显示你填写的内容，否则显示地址。
+
+**示例:**
+
+```md
+{{</* linkCard url="https://gohugo.io/" */>}}
+```
+
+{{< linkCard url="https://gohugo.io/" >}}
+
+<br/><br/><br/>
+
 ## 列表
 
 `List` 将显示最近文章的列表。此简码需要一个限制值来约束列表。此外，它还支持输入 `where` 和 `value` ，以便按参数过滤文章。请注意，此简码不会显示其父页面，但会计入限制值。
@@ -994,6 +1019,26 @@ B-->C[Profit]
 ````
 
 您可以在[图表和流程图示例]({{< ref "diagrams-flowcharts" >}}) 页面上看到一些其他 Mermaid 示例。
+
+<br/><br/><br/>
+
+## 旁注
+
+`sidenote` 将注释放在正文中的小按钮后面。无需 JavaScript 即可打开和关闭，支持键盘操作，打印时显示在括号中。
+
+<!-- prettier-ignore-start -->
+| 参数 | 描述 |
+| --- | --- |
+| `label` | 按钮文字，默认为 `+` |
+<!-- prettier-ignore-end -->
+
+**示例:**
+
+```md
+这个食谱比看起来更古老{{</* sidenote */>}}它最早出现在 *1747* 年的一本食谱中。{{</* /sidenote */>}}至今仍然好用。
+```
+
+这个食谱比看起来更古老{{< sidenote >}}它最早出现在 *1747* 年的一本食谱中。{{< /sidenote >}}至今仍然好用。
 
 <br/><br/><br/>
 

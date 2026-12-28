@@ -862,6 +862,31 @@ Wenn das Leben dir Zitronen gibt, mach Limonade daraus.
 
 <br/><br/><br/>
 
+## Link Card
+
+`linkCard` zeigt eine Seite einer anderen Website als Vorschaukarte. Titel, Beschreibung und Bild kommen beim Bauen Ihrer Website aus den Open-Graph-Tags der Seite. Ihre Leser laden also nichts von dort.
+
+<!-- prettier-ignore-start -->
+| Parameter | Beschreibung |
+| --- | --- |
+| `url` | **Erforderlich.** Adresse der Seite |
+| `title` | Ersetzt den Titel der Seite |
+| `description` | Ersetzt ihre Beschreibung |
+| `image` | Ersetzt ihr Bild durch eine Datei aus dem Page Bundle, eine Datei in `assets/` oder eine URL. `"false"` zeigt kein Bild |
+<!-- prettier-ignore-end -->
+
+Ist die Seite nicht erreichbar, gibt der Build eine Warnung aus und die Karte zeigt Ihre eigenen Angaben, sonst die Adresse.
+
+**Beispiel:**
+
+```md
+{{</* linkCard url="https://gohugo.io/" */>}}
+```
+
+{{< linkCard url="https://gohugo.io/" >}}
+
+<br/><br/><br/>
+
 ## List
 
 `List` zeigt eine Liste der neuesten Artikel an. Dieser Shortcode erfordert einen Grenzwert, um die Liste zu beschränken. Zusätzlich unterstützt er ein `where` und einen `value`, um Artikel nach ihren Parametern zu filtern. Beachten Sie, dass dieser Shortcode seine übergeordnete Seite nicht anzeigt, sie aber für den Grenzwert zählt.
@@ -980,6 +1005,26 @@ B-->C[Profit]
 ````
 
 Weitere Mermaid-Beispiele finden Sie auf der Seite [Diagramme und Flussdiagramme-Beispiele]({{< ref "diagrams-flowcharts" >}}).
+
+<br/><br/><br/>
+
+## Sidenote
+
+`sidenote` versteckt eine Anmerkung hinter einer kleinen Schaltfläche im Text. Sie öffnet und schließt sich ohne JavaScript, funktioniert mit der Tastatur und wird in Klammern gedruckt.
+
+<!-- prettier-ignore-start -->
+| Parameter | Beschreibung |
+| --- | --- |
+| `label` | Text der Schaltfläche, standardmäßig `+` |
+<!-- prettier-ignore-end -->
+
+**Beispiel:**
+
+```md
+Das Rezept ist älter, als es aussieht{{</* sidenote */>}}Es erschien zuerst in einem Kochbuch von *1747*.{{</* /sidenote */>}} und funktioniert noch immer.
+```
+
+Das Rezept ist älter, als es aussieht{{< sidenote >}}Es erschien zuerst in einem Kochbuch von *1747*.{{< /sidenote >}} und funktioniert noch immer.
 
 <br/><br/><br/>
 

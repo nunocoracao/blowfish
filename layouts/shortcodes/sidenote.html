@@ -1,0 +1,6 @@
+{{- /* A note behind a small button. Popovers open, close and take the keyboard without JavaScript. The
+  parentheses show where the styles do not apply: summaries, feeds and print. */ -}}
+{{- $id := printf "sidenote-%s" (partial "functions/uid.html" .) -}}
+{{- $label := .Get "label" | default "+" -}}
+<span class="sidenote"><button type="button" class="sidenote-button" popovertarget="{{ $id }}" style="anchor-name: --{{ $id }}" data-label="{{ $label }}" aria-label="{{ i18n "admonition.note" }}"></button><span id="{{ $id }}" class="sidenote-text" popover role="note" style="position-anchor: --{{ $id }}"><span class="sidenote-paren"> (</span>{{ trim .Inner "\n " | .Page.RenderString }}<span class="sidenote-paren">)</span></span></span>
+{{- /* Trim EOF */ -}}

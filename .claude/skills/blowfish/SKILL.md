@@ -57,6 +57,7 @@ Point users (and yourself) at the specific page:
 - Front matter reference: https://blowfish.page/docs/front-matter/
 - All 40+ shortcodes with examples: https://blowfish.page/docs/shortcodes/ (download buttons: `button` with `icon`, `version="latest"` and `repo` as a GitHub or Forgejo/Gitea repository URL resolves the newest release or tag at build time)
 - `carousel` (scroll-snap, `interval="0"` turns autoplay off) and `gallery` (`img class="grid-wXX"` tags, or `images="gallery/*" columns="3"` for a whole folder) resize their images. A `mermaid` code block renders as a diagram, like the `mermaid` shortcode.
+- `sidenote` (a note behind a small inline button) and `linkCard url="…"` (preview card for an external page, Open Graph data fetched at build time; `title`, `description`, `image` override it).
 - For `$...$` inline math on pages with `{{< katex >}}`, set `enableSingleDollar = true` under `[katex]` in `params.toml` and append `['$', '$']` to Goldmark's passthrough `inline` delimiters in `markup.toml`. Leave it off (the default) if dollar amounts could be mistaken for math.
 - Content examples (article features in action): https://blowfish.page/docs/content-examples/
 - Series of articles: https://blowfish.page/docs/series/

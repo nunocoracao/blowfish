@@ -43,7 +43,6 @@
     --font-weight-bold: 700;
     --font-weight-extrabold: 800;
     --font-weight-black: 900;
-    --tracking-tighter: -0.05em;
     --tracking-tight: -0.025em;
     --tracking-normal: 0em;
     --leading-tight: 1.25;
@@ -402,6 +401,9 @@
   }
   .my-3 {
     margin-block: calc(var(--spacing) * 3);
+  }
+  .my-6 {
+    margin-block: calc(var(--spacing) * 6);
   }
   .my-8 {
     margin-block: calc(var(--spacing) * 8);
@@ -1269,6 +1271,9 @@
   }
   .table {
     display: table;
+  }
+  .aspect-\[1\.91\] {
+    aspect-ratio: 1.91;
   }
   .aspect-\[3\/2\] {
     aspect-ratio: 3/2;
@@ -2800,6 +2805,9 @@
     :is(:where(.group):hover .group-hover\:text-primary-500) {
       color: rgba(var(--color-primary-500), 1);
     }
+    :is(:where(.group):hover .group-hover\:text-primary-600) {
+      color: rgba(var(--color-primary-600), 1);
+    }
     :is(:where(.group):hover .group-hover\:opacity-100) {
       opacity: 100%;
     }
@@ -3036,6 +3044,9 @@
     .sm\:top-5 {
       top: calc(var(--spacing) * 5);
     }
+    .sm\:order-last {
+      order: 9999;
+    }
     .sm\:me-7 {
       margin-inline-end: calc(var(--spacing) * 7);
     }
@@ -3044,6 +3055,9 @@
     }
     .sm\:h-24 {
       height: calc(var(--spacing) * 24);
+    }
+    .sm\:w-60 {
+      width: calc(var(--spacing) * 60);
     }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3546,6 +3560,9 @@
       backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     }
     @media (hover: hover) {
+      :is(:where(.group):hover .dark\:group-hover\:text-primary-400:is(.dark *)) {
+        color: rgba(var(--color-primary-400), 1);
+      }
       .dark\:hover\:border-primary-700:is(.dark *):hover {
         border-color: rgba(var(--color-primary-700), 1);
       }
@@ -4516,6 +4533,84 @@ a[data-new-tab-note]::after {
 @media (min-width: 640px) {
   .article-list:has(img) .article-link--card > .thumbnail-placeholder {
     display: flex;
+  }
+}
+@layer components {
+  .sidenote-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.3rem;
+    margin-inline: 0.15rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+    color: rgb(var(--color-primary-700));
+    vertical-align: 0.1em;
+    cursor: pointer;
+    background: rgb(var(--color-primary-100));
+    border-radius: 9999px;
+  }
+  .sidenote-button::before {
+    content: attr(data-label);
+  }
+  .sidenote-paren {
+    display: none;
+  }
+  .sidenote-button:hover {
+    color: rgb(var(--color-neutral));
+    background: rgb(var(--color-primary-600));
+  }
+  .dark .sidenote-button {
+    color: rgb(var(--color-primary-200));
+    background: rgb(var(--color-primary-800));
+  }
+  .sidenote-text {
+    position: fixed;
+    inset: auto 1rem 1rem;
+    width: auto;
+    max-width: 24rem;
+    padding: 0.875rem 1rem;
+    margin: 0 auto;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: rgb(var(--color-neutral-700));
+    background: rgb(var(--color-neutral));
+    border: 1px solid rgb(var(--color-neutral-300));
+    border-radius: 0.5rem;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+  }
+  .dark .sidenote-text {
+    color: rgb(var(--color-neutral-200));
+    background: rgb(var(--color-neutral-800));
+    border-color: rgb(var(--color-neutral-600));
+  }
+  @supports (position-area: bottom) {
+    .sidenote-text {
+      inset: auto;
+      width: max-content;
+      max-width: min(24rem, calc(100vw - 2rem));
+      margin: 0.375rem 0;
+      position-area: bottom;
+      position-try-fallbacks: flip-block;
+    }
+  }
+  @media print {
+    .sidenote-button {
+      display: none;
+    }
+    .sidenote-text {
+      position: static;
+      display: inline;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+    }
+    .sidenote-paren {
+      display: inline;
+    }
   }
 }
 html:not(.dark) {

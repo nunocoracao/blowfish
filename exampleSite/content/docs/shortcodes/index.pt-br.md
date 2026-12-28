@@ -861,6 +861,31 @@ Quando a vida te der limões, faça limonada.
 
 <br/><br/><br/>
 
+## Link Card
+
+`linkCard` mostra uma página de outro site como cartão de prévia. O título, a descrição e a imagem vêm das tags Open Graph da página quando o seu site é gerado, então seus leitores não carregam nada dela.
+
+<!-- prettier-ignore-start -->
+| Parâmetro | Descrição |
+| --- | --- |
+| `url` | **Obrigatório.** Endereço da página |
+| `title` | Substitui o título da página |
+| `description` | Substitui a descrição |
+| `image` | Substitui a imagem por um arquivo do page bundle, um arquivo em `assets/` ou uma URL. Use `"false"` para não mostrar imagem |
+<!-- prettier-ignore-end -->
+
+Se a página não puder ser acessada, a geração mostra um aviso e o cartão exibe o que você escreveu ou, na falta disso, o endereço.
+
+**Exemplo:**
+
+```md
+{{</* linkCard url="https://gohugo.io/" */>}}
+```
+
+{{< linkCard url="https://gohugo.io/" >}}
+
+<br/><br/><br/>
+
 ## List
 
 `List` exibirá uma lista de artigos recentes. Este shortcode requer um valor limite para restringir a lista. Além disso, suporta um `where` e um `value` para filtrar artigos por seus parâmetros. Note que este shortcode não exibirá sua página pai, mas ela contará para o valor limite.
@@ -979,6 +1004,26 @@ B-->C[Profit]
 ````
 
 Você pode ver exemplos adicionais do Mermaid na página de [exemplos de diagramas e fluxogramas]({{< ref "diagrams-flowcharts" >}}).
+
+<br/><br/><br/>
+
+## Sidenote
+
+`sidenote` coloca uma nota atrás de um pequeno botão no texto. Ela abre e fecha sem JavaScript, funciona com o teclado e é impressa entre parênteses.
+
+<!-- prettier-ignore-start -->
+| Parâmetro | Descrição |
+| --- | --- |
+| `label` | Texto do botão, `+` por padrão |
+<!-- prettier-ignore-end -->
+
+**Exemplo:**
+
+```md
+A receita é mais antiga do que parece{{</* sidenote */>}}Apareceu pela primeira vez em um livro de receitas de *1747*.{{</* /sidenote */>}} e ainda funciona.
+```
+
+A receita é mais antiga do que parece{{< sidenote >}}Apareceu pela primeira vez em um livro de receitas de *1747*.{{< /sidenote >}} e ainda funciona.
 
 <br/><br/><br/>
 

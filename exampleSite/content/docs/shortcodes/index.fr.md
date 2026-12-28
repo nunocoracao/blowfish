@@ -861,6 +861,31 @@ Quand la vie te donne des citrons, fais de la limonade.
 
 <br/><br/><br/>
 
+## Link Card
+
+`linkCard` affiche une page d'un autre site sous forme de carte d'aperçu. Le titre, la description et l'image viennent des balises Open Graph de la page lors de la construction de votre site : vos lecteurs ne chargent donc rien depuis celle-ci.
+
+<!-- prettier-ignore-start -->
+| Paramètre | Description |
+| --- | --- |
+| `url` | **Obligatoire.** Adresse de la page |
+| `title` | Remplace le titre de la page |
+| `description` | Remplace sa description |
+| `image` | Remplace son image par un fichier du page bundle, un fichier de `assets/` ou une URL. `"false"` n'affiche pas d'image |
+<!-- prettier-ignore-end -->
+
+Si la page est inaccessible, la construction affiche un avertissement et la carte montre ce que vous avez écrit, sinon l'adresse.
+
+**Exemple:**
+
+```md
+{{</* linkCard url="https://gohugo.io/" */>}}
+```
+
+{{< linkCard url="https://gohugo.io/" >}}
+
+<br/><br/><br/>
+
 ## List
 
 `List` affichera une liste des articles récents. Ce shortcode nécessite une valeur limite pour contraindre la liste. De plus, il supporte un `where` et un `value` pour filtrer les articles par leurs paramètres. Notez que ce shortcode n'affichera pas sa page parente mais elle comptera pour la valeur limite.
@@ -979,6 +1004,26 @@ B-->C[Profit]
 ````
 
 Vous pouvez voir des exemples Mermaid supplémentaires sur la page [exemples de diagrammes et organigrammes]({{< ref "diagrams-flowcharts" >}}).
+
+<br/><br/><br/>
+
+## Sidenote
+
+`sidenote` place une note derrière un petit bouton dans le texte. Elle s'ouvre et se ferme sans JavaScript, fonctionne au clavier et s'imprime entre parenthèses.
+
+<!-- prettier-ignore-start -->
+| Paramètre | Description |
+| --- | --- |
+| `label` | Texte du bouton, `+` par défaut |
+<!-- prettier-ignore-end -->
+
+**Exemple:**
+
+```md
+La recette est plus ancienne qu'il n'y paraît{{</* sidenote */>}}Elle est apparue dans un livre de cuisine de *1747*.{{</* /sidenote */>}} et fonctionne toujours.
+```
+
+La recette est plus ancienne qu'il n'y paraît{{< sidenote >}}Elle est apparue dans un livre de cuisine de *1747*.{{< /sidenote >}} et fonctionne toujours.
 
 <br/><br/><br/>
 

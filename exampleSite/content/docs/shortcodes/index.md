@@ -908,6 +908,31 @@ When life gives you lemons, make lemonade.
 
 <br/><br/><br/>
 
+## Link Card
+
+`linkCard` shows a page on another site as a preview card. The title, description and image come from the Open Graph tags of that page when your site is built, so your readers load nothing from it.
+
+<!-- prettier-ignore-start -->
+| Parameter | Description |
+| --- | --- |
+| `url` | **Required.** Address of the page |
+| `title` | Replaces the title of the page |
+| `description` | Replaces its description |
+| `image` | Replaces its image with a file from the page bundle, a file in `assets/` or a URL. Set it to `"false"` for no image |
+<!-- prettier-ignore-end -->
+
+If the page cannot be reached, the build prints a warning and the card shows what you wrote, or else the address.
+
+**Example:**
+
+```md
+{{</* linkCard url="https://gohugo.io/" */>}}
+```
+
+{{< linkCard url="https://gohugo.io/" >}}
+
+<br/><br/><br/>
+
 ## List
 
 `List` will display a list of recent articles. This shortcode requires a limit value to constraint the list. Additionally, it supports a `where` and a `value` in order to filter articles by their parameters. Note that this shortcode will not display its parent page but it will count for the limit value.
@@ -1026,6 +1051,26 @@ B-->C[Profit]
 ````
 
 You can see some additional Mermaid examples on the [diagrams and flowcharts samples]({{< ref "diagrams-flowcharts" >}}) page.
+
+<br/><br/><br/>
+
+## Sidenote
+
+`sidenote` puts a note behind a small button in the text. It opens and closes without JavaScript, works with the keyboard, and is printed in parentheses.
+
+<!-- prettier-ignore-start -->
+| Parameter | Description |
+| --- | --- |
+| `label` | Text on the button, `+` by default |
+<!-- prettier-ignore-end -->
+
+**Example:**
+
+```md
+The recipe is older than it looks{{</* sidenote */>}}It first appeared in a *1747* cookbook.{{</* /sidenote */>}} and still works.
+```
+
+The recipe is older than it looks{{< sidenote >}}It first appeared in a *1747* cookbook.{{< /sidenote >}} and still works.
 
 <br/><br/><br/>
 

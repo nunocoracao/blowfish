@@ -861,6 +861,31 @@ Cuando la vida te da limones, haz limonada.
 
 <br/><br/><br/>
 
+## Link Card
+
+`linkCard` muestra una página de otro sitio como tarjeta de vista previa. El título, la descripción y la imagen se toman de las etiquetas Open Graph de la página al construir tu sitio, así que tus lectores no cargan nada de ella.
+
+<!-- prettier-ignore-start -->
+| Parámetro | Descripción |
+| --- | --- |
+| `url` | **Obligatorio.** Dirección de la página |
+| `title` | Sustituye el título de la página |
+| `description` | Sustituye su descripción |
+| `image` | Sustituye su imagen por un archivo del page bundle, un archivo de `assets/` o una URL. Usa `"false"` para no mostrar imagen |
+<!-- prettier-ignore-end -->
+
+Si no se puede acceder a la página, la construcción muestra un aviso y la tarjeta enseña lo que hayas escrito o, si no, la dirección.
+
+**Ejemplo:**
+
+```md
+{{</* linkCard url="https://gohugo.io/" */>}}
+```
+
+{{< linkCard url="https://gohugo.io/" >}}
+
+<br/><br/><br/>
+
 ## List
 
 `List` mostrará una lista de artículos recientes. Este shortcode requiere un valor límite para restringir la lista. Además, soporta un `where` y un `value` para filtrar artículos por sus parámetros. Ten en cuenta que este shortcode no mostrará su página padre pero contará para el valor límite.
@@ -979,6 +1004,26 @@ B-->C[Profit]
 ````
 
 Puedes ver ejemplos adicionales de Mermaid en la página de [ejemplos de diagramas y diagramas de flujo]({{< ref "diagrams-flowcharts" >}}).
+
+<br/><br/><br/>
+
+## Sidenote
+
+`sidenote` coloca una nota detrás de un pequeño botón en el texto. Se abre y se cierra sin JavaScript, funciona con el teclado y se imprime entre paréntesis.
+
+<!-- prettier-ignore-start -->
+| Parámetro | Descripción |
+| --- | --- |
+| `label` | Texto del botón, `+` por defecto |
+<!-- prettier-ignore-end -->
+
+**Ejemplo:**
+
+```md
+La receta es más antigua de lo que parece{{</* sidenote */>}}Apareció por primera vez en un libro de cocina de *1747*.{{</* /sidenote */>}} y sigue funcionando.
+```
+
+La receta es más antigua de lo que parece{{< sidenote >}}Apareció por primera vez en un libro de cocina de *1747*.{{< /sidenote >}} y sigue funcionando.
 
 <br/><br/><br/>
 
