@@ -1,5 +1,6 @@
 global:
   language: "KO"
+  language_menu: "언어"
 
 article:
   anchor_label: "앵커"

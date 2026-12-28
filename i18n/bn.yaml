@@ -1,5 +1,6 @@
 global:
   language: "BN"
+  language_menu: "ভাষা"
 
 article:
   anchor_label: "Anchor"

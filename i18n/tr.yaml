@@ -1,5 +1,6 @@
 global:
   language: "TR"
+  language_menu: "Dil"
 
 article:
   # anchor_label: "Anchor"

@@ -1,5 +1,6 @@
 global:
   language: "VI"
+  language_menu: "Ngôn ngữ"
 
 article:
   anchor_label: "Cọc dấu"

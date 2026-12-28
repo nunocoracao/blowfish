@@ -1,5 +1,6 @@
 global:
   language: "GL"
+  language_menu: "Idioma"
 
 article:
   anchor_label: "Áncora"

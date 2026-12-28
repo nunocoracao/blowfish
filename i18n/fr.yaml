@@ -1,5 +1,6 @@
 global:
   language: "FR"
+  language_menu: "Langue"
 
 article:
   anchor_label: "Ancre"

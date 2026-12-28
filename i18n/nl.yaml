@@ -1,5 +1,6 @@
 global:
   language: "NL"
+  language_menu: "Taal"
 
 article:
   anchor_label: "Anker"

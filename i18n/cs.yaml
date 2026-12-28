@@ -1,5 +1,6 @@
 global:
   language: "CS"
+  language_menu: "Jazyk"
 
 article:
   anchor_label: "Kotva"

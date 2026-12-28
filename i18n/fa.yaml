@@ -1,5 +1,6 @@
 global:
   language: "FA"
+  language_menu: "زبان"
 
 article:
   anchor_label: "لنگر"

@@ -1,5 +1,6 @@
 global:
   language: "PT-BR"
+  language_menu: "Idioma"
 
 article:
   anchor_label: "Âncora"

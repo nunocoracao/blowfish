@@ -96,7 +96,7 @@
 
   function setupDesktopDropdowns() {
     document.querySelectorAll(".nested-menu").forEach(function (menu) {
-      var trigger = menu.querySelector("[aria-haspopup]");
+      var trigger = menu.querySelector("[aria-expanded]");
       if (!trigger) return;
       var setExpanded = function (expanded) {
         trigger.setAttribute("aria-expanded", expanded ? "true" : "false");
@@ -105,7 +105,8 @@
         setExpanded(true);
       });
       menu.addEventListener("mouseleave", function () {
-        setExpanded(false);
+        // The CSS keeps the menu open while focus is inside it
+        setExpanded(menu.contains(document.activeElement));
       });
       menu.addEventListener("focusin", function () {
         setExpanded(true);

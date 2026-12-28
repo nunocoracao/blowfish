@@ -1,5 +1,6 @@
 global:
   language: "SV"
+  language_menu: "Språk"
 
 article:
   anchor_label: "Ankare"

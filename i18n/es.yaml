@@ -1,5 +1,6 @@
 global:
   language: "ES"
+  language_menu: "Idioma"
 
 article:
   anchor_label: "Ancla"

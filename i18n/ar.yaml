@@ -1,5 +1,6 @@
 global:
   language: "AR"
+  language_menu: "اللغة"
 
 article:
   anchor_label: "رابط"
