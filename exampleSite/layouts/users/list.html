@@ -1,142 +1,104 @@
+{{/* The sites in data/users/, newest first. See scripts/users.cjs. */}}
 {{ define "main" }}
-  {{ .Scratch.Set "scope" "list" }}
-  {{ $enableToc := .Params.showTableOfContents | default (site.Params.list.showTableOfContents | default false) }}
-  {{ $showToc := and $enableToc (in .TableOfContents "<ul") }}
-
-  {{/* Hero */}}
-  {{ if site.Params.list.showHero | default false }}
-    {{ $heroStyle := print "hero/" site.Params.list.heroStyle ".html" }}
-    {{ if templates.Exists ( printf "partials/%s" $heroStyle ) }}
-      {{ partial $heroStyle . }}
-    {{ else }}
-      {{ partial "hero/basic.html" . }}
-    {{ end }}
+  {{ $sites := slice }}
+  {{ range $id, $site := hugo.Data.users }}
+    {{ $sites = $sites | append (merge $site (dict "id" $id)) }}
   {{ end }}
+  {{ $sites = sort $sites "added" "desc" }}
+  {{ $types := slice "Personal site" "Blog" "Portfolio" "Business" "Project" "Community" "Education" "Photography" }}
 
-  {{/* Header */}}
+  {{ $list := slice }}
+  {{ range $sites }}
+    {{ $list = $list | append (dict "title" .title "url" .url "source" (.source | default "n/a") "tags" .tags "added" .added) }}
+  {{ end }}
+  {{ (resources.FromString "users/users.json" (jsonify (dict "indent" "  ") $list)).Publish }}
+
   <header>
     {{ if .Params.showBreadcrumbs | default (site.Params.list.showBreadcrumbs | default false) }}
       {{ partial "breadcrumbs.html" . }}
     {{ end }}
-      <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
-        {{ .Title | emojify }}
-      </h1>
-      <div class="mt-1 mb-2 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
-      {{ partial "article-meta/list.html" (dict "context" . "scope" "single") }}
-    </div>
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+      {{ .Title | emojify }}
+    </h1>
   </header>
 
-  {{/* Description (markdown content) */}}
-  {{ $tocMargin := cond $showToc "mt-12" "mt-0" }}
-  {{ $topClass := cond (or (hasPrefix site.Params.header.layout "fixed") (eq site.Params.header.layout "floating")) "lg:top-[140px]" "lg:top-10" }}
-  <section class="{{ $tocMargin }} prose flex max-w-full flex-col dark:prose-invert lg:flex-row mb-10">
-    {{ if $showToc }}
-      <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
-        <div class="toc ps-5 print:hidden lg:sticky {{ $topClass }}">
-          {{ partial "toc.html" . }}
-        </div>
-      </div>
-    {{ end }}
-    <div class="min-w-0 min-h-0 max-w-prose w-full">
-      {{ .Content }}
-    </div>
+  <section class="prose mt-4 mb-10 max-w-prose dark:prose-invert">
+    {{ .Content }}
   </section>
 
-  {{/* Article Grid */}}
-  {{ if gt .Pages 0 }}
-    {{ $cardView := .Params.cardView | default (site.Params.list.cardView | default false) }}
-    {{ $cardViewScreenWidth := .Params.cardViewScreenWidth | default (site.Params.list.cardViewScreenWidth | default false) }}
-    {{ $groupByYear := .Params.groupByYear | default (site.Params.list.groupByYear | default false) }}
-    {{ $orderByWeight := .Params.orderByWeight | default (site.Params.list.orderByWeight | default false) }}
-    {{ $groupByYear := and (not $orderByWeight) $groupByYear }}
+  {{/* The filter needs JavaScript, which shows it. */}}
+  <div id="user-filter" class="mb-6 flex flex-wrap gap-2" role="group" aria-label="{{ i18n "users.filter" }}" hidden>
+    {{ $button := "cursor-pointer rounded-full border border-neutral-300 px-3 py-1 text-sm text-neutral-700 hover:border-primary-500 aria-pressed:border-primary-600 aria-pressed:bg-primary-600 aria-pressed:text-neutral dark:border-neutral-600 dark:text-neutral-300 dark:aria-pressed:border-primary-700 dark:aria-pressed:bg-primary-700" }}
+    <button type="button" class="{{ $button }}" data-type="" aria-pressed="true">
+      {{ i18n "users.all" }}
+      {{ len $sites }}
+    </button>
+    {{ range $type := $types }}
+      {{ $count := 0 }}
+      {{ range $sites }}
+        {{ if in .tags $type }}{{ $count = add $count 1 }}{{ end }}
+      {{ end }}
+      {{ if $count }}
+        <button type="button" class="{{ $button }}" data-type="{{ $type }}" aria-pressed="false">
+          {{ i18n (printf "users.types.%s" ($type | lower | replaceRE " " "_")) }}
+          {{ $count }}
+        </button>
+      {{ end }}
+    {{ end }}
+  </div>
 
-    {{ if not $cardView }}
-      <section class="space-y-10 w-full">
-        {{ if not $orderByWeight }}
-          {{ range (.Pages.GroupByDate "2006") }}
-            {{ if $groupByYear }}
-              <h2 class="mt-12 text-2xl font-bold text-neutral-700 first:mt-8 dark:text-neutral-300">
-                {{ .Key }}
-              </h2>
-            {{ end }}
-            {{ range .Pages }}
-              {{ partial "article-link/simple.html" . }}
-            {{ end }}
+  <ul id="user-sites" class="grid list-none grid-cols-2 gap-4 p-0 md:grid-cols-3 xl:grid-cols-4">
+    {{ range $sites }}
+      <li data-types="{{ delimit .tags "|" }}">
+        <a
+          href="{{ .url }}"
+          target="_blank"
+          rel="noopener"
+          data-new-tab-note="{{ i18n "article.opens_new_tab" }}"
+          class="article-link--card group block h-full overflow-hidden rounded-lg border border-neutral-300/80 bg-white/85 dark:border-neutral-600/80 dark:bg-neutral-900/80">
+          {{ with resources.Get (printf "users/%s.webp" .id) }}
+            {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 600) "src" 400) }}
+            <img
+              src="{{ $image.src }}"
+              {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 1280px) 300px, (min-width: 768px) 30vw, 45vw"{{ end }}
+              alt=""
+              width="1280"
+              height="800"
+              loading="lazy"
+              decoding="async"
+              class="nozoom h-auto w-full" />
           {{ end }}
-        {{ else }}
-          {{ range .Pages.ByWeight }}
-            {{ partial "article-link/simple.html" . }}
-          {{ end }}
-        {{ end }}
-      </section>
-    {{/* else: is cardView */}}
-    {{ else }}
-      {{ if $groupByYear }}
-        {{ range (.Pages.GroupByDate "2006") }}
-          {{ if $cardViewScreenWidth }}
-            <div class="relative w-screen max-w-[1600px] px-[30px] start-[calc(max(-50vw,-800px)+50%)]">
-              <h2 class="mt-12 mb-3 text-2xl font-bold text-neutral-700 first:mt-8 dark:text-neutral-300">
-                {{ .Key }}
-              </h2>
-              <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-                {{ range .Pages }}
-                  {{ partial "article-link/card.html" . }}
-                {{ end }}
-              </section>
-            </div>
-          {{ else }}
-            <h2 class="mt-12 mb-3 text-2xl font-bold text-neutral-700 first:mt-8 dark:text-neutral-300">
-              {{ .Key }}
+          <div class="p-3">
+            <h2 class="text-base font-bold break-words text-neutral-900 group-hover:text-primary-600 dark:text-neutral dark:group-hover:text-primary-400">
+              {{ .title }}
             </h2>
-            <section class="w-full grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 [&_h2]:text-base [&_.p-4]:p-3">
-              {{ range .Pages }}
-                {{ partial "article-link/card.html" . }}
+            <p class="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
+              {{ $names := slice }}
+              {{ range .tags }}
+                {{ $name := . }}
+                {{ if in $types . }}{{ $name = i18n (printf "users.types.%s" (. | lower | replaceRE " " "_")) }}{{ end }}
+                {{ $names = $names | append $name }}
               {{ end }}
-            </section>
-          {{ end }}
-        {{ end }}
-
-      {{/* else: not groupByYear */}}
-      {{ else }}
-        {{ if $cardViewScreenWidth }}
-          <div class="relative w-screen max-w-[1600px] px-[30px] start-[calc(max(-50vw,-800px)+50%)]">
-            <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-              {{ if not $orderByWeight }}
-                {{ range (.Pages.GroupByDate "2006") }}
-                  {{ range .Pages }}
-                    {{ partial "article-link/card.html" . }}
-                  {{ end }}
-                {{ end }}
-              {{ else }}
-                {{ range .Pages.ByWeight }}
-                  {{ partial "article-link/card.html" . }}
-                {{ end }}
-              {{ end }}
-            </section>
+              {{ delimit $names " · " }}
+            </p>
           </div>
-        {{ else }}
-          <section class="w-full grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 [&_h2]:text-base [&_.p-4]:p-3">
-            {{ if not $orderByWeight }}
-              {{ range (.Pages.GroupByDate "2006") }}
-                {{ range .Pages }}
-                  {{ partial "article-link/card.html" . }}
-                {{ end }}
-              {{ end }}
-            {{ else }}
-              {{ range .Pages.ByWeight }}
-                {{ partial "article-link/card.html" . }}
-              {{ end }}
-            {{ end }}
-          </section>
-        {{ end }}{{/* End of cardViewScreenWidth */}}
-      {{ end }}{{/* End of groupByYear */}}
-    {{ end }}{{/* End of cardView */}}
-  {{/* else: .Pages not greater to zero */}}
-  {{ else }}
-    <section class="mt-10 prose dark:prose-invert">
-      <p class="py-8 border-t">
-        <em>{{ i18n "list.no_articles" | emojify }}</em>
-      </p>
-    </section>
-  {{ end }}
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+
+  <script>
+    (() => {
+      const filter = document.getElementById("user-filter");
+      const sites = document.querySelectorAll("#user-sites > li");
+      filter.hidden = false;
+      filter.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        const type = button.dataset.type;
+        filter.querySelectorAll("button").forEach((other) => other.setAttribute("aria-pressed", other === button));
+        sites.forEach((site) => (site.hidden = type !== "" && !site.dataset.types.split("|").includes(type)));
+      });
+    })();
+  </script>
 {{ end }}

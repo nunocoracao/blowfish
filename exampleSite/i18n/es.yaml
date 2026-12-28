@@ -1,0 +1,12 @@
+users:
+  filter: "Filtrar sitios por tipo"
+  all: "Todos"
+  types:
+    personal_site: "Sitio personal"
+    blog: "Blog"
+    portfolio: "Portafolio"
+    business: "Empresa"
+    project: "Proyecto"
+    community: "Comunidad"
+    education: "Educación"
+    photography: "Fotografía"

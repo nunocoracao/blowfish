@@ -4,6 +4,7 @@
 
 @import "tailwindcss";
 @source inline("lg:grid-cols-{2,3,4,5}");
+@source inline("md:grid-cols-4 xl:grid-cols-5");
 @import "./components/chroma.css" layer(utilities);
 @import "./components/tabs.css" layer(utilities);
 @import "./components/zen-mode.css";

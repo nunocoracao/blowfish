@@ -1,8 +1,8 @@
 ---
-title: "Users"
+title: "Utenti"
 date: 2020-08-14
 draft: false
-description: "Some real-life Blowfish examples."
+description: "Alcuni esempi reali di Blowfish."
 slug: "users"
 tags: ["users", "sample"]
 showDate: false
@@ -10,18 +10,10 @@ showAuthor: false
 showReadingTime: false
 showEdit: false
 layoutBackgroundHeaderSpace: false
-cardViewScreenWidth: false
 ---
 
+Siti web reali creati con Blowfish. L'elenco completo è disponibile anche in [JSON](/users/users.json).
 
-
-Real websites that are built with Blowfish. Check the full list in [JSON format](/users/users.json).
-
-
-{{< alert >}}
-
-**Blowfish user?** To add your site to this list, [submit a pull request](https://github.com/nunocoracao/blowfish/blob/main/exampleSite/content/users/users.json).
-
-{{</ alert >}}
-
-</BR>
+{{< button href="https://github.com/nunocoracao/blowfish/issues/new?template=03-add-site.yml" target="_blank" rel="noopener" >}}
+Aggiungi il tuo sito
+{{< /button >}}
