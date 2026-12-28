@@ -10,31 +10,35 @@ article:
   edit_title: "Inhoud bewerken"
   reading_time:
     one: "{{ .Count }} min"
-    other: "{{ .Count }} mins"
+    other: "{{ .Count }} min"
   reading_time_title: "Leestijd"
   table_of_contents: "Inhoudsopgave"
   word_count:
     one: "{{ .Count }} woord"
     other: "{{ .Count }} woorden"
   views:
-    one: "{{ .Count }} uitzicht"
-    other: "{{ .Count }} uitzichten"
+    one: "{{ .Count }} weergave"
+    other: "{{ .Count }} weergaven"
   likes:
-    one: "{{ .Count }} leuk"
-    other: "{{ .Count }} leuk"
+    one: "{{ .Count }} like"
+    other: "{{ .Count }} likes"
   part_of_series: "Dit artikel is onderdeel van een serie."
   part: "Deel"
   this_article: "Dit artikel"
   related_articles: "Gerelateerde artikelen"
-  reply_by_email: "Reageren via email"
+  reply_by_email: "Reageren via e-mail"
   reply_to: "Reactie op {{ .Title }}"
   zen_mode_title:
-    enable: "Zen-modus inschakelen"
-    disable: "Zen-modus uitschakelen"
+    enable: "Zenmodus inschakelen"
+    disable: "Zenmodus uitschakelen"
   opens_new_tab: "opent in een nieuw tabblad"
 
 a11y:
   title: "Toegankelijkheidsinstellingen"
+  disable_blur: "Vervaging uitschakelen"
+  disable_images: "Achtergrondafbeelding uitschakelen"
+  show_link_underline: "Links onderstrepen"
+  font_size: "Lettergrootte"
 
 author:
   byline_title: "Auteur"
@@ -47,6 +51,7 @@ error:
   404_title: "Pagina niet gevonden :confused:"
   404_error: "Error 404"
   404_description: "De pagina die je zoekt, is niet gevonden."
+  404_home: "Naar de homepage"
 
 footer:
   dark_appearance: "Schakel over naar donkere weergave"
@@ -58,30 +63,36 @@ list:
   no_articles: "Er zijn nog geen artikelen om hier te vermelden."
 
 nav:
+  close_menu: "Menu sluiten"
+  footer_menu: "Footermenu"
+  main_menu: "Hoofdmenu"
+  mobile_menu: "Mobiel menu"
   scroll_to_top_title: "Scroll naar boven"
   skip_to_main: "Naar de hoofdinhoud gaan"
+  toggle_submenu: "Submenu in- of uitklappen"
 
 search:
-  open_button_title: "Zoeken (/)"
+  open_button_title: "Zoeken (/ of ⌘K)"
   close_button_title: "Sluiten (Esc)"
   input_placeholder: "Zoeken"
   no_results: "Geen resultaten"
   results_count: "Resultaten: %d"
 
 sharing:
-  email: "Delen via email"
+  email: "Delen via e-mail"
   facebook: "Delen op Facebook"
   line: "Delen op LINE"
   linkedin: "Delen op LinkedIn"
   pinterest: "Delen op Pinterest"
-  reddit: "Indienen op Reddit"
+  reddit: "Delen op Reddit"
   twitter: "Delen op X"
   bluesky: "Delen op Bluesky"
   whatsapp: "Delen op WhatsApp"
   telegram: "Delen op Telegram"
+  mastodon: "Delen op Mastodon"
 
 shortcode:
-  recent_articles: "Recente"
+  recent_articles: "Recent"
 
 recent:
   show_more: "Meer tonen"
