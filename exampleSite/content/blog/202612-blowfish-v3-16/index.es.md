@@ -25,8 +25,8 @@ No tienes que cambiar nada: Hugo crea las imágenes al compilar tu sitio. Estas 
 
 | Página | Puntuación | LCP | Descarga |
 | --- | --- | --- | --- |
-| Documentación, portada | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 191 KB |
-| Documentación, Primeros pasos | 75 → 99 | 9,8 s → 2,1 s | 1,6 MB → 165 KB |
+| Documentación, portada | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 190 KB |
+| Documentación, Primeros pasos | 75 → 98 | 9,8 s → 2,3 s | 1,6 MB → 167 KB |
 | Blog pequeño, portada | 100 → 100 | 1,7 s → 1,7 s | 1,4 MB → 472 KB |
 | Blog pequeño, artículo | 99 → 100 | 1,8 s → 1,4 s | 115 KB → 71 KB |
 

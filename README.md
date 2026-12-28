@@ -72,8 +72,8 @@ Blowfish converts your images to WebP and serves each screen a size that fits, w
 
 | Page | Score | LCP | Download |
 | --- | --- | --- | --- |
-| Docs, home | 75 → 98 | 12.9 s → 2.3 s | 2.2 MB → 191 KB |
-| Docs, Getting Started | 75 → 99 | 9.8 s → 2.1 s | 1.6 MB → 165 KB |
+| Docs, home | 75 → 98 | 12.9 s → 2.3 s | 2.2 MB → 190 KB |
+| Docs, Getting Started | 75 → 98 | 9.8 s → 2.3 s | 1.6 MB → 167 KB |
 | Small blog, home | 100 → 100 | 1.7 s → 1.7 s | 1.4 MB → 472 KB |
 | Small blog, article | 99 → 100 | 1.8 s → 1.4 s | 115 KB → 71 KB |
 

@@ -70,8 +70,8 @@ Blowfish mengubah gambar Anda menjadi WebP dan menyajikan ukuran yang sesuai unt
 
 | Halaman | Skor | LCP | Unduhan |
 | --- | --- | --- | --- |
-| Dokumentasi, beranda | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 191 KB |
-| Dokumentasi, Getting Started | 75 → 99 | 9,8 s → 2,1 s | 1,6 MB → 165 KB |
+| Dokumentasi, beranda | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 190 KB |
+| Dokumentasi, Getting Started | 75 → 98 | 9,8 s → 2,3 s | 1,6 MB → 167 KB |
 | Blog kecil, beranda | 100 → 100 | 1,7 s → 1,7 s | 1,4 MB → 472 KB |
 | Blog kecil, artikel | 99 → 100 | 1,8 s → 1,4 s | 115 KB → 71 KB |
 

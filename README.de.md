@@ -72,8 +72,8 @@ Blowfish wandelt Ihre Bilder in WebP um und liefert jedem Bildschirm eine passen
 
 | Seite | Wert | LCP | Download |
 | --- | --- | --- | --- |
-| Doku, Startseite | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 191 KB |
-| Doku, Erste Schritte | 75 → 99 | 9,8 s → 2,1 s | 1,6 MB → 165 KB |
+| Doku, Startseite | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 190 KB |
+| Doku, Erste Schritte | 75 → 98 | 9,8 s → 2,3 s | 1,6 MB → 167 KB |
 | Kleines Blog, Startseite | 100 → 100 | 1,7 s → 1,7 s | 1,4 MB → 472 KB |
 | Kleines Blog, Artikel | 99 → 100 | 1,8 s → 1,4 s | 115 KB → 71 KB |
 

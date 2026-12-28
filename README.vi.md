@@ -67,8 +67,8 @@ Blowfish chuyển ảnh của bạn sang WebP và gửi kích thước phù hợ
 
 | Trang | Điểm | LCP | Dung lượng tải |
 | --- | --- | --- | --- |
-| Tài liệu, trang chủ | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 191 KB |
-| Tài liệu, Getting Started | 75 → 99 | 9,8 s → 2,1 s | 1,6 MB → 165 KB |
+| Tài liệu, trang chủ | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 190 KB |
+| Tài liệu, Getting Started | 75 → 98 | 9,8 s → 2,3 s | 1,6 MB → 167 KB |
 | Blog nhỏ, trang chủ | 100 → 100 | 1,7 s → 1,7 s | 1,4 MB → 472 KB |
 | Blog nhỏ, bài viết | 99 → 100 | 1,8 s → 1,4 s | 115 KB → 71 KB |
 

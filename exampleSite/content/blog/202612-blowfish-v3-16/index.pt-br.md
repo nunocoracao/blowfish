@@ -25,8 +25,8 @@ Você não precisa mudar nada: o Hugo cria as imagens quando gera o seu site. Es
 
 | Página | Pontuação | LCP | Download |
 | --- | --- | --- | --- |
-| Documentação, início | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 191 KB |
-| Documentação, Primeiros Passos | 75 → 99 | 9,8 s → 2,1 s | 1,6 MB → 165 KB |
+| Documentação, início | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 190 KB |
+| Documentação, Primeiros Passos | 75 → 98 | 9,8 s → 2,3 s | 1,6 MB → 167 KB |
 | Blog pequeno, início | 100 → 100 | 1,7 s → 1,7 s | 1,4 MB → 472 KB |
 | Blog pequeno, artigo | 99 → 100 | 1,8 s → 1,4 s | 115 KB → 71 KB |
 
