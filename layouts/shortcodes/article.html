@@ -1,13 +1,26 @@
 {{ $link := printf "%s%s" site.LanguagePrefix (.Get "link") }}
 {{ $showSummary := .Get "showSummary" }}
 {{ $compactSummary := .Get "compactSummary" | default false }}
-{{ $target := .Page }}
-{{ if ne $link .Page.RelPermalink }}
-  {{ $pages := slice }}
-  {{ range hugo.Sites }}
-    {{ $pages = $pages | append .Pages }}
+{{/* RelPermalink includes the path of baseURL. Try the link as written first, then with that path added. */}}
+{{ $links := slice $link }}
+{{ if hasPrefix $link "/" }}
+  {{ $links = $links | append (strings.TrimPrefix "/" $link | relURL) | uniq }}
+{{ end }}
+{{ $pages := slice }}
+{{ range hugo.Sites }}
+  {{ $pages = $pages | append .Pages }}
+{{ end }}
+{{ $target := false }}
+{{ range $links }}
+  {{/* Use the current page directly: looking it up in the list hangs the build. */}}
+  {{ if eq . $.Page.RelPermalink }}
+    {{ $target = $.Page }}
+    {{ break }}
   {{ end }}
-  {{ $target = index (first 1 (where $pages "RelPermalink" $link)) 0 }}
+  {{ with where $pages "RelPermalink" . }}
+    {{ $target = index . 0 }}
+    {{ break }}
+  {{ end }}
 {{ end }}
 {{ if $target }}
   <section class="space-y-10 w-full">
