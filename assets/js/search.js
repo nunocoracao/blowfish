@@ -151,10 +151,26 @@ function hideSearch() {
     input.value = "";
     output.innerHTML = "";
     updateStatus("", 0);
-    if (previouslyFocused && typeof previouslyFocused.focus === "function" && document.contains(previouslyFocused)) {
+    if (
+      previouslyFocused &&
+      previouslyFocused !== document.body &&
+      typeof previouslyFocused.focus === "function" &&
+      document.contains(previouslyFocused)
+    ) {
       previouslyFocused.focus();
-    } else if (document.activeElement) {
-      document.activeElement.blur();
+    } else {
+      // Nothing had focus when search opened: a keyboard shortcut, or a click in a
+      // browser that does not focus buttons. Focusing <body> does nothing, so use the
+      // search button. Only one of the two is displayed, and focus() skips the other.
+      // The reader may be halfway down the page: don't scroll.
+      if (document.activeElement) {
+        document.activeElement.blur();
+      }
+      [showButton, showButtonMobile].forEach(function (button) {
+        if (button) {
+          button.focus({ preventScroll: true });
+        }
+      });
     }
     previouslyFocused = null;
     searchVisible = false;
