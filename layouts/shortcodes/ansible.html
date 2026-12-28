@@ -49,49 +49,57 @@
   {{- $out -}}
 {{- end -}}
 
-{{- with try (resources.GetRemote $apiURL) -}}
-  {{- with .Err -}}
-    {{- warnf "ansible shortcode: failed to fetch remote resource from %q: %s" $apiURL $.Position -}}
-  {{- else with .Value -}}
-    {{- $resp := . | transform.Unmarshal -}}
-    {{- if eq $type "role" -}}
-      {{- with index ($resp.results | default slice) 0 -}}
-        {{- $title = print $namespace "." .name -}}
-        {{- $description = .description -}}
-        {{- $downloads = .download_count -}}
-        {{- with .summary_fields -}}
-          {{- with index (.versions | default slice) 0 -}}
-            {{- $version = .name -}}
+{{- /* Hugo retries failed requests until its page timeout. Cap each one, and don't repeat it on other pages or in other languages, so an outage of Galaxy does not fail or stall the build. */ -}}
+{{- $requestOptions := dict "timeout" "10s" -}}
+{{- $failedKey := print "ansible-failed-" $apiURL -}}
+{{- if hugo.Store.Get $failedKey -}}
+  {{- warnf "ansible shortcode: skipped %q, it already failed in this build: %s" $apiURL $.Position -}}
+{{- else -}}
+  {{- with try (resources.GetRemote $apiURL $requestOptions) -}}
+    {{- with .Err -}}
+      {{- hugo.Store.Set $failedKey true -}}
+      {{- warnf "ansible shortcode: failed to fetch remote resource from %q: %s" $apiURL $.Position -}}
+    {{- else with .Value -}}
+      {{- $resp := . | transform.Unmarshal -}}
+      {{- if eq $type "role" -}}
+        {{- with index ($resp.results | default slice) 0 -}}
+          {{- $title = print $namespace "." .name -}}
+          {{- $description = .description -}}
+          {{- $downloads = .download_count -}}
+          {{- with .summary_fields -}}
+            {{- with index (.versions | default slice) 0 -}}
+              {{- $version = .name -}}
+            {{- end -}}
+            {{- $tags = .tags -}}
           {{- end -}}
-          {{- $tags = .tags -}}
+          {{- $dataAvailable = true -}}
         {{- end -}}
-        {{- $dataAvailable = true -}}
-      {{- end -}}
-    {{- else if eq $type "collection" -}}
-      {{- $title = print $namespace "." $name -}}
-      {{- $downloads = $resp.download_count -}}
-      {{- with $resp.highest_version -}}
-        {{- $version = .version -}}
-      {{- end -}}
-      {{- if $version -}}
-        {{- $versionURL := print $apiURL "versions/" $version "/" -}}
-        {{- with try (resources.GetRemote $versionURL) -}}
-          {{- with .Value -}}
-            {{- $verResp := . | transform.Unmarshal -}}
-            {{- with $verResp.metadata -}}
-              {{- $description = .description -}}
-              {{- $tags = .tags -}}
-              {{- with .license -}}
-                {{- $license = index . 0 -}}
+      {{- else if eq $type "collection" -}}
+        {{- $title = print $namespace "." $name -}}
+        {{- $downloads = $resp.download_count -}}
+        {{- with $resp.highest_version -}}
+          {{- $version = .version -}}
+        {{- end -}}
+        {{- if $version -}}
+          {{- $versionURL := print $apiURL "versions/" $version "/" -}}
+          {{- with try (resources.GetRemote $versionURL $requestOptions) -}}
+            {{- with .Value -}}
+              {{- $verResp := . | transform.Unmarshal -}}
+              {{- with $verResp.metadata -}}
+                {{- $description = .description -}}
+                {{- $tags = .tags -}}
+                {{- with .license -}}
+                  {{- $license = index . 0 -}}
+                {{- end -}}
               {{- end -}}
             {{- end -}}
           {{- end -}}
         {{- end -}}
+        {{- $dataAvailable = true -}}
       {{- end -}}
-      {{- $dataAvailable = true -}}
+    {{- else -}}
+      {{- warnf "ansible shortcode: unable to get remote resource from %q: %s" $apiURL $.Position -}}
     {{- end -}}
-  {{- else -}}
-    {{- warnf "ansible shortcode: unable to get remote resource from %q: %s" $apiURL $.Position -}}
   {{- end -}}
 {{- end -}}
 
