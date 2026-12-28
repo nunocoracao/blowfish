@@ -23,7 +23,7 @@ heroImage: "images/v3/welcome.png"
 {{< stat value="100%" label="内容完全属于你" >}}可移植的 Markdown、熟悉的 Hugo 配置、没有锁定。{{< /stat >}}
 {{< /stats >}}
 
-{{< feature-grid >}}
+{{< feature-grid columns="4" >}}
 {{< feature icon="list-check" title="打造你的风格" url="/zh-cn/docs/configuration/" >}}
 布局、配色、排版与内容控制浑然一体。
 {{< /feature >}}

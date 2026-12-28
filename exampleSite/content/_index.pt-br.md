@@ -23,7 +23,7 @@ heroImage: "images/v3/welcome.png"
 {{< stat value="100%" label="Seu conteúdo" >}}Markdown portátil, configuração familiar do Hugo e sem lock-in.{{< /stat >}}
 {{< /stats >}}
 
-{{< feature-grid >}}
+{{< feature-grid columns="4" >}}
 {{< feature icon="list-check" title="Deixe com a sua cara" url="/pt-br/docs/configuration/" >}}
 Um sistema coerente de layouts, cores, tipografia e controles de conteúdo.
 {{< /feature >}}

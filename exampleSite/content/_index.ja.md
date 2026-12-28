@@ -23,7 +23,7 @@ heroImage: "images/v3/welcome.png"
 {{< stat value="100%" label="あなたのコンテンツ" >}}ポータブルな Markdown、おなじみの Hugo 設定、ロックインなし。{{< /stat >}}
 {{< /stats >}}
 
-{{< feature-grid >}}
+{{< feature-grid columns="4" >}}
 {{< feature icon="list-check" title="自分好みに" url="/ja/docs/configuration/" >}}
 レイアウト、配色、タイポグラフィ、コンテンツ制御の一貫したシステム。
 {{< /feature >}}

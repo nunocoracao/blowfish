@@ -23,7 +23,7 @@ heroImage: "images/v3/welcome.png"
 {{< stat value="100%" label="Deine Inhalte" >}}Portables Markdown, vertraute Hugo-Konfiguration, kein Lock-in.{{< /stat >}}
 {{< /stats >}}
 
-{{< feature-grid >}}
+{{< feature-grid columns="4" >}}
 {{< feature icon="list-check" title="Mach es zu deinem" url="/de/docs/configuration/" >}}
 Ein stimmiges System aus Layouts, Farben, Typografie und Inhaltssteuerung.
 {{< /feature >}}

@@ -23,7 +23,7 @@ heroImage: "images/v3/welcome.png"
 {{< stat value="100%" label="Votre contenu" >}}Markdown portable, configuration Hugo familière et aucune dépendance.{{< /stat >}}
 {{< /stats >}}
 
-{{< feature-grid >}}
+{{< feature-grid columns="4" >}}
 {{< feature icon="list-check" title="Faites-le vôtre" url="/fr/docs/configuration/" >}}
 Un système cohérent de layouts, couleurs, typographie et contrôles de contenu.
 {{< /feature >}}

@@ -6,7 +6,7 @@
     <div class="prose mx-auto mt-5 dark:prose-invert">{{ .Content }}</div>
   </section>
 
-  <section class="mb-14">{{ partial "home/layout-switcher.html" . }}</section>
+  <section class="mb-14">{{ partial "home/layout-switcher.html" site.Home }}</section>
 
   <script defer type="text/javascript" src="{{ $jsHome.RelPermalink }}" integrity="{{ $jsHome.Data.Integrity }}"></script>
 {{ end }}
