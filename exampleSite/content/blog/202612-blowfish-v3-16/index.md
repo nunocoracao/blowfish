@@ -90,6 +90,7 @@ With `requireConsent = true`, Blowfish holds back analytics and Firebase until t
 - The [recipes]({{< ref "docs/recipes" >}}) are complete setups to copy: a blog, documentation, a portfolio, a photo page and more.
 - [Switching themes]({{< ref "docs/switching-themes" >}}) helps you move from PaperMod, Congo or Stack.
 - The shortcode page was very long, so it is now five pages. Old links still work.
+- The [users page]({{< ref "users" >}}) can be filtered by type of site, and you add your own site with a short form instead of a pull request.
 
 ## Smaller fixes
 

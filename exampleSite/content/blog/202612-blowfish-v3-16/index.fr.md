@@ -90,6 +90,7 @@ Avec `requireConsent = true`, Blowfish retient les outils d'analyse et Firebase 
 - Les [recettes (en anglais)]({{< ref path="docs/recipes" lang="en" >}}) sont des configurations complètes à copier : un blog, une documentation, un portfolio, une page de photos et plus encore.
 - Le [guide pour changer de thème (en anglais)]({{< ref path="docs/switching-themes" lang="en" >}}) vous aide à venir de PaperMod, Congo ou Stack.
 - La page des shortcodes, très longue, est maintenant répartie sur cinq pages. Les anciens liens fonctionnent toujours.
+- La [page des utilisateurs]({{< ref "users" >}}) peut être filtrée par type de site, et vous ajoutez le vôtre avec un court formulaire au lieu d'une pull request.
 
 ## Corrections mineures
 
