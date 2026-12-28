@@ -29,6 +29,10 @@ article:
   reply_by_email: "Отговори по имейл"
   reply_to: "Отговор на {{ .Title }}"
   opens_new_tab: "отваря се в нов раздел"
+  views_title: "Прегледи"
+  likes_title: "Харесвания"
+  like: "Харесай"
+  remove_like: "Премахни харесването"
 
 a11y:
   title: "Настройки за достъпност"

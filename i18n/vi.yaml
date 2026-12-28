@@ -32,6 +32,10 @@ article:
     enable: "Bật zen mode"
     disable: "Tắt zen mode"
   opens_new_tab: "mở trong tab mới"
+  views_title: "Lượt xem"
+  likes_title: "Lượt thích"
+  like: "Thích"
+  remove_like: "Bỏ thích"
 
 a11y:
   title: "Cài đặt khả năng truy cập"

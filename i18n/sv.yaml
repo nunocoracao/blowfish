@@ -23,6 +23,10 @@ article:
   reply_by_email: "Svara via email"
   reply_to: "Svar på {{ .Title }}"
   opens_new_tab: "öppnas i en ny flik"
+  views_title: "Visningar"
+  likes_title: "Gillamarkeringar"
+  like: "Gilla"
+  remove_like: "Sluta gilla"
 
 a11y:
   title: "Tillgänglighetsinställningar"

@@ -32,6 +32,10 @@ article:
     enable: "Enable zen mode"
     disable: "Disable zen mode"
   opens_new_tab: "opens in a new tab"
+  views_title: "Views"
+  likes_title: "Likes"
+  like: "Like"
+  remove_like: "Remove like"
 
 a11y:
   title: "Accessibility settings"

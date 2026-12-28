@@ -23,6 +23,10 @@ article:
   reply_by_email: "Válasz emailben"
   reply_to: "Válasz erre: {{ .Title }}"
   opens_new_tab: "új lapon nyílik meg"
+  views_title: "Megtekintések"
+  likes_title: "Kedvelések"
+  like: "Tetszik"
+  remove_like: "Kedvelés visszavonása"
 
 a11y:
   title: "Akadálymentességi beállítások"

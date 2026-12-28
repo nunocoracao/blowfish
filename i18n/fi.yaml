@@ -23,6 +23,10 @@ article:
   reply_by_email: "Vastaa sähköpostitse"
   reply_to: "Vastaus: {{ .Title }}"
   opens_new_tab: "avautuu uuteen välilehteen"
+  views_title: "Katselukerrat"
+  likes_title: "Tykkäykset"
+  like: "Tykkää"
+  remove_like: "Poista tykkäys"
 
 a11y:
   title: "Esteettömyysasetukset"

@@ -29,6 +29,10 @@ article:
   reply_by_email: "Ответить по электронной почте"
   reply_to: "Ответ на {{ .Title }}"
   opens_new_tab: "откроется в новой вкладке"
+  views_title: "Просмотры"
+  likes_title: "Отметки «Нравится»"
+  like: "Нравится"
+  remove_like: "Убрать отметку «Нравится»"
 
 a11y:
   title: "Настройки доступности"

@@ -32,6 +32,10 @@ article:
     enable: "啟用閱讀模式"
     disable: "停用閱讀模式"
   opens_new_tab: "在新分頁中開啟"
+  views_title: "瀏覽次數"
+  likes_title: "按讚數"
+  like: "按讚"
+  remove_like: "取消按讚"
 
 a11y:
   title: "無障礙設定"

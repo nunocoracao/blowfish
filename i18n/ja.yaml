@@ -32,6 +32,10 @@ article:
     enable: "Zenモードを有効にする"
     disable: "Zenモードを無効にする"
   opens_new_tab: "新しいタブで開きます"
+  views_title: "閲覧数"
+  likes_title: "いいね数"
+  like: "いいね"
+  remove_like: "いいねを取り消す"
 
 a11y:
   title: "アクセシビリティ設定"

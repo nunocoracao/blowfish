@@ -32,6 +32,10 @@ article:
     enable: "啟用阅读模式"
     disable: "停用阅读模式"
   opens_new_tab: "在新标签页中打开"
+  views_title: "浏览量"
+  likes_title: "点赞数"
+  like: "点赞"
+  remove_like: "取消点赞"
 
 a11y:
   title: "无障碍设定"

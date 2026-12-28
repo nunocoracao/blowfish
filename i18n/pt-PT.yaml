@@ -26,6 +26,10 @@ article:
   reply_by_email: "Responder por email"
   reply_to: "Resposta a {{ .Title }}"
   opens_new_tab: "abre num novo separador"
+  views_title: "Visualizações"
+  likes_title: "Gostos"
+  like: "Gosto"
+  remove_like: "Remover gosto"
 
 a11y:
   title: "Definições de acessibilidade"

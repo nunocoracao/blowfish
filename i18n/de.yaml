@@ -32,6 +32,10 @@ article:
     enable: "Zen-Modus aktivieren"
     disable: "Zen-Modus deaktivieren"
   opens_new_tab: "öffnet in einem neuen Tab"
+  views_title: "Aufrufe"
+  likes_title: "Likes"
+  like: "Gefällt mir"
+  remove_like: "Gefällt mir nicht mehr"
 
 a11y:
   title: "Einstellungen zur Barrierefreiheit"

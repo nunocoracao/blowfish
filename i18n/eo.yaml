@@ -32,6 +32,10 @@ article:
     enable: "Ŝalti zen-reĝimon"
     disable: "Malŝalti zen-reĝimon"
   opens_new_tab: "malfermiĝas en nova langeto"
+  views_title: "Vidoj"
+  likes_title: "Ŝatoj"
+  like: "Ŝati"
+  remove_like: "Forigi ŝaton"
 
 a11y:
   title: "Alirebleco-agordoj"

@@ -36,6 +36,10 @@ article:
     enable: "Enable zen mode"
     disable: "Disable zen mode"
   opens_new_tab: "відкриється в новій вкладці"
+  views_title: "Перегляди"
+  likes_title: "Вподобання"
+  like: "Подобається"
+  remove_like: "Прибрати вподобання"
 
 a11y:
   title: "Налаштування доступності"

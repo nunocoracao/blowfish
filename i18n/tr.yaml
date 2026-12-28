@@ -22,6 +22,10 @@ article:
   reply_by_email: "E-posta ile yanıtla"
   reply_to: "Yanıt: {{ .Title }}"
   opens_new_tab: "yeni sekmede açılır"
+  views_title: "Görüntülenme"
+  likes_title: "Beğeniler"
+  like: "Beğen"
+  remove_like: "Beğeniyi kaldır"
 
 a11y:
   title: "Erişilebilirlik ayarları"

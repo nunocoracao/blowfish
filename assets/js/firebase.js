@@ -87,6 +87,15 @@ function updateButton(isLiked) {
   const empties = document.querySelectorAll("span[id='button_likes_emtpty_heart']");
   const texts = document.querySelectorAll("span[id='button_likes_text']");
 
+  const button = document.getElementById("button_likes");
+  const likeLabel = button?.dataset.labelLike || "Like";
+
+  if (button) {
+    // The label stays the same: aria-pressed already says whether it is on.
+    button.setAttribute("aria-pressed", String(isLiked));
+    button.title = (isLiked && button.dataset.labelRemove) || likeLabel;
+  }
+
   hearts.forEach((el) => {
     el.style.display = isLiked ? "" : "none";
   });
@@ -94,7 +103,7 @@ function updateButton(isLiked) {
     el.style.display = isLiked ? "none" : "";
   });
   texts.forEach((el) => {
-    el.innerText = isLiked ? "" : "\xa0Like";
+    el.innerText = isLiked ? "" : `\xa0${likeLabel}`;
   });
 }
 

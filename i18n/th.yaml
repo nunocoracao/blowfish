@@ -32,6 +32,10 @@ article:
     enable: "เปิดโหมดเซน"
     disable: "ปิดโหมดเซน"
   opens_new_tab: "เปิดในแท็บใหม่"
+  views_title: "การเข้าชม"
+  likes_title: "ถูกใจ"
+  like: "ถูกใจ"
+  remove_like: "เลิกถูกใจ"
 
 a11y:
   title: "การตั้งค่าการเข้าถึง"

@@ -31,6 +31,10 @@ article:
     enable: "Skru på zen modus"
     disable: "Skru av zen modus"
   opens_new_tab: "åpnes i en ny fane"
+  views_title: "Visninger"
+  likes_title: "Likerklikk"
+  like: "Lik"
+  remove_like: "Fjern likerklikk"
 
 a11y:
   title: "Innstillinger for tilgjengelighet"

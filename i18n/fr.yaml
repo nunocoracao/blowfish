@@ -26,6 +26,10 @@ article:
     enable: "Activer le mode zen"
     disable: "Désactiver le mode zen"
   opens_new_tab: "s'ouvre dans un nouvel onglet"
+  views_title: "Vues"
+  likes_title: "J'aime"
+  like: "J'aime"
+  remove_like: "Je n'aime plus"
 
 a11y:
   title: "Paramètres d'accessibilité"

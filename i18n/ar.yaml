@@ -29,6 +29,10 @@ article:
   reply_by_email: "الرد عبر البريد الإلكتروني"
   reply_to: "رد على {{ .Title }}"
   opens_new_tab: "يفتح في لسان جديد"
+  views_title: "المشاهدات"
+  likes_title: "الإعجابات"
+  like: "أعجبني"
+  remove_like: "إزالة الإعجاب"
 
 a11y:
   title: "إعدادات إمكانية الوصول"

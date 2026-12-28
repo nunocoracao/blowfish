@@ -32,6 +32,10 @@ article:
     enable: "Activar modo zen"
     disable: "Desactivar modo zen"
   opens_new_tab: "se abre en una pestaña nueva"
+  views_title: "Visualizaciones"
+  likes_title: "Me gusta"
+  like: "Me gusta"
+  remove_like: "Quitar me gusta"
 
 a11y:
   title: "Configuración de accesibilidad"

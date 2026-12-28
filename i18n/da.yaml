@@ -32,6 +32,10 @@ article:
     enable: "Aktiver zen mode"
     disable: "Deaktiver zen mode"
   opens_new_tab: "åbner i en ny fane"
+  views_title: "Visninger"
+  likes_title: "Likes"
+  like: "Synes godt om"
+  remove_like: "Fjern like"
 
 a11y:
   title: "Tilgængelighedsindstillinger"

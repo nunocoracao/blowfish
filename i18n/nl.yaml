@@ -32,6 +32,10 @@ article:
     enable: "Zen-modus inschakelen"
     disable: "Zen-modus uitschakelen"
   opens_new_tab: "opent in een nieuw tabblad"
+  views_title: "Weergaven"
+  likes_title: "Vind-ik-leuks"
+  like: "Vind ik leuk"
+  remove_like: "Vind ik niet meer leuk"
 
 a11y:
   title: "Toegankelijkheidsinstellingen"

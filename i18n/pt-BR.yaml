@@ -26,6 +26,10 @@ article:
   reply_by_email: "Responder por email"
   reply_to: "Resposta a {{ .Title }}"
   opens_new_tab: "abre em uma nova aba"
+  views_title: "Visualizações"
+  likes_title: "Curtidas"
+  like: "Curtir"
+  remove_like: "Remover curtida"
 
 a11y:
   title: "Configurações de acessibilidade"

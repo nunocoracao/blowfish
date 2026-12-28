@@ -29,6 +29,10 @@ article:
   reply_by_email: "Odpowiedz przez email"
   reply_to: "Odpowiedź na {{ .Title }}"
   opens_new_tab: "otwiera się w nowej karcie"
+  views_title: "Wyświetlenia"
+  likes_title: "Polubienia"
+  like: "Lubię to"
+  remove_like: "Cofnij polubienie"
 
 a11y:
   title: "Ustawienia dostępności"

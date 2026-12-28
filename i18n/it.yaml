@@ -23,6 +23,10 @@ article:
   reply_by_email: "Rispondi via email"
   reply_to: "Risposta a {{ .Title }}"
   opens_new_tab: "si apre in una nuova scheda"
+  views_title: "Visualizzazioni"
+  likes_title: "Mi piace"
+  like: "Mi piace"
+  remove_like: "Rimuovi mi piace"
 
 a11y:
   title: "Impostazioni di accessibilità"

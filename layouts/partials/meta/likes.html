@@ -18,8 +18,9 @@
   <span
     id="{{ $id }}"
     class="animate-pulse inline-block text-transparent max-h-3 rounded-full -mt-[2px] align-middle bg-neutral-300 dark:bg-neutral-400"
-    title="likes"
-    >loading</span
+    title="{{ i18n "article.likes_title" }}"
+    >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span
   >
-  <span class="inline-block align-text-bottom">{{ partial "icon.html" "heart" }}</span>
+  <span class="sr-only">{{ i18n "article.likes_title" }}</span>
+  <span class="inline-block align-text-bottom" aria-hidden="true">{{ partial "icon.html" "heart" }}</span>
 </span>

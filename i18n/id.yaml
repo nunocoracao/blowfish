@@ -29,6 +29,10 @@ article:
   reply_by_email: "Balas melalui email"
   reply_to: "Balasan untuk {{ .Title }}"
   opens_new_tab: "terbuka di tab baru"
+  views_title: "Dilihat"
+  likes_title: "Suka"
+  like: "Suka"
+  remove_like: "Batalkan suka"
 
 a11y:
   title: "Pengaturan aksesibilitas"

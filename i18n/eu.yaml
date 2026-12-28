@@ -32,6 +32,10 @@ article:
     enable: "Gaitu zen modua"
     disable: "Desgaitu zen modua"
   opens_new_tab: "fitxa berri batean irekitzen da"
+  views_title: "Ikustaldiak"
+  likes_title: "Atsegiteak"
+  like: "Atsegin dut"
+  remove_like: "Kendu atsegitea"
 
 a11y:
   title: "Irisgarritasun ezarpenak"

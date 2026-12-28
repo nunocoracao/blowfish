@@ -32,6 +32,10 @@ article:
     enable: "فعال کردن حالت تمام متن"
     disable: "غیر فعال کردن حالت تمام متن"
   opens_new_tab: "در زبانهٔ جدید باز می‌شود"
+  views_title: "بازدیدها"
+  likes_title: "پسندها"
+  like: "پسندیدن"
+  remove_like: "حذف پسند"
 
 a11y:
   title: "تنظیمات دسترسی"

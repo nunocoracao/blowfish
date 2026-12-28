@@ -29,6 +29,10 @@ article:
   reply_by_email: "Odpovědět e-mailem"
   reply_to: "Odpověď na {{ .Title }}"
   opens_new_tab: "otevře se v nové kartě"
+  views_title: "Zhlédnutí"
+  likes_title: "Líbí se"
+  like: "To se mi líbí"
+  remove_like: "Už se mi nelíbí"
 
 a11y:
   title: "Nastavení přístupnosti"
