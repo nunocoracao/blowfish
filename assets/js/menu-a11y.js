@@ -101,26 +101,48 @@
       var setExpanded = function (expanded) {
         trigger.setAttribute("aria-expanded", expanded ? "true" : "false");
       };
+      // The CSS opens the menu on hover and on focus. This attribute keeps it closed after Escape
+      var setDismissed = function (dismissed) {
+        menu.toggleAttribute("data-dismissed", dismissed);
+        setExpanded(!dismissed);
+      };
       menu.addEventListener("mouseenter", function () {
-        setExpanded(true);
+        setDismissed(false);
       });
       menu.addEventListener("mouseleave", function () {
         // The CSS keeps the menu open while focus is inside it
-        setExpanded(menu.contains(document.activeElement));
+        if (menu.contains(document.activeElement)) return;
+        menu.removeAttribute("data-dismissed");
+        setExpanded(false);
       });
-      menu.addEventListener("focusin", function () {
-        setExpanded(true);
+      menu.addEventListener("focusin", function (event) {
+        // Focus that Escape moved to the trigger, or that comes back with the window, must not reopen the menu
+        var moved = !event.relatedTarget || menu.contains(event.relatedTarget);
+        if (menu.hasAttribute("data-dismissed") && event.target === trigger && moved) return;
+        setDismissed(false);
       });
       menu.addEventListener("focusout", function (event) {
-        if (!menu.contains(event.relatedTarget)) setExpanded(false);
+        if (menu.contains(event.relatedTarget)) return;
+        // The window lost focus, not the element
+        if (document.activeElement === event.target) return;
+        // The pointer alone must not reopen a dismissed menu that it is still on
+        if (!menu.matches(":hover")) menu.removeAttribute("data-dismissed");
+        setExpanded(false);
       });
-      menu.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-          if (document.activeElement && menu.contains(document.activeElement)) {
-            document.activeElement.blur();
-          }
-          setExpanded(false);
-        }
+      trigger.addEventListener("click", function () {
+        setDismissed(false);
+      });
+      // A trigger without a URL is a link without href: Enter does not click it
+      trigger.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") setDismissed(false);
+      });
+      // On the document: with only the pointer on the menu, focus is somewhere else
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        var hasFocus = menu.contains(document.activeElement);
+        if (!hasFocus && !menu.matches(":hover")) return;
+        setDismissed(true);
+        if (hasFocus) trigger.focus();
       });
     });
   }

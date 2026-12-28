@@ -511,6 +511,13 @@ body > div[id^="kofi-widget-overlay-"] {
   visibility: visible;
 }
 
+/* Closed with Escape, see menu-a11y.js. No transition: links that are still fading out can take focus */
+.nested-menu[data-dismissed] .menuhide {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
 .active {
   text-decoration-line: underline;
   text-decoration-thickness: 3px;
