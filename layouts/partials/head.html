@@ -81,8 +81,17 @@
   {{ end }}
 
   {{/* Social */}}
-  {{ template "_internal/opengraph.html" . }}
-  {{ template "_internal/twitter_cards.html" . }}
+  {{ $featureSocialImage := partial "functions/social-image.html" . }}
+  {{ if $featureSocialImage }}
+    {{ $social := printf "%s%s" (partial "opengraph.html" .) (partial "twitter_cards.html" .) }}
+    {{ replaceRE `<meta (property="og:image"|name="twitter:(image|card)")[^>]*>\s*` "" $social | safeHTML }}
+    <meta property="og:image" content="{{ $featureSocialImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ $featureSocialImage }}">
+  {{ else }}
+    {{ template "_internal/opengraph.html" . }}
+    {{ template "_internal/twitter_cards.html" . }}
+  {{ end }}
   {{/* Use defaultSocialImage if feature image does not exist */}}
   {{ $featureImage := "" }}
   {{ $pageImages := .Resources.ByType "image" }}
@@ -91,7 +100,7 @@
       {{ $featureImage = $pageImages.GetMatch . }}
     {{ end }}
   {{ end }}
-  {{ if not $featureImage }}
+  {{ if not (or $featureImage $featureSocialImage) }}
     {{ with .Site.Params.defaultSocialImage }}
       {{ $socialImage := "" }}
       {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
