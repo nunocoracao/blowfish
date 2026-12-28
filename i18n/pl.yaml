@@ -98,3 +98,10 @@ cookie_notice:
 
 kofi:
   support_me: "Wesprzyj mnie"
+
+carousel:
+  previous: "Poprzedni slajd"
+  next: "Następny slajd"
+  pause: "Wstrzymaj"
+  play: "Odtwórz"
+  label: "Karuzela obrazów"

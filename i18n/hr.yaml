@@ -93,3 +93,10 @@ cookie_notice:
 
 kofi:
   support_me: "Podržite me"
+
+carousel:
+  previous: "Prethodni slajd"
+  next: "Sljedeći slajd"
+  pause: "Pauziraj"
+  play: "Pokreni"
+  label: "Vrtuljak slika"

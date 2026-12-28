@@ -113,3 +113,10 @@ admonition:
 
 kofi:
   support_me: "Støtt meg"
+
+carousel:
+  previous: "Forrige bilde"
+  next: "Neste bilde"
+  pause: "Pause"
+  play: "Spill av"
+  label: "Bildekarusell"

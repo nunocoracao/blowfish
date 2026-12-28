@@ -91,3 +91,10 @@ cookie_notice:
 
 kofi:
   support_me: "Susține-mă"
+
+carousel:
+  previous: "Diapozitivul anterior"
+  next: "Diapozitivul următor"
+  pause: "Pauză"
+  play: "Redare"
+  label: "Carusel de imagini"

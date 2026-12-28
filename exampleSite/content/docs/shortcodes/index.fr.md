@@ -308,7 +308,7 @@ Download
 | --- | --- |
 | `images` | **Requis.** Une chaîne regex pour correspondre aux noms ou URLs des images. |
 | `aspectRatio` | **Optionnel.** Le ratio d'aspect pour le carrousel. Par défaut `16-9`. |
-| `interval` | **Optionnel.** L'intervalle pour le défilement automatique, spécifié en millisecondes. Par défaut `2000` (2s) |
+| `interval` | **Optionnel.** Temps entre les diapositives, en millisecondes. Par défaut `2000` (2 s). Utilisez `0` pour désactiver la lecture automatique. Elle s'arrête aussi quand le lecteur choisit une diapositive ou préfère réduire les animations. |
 <!-- prettier-ignore-end -->
 
 **Exemple 1 :** Ratio d'aspect 16:9 et liste d'images détaillée
@@ -569,6 +569,21 @@ Blowfish prend également en charge la conversion automatique des images incluse
 `gallery` vous permet de présenter plusieurs images à la fois, de manière responsive avec des mises en page plus variées et intéressantes.
 
 Pour ajouter des images à la galerie, utilisez des balises `img` pour chaque image et ajoutez `class="grid-wXX"` pour que la galerie puisse identifier la largeur de colonne pour chaque image. Les largeurs disponibles par défaut commencent à 10% et vont jusqu'à 100% par incréments de 5%. Par exemple, pour définir la largeur à 65%, définissez la classe sur `grid-w65`. De plus, des largeurs pour 33% et 66% sont également disponibles pour construire des galeries à 3 colonnes. Vous pouvez également utiliser les indicateurs responsive de Tailwind pour avoir une grille responsive.
+
+Pour afficher un dossier entier d'images, utilisez `images` au lieu de balises `img`. Les légendes viennent du `title` de l'image dans les [ressources de page](https://gohugo.io/content-management/page-resources/#metadata) et le texte alternatif de `params.alt`.
+
+<!-- prettier-ignore-start -->
+| Paramètre | Description |
+| --- | --- |
+| `images` | Un motif qui correspond à des images du page bundle, par exemple `gallery/*`. |
+| `columns` | Nombre de colonnes, de `1` à `5`. Par défaut `3`. Les petits écrans en affichent deux au maximum. |
+<!-- prettier-ignore-end -->
+
+```md
+{{</* gallery images="gallery/*" columns="4" /*/>}}
+```
+
+{{< gallery images="gallery/*" columns="4" />}}
 
 **Exemple 1 : Galerie normale**
 
@@ -952,6 +967,16 @@ graph LR;
 A[Lemons]-->B[Lemonade];
 B-->C[Profit]
 {{< /mermaid >}}
+
+Un bloc de code `mermaid` fait la même chose et s'affiche aussi sur GitHub :
+
+````md
+```mermaid
+graph LR;
+A[Lemons]-->B[Lemonade];
+B-->C[Profit]
+```
+````
 
 Vous pouvez voir des exemples Mermaid supplémentaires sur la page [exemples de diagrammes et organigrammes]({{< ref "diagrams-flowcharts" >}}).
 

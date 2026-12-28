@@ -313,7 +313,7 @@ Download
 | ------------- | --------------------------------------------------------------------- |
 | `images`      | **必填** 用于匹配图像名称的正则表达式或 URL。                         |
 | `aspectRatio` | **可选** 画廊的纵横比。`16-9` 、`21-9` 或`32-9` 。默认设置为`16-9` 。 |
-| `interval`    | **可选** 自动滚动的时间间隔，以毫秒为单位指定。默认为`2000`（2 秒）。 |
+| `interval` | **可选。** 幻灯片之间的间隔，单位为毫秒。默认为 `2000`（2 秒）。设为 `0` 可关闭自动播放。读者手动选择幻灯片或偏好减少动态效果时，自动播放也会停止。 |
 <!-- prettier-ignore-end -->
 
 **例1:** 16:9 宽高比和 URL 图像列表
@@ -576,6 +576,21 @@ Blowfish 还支持使用标准 Markdown 语法自动转换图像。只需使用�
 `gallery` 允许您以响应式一次展示多个图像，并具有更加多样化和有趣的布局的图库。
 
 为了将图像添加到图库中，请为每个图像使用`img`标签并添加`class ="grid-wXX"`，以便图库能够识别每个图像的列宽。默认情况下可用的宽度从 10% 开始，以 5% 的增量一直达到 100%。例如，要将宽度设置为 65%，请将类设置为`grid-w65`。此外，还可以使用 33% 和 66% 的宽度来构建 3 列的画廊。您还可以利用 Tailwind 的响应指示器来构建响应网格。
+
+要展示整个文件夹的图片，可使用 `images` 代替 `img` 标签。图片说明取自[页面资源](https://gohugo.io/content-management/page-resources/#metadata)中图片的 `title`，替代文本取自 `params.alt`。
+
+<!-- prettier-ignore-start -->
+| 参数 | 描述 |
+| --- | --- |
+| `images` | 匹配页面包中图片的模式，例如 `gallery/*`。 |
+| `columns` | 列数，`1` 到 `5`，默认为 `3`。小屏幕最多显示两列。 |
+<!-- prettier-ignore-end -->
+
+```md
+{{</* gallery images="gallery/*" columns="4" /*/>}}
+```
+
+{{< gallery images="gallery/*" columns="4" />}}
 
 **例1: 普通图库**
 
@@ -967,6 +982,16 @@ graph LR;
 A[Lemons]-->B[Lemonade];
 B-->C[Profit]
 {{< /mermaid >}}
+
+`mermaid` 代码块效果相同，并且也能在 GitHub 上显示：
+
+````md
+```mermaid
+graph LR;
+A[Lemons]-->B[Lemonade];
+B-->C[Profit]
+```
+````
 
 您可以在[图表和流程图示例]({{< ref "diagrams-flowcharts" >}}) 页面上看到一些其他 Mermaid 示例。
 

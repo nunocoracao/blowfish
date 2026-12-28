@@ -94,3 +94,10 @@ cookie_notice:
 
 kofi:
   support_me: "Apoie-me"
+
+carousel:
+  previous: "Diapositivo anterior"
+  next: "Diapositivo seguinte"
+  pause: "Pausar"
+  play: "Reproduzir"
+  label: "Carrossel de imagens"

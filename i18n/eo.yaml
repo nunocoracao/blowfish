@@ -101,3 +101,10 @@ cookie_notice:
 
 kofi:
   support_me: "Subtenu min"
+
+carousel:
+  previous: "Antaŭa bildo"
+  next: "Sekva bildo"
+  pause: "Paŭzigi"
+  play: "Ludi"
+  label: "Bilda karuselo"

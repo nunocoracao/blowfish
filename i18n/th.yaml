@@ -102,3 +102,10 @@ cookie_notice:
 
 kofi:
   support_me: "สนับสนุน"
+
+carousel:
+  previous: "สไลด์ก่อนหน้า"
+  next: "สไลด์ถัดไป"
+  pause: "หยุดชั่วคราว"
+  play: "เล่น"
+  label: "ภาพสไลด์"

@@ -103,3 +103,10 @@ cookie_notice:
 
 kofi:
   support_me: "از من حمایت کنید"
+
+carousel:
+  previous: "اسلاید قبلی"
+  next: "اسلاید بعدی"
+  pause: "توقف"
+  play: "پخش"
+  label: "نمایش اسلایدی تصاویر"

@@ -91,3 +91,10 @@ cookie_notice:
 
 kofi:
   support_me: "Támogass engem"
+
+carousel:
+  previous: "Előző dia"
+  next: "Következő dia"
+  pause: "Szünet"
+  play: "Lejátszás"
+  label: "Képkarusszel"

@@ -310,7 +310,7 @@ Download
 | --- | --- |
 | `images` | **Required.** A regex string to match image names or URLs. |
 | `aspectRatio` | **Optional.** The aspect ratio for the carousel. Either `16-9`, `21-9` or `32-9`. It is set to `16-9` by default. |
-| `interval` | **Optional.** The interval for the auto-scrooling, specified in milliseconds. Defaults to `2000` (2s) |
+| `interval` | **Opzionale.** Tempo tra le diapositive, in millisecondi. Il valore predefinito è `2000` (2 s). Usa `0` per disattivare la riproduzione automatica. Si ferma anche quando il lettore sceglie una diapositiva o preferisce meno movimento. |
 <!-- prettier-ignore-end -->
 
 **Example 1:** 16:9 aspect ratio and verbose list of images
@@ -571,6 +571,21 @@ Blowfish also supports automatic conversion of images included using standard Ma
 `gallery` allows you to showcase multiple images at once, in a responsive manner with more varied and interesting layouts.
 
 In order to add images to the gallery, use `img` tags for each image and add `class="grid-wXX"` in order for the gallery to be able to identify the column width for each image. The widths available by default start at 10% and go all the way to 100% in 5% increments. For example, to set the width to 65%, set the class to `grid-w65`. Additionally, widths for 33% and 66% are also available in order to build galleries with 3 cols. You can also leverage tailwind's responsive indicators to have a reponsive grid.
+
+Per mostrare un'intera cartella di immagini, usa `images` al posto dei tag `img`. Le didascalie vengono dal `title` dell'immagine nelle [risorse della pagina](https://gohugo.io/content-management/page-resources/#metadata) e il testo alternativo da `params.alt`.
+
+<!-- prettier-ignore-start -->
+| Parametro | Descrizione |
+| --- | --- |
+| `images` | Un pattern che corrisponde a immagini nel page bundle, ad esempio `gallery/*`. |
+| `columns` | Numero di colonne, da `1` a `5`. Il valore predefinito è `3`. Gli schermi piccoli ne mostrano al massimo due. |
+<!-- prettier-ignore-end -->
+
+```md
+{{</* gallery images="gallery/*" columns="4" /*/>}}
+```
+
+{{< gallery images="gallery/*" columns="4" />}}
 
 **Example 1: normal gallery**
 
@@ -954,6 +969,16 @@ graph LR;
 A[Lemons]-->B[Lemonade];
 B-->C[Profit]
 {{< /mermaid >}}
+
+Un blocco di codice `mermaid` fa lo stesso e viene mostrato anche su GitHub:
+
+````md
+```mermaid
+graph LR;
+A[Lemons]-->B[Lemonade];
+B-->C[Profit]
+```
+````
 
 You can see some additional Mermaid examples on the [diagrams and flowcharts samples]({{< ref "diagrams-flowcharts" >}}) page.
 

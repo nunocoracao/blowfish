@@ -93,3 +93,10 @@ cookie_notice:
 
 kofi:
   support_me: "আমাকে সমর্থন করুন"
+
+carousel:
+  previous: "আগের স্লাইড"
+  next: "পরের স্লাইড"
+  pause: "বিরতি"
+  play: "চালান"
+  label: "ছবির স্লাইডশো"

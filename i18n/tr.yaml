@@ -87,3 +87,10 @@ cookie_notice:
 
 kofi:
   support_me: "Beni destekle"
+
+carousel:
+  previous: "Önceki slayt"
+  next: "Sonraki slayt"
+  pause: "Duraklat"
+  play: "Oynat"
+  label: "Görsel slayt gösterisi"

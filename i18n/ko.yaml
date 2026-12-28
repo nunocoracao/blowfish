@@ -97,3 +97,10 @@ cookie_notice:
 
 kofi:
   support_me: "후원하기"
+
+carousel:
+  previous: "이전 슬라이드"
+  next: "다음 슬라이드"
+  pause: "일시정지"
+  play: "재생"
+  label: "이미지 캐러셀"

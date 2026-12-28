@@ -104,3 +104,10 @@ cookie_notice:
 
 kofi:
   support_me: "Støt mig"
+
+carousel:
+  previous: "Forrige billede"
+  next: "Næste billede"
+  pause: "Pause"
+  play: "Afspil"
+  label: "Billedkarrusel"

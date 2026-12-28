@@ -308,7 +308,7 @@ Download
 | --- | --- |
 | `images` | **Requerido.** Una cadena regex para coincidir con nombres o URLs de imágenes. |
 | `aspectRatio` | **Opcional.** La relación de aspecto para el carrusel. Por defecto `16-9`. |
-| `interval` | **Opcional.** El intervalo para el desplazamiento automático, especificado en milisegundos. Por defecto `2000` (2s) |
+| `interval` | **Opcional.** Tiempo entre diapositivas, en milisegundos. Por defecto es `2000` (2 s). Usa `0` para desactivar la reproducción automática. También se detiene cuando el lector elige una diapositiva o prefiere menos movimiento. |
 <!-- prettier-ignore-end -->
 
 **Ejemplo 1:** Relación de aspecto 16:9 y lista de imágenes detallada
@@ -569,6 +569,21 @@ Blowfish también soporta la conversión automática de imágenes incluidas usan
 `gallery` te permite mostrar múltiples imágenes a la vez, de manera responsive con diseños más variados e interesantes.
 
 Para añadir imágenes a la galería, usa etiquetas `img` para cada imagen y añade `class="grid-wXX"` para que la galería pueda identificar el ancho de columna para cada imagen. Los anchos disponibles por defecto empiezan en 10% y van hasta 100% en incrementos de 5%. Por ejemplo, para establecer el ancho al 65%, establece la clase a `grid-w65`. Además, también están disponibles anchos para 33% y 66% para construir galerías de 3 columnas. También puedes aprovechar los indicadores responsive de Tailwind para tener una cuadrícula responsive.
+
+Para mostrar una carpeta entera de imágenes, usa `images` en lugar de etiquetas `img`. Las leyendas salen del `title` de la imagen en los [recursos de página](https://gohugo.io/content-management/page-resources/#metadata) y el texto alternativo de `params.alt`.
+
+<!-- prettier-ignore-start -->
+| Parámetro | Descripción |
+| --- | --- |
+| `images` | Un patrón que coincide con imágenes del page bundle, por ejemplo `gallery/*`. |
+| `columns` | Número de columnas, de `1` a `5`. Por defecto es `3`. Las pantallas pequeñas muestran dos como máximo. |
+<!-- prettier-ignore-end -->
+
+```md
+{{</* gallery images="gallery/*" columns="4" /*/>}}
+```
+
+{{< gallery images="gallery/*" columns="4" />}}
 
 **Ejemplo 1: Galería normal**
 
@@ -952,6 +967,16 @@ graph LR;
 A[Lemons]-->B[Lemonade];
 B-->C[Profit]
 {{< /mermaid >}}
+
+Un bloque de código `mermaid` hace lo mismo y también se muestra en GitHub:
+
+````md
+```mermaid
+graph LR;
+A[Lemons]-->B[Lemonade];
+B-->C[Profit]
+```
+````
 
 Puedes ver ejemplos adicionales de Mermaid en la página de [ejemplos de diagramas y diagramas de flujo]({{< ref "diagrams-flowcharts" >}}).
 

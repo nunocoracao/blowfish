@@ -91,3 +91,10 @@ cookie_notice:
 
 kofi:
   support_me: "Stöd mig"
+
+carousel:
+  previous: "Föregående bild"
+  next: "Nästa bild"
+  pause: "Pausa"
+  play: "Spela upp"
+  label: "Bildkarusell"

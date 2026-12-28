@@ -324,7 +324,7 @@ Download
 | `images` | **Required.** A regex string to match image names or URLs. |
 | `captions` | **Optional.** A list of `key:caption` pairs. Keys can be image filenames (for local images) or full URLs (for remote images). Captions support Markdown. |
 | `aspectRatio` | **Optional.** The aspect ratio for the carousel. It is set to `16-9` by default. |
-| `interval` | **Optional.** The interval for the auto-scrooling, specified in milliseconds. Defaults to `2000` (2s) |
+| `interval` | **Optional.** Time between slides, in milliseconds. Defaults to `2000` (2s). Set to `0` to turn autoplay off. Autoplay also stops when a reader picks a slide or prefers reduced motion. |
 <!-- prettier-ignore-end -->
 
 Captions are matched by key. For local images, use the filename (e.g. `01.jpg`). For remote images, use the full URL.
@@ -598,6 +598,21 @@ Blowfish also supports automatic conversion of images included using standard Ma
 In order to add images to the gallery, use `img` tags for each image and add `class="grid-wXX"` in order for the gallery to be able to identify the column width for each image. The widths available by default start at 10% and go all the way to 100% in 5% increments. For example, to set the width to 65%, set the class to `grid-w65`. Additionally, widths for 33% and 66% are also available in order to build galleries with 3 cols. You can also leverage tailwind's responsive indicators to have a reponsive grid.
 
 If you need captions, you can use the `figure` shortcode inside the gallery. When doing so, set the grid width on the `figure` using `figureClass`, and use `caption` for the text.
+
+To show a whole folder of images, use `images` instead of `img` tags. Captions come from the `title` of the image in the [page resources](https://gohugo.io/content-management/page-resources/#metadata), and alternative text from its `params.alt`.
+
+<!-- prettier-ignore-start -->
+| Parameter | Description |
+| --- | --- |
+| `images` | A pattern that matches images in the page bundle, for example `gallery/*`. |
+| `columns` | Number of columns, from `1` to `5`. Defaults to `3`. Small screens show two at most. |
+<!-- prettier-ignore-end -->
+
+```md
+{{</* gallery images="gallery/*" columns="4" /*/>}}
+```
+
+{{< gallery images="gallery/*" columns="4" />}}
 
 **Example 1: normal gallery**
 
@@ -999,6 +1014,16 @@ graph LR;
 A[Lemons]-->B[Lemonade];
 B-->C[Profit]
 {{< /mermaid >}}
+
+A `mermaid` code block does the same and also renders on GitHub:
+
+````md
+```mermaid
+graph LR;
+A[Lemons]-->B[Lemonade];
+B-->C[Profit]
+```
+````
 
 You can see some additional Mermaid examples on the [diagrams and flowcharts samples]({{< ref "diagrams-flowcharts" >}}) page.
 

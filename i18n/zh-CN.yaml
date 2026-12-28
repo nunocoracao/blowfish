@@ -120,3 +120,10 @@ cookie_notice:
 
 kofi:
   support_me: "支持我"
+
+carousel:
+  previous: "上一张"
+  next: "下一张"
+  pause: "暂停"
+  play: "播放"
+  label: "图片轮播"

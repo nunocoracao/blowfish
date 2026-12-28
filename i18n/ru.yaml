@@ -97,3 +97,10 @@ cookie_notice:
 
 kofi:
   support_me: "Поддержите меня"
+
+carousel:
+  previous: "Предыдущий слайд"
+  next: "Следующий слайд"
+  pause: "Пауза"
+  play: "Воспроизвести"
+  label: "Карусель изображений"

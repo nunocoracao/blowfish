@@ -91,3 +91,10 @@ cookie_notice:
 
 kofi:
   support_me: "תמכו בי"
+
+carousel:
+  previous: "השקופית הקודמת"
+  next: "השקופית הבאה"
+  pause: "השהיה"
+  play: "הפעלה"
+  label: "קרוסלת תמונות"

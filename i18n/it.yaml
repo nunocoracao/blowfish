@@ -108,3 +108,10 @@ cookie_notice:
 
 kofi:
   support_me: "Sostienimi"
+
+carousel:
+  previous: "Diapositiva precedente"
+  next: "Diapositiva successiva"
+  pause: "Pausa"
+  play: "Riproduci"
+  label: "Carosello di immagini"

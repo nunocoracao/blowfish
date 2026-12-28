@@ -97,3 +97,10 @@ cookie_notice:
 
 kofi:
   support_me: "Podpořte mě"
+
+carousel:
+  previous: "Předchozí snímek"
+  next: "Další snímek"
+  pause: "Pozastavit"
+  play: "Přehrát"
+  label: "Karusel obrázků"

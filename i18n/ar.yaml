@@ -97,3 +97,10 @@ cookie_notice:
 
 kofi:
   support_me: "ادعمني"
+
+carousel:
+  previous: "الشريحة السابقة"
+  next: "الشريحة التالية"
+  pause: "إيقاف مؤقت"
+  play: "تشغيل"
+  label: "عرض صور"

@@ -99,3 +99,10 @@ cookie_notice:
 
 kofi:
   support_me: "Steun mij"
+
+carousel:
+  previous: "Vorige dia"
+  next: "Volgende dia"
+  pause: "Pauzeren"
+  play: "Afspelen"
+  label: "Afbeeldingencarrousel"

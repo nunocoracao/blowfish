@@ -91,3 +91,10 @@ cookie_notice:
 
 kofi:
   support_me: "Tue minua"
+
+carousel:
+  previous: "Edellinen kuva"
+  next: "Seuraava kuva"
+  pause: "Keskeytä"
+  play: "Toista"
+  label: "Kuvakaruselli"

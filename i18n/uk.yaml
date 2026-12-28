@@ -104,3 +104,10 @@ cookie_notice:
 
 kofi:
   support_me: "Підтримайте мене"
+
+carousel:
+  previous: "Попередній слайд"
+  next: "Наступний слайд"
+  pause: "Пауза"
+  play: "Відтворити"
+  label: "Карусель зображень"

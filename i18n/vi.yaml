@@ -100,3 +100,10 @@ cookie_notice:
 
 kofi:
   support_me: "Ủng hộ tôi"
+
+carousel:
+  previous: "Trang chiếu trước"
+  next: "Trang chiếu tiếp theo"
+  pause: "Tạm dừng"
+  play: "Phát"
+  label: "Băng chuyền hình ảnh"

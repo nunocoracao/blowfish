@@ -121,3 +121,10 @@ cookie_notice:
 
 kofi:
   support_me: "Unterstütze mich"
+
+carousel:
+  previous: "Vorheriges Bild"
+  next: "Nächstes Bild"
+  pause: "Pause"
+  play: "Abspielen"
+  label: "Bilderkarussell"

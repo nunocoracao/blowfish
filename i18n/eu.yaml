@@ -89,3 +89,10 @@ recent:
 
 kofi:
   support_me: "Lagundu nazazu"
+
+carousel:
+  previous: "Aurreko diapositiba"
+  next: "Hurrengo diapositiba"
+  pause: "Pausatu"
+  play: "Erreproduzitu"
+  label: "Irudien karrusela"

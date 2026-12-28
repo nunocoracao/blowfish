@@ -309,7 +309,7 @@ Download
 | --- | --- |
 | `images` | **Erforderlich.** Ein Regex-String zum Abgleichen von Bildnamen oder URLs. |
 | `aspectRatio` | **Optional.** Das Seitenverhältnis für das Karussell. Standardmäßig auf `16-9` eingestellt. |
-| `interval` | **Optional.** Das Intervall für das automatische Scrollen, angegeben in Millisekunden. Standard ist `2000` (2s) |
+| `interval` | **Optional.** Zeit zwischen den Bildern in Millisekunden. Standard ist `2000` (2 s). Mit `0` wird das automatische Abspielen deaktiviert. Es stoppt auch, wenn Leser selbst ein Bild wählen oder reduzierte Bewegung bevorzugen. |
 <!-- prettier-ignore-end -->
 
 **Beispiel 1:** 16:9 Seitenverhältnis und ausführliche Bilderliste
@@ -570,6 +570,21 @@ Blowfish unterstützt auch die automatische Konvertierung von Bildern, die mit S
 `gallery` ermöglicht es Ihnen, mehrere Bilder auf einmal in einer responsiven Weise mit vielfältigeren und interessanteren Layouts zu präsentieren.
 
 Um Bilder zur Galerie hinzuzufügen, verwenden Sie `img`-Tags für jedes Bild und fügen Sie `class="grid-wXX"` hinzu, damit die Galerie die Spaltenbreite für jedes Bild identifizieren kann. Die standardmäßig verfügbaren Breiten beginnen bei 10% und gehen bis zu 100% in 5%-Schritten. Um beispielsweise die Breite auf 65% zu setzen, setzen Sie die Klasse auf `grid-w65`. Zusätzlich sind auch Breiten für 33% und 66% verfügbar, um Galerien mit 3 Spalten zu erstellen. Sie können auch Tailwinds responsive Indikatoren nutzen, um ein responsives Raster zu haben.
+
+Um einen ganzen Ordner mit Bildern zu zeigen, verwenden Sie `images` statt `img`-Tags. Bildunterschriften kommen aus dem `title` des Bildes in den [Page Resources](https://gohugo.io/content-management/page-resources/#metadata), Alternativtexte aus `params.alt`.
+
+<!-- prettier-ignore-start -->
+| Parameter | Beschreibung |
+| --- | --- |
+| `images` | Ein Muster für Bilder im Page Bundle, zum Beispiel `gallery/*`. |
+| `columns` | Anzahl der Spalten, von `1` bis `5`. Standard ist `3`. Kleine Bildschirme zeigen höchstens zwei. |
+<!-- prettier-ignore-end -->
+
+```md
+{{</* gallery images="gallery/*" columns="4" /*/>}}
+```
+
+{{< gallery images="gallery/*" columns="4" />}}
 
 **Beispiel 1: Normale Galerie**
 
@@ -953,6 +968,16 @@ graph LR;
 A[Lemons]-->B[Lemonade];
 B-->C[Profit]
 {{< /mermaid >}}
+
+Ein `mermaid`-Codeblock bewirkt dasselbe und wird auch auf GitHub dargestellt:
+
+````md
+```mermaid
+graph LR;
+A[Lemons]-->B[Lemonade];
+B-->C[Profit]
+```
+````
 
 Weitere Mermaid-Beispiele finden Sie auf der Seite [Diagramme und Flussdiagramme-Beispiele]({{< ref "diagrams-flowcharts" >}}).
 

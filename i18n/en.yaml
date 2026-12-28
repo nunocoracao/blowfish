@@ -120,3 +120,10 @@ admonition:
 
 kofi:
   support_me: "Support me"
+
+carousel:
+  previous: "Previous slide"
+  next: "Next slide"
+  pause: "Pause"
+  play: "Play"
+  label: "Image carousel"

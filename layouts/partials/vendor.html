@@ -1,5 +1,8 @@
+{{/* Render the content first, so render hooks can say what the page needs. */}}
+{{ $content := .Content }}
+
 {{/* Mermaid */}}
-{{ if .Page.HasShortcode "mermaid" }}
+{{ if or (.Page.HasShortcode "mermaid") (.Page.Store.Get "hasMermaid") }}
   {{ $mermaidLib := resources.Get "lib/mermaid/mermaid.min.js" }}
   {{ $mermaidConfig := resources.Get "js/mermaid.js" }}
   {{ $mermaidConfig := $mermaidConfig | resources.Minify }}
@@ -80,8 +83,8 @@
     integrity="{{ $jsShortcodeGallery.Data.Integrity }}"></script>
 {{ end }}
 
-{{/* tw-elements */}}
-{{ if or (.Page.HasShortcode "carousel") (.Page.HasShortcode "timeline") }}
+{{/* Carousel */}}
+{{ if .Page.HasShortcode "carousel" }}
   {{ $carouselCSS := resources.Get "css/components/carousel.css" }}
   {{ $carouselCSS = $carouselCSS | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
   <link
@@ -89,6 +92,17 @@
     rel="stylesheet"
     href="{{ $carouselCSS.RelPermalink }}"
     integrity="{{ $carouselCSS.Data.Integrity }}">
+  {{ $carouselJS := resources.Get "js/shortcodes/carousel.js" }}
+  {{ $carouselJS = $carouselJS | resources.Minify | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
+  <script
+    defer
+    type="text/javascript"
+    src="{{ $carouselJS.RelPermalink }}"
+    integrity="{{ $carouselJS.Data.Integrity }}"></script>
+{{ end }}
+
+{{/* tw-elements: the theme no longer uses it, but custom shortcodes may */}}
+{{ if in $content "data-twe-" }}
   {{ $twelementsLib := resources.Get "lib/tw-elements/index.min.js" }}
   {{ $twelementsLib = $twelementsLib | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
   <script
@@ -116,7 +130,7 @@
 {{ end }}
 
 {{/* Repo cards */}}
-{{ $repoCards := slice "codeberg" "forgejo" "gitea" "github" "hugging-face" }}
+{{ $repoCards := slice "codeberg" "forgejo" "gitea" "github" "huggingface" }}
 {{ $hasRepoCards := false }}
 {{ range $repoCards }}
   {{ if $.Page.HasShortcode . }}
