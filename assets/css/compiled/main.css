@@ -4948,6 +4948,11 @@ body:has(#mobile-menu-toggle:checked):not(:has(#mobile-menu-dialog.mobile-menu-s
   opacity: 1;
   visibility: visible;
 }
+.nested-menu[data-dismissed] .menuhide {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
 .active {
   text-decoration-line: underline;
   text-decoration-thickness: 3px;
