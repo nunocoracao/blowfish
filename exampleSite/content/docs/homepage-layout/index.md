@@ -90,6 +90,22 @@ heroButtons:
 
 The Markdown body of `_index.md` renders below the hero, so stats, feature grids, steps, and any other shortcodes can build out the rest of the page. The Landing layout pairs well with the site-wide `backgroundCanvas` option described in the [Configuration docs]({{< ref "configuration" >}}).
 
+## Editorial layout
+
+The Editorial layout is a masthead for blogs and publications: a logo, a large title, a short description and the author, with your articles right below.
+
+To enable it, set these values in the `params.toml` configuration file. All but `layout` are optional.
+
+```toml
+[homepage]
+  layout = "editorial"
+  homepageImage = "img/logo.png" # logo
+  showRecent = true
+  showRecentTitle = false
+  magazineView = true
+```
+
+The title comes from `content/_index.md`. The text below it is `heroLead` from the same file, or else its `description`, or else the description of the site.
 
 ## Custom layout
 
