@@ -108,18 +108,23 @@ async function get(url) {
   return { text: (await response.text()).slice(0, 5e6), url: response.url };
 }
 
-// "ok", "notBlowfish" or "unreachable". The theme's name can be missing from
+// "ok", "notBlowfish" or "unreachable", and for "ok" the addresses that the
+// site sent us on to. The theme's name can be missing from
 // the page, but these class names are always in its stylesheet.
 async function inspect(url) {
   for (let attempt = 1; ; attempt++) {
     try {
       let page = await get(url);
+      const visited = [page.url];
       // Multilingual sites often send visitors on to a language with this tag.
       const refresh = page.text.match(
         /<meta[^>]*http-equiv=["']?refresh[^>]*url=([^"'> ]+)/i,
       );
-      if (refresh) page = await get(new URL(refresh[1], page.url));
-      if (/blowfish/i.test(page.text)) return { status: "ok" };
+      if (refresh) {
+        page = await get(new URL(refresh[1], page.url));
+        visited.push(page.url);
+      }
+      if (/blowfish/i.test(page.text)) return { status: "ok", visited };
       const css = page.text.match(
         /href=["']?([^"' >]*main\.bundle\.min[^"' >]*\.css)/,
       );
@@ -130,6 +135,7 @@ async function inspect(url) {
         status: /thumbnailshadow|single_hero|zen-mode/.test(styles)
           ? "ok"
           : "notBlowfish",
+        visited,
       };
     } catch (error) {
       if (attempt === 2) {
@@ -161,6 +167,21 @@ async function withBrowser(work) {
         if (response && !response.ok())
           throw new Error(`HTTP ${response.status()}`);
         await new Promise((resolve) => setTimeout(resolve, 2000));
+        // Some pages add their images with a script, after the load event.
+        await page
+          .waitForFunction(
+            () =>
+              [...document.images].every(
+                (image) =>
+                  image.complete ||
+                  image.getBoundingClientRect().top >= innerHeight ||
+                  image.getBoundingClientRect().bottom <= 0,
+              ),
+            { timeout: 10000 },
+          )
+          .catch((error) => {
+            if (error.name !== "TimeoutError") throw error;
+          });
         await page.screenshot({ path: file, type: "webp", quality: 50 });
       } finally {
         await context.close();
@@ -188,8 +209,11 @@ async function create({ title, address, source, tags }, dataTo, imagesTo) {
   if (!url || !name) return { status: "invalid" };
   const id = siteId(url);
   if (siteIds().includes(id)) return { status: "duplicate" };
-  const { status } = await inspect(url.href);
+  const { status, visited } = await inspect(url.href);
   if (status !== "ok") return { status };
+  // A second address of a listed site redirects to the first.
+  if (visited.some((href) => siteIds().includes(siteId(new URL(href)))))
+    return { status: "duplicate" };
   try {
     await withBrowser((shoot) =>
       shoot(url.href, path.join(imagesTo, `${id}.webp`)),
