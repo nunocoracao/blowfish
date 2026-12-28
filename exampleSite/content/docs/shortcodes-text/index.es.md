@@ -3,7 +3,7 @@ title: "Shortcodes: Texto y avisos"
 weight: 62
 draft: false
 description: "Avisos, insignias, iconos, notas al margen y otros estilos de texto."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-text.jpg"
 slug: "shortcodes-text"
 tags: ["shortcodes", "mermaid", "icon", "lead", "documentación"]
 ---

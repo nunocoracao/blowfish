@@ -3,7 +3,7 @@ title: "Shortcodes: Texte et encadrés"
 weight: 62
 draft: false
 description: "Alertes, badges, icônes, notes latérales et autres styles de texte."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-text.jpg"
 slug: "shortcodes-text"
 tags: ["shortcodes", "mermaid", "icon", "lead", "documentation"]
 ---

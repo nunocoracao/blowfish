@@ -3,7 +3,7 @@ title: "Schnellstart"
 weight: 15
 draft: false
 description: "In fünf Minuten von null zur laufenden Website."
-featureimage: "images/v3/installation.png"
+featureimage: "images/v3/quick-start.jpg"
 slug: "quick-start"
 tags: ["installation", "docs"]
 ---

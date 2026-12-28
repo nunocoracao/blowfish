@@ -3,7 +3,7 @@ title: "简码：文本与提示"
 weight: 62
 draft: false
 description: "提示框、徽章、图标、旁注及其他文本样式。"
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-text.jpg"
 slug: "shortcodes-text"
 tags: ["简码", "mermaid", "图标", "lead", "docs"]
 ---

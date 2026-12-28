@@ -3,7 +3,7 @@ title: "Inicio rápido"
 weight: 15
 draft: false
 description: "De cero a un sitio en marcha en cinco minutos."
-featureimage: "images/v3/installation.png"
+featureimage: "images/v3/quick-start.jpg"
 slug: "quick-start"
 tags: ["installation", "docs"]
 ---

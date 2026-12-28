@@ -3,7 +3,7 @@ title: "简码：代码、图表与公式"
 weight: 65
 draft: false
 description: "图示、图表、公式和导入的代码。"
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-code.jpg"
 slug: "shortcodes-code"
 tags: ["简码", "mermaid", "图标", "lead", "docs"]
 ---

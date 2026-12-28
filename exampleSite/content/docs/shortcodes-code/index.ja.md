@@ -3,7 +3,7 @@ title: "ショートコード：コード、チャート、数式"
 weight: 65
 draft: false
 description: "図、チャート、数式、インポートしたコード。"
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-code.jpg"
 slug: "shortcodes-code"
 tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 ---

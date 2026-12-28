@@ -3,7 +3,7 @@ title: "Switching from another theme"
 weight: 25
 draft: false
 description: "What PaperMod, Congo and Stack settings are called in Blowfish."
-featureimage: "images/v3/content-network.png"
+featureimage: "images/v3/switching-themes.jpg"
 slug: "switching-themes"
 tags: ["installation", "docs"]
 ---

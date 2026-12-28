@@ -3,7 +3,7 @@ title: "Shortcodes: Código, gráficos e fórmulas"
 weight: 65
 draft: false
 description: "Diagramas, gráficos, fórmulas e código importado."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-code.jpg"
 slug: "shortcodes-code"
 tags: ["shortcodes", "mermaid", "icon", "lead", "documentação"]
 ---

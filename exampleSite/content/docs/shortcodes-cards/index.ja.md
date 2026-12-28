@@ -3,7 +3,7 @@ title: "ショートコード：リンクとリポジトリのカード"
 weight: 64
 draft: false
 description: "ウェブページとリポジトリのプレビューカード。"
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-cards.jpg"
 slug: "shortcodes-cards"
 tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 ---

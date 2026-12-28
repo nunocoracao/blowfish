@@ -3,7 +3,7 @@ title: "Shortcodes: Layout"
 weight: 61
 draft: false
 description: "Fisarmoniche, schede, passaggi, timeline, pulsanti ed elenchi di articoli."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-layout.jpg"
 slug: "shortcodes-layout"
 tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 ---

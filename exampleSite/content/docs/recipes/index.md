@@ -3,7 +3,7 @@ title: "Recipes"
 weight: 155
 draft: false
 description: "Complete settings for common kinds of sites, ready to copy."
-featureimage: "images/v3/content-examples.png"
+featureimage: "images/v3/recipes.jpg"
 slug: "recipes"
 tags: ["config", "docs"]
 ---

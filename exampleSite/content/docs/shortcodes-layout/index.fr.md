@@ -3,7 +3,7 @@ title: "Shortcodes: Mise en page"
 weight: 61
 draft: false
 description: "Accordéons, onglets, étapes, chronologies, boutons et listes d'articles."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-layout.jpg"
 slug: "shortcodes-layout"
 tags: ["shortcodes", "mermaid", "icon", "lead", "documentation"]
 ---

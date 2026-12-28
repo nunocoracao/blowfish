@@ -3,7 +3,7 @@ title: "简码：链接与仓库卡片"
 weight: 64
 draft: false
 description: "网页和代码仓库的预览卡片。"
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-cards.jpg"
 slug: "shortcodes-cards"
 tags: ["简码", "mermaid", "图标", "lead", "docs"]
 ---

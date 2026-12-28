@@ -3,7 +3,7 @@ title: "Shortcodes: Layout"
 weight: 61
 draft: false
 description: "Accordions, tabs, steps, timelines, buttons and article lists."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-layout.jpg"
 slug: "shortcodes-layout"
 tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 ---

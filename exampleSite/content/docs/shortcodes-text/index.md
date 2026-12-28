@@ -3,7 +3,7 @@ title: "Shortcodes: Text and callouts"
 weight: 62
 draft: false
 description: "Alerts, badges, icons, sidenotes and other text styles."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-text.jpg"
 slug: "shortcodes-text"
 tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 ---

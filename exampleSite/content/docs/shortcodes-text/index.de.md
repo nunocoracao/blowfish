@@ -3,7 +3,7 @@ title: "Shortcodes: Text und Hinweise"
 weight: 62
 draft: false
 description: "Hinweise, Badges, Icons, Randnotizen und weitere Textstile."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-text.jpg"
 slug: "shortcodes-text"
 tags: ["shortcodes", "mermaid", "icon", "lead", "dokumentation"]
 ---

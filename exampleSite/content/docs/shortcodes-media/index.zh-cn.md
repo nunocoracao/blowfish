@@ -3,7 +3,7 @@ title: "简码：图片与视频"
 weight: 63
 draft: false
 description: "轮播、画册、图片和视频播放器。"
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-media.jpg"
 slug: "shortcodes-media"
 tags: ["简码", "mermaid", "图标", "lead", "docs"]
 ---

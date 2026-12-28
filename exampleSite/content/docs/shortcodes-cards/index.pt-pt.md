@@ -3,7 +3,7 @@ title: "Shortcodes: Cartões de ligações e repositórios"
 weight: 64
 draft: false
 description: "Cartões de pré-visualização para páginas web e repositórios."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-cards.jpg"
 slug: "shortcodes-cards"
 tags: ["shortcodes", "mermaid", "icon", "lead", "documentação"]
 ---

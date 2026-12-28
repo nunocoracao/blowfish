@@ -3,7 +3,7 @@ title: "クイックスタート"
 weight: 15
 draft: false
 description: "5 分でゼロからサイトを動かします。"
-featureimage: "images/v3/installation.png"
+featureimage: "images/v3/quick-start.jpg"
 slug: "quick-start"
 tags: ["installation", "docs"]
 ---

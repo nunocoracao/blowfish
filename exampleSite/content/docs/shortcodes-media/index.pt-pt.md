@@ -3,7 +3,7 @@ title: "Shortcodes: Imagens e vídeo"
 weight: 63
 draft: false
 description: "Carrosséis, galerias, figuras e leitores de vídeo."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-media.jpg"
 slug: "shortcodes-media"
 tags: ["shortcodes", "mermaid", "icon", "lead", "documentação"]
 ---

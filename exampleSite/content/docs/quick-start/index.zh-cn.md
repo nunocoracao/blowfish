@@ -3,7 +3,7 @@ title: "快速开始"
 weight: 15
 draft: false
 description: "五分钟内从零搭建一个可运行的网站。"
-featureimage: "images/v3/installation.png"
+featureimage: "images/v3/quick-start.jpg"
 slug: "quick-start"
 tags: ["installation", "docs"]
 ---

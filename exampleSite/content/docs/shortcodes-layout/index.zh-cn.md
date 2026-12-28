@@ -3,7 +3,7 @@ title: "简码：布局"
 weight: 61
 draft: false
 description: "手风琴、标签页、步骤、时间线、按钮和文章列表。"
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-layout.jpg"
 slug: "shortcodes-layout"
 tags: ["简码", "mermaid", "图标", "lead", "docs"]
 ---

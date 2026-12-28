@@ -3,7 +3,7 @@ title: "Shortcodes: Cartes de liens et de dépôts"
 weight: 64
 draft: false
 description: "Cartes d'aperçu pour les pages web et les dépôts."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-cards.jpg"
 slug: "shortcodes-cards"
 tags: ["shortcodes", "mermaid", "icon", "lead", "documentation"]
 ---

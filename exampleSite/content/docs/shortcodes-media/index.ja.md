@@ -3,7 +3,7 @@ title: "ショートコード：画像と動画"
 weight: 63
 draft: false
 description: "カルーセル、ギャラリー、図、動画プレーヤー。"
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-media.jpg"
 slug: "shortcodes-media"
 tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 ---

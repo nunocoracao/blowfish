@@ -3,7 +3,7 @@ title: "Shortcodes: Schede di link e repository"
 weight: 64
 draft: false
 description: "Schede di anteprima per pagine web e repository."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-cards.jpg"
 slug: "shortcodes-cards"
 tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 ---

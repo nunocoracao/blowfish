@@ -3,7 +3,7 @@ title: "Démarrage rapide"
 weight: 15
 draft: false
 description: "De zéro à un site qui tourne en cinq minutes."
-featureimage: "images/v3/installation.png"
+featureimage: "images/v3/quick-start.jpg"
 slug: "quick-start"
 tags: ["installation", "docs"]
 ---

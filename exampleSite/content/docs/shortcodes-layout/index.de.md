@@ -3,7 +3,7 @@ title: "Shortcodes: Layout"
 weight: 61
 draft: false
 description: "Akkordeons, Tabs, Schritte, Zeitleisten, Schaltflächen und Artikellisten."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-layout.jpg"
 slug: "shortcodes-layout"
 tags: ["shortcodes", "mermaid", "icon", "lead", "dokumentation"]
 ---

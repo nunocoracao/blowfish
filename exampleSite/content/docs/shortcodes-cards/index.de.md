@@ -3,7 +3,7 @@ title: "Shortcodes: Link- und Repository-Karten"
 weight: 64
 draft: false
 description: "Vorschaukarten für Webseiten und Repositories."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-cards.jpg"
 slug: "shortcodes-cards"
 tags: ["shortcodes", "mermaid", "icon", "lead", "dokumentation"]
 ---

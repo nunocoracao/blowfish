@@ -3,7 +3,7 @@ title: "Shortcodes: Diseño"
 weight: 61
 draft: false
 description: "Acordeones, pestañas, pasos, cronologías, botones y listas de artículos."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-layout.jpg"
 slug: "shortcodes-layout"
 tags: ["shortcodes", "mermaid", "icon", "lead", "documentación"]
 ---

@@ -3,7 +3,7 @@ title: "Shortcodes: Testo e avvisi"
 weight: 62
 draft: false
 description: "Avvisi, badge, icone, note a margine e altri stili di testo."
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-text.jpg"
 slug: "shortcodes-text"
 tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 ---

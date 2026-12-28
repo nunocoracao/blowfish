@@ -3,7 +3,7 @@ title: "ショートコード：レイアウト"
 weight: 61
 draft: false
 description: "アコーディオン、タブ、ステップ、タイムライン、ボタン、記事リスト。"
-featureimage: "images/v3/shortcodes.png"
+featureimage: "images/v3/shortcodes-layout.jpg"
 slug: "shortcodes-layout"
 tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 ---
