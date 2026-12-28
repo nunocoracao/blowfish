@@ -86,7 +86,7 @@
   {{/* Use defaultSocialImage if feature image does not exist */}}
   {{ $featureImage := "" }}
   {{ $pageImages := .Resources.ByType "image" }}
-  {{ range slice "*featured*" "*cover*" "*thumbnail*" }}
+  {{ range slice "*feature*" "*cover*" "*thumbnail*" }}
     {{ if not $featureImage }}
       {{ $featureImage = $pageImages.GetMatch . }}
     {{ end }}
