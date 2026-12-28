@@ -148,7 +148,8 @@
   {{ end }}
 
   {{/* JS loaded immediately */}}
-  {{ $jsAppearance := resources.Get "js/appearance.js" | resources.ExecuteAsTemplate "js/appearance.js" . | resources.Minify | resources.Fingerprint $alg }}
+  {{/* Hugo caches the executed template by target path, and the script contains translated labels: one path per language */}}
+  {{ $jsAppearance := resources.Get "js/appearance.js" | resources.ExecuteAsTemplate (printf "js/appearance.%s.js" .Language.Lang) . | resources.Minify | resources.Fingerprint $alg }}
   <script
     type="text/javascript"
     src="{{ $jsAppearance.RelPermalink }}"
