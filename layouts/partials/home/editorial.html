@@ -1,4 +1,6 @@
 {{/* A masthead: logo, title, description and author, with the articles right below. */}}
+{{/* The layout switcher places its controls after the layout, so its preview brings the articles along. */}}
+{{ $preview := and .Site.Params.homepage.layoutSwitcher .Site.Params.homepage.showRecent }}
 <article class="border-b border-neutral-200 pt-8 pb-8 dark:border-neutral-700 sm:pt-14 sm:pb-10">
   <header>
     {{ with .Site.Params.homepage.homepageImage }}
@@ -22,7 +24,7 @@
       {{ .Title | default .Site.Title | emojify }}
     </h1>
     {{ with .Params.heroLead | default .Description | default .Site.Params.description }}
-      <p class="mt-5 max-w-3xl text-xl leading-8 text-neutral-600 dark:text-neutral-300 sm:text-2xl sm:leading-9">
+      <p class="mt-5 max-w-3xl text-pretty text-xl leading-8 text-neutral-600 dark:text-neutral-300 sm:text-2xl sm:leading-9">
         {{ . | markdownify }}
       </p>
     {{ end }}
@@ -55,10 +57,20 @@
       </div>
     {{ end }}
   </header>
-  {{ with .Content }}
-    <section class="prose mt-8 max-w-prose dark:prose-invert">{{ . }}</section>
+  {{ if not $preview }}
+    {{ with .Content }}
+      <section class="prose mt-8 max-w-none dark:prose-invert [&>p]:max-w-prose">{{ . }}</section>
+    {{ end }}
   {{ end }}
 </article>
+{{ if $preview }}
+  {{/* One lead article and one full row of cards. */}}
+  {{ $pages := first 4 (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
+  <div class="mt-10">{{ partial "article-list/magazine.html" (dict "pages" $pages "lead" true) }}</div>
+  {{ with .Content }}
+    <section class="prose mt-12 max-w-none dark:prose-invert [&>p]:max-w-prose">{{ . }}</section>
+  {{ end }}
+{{ end }}
 {{ if and .Site.Params.homepage.showRecent (not (.Site.Params.homepage.showRecentTitle | default true)) }}
   <div class="h-10"></div>
 {{ end }}

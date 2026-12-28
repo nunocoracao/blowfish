@@ -16,11 +16,18 @@
         panels.forEach(function (panel) {
           panel.hidden = panel.dataset.layoutSwitcherPanel !== layout;
         });
+        // Sections that the selected layout's preview already includes.
+        document.querySelectorAll("[data-layout-switcher-hide]").forEach(function (section) {
+          section.hidden = section.dataset.layoutSwitcherHide === layout;
+        });
       };
 
       buttons.forEach(function (button, index) {
         button.addEventListener("click", function () {
+          // Layouts differ in height: keep the pressed button where it was.
+          var top = button.getBoundingClientRect().top;
           activate(button.dataset.layoutSwitcherButton, false);
+          window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" });
         });
         button.addEventListener("keydown", function (event) {
           var target = null;
