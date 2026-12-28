@@ -1,0 +1,77 @@
+name: Add site to users page
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions: {}
+
+concurrency:
+  group: add-site-${{ github.event.issue.number }}
+
+jobs:
+  # Opens the submitted site, so it gets a read-only token and no secrets.
+  check:
+    if:
+      github.event.issue.state == 'open' && contains(github.event.issue.body,
+      '### Site address')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # The runner's own Chrome can use its sandbox, a downloaded one cannot.
+      - run: npm install --ignore-scripts
+      - name: Check the site and take its screenshot
+        run: node scripts/users.cjs request "$RUNNER_TEMP/site"
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+          retention-days: 7
+
+  add:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+      - name: Add the site
+        id: site
+        run: node scripts/users.cjs apply "$RUNNER_TEMP/site"
+      - name: Open a pull request
+        if: steps.site.outputs.status == 'ok'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: 👥 Add ${{ steps.site.outputs.id }} to the users page
+          title: 👥 Add ${{ steps.site.outputs.id }} to the users page
+          body: Closes #${{ github.event.issue.number }}
+          labels: automated pr
+          branch: add-site-${{ github.event.issue.number }}
+          add-paths: |
+            exampleSite/data/users
+            exampleSite/assets/users
+      - name: Reply
+        run:
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file
+          "$RUNNER_TEMP/site/message.md"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}

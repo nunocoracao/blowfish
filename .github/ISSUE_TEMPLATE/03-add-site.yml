@@ -1,0 +1,59 @@
+name: Add My Site
+description: Show your site on the Blowfish users page
+title: "[Site]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Built something with Blowfish? Add it to the [users page](https://blowfish.page/users/).
+
+        Your site is checked automatically. If it loads and uses Blowfish, a pull request to add it is opened for you.
+  # The headings below are read by scripts/users.cjs and add-site.yml.
+  - type: input
+    id: name
+    attributes:
+      label: Site name
+      placeholder: My blog
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Site address
+      description: The full address of a page that uses Blowfish.
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type of site
+      multiple: true
+      options:
+        - Personal site
+        - Blog
+        - Portfolio
+        - Business
+        - Project
+        - Community
+        - Education
+        - Photography
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source code
+      description: If the code of your site is public, others can learn from it.
+      placeholder: https://github.com/you/your-site
+    validations:
+      required: false
+  - type: checkboxes
+    id: owner
+    attributes:
+      label: Permission
+      options:
+        - label:
+            This is my site, or I may add it here, and its name, address and a
+            screenshot can be shown on the users page
+          required: true

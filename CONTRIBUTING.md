@@ -31,6 +31,10 @@ All development occurs on the `main` branch and new PRs should be forked from he
 - If you have a general question, these should be asked using [GitHub Discussions](https://github.com/nunocoracao/blowfish/discussions). Feel free to open a [new discussion](https://github.com/nunocoracao/blowfish/discussions/new) to ask your question using the "Q&A" category.
 - Be sure to check if your question has already been answered by searching [existing Q&A discussions](https://github.com/nunocoracao/blowfish/discussions/categories/q-a).
 
+### Add your site to the users page
+
+Fill in the [Add My Site](https://github.com/nunocoracao/blowfish/issues/new?template=03-add-site.yml) form. Your site is checked and a pull request is opened for you, so there is no file to edit.
+
 ### Breaking changes
 
 - We do not accept breaking changes unless they are strictly required to keep supporting the project (e.g. a dependency deprecating a feature we rely on).
