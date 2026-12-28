@@ -59,11 +59,33 @@ Blowfish は、記事に視覚的なサポートを簡単に追加できるよ�
 
 Blowfish は多言語ウェブサイト向けに最適化されており、テーマアセットはすぐに使えるように複数の言語に翻訳されています。 言語設定を使用すると、コンテンツの複数のバージョンを生成して、訪問者に母国語でカスタマイズされたエクスペリエンスを提供できます。
 
+### 404 ページの引用
+
+404 ページには、表示中の言語の映画の名セリフがランダムに表示されます。サイトに `data/quotes404.json` ファイルを追加すると、付属のセリフを置き換えることができます。各項目には `line` と `source` が必要です。`lang` を使うと対象の言語を指定できます。言語コードには、`pt-PT` のような完全なコードと `pt` のような基本コードのどちらも使用できます。`lang` のない項目は、後方互換性のため英語として扱われます。
+
+```json
+[
+  {
+    "lang": "en",
+    "line": "You shall not pass!",
+    "source": "The Fellowship of the Ring (2001)"
+  },
+  {
+    "lang": "pt-PT",
+    "line": "Não passarás!",
+    "source": "The Fellowship of the Ring (2001)"
+  }
+]
+```
+
+Blowfish は、まず完全に一致する言語、次に基本言語、最後に英語の順に探します。いずれも見つからない場合は、設定されているすべてのセリフの中から選びます。
+
 このテーマは現在、デフォルトで次の言語をサポートしています:
 
 | 言語                       | コード  |
 | -------------------------- | ------- |
 | アラビア語                 | `ar`    |
+| バスク語                   | `eu`    |
 | ブルガリア語               | `bg`    |
 | ベンガル語                 | `bn`    |
 | カタロニア語               | `ca`    |
@@ -74,6 +96,7 @@ Blowfish は多言語ウェブサイト向けに最適化されており、テ�
 | スペイン語（スペイン）     | `es`    |
 | フィンランド語             | `fi`    |
 | フランス語                 | `fr`    |
+| ガリシア語                 | `gl`    |
 | ヘブライ語                 | `he`    |
 | クロアチア語               | `hr`    |
 | ハンガリー語               | `hu`    |
@@ -82,12 +105,13 @@ Blowfish は多言語ウェブサイト向けに最適化されており、テ�
 | 日本語                     | `ja`    |
 | 韓国語                     | `ko`    |
 | オランダ語                 | `nl`    |
+| ペルシア語                 | `fa`    |
 | ポーランド語               | `pl`    |
 | ポルトガル語（ブラジル）   | `pt-br` |
 | ポルトガル語（ポルトガル） | `pt-pt` |
 | ルーマニア語               | `ro`    |
-| タイ人                       | `th`    |
 | ロシア語                   | `ru`    |
+| タイ語                     | `th`    |
 | トルコ語                   | `tr`    |
 | ベトナム語                 | `vi`    |
 | 中国語（簡体字）           | `zh-cn` |
@@ -132,17 +156,34 @@ Blowfish は多言語ウェブサイト向けに最適化されており、テ�
 
 <!-- prettier-ignore-end -->
 
-#### 著者(Author)
+##### 著者(Author)
 
 <!-- prettier-ignore-start -->
 | 名前 | デフォルト | 説明 |
 | --- | --- | --- |
 | `params.author.name` | _未設定_ | 著者の名前です。これは、記事のフッターと、プロフィールレイアウトが使用されている場合はホームページに表示されます。 |
+| `params.author.email` | _未設定_ | 著者のメールアドレスです。メールで返信する機能が有効な場合に使用されます。 |
 | `params.author.image` | _未設定_ | 著者の画像ファイルへのパスです。画像は縦横比 1:1 である必要があります。画像は、サイトの `assets/` フォルダに配置することも、外部 URL にすることもできます。 |
-| `params.author.headline` | _未設定_ | 著者の見出しを含む Markdown 文字列です。プロフィールホームページの著者の名前に下に表示されます。 |
+| `params.author.imageQuality` | `96` | フロントページでの画質の劣化を抑えるため、著者の画像ファイルは「高品質」画像として処理されます。値の範囲は 1〜100 です。 |
+| `params.author.headline` | _未設定_ | 著者の見出しを含む Markdown 文字列です。プロフィールホームページの著者の名前の下に表示されます。 |
 | `params.author.bio` | _未設定_ | 著者の略歴を含む Markdown 文字列です。記事のフッターに表示されます。 |
 | `params.author.links` | _未設定_ | 著者の詳細と一緒に表示するリンクです。設定ファイルには、コメントを外すだけで有効になるリンクの例が含まれています。リンクが表示される順序は、配列に表示される順序によって決まります。`assets/icons/` に対応する SVG アイコンアセットを提供することで、カスタムリンクを追加できます。 |
 <!-- prettier-ignore-end -->
+
+### クライアント側の言語リダイレクト
+
+Blowfish では、訪問者を対応する翻訳ページへブラウザ内だけでリダイレクトできます。この機能はデフォルトでは無効で、サーバー側のコンポーネントは不要です。既存の言語ドロップダウンで選択した言語は、Cookie ではなく `localStorage` に保存されます。
+
+有効にすると、ブラウザの言語によるリダイレクトは、デフォルトではホームページでのみ実行されます。訪問者のブラウザの言語に一致する翻訳がない場合、`fallbackLanguage` の翻訳があればそこへリダイレクトできます。`fallbackLanguage` が設定されていない場合は、Hugo のデフォルトコンテンツ言語が使用されます。ドロップダウンで手動選択した言語は保存され、次回以降の訪問時に、現在のページに対応する翻訳 URL があれば優先されます。
+
+```toml
+[languageRedirect]
+  enabled = false
+  storageKey = "blowfish_preferred_language"
+  # fallbackLanguage = "en"
+  browserRedirectHomeOnly = true
+  storedLanguageRedirect = true
+```
 
 ### メニュー(Menus)
 
@@ -169,22 +210,29 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `autoSwitchAppearance` | `true` | 訪問者のオペレーティングシステムの設定に基づいてテーマの外観を自動的に切り替えるかどうかです。`false` に設定すると、サイトは常に `defaultAppearance` を使用します。 |
 | `enableA11y` | `false` | アクセシビリティ切り替えボタンを有効にするかどうか。 |
 | `enableSearch` | `false` | サイト内検索が有効かどうかです。`true` に設定すると、検索機能が有効になります。検索機能は、[サイト設定](#サイト設定)の `outputs.home` 設定が正しく設定されているかどうかに依存することに注意してください。 代わりに Hugo 独自のインデックスを使うには、`hugo.toml` の `[search]` で `enable = true` を設定します。少しずつ読み込まれるため大規模サイトに向いています。Hugo 0.173 以降が必要で、Hugo ではまだ実験的な機能であり、現在の言語のみを検索します。`excludeFromSearch` のページは結果に表示されませんが、テキストはインデックスファイルに残ります。 |
-| `requireConsent` | `false` | 読者が同意するまでアナリティクスと Firebase を保留します。[パーシャル]({{< ref "partials" >}})を参照してください。 |
+| `requireConsent` | `false` | 読者が同意するまでアナリティクスと Firebase を保留します。[同意の取得]({{< ref "partials#同意の取得" >}})を参照してください。 |
 | `enableCodeCopy` | `false` | `<code>` ブロックのクリップボードへのコピーボタンを有効にするかどうかです。コードコピーが正しく機能するには、`highlight.noClasses` パラメータを `false` に設定する必要があります。以下の[その他の設定ファイル](#その他の設定ファイル)について読んでください。 |
-| `enableStructuredBreadcrumbs` | `false` | SEO のために [BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) を追加するかどうかを示す。コンテンツパスが URL と一致しない場合例えば複雑な [URL 設定](https://gohugo.io/content-management/urls/) では有効化しないことを示す。 |
+| `enableStructuredBreadcrumbs` | `false` | SEO のために [BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) を追加するかどうかです。複雑な [URL 設定](https://gohugo.io/content-management/urls/)など、コンテンツパスが URL と一致しない場合は有効にしないでください。 |
+| `enableStyledScrollbar` | `true` | tailwind-scrollbar によるスタイル付きスクロールバーを有効にするかどうかです。`false` に設定すると、ブラウザのデフォルトのスクロールバーが使用されます。 |
+| `replyByEmail` | `false` | 投稿の後に「メールで返信」リンクを表示するかどうかです。`config/_default/languages.en.toml` の `params.author.email` パラメータを設定する必要があります。 |
+| `forgejoDefaultServer` | _未設定_ | `forgejo` ショートコードの `server` パラメータのデフォルト値です。 |
+| `giteaDefaultServer` | _未設定_ | `gitea` ショートコードの `server` パラメータのデフォルト値です。 |
 | `mainSections` | _未設定_ | 最近の記事リストに表示するセクションです。指定しない場合は、記事数が最も多いセクションが使用されます。 |
 | `showViews` | _未設定_ | 記事とリストの表示回数を表示するかどうかです。これには Firebase 統合を有効にする必要があります。以下をご覧ください。 |
 | `showLikes` | _未設定_ | 記事とリストのいいねを表示するかどうかです。これには Firebase 統合を有効にする必要があります。以下をご覧ください。 |
-| `robots` | _未設定_ | ロボットがサイトをどのように処理するかを示す文字列です。設定されている場合、ページヘッダーに出力されます。有効な値については、[Google のドキュメント](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives)を参照してください。 |
+| `robots` | _未設定_ | ロボットがサイトをどのように処理するかを示す文字列です。設定されている場合、ページの head に出力されます。有効な値については、[Google のドキュメント](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives)を参照してください。 |
+| `seo.metaDescriptionOrder` | `["summary", "description", "site"]` | HTML のメタディスクリプションに使用する値の優先順位を指定します。有効な値は `summary`、`description`、`site` です。フロントマターの `description` を `summary` より優先したい場合は、`["description", "summary", "site"]` を使用します。 |
+| `seo.disableTitleSuffix` | `false` | ホームページ以外のページの HTML `<title>` と `<meta name="title">` から、サイトタイトルの接尾辞（` · サイトタイトル`）を取り除き、ページタイトルのみを残します。 |
 | `disableImageZoom` | `false` | サイト内のすべての画像の画像ズーム機能を無効にします。 |
 | `disableImageOptimization` | `false` | サイト内のすべての画像の画像サイズ変更と最適化機能を無効にします。Markdown 記法（例：`![](image.jpg)`）の画像は対象外です。 |
 | `disableImageOptimizationMD` | `false` | Markdown 記法（例：`![](image.jpg)`）の画像の画像サイズ変更と最適化機能のみを無効にします。他の画像には適用されます。 |
 | `enableWebP` | `true` | リサイズした JPEG、PNG、TIFF、BMP 画像を WebP に変換します。元の形式を維持するには `false` に設定します。 |
+| `backgroundImageWidth` | `1200` | 背景画像をリサイズする際の幅（ピクセル単位）です。 |
 | `disableTextInHeader` | `false` | ヘッダーのテキストを無効にします。ロゴベースのヘッダーに役立ちます。 |
 | `defaultBackgroundImage` | _未設定_ | `background` ホームページレイアウトと `background` ヒーロースタイルの両方のデフォルトの背景画像です。 |
 | `backgroundCanvas` | `false` | `true` に設定すると、`defaultBackgroundImage` をすべてのページの背後に固定のフルビューポート背景として表示します。ヒーローが独自の固定背景を描画するページ（たとえば、アイキャッチ画像を使用した `background` ヒーロースタイル）では、キャンバスは自動的に抑制されます。また、キャンバスがすでに `defaultBackgroundImage` を表示しているため、ヒーローが `defaultBackgroundImage` にフォールバックすることはなくなります。 |
 | `defaultFeaturedImage` | _未設定_ | 記事全体のすべての `featured` 画像のデフォルトの背景画像です。ローカルの `featured` 画像によってオーバーライドされます。 |
-| `defaultSocialImage` | _未設定_ | ソーシャルメディア共有（Open Graph と Twitter）用のデフォルト画像。ローカルの `featured` 画像によってオーバーライドされます。 |
+| `defaultSocialImage` | _未設定_ | ソーシャルメディア共有（Open Graph と Twitter）用のデフォルト画像。ローカルの `feature` 画像によってオーバーライドされます。 |
 | `hotlinkFeatureImage` | `false` | 記事のアイキャッチ画像や記事カードで外部画像をホットリンクします。これらの画像は Hugo によって処理されません。 |
 | `imagePosition` | _未設定_ | `object-position` 属性を使用してデフォルト画像の位置を設定します。有効な値は [MDN ドキュメント](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it) に記載されています。 |
 | `imageFit` | `cover` | ヒーロー画像の収め方。`cover` は枠に合わせて切り抜き、`contain` は画像全体を表示します。 |
@@ -196,6 +244,11 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `smartTOCHideUnfocusedChildren` | _未設定_ | スマート目次がオンになっている場合、フォーカスされていないときに、テーブルのより深いレベルが非表示になります。 |
 | `fingerprintAlgorithm` | `"sha512"` | CSS/JSファイルのフィンガープリントに使用するハッシュアルゴリズム。ブラウザキャッシュの問題を防ぎます。有効値は `sha512`（デフォルト）、`sha384`、`sha256`。 |
 | `inlineCSS` | `false` | スタイルシートをリンクする代わりに `<head>` 内の `<style>` 要素に書き込み、レンダリングをブロックするリクエストを 1 つ減らします。各ページが大きくなり、CSS はページ間でキャッシュされなくなります。Content Security Policy でインラインスタイルを許可する必要があり、`custom.css` 内の相対 `url()` パスはページを基準に解決されます。`appearance.js` は意図的にブロッキングのままです: 遅延させると誤ったカラースキームが一瞬表示されます。 |
+| `languageRedirect.enabled` | `false` | 多言語サイトでクライアント側の言語リダイレクトを有効にします。後方互換性のため、デフォルトでは無効です。 |
+| `languageRedirect.storageKey` | `"blowfish_preferred_language"` | 言語ドロップダウンで手動選択した言語を保存する `localStorage` のキーです。 |
+| `languageRedirect.fallbackLanguage` | Hugo のデフォルトコンテンツ言語 | ブラウザの言語がどれも一致しない場合のリダイレクト先の言語です。その言語に現在のページの翻訳がある場合に使用されます。 |
+| `languageRedirect.browserRedirectHomeOnly` | `true` | ブラウザの言語によるリダイレクトをデフォルト言語のホームページに限定します。他の言語のホームページへのリンクも含め、個別のページへのリンクを開いた訪問者を戸惑わせないためです。 |
+| `languageRedirect.storedLanguageRedirect` | `true` | 手動で選択して保存された言語に一致する翻訳がある場合、翻訳されたページへのリダイレクトを許可します。 |
 
 ### ヘッダー(Header)
 
@@ -246,8 +299,9 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `article.showAuthorBottom` | `false` | 著者ボックスは、各ページの上部ではなく下部に表示されます。 |
 | `article.showHero` | `false` | サムネイル画像を各記事ページ内でヒーロー画像として表示するかどうかです。 |
 | `article.heroStyle` | _未設定_ | ヒーロー画像を表示するスタイルです。有効なオプションは、`basic`、`big`、`background`、`thumbAndBackground` です。`article.showHero = true` の場合にのみ有効。 |
-| `article.layoutBackgroundBlur` | `true` | 背景記事 heroStyle の背景画像をスクロールに合わせてぼかします。 |
-| `article.layoutBackgroundHeaderSpace` | `true` | ヘッダーと本文の間にスペースを追加します。 |
+| `article.layoutBackgroundBlur` | `true` | `background` 記事の heroStyle の背景画像をスクロールに合わせてぼかします。`heroStyle` が `background` または `thumbAndBackground` の場合にのみ使用されます。 |
+| `article.layoutBackgroundBlurStyle` | `fade` | 有効なオプションは、`fade`（スクロールに合わせてヒーロー画像がフェードアウト）または `classic`（ぼかしたパネルがページ全体の背後に固定表示）です。`heroStyle` が `background` で、`layoutBackgroundBlur` が有効な場合にのみ使用されます。 |
+| `article.layoutBackgroundHeaderSpace` | `true` | ヘッダーと本文の間にスペースを追加します。`heroStyle` が `background` の場合にのみ使用されます。 |
 | `article.contentWidth` | `prose` | 記事本文の幅。有効なオプションは、`prose`（読みやすい幅）、`wide`、`full` です。 |
 | `article.contentAlign` | `center` | 目次のないページでの記事本文の位置。有効なオプションは、`center`、`start` です。 |
 | `article.showBreadcrumbs` | `false` | 記事のヘッダーにパンくずリストを表示するかどうかです。 |
@@ -260,10 +314,14 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `article.showPagination` | `true` | 記事のフッターに次/前の記事リンクを表示するかどうかです。 |
 | `article.invertPagination` | `false` | 次/前の記事リンクの方向を反転するかどうかです。 |
 | `article.showReadingTime` | `true` | 記事の読了時間を表示するかどうかです。 |
+| `article.showReadingProgress` | `false` | `true` に設定すると、記事の上部に読書の進捗バーが表示されます。 |
 | `article.showTableOfContents` | `false` | 記事に目次を表示するかどうかです。 |
 | `article.showRelatedContent` | `false` | 各投稿の関連記事を表示します。`hugo.toml` に追加の設定が必要になる場合があります。この機能を有効にする場合は、テーマの `hugo.toml` を確認し、関連するすべての _related_ エントリをコピーしてください。また、関連記事については [Hugo のドキュメント](https://gohugo.io/content-management/related/) も確認してください。 |
 | `article.relatedContentLimit` | `3` | `showRelatedContent` がオンになっている場合に表示する関連記事の上限です。 |
-| `article.showTaxonomies` | `false` | この記事に関連するタクソノミーを表示するかどうかです。 |
+| `article.showTaxonomies` | `false` | この記事に関連するすべてのタクソノミーを表示するかどうかです。 |
+| `article.showCategories` | `true` | `category` タクソノミーを表示するかどうかです。`showTaxonomies` が `true` である必要があります。 |
+| `article.showTags` | `true` | `tag` タクソノミーを表示するかどうかです。`showTaxonomies` が `true` である必要があります。 |
+| `article.showCategoriesInSecondaryColor` | `false` | `category` タクソノミーのバッジをセカンダリカラーで表示し、カテゴリとタグを見分けやすくします。`showTaxonomies` が `true` である必要があります。 |
 | `article.showAuthorsBadges` | `false` | `authors` タクソノミーを記事またはリストのヘッダーに表示するかどうかです。これには、「複数の著者」と `authors` タクソノミーの設定が必要です。この機能の設定方法の詳細については、[このページ]({{< ref "multi-author" >}}) を確認してください。 |
 | `article.showWordCount` | `false` | 記事の単語数を表示するかどうかです。 |
 | `article.showComments` | `false` | 記事のフッターの後に [コメントパーシャル]({{< ref "partials#コメント" >}}) を含めるかどうかです。 |
@@ -277,9 +335,10 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | --- | --- | --- |
 | `list.showHero` | `false` | 各リストページ内でサムネイル画像をヒーロー画像として表示するかどうか。 |
 | `list.heroStyle` | _未設定_ | ヒーロー画像の表示スタイル。有効なオプションは `basic`、`big`、`background`、`thumbAndBackground` です。`list.showHero = true` の場合にのみ有効。 |
+| `list.layoutBackgroundBlur` | `true` | `background` リストの heroStyle の背景画像をスクロールに合わせてぼかします。`heroStyle` が `background` または `thumbAndBackground` の場合にのみ使用されます。 |
+| `list.layoutBackgroundBlurStyle` | `fade` | 有効なオプションは、`fade`（スクロールに合わせてヒーロー画像がフェードアウト）または `classic`（ぼかしたパネルがページ全体の背後に固定表示）です。`heroStyle` が `background` で、`layoutBackgroundBlur` が有効な場合にのみ使用されます。 |
+| `list.layoutBackgroundHeaderSpace` | `true` | ヘッダーと本文の間にスペースを追加します。`heroStyle` が `background` の場合にのみ使用されます。 |
 | `list.showBreadcrumbs` | `false` | リストページのヘッダーにパンくずリストを表示するかどうか。 |
-| `list.layoutBackgroundBlur` | `true` | `background` リストの heroStyle の背景画像をスクロールでぼかします。 |
-| `list.layoutBackgroundHeaderSpace` | `true` | ヘッダーと本文の間にスペースを追加します。 |
 | `list.showTableOfContents` | `false` | リストページに目次を表示するかどうか。 |
 | `list.showSummary` | `false` | リストページに記事の要約を表示するかどうか。[フロントマター]({{< ref "front-matter" >}}) で要約が提供されていない場合、[サイト設定](#サイト設定) の `summaryLength` パラメータを使用して自動的に生成されます。 |
 | `list.showDescription` | `false` | 要約の代わりに記事の `description` を表示します。説明のない記事では、`showSummary` が有効なら要約を表示します。 |
@@ -308,6 +367,9 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `taxonomy.showTermCount` | `true` | タクソノミーリストにタクソノミー用語内の記事数を表示するかどうか。 |
 | `taxonomy.showHero` | `false` | 各タクソノミーページ内でサムネイル画像をヒーロー画像として表示するかどうか。 |
 | `taxonomy.heroStyle` | _未設定_ | ヒーロー画像の表示スタイル。有効なオプションは `basic`、`big`、`background`、`thumbAndBackground` です。`taxonomy.showHero = true` の場合にのみ有効。 |
+| `taxonomy.layoutBackgroundBlur` | `true` | `background` タクソノミーの heroStyle の背景画像をスクロールに合わせてぼかします。`heroStyle` が `background` または `thumbAndBackground` の場合にのみ使用されます。 |
+| `taxonomy.layoutBackgroundBlurStyle` | `fade` | 有効なオプションは、`fade`（スクロールに合わせてヒーロー画像がフェードアウト）または `classic`（ぼかしたパネルがページ全体の背後に固定表示）です。`heroStyle` が `background` で、`layoutBackgroundBlur` が有効な場合にのみ使用されます。 |
+| `taxonomy.layoutBackgroundHeaderSpace` | `true` | ヘッダーと本文の間にスペースを追加します。`heroStyle` が `background` の場合にのみ使用されます。 |
 | `taxonomy.showBreadcrumbs` | `false` | タクソノミーのヘッダーにパンくずリストを表示するかどうか。 |
 | `taxonomy.showViews` | `false` | 記事の閲覧数を表示するかどうか。これを有効にするには、Firebase の統合を有効にする必要があります。以下をご覧ください。 |
 | `taxonomy.showLikes` | `false` | 記事のいいね数を表示するかどうか。これを有効にするには、Firebase の統合を有効にする必要があります。以下をご覧ください。 |
@@ -322,6 +384,9 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | --- | --- | --- |
 | `term.showHero` | `false` | 各タームページ内でサムネイル画像をヒーロー画像として表示するかどうか。 |
 | `term.heroStyle` | _未設定_ | ヒーロー画像の表示スタイル。有効なオプションは `basic`、`big`、`background`、`thumbAndBackground` です。`term.showHero = true` の場合にのみ有効。 |
+| `term.layoutBackgroundBlur` | `true` | `background` タームの heroStyle の背景画像をスクロールに合わせてぼかします。`heroStyle` が `background` または `thumbAndBackground` の場合にのみ使用されます。 |
+| `term.layoutBackgroundBlurStyle` | `fade` | 有効なオプションは、`fade`（スクロールに合わせてヒーロー画像がフェードアウト）または `classic`（ぼかしたパネルがページ全体の背後に固定表示）です。`heroStyle` が `background` で、`layoutBackgroundBlur` が有効な場合にのみ使用されます。 |
+| `term.layoutBackgroundHeaderSpace` | `true` | ヘッダーと本文の間にスペースを追加します。`heroStyle` が `background` の場合にのみ使用されます。 |
 | `term.showBreadcrumbs` | `false` | タームのヘッダーにパンくずリストを表示するかどうか。 |
 | `term.showViews`           | `false`    | 記事の閲覧数を表示するかどうか。これを有効にするには、Firebase の統合を有効にする必要があります。以下をご覧ください。   |
 | `term.showLikes`           | `false`    | 記事のいいね数を表示するかどうか。これを有効にするには、Firebase の統合を有効にする必要があります。以下をご覧ください。 |
@@ -381,11 +446,11 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 
 ### Ko-fi
 
-| Name | Default | Description |
+| 名前 | デフォルト | 説明 |
 | --- | --- | --- |
 | `kofi.identifier` | _未設定_ | ターゲットの Ko-fi アカウントの識別子。 |
 | `kofi.globalWidget` | _未設定_ | グローバル Ko-fi ウィジェットを有効にします。 |
-| `kofi.globalWidgetText` | `"支援する"` | フローティングウィジェットのボタンに表示されるテキスト。 |
+| `kofi.globalWidgetText` | `"Support me"` | フローティングウィジェットのボタンに表示されるテキスト。 |
 | `kofi.globalWidgetBackgroundColor` | `#00B9FE` | ウィジェットの背景色（16進数形式）。 |
 | `kofi.globalWidgetTextColor` | `#FFFFFF` | ウィジェットの文字色（16進数形式）。 |
 
@@ -397,6 +462,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `verification.bing`      | _未設定_   | サイトメタデータに含まれる、Bing が提供するサイト確認文字列。      |
 | `verification.pinterest` | _未設定_   | サイトメタデータに含まれる、Pinterest が提供するサイト確認文字列。 |
 | `verification.yandex`    | _未設定_   | サイトメタデータに含まれる、Yandex が提供するサイト確認文字列。    |
+| `verification.fediverse` | _未設定_ | サイトメタデータに含める Fediverse のハンドル。`@you@instanceaddress.tld` のように、ユーザー名にサーバーのドメインを含めます。 |
 <!-- prettier-ignore-end -->
 
 ### RSSNext

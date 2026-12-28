@@ -10,21 +10,23 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ## カルーセル
 
-`carousel` は、複数の画像をインタラクティブで魅力的に表示するために使用されます。これにより、ユーザーは画像1枚分の縦方向のスペースのみを使って、複数の画像をスライドさせながら表示できます。すべての画像は、親コンポーネントの幅いっぱいに表示され、`16:9`、`21:9`、または `32:9` の事前に決められたアスペクト比のいずれかを使用して表示されます。
+`carousel` は、複数の画像をインタラクティブで魅力的に表示するために使用されます。これにより、ユーザーは画像1枚分の縦方向のスペースのみを使って、複数の画像をスライドさせながら表示できます。すべての画像は、親コンポーネントの幅いっぱいに、設定したアスペクト比（デフォルトは `16:9`）で表示されます。
 
 <!-- prettier-ignore-start -->
 | パラメータ | 説明 |
 | --- | --- |
 | `images`      | **必須** 画像名または URL に一致する正規表現文字列。                                                        |
 | `captions` | **オプション。** `キー:キャプション` の組のリスト。キーには画像のファイル名（ローカル画像）または完全な URL（リモート画像）を指定します。Markdown を使えます。 |
-| `aspectRatio` | **オプション** カルーセルのアスペクト比。`16-9`、`21-9`、または `32-9` のいずれか。デフォルトでは `16-9` に設定されています。 |
-| `interval` | **オプション。** スライドの間隔（ミリ秒）。デフォルトは `2000`（2 秒）です。`0` で自動再生を無効にします。読者がスライドを選んだときや、視差効果を減らす設定のときも自動再生は止まります。 |
+| `aspectRatio` | **オプション** カルーセルのアスペクト比。デフォルトでは `16-9` に設定されています。 |
+| `interval` | **オプション。** スライドの間隔（ミリ秒）。デフォルトは `2000`（2 秒）です。`0` で自動再生を無効にします。読者がスライドを選んだときや、動きを減らす設定を有効にしているときも自動再生は止まります。 |
 <!-- prettier-ignore-end -->
 
-**例1:** 16:9 のアスペクト比と冗長な画像のリスト
+キャプションはキーで対応付けられます。ローカル画像にはファイル名（例: `01.jpg`）を、リモート画像には完全な URL を使用します。
+
+**例1:** 16:9 のアスペクト比と画像を個別に指定したリスト
 
 ```md
-{{</* carousel images="{https://cdn.pixabay.com/photo/2016/12/11/12/02/mountains-1899264_960_720.jpg, gallery/03.jpg, gallery/01.jpg, gallery/02.jpg, gallery/04.jpg}" */>}}
+{{</* carousel images="{https://cdn.pixabay.com/photo/2016/12/11/12/02/mountains-1899264_960_720.jpg,gallery/03.jpg,gallery/01.jpg,gallery/02.jpg,gallery/04.jpg}" */>}}
 ```
 
 {{< carousel images="{https://cdn.pixabay.com/photo/2016/12/11/12/02/mountains-1899264_960_720.jpg,gallery/03.jpg,gallery/01.jpg,gallery/02.jpg,gallery/04.jpg}" >}}
@@ -36,6 +38,14 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 ```
 
 {{< carousel images="gallery/*" aspectRatio="21-9" interval="2500" >}}
+
+**例3:** キャプションの追加
+
+```md
+{{</* carousel images="gallery/*" captions="{01.jpg:*書式*付きの最初の画像,02.jpg:[リンク](https://example.com)付きの 2 番目の画像}" */>}}
+```
+
+{{< carousel images="gallery/*" captions="{01.jpg:*書式*付きの最初の画像,02.jpg:[リンク](https://example.com)付きの 2 番目の画像}" >}}
 
 ## Figure
 
@@ -55,11 +65,11 @@ Blowfish には、コンテンツに画像を追加するための `figure` シ�
 | `figureClass` | 画像を囲む `<figure>` 要素に追加する CSS クラス。ギャラリーで便利です。 |
 | `href` | 画像をリンクする URL。 |
 | `target` | `href` URL のターゲット属性。 |
-| `nozoom` | `nozoom=true` は、画像の「ズーム」機能を無効にします。これは、`href` リンクと組み合わせて使用​​するのが最も役立ちます。 |
+| `nozoom` | `nozoom=true` は、画像の「ズーム」機能を無効にします。これは、`href` リンクと組み合わせて使用するのが最も役立ちます。 |
 | `default` | Hugoのデフォルトの `figure` の動作に戻すための特別なパラメータ。`default=true` を指定し、通常の [Hugo ショートコード構文](https://gohugo.io/content-management/shortcodes/#figure)を使用します。 |
 <!-- prettier-ignore-end -->
 
-Blowfish も、標準の Markdown 構文を使用して含まれる画像の自動変換もサポートしています。次の形式を使用するだけで、テーマが処理してくれます。
+Blowfish は、標準の Markdown 構文を使用して含まれる画像の自動変換もサポートしています。次の形式を使用するだけで、テーマが処理してくれます。
 
 ```md
 ![代替テキスト](image.jpg "画像キャプション")
@@ -85,7 +95,9 @@ Blowfish も、標準の Markdown 構文を使用して含まれる画像の自�
 
 `gallery` を使用すると、複数の画像を一度に、レスポンシブな方法で、より多様で興味深いレイアウトで紹介できます。
 
-ギャラリーに画像を追加するには、各画像に `img` タグを使用し、ギャラリーが各画像の列幅を識別できるように `class="grid-wXX"` を追加します。デフォルトで使用可能な幅は 10% から始まり、5% 刻みで最大 100% までです。たとえば、幅を 65% に設定するには、クラスを `grid-w65` に設定します。さらに、3列のギャラリーを構築するために、33% と 66% の幅も使用できます。また、tailwind +のレスポンシブインジケーターを活用して、レスポンシブグリッドを作成することもできます。
+ギャラリーに画像を追加するには、各画像に `img` タグを使用し、ギャラリーが各画像の列幅を識別できるように `class="grid-wXX"` を追加します。デフォルトで使用可能な幅は 10% から始まり、5% 刻みで最大 100% までです。たとえば、幅を 65% に設定するには、クラスを `grid-w65` に設定します。さらに、3列のギャラリーを構築するために、33% と 66% の幅も使用できます。また、Tailwind のレスポンシブインジケーターを活用して、レスポンシブグリッドを作成することもできます。
+
+キャプションが必要な場合は、ギャラリー内で `figure` ショートコードを使用できます。その際は、`figureClass` で `figure` にグリッドの幅を設定し、`caption` にテキストを指定します。
 
 フォルダ内の画像をまとめて表示するには、`img` タグの代わりに `images` を使います。キャプションは[ページリソース](https://gohugo.io/content-management/page-resources/#metadata)の画像の `title`、代替テキストは `params.alt` から取得されます。
 
@@ -150,6 +162,24 @@ Blowfish も、標準の Markdown 構文を使用して含まれる画像の自�
   <img alt="" src="gallery/05.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
   <img alt="" src="gallery/06.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
   <img alt="" src="gallery/07.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
+{{< /gallery >}}
+
+<br/><br/><br/>
+
+**例3: キャプション付きギャラリー（`figure` を使用）**
+
+```md
+{{</* gallery */>}}
+  {{</* figure src="gallery/01.jpg" alt="ギャラリー画像 1" caption="最初のキャプション" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/02.jpg" alt="ギャラリー画像 2" caption="2 番目のキャプション" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/03.jpg" alt="ギャラリー画像 3" caption="3 番目のキャプション" figureClass="grid-w33" */>}}
+{{</* /gallery */>}}
+```
+
+{{< gallery >}}
+  {{< figure src="gallery/01.jpg" alt="ギャラリー画像 1" caption="最初のキャプション" figureClass="grid-w33" >}}
+  {{< figure src="gallery/02.jpg" alt="ギャラリー画像 2" caption="2 番目のキャプション" figureClass="grid-w33" >}}
+  {{< figure src="gallery/03.jpg" alt="ギャラリー画像 3" caption="3 番目のキャプション" figureClass="grid-w33" >}}
 {{< /gallery >}}
 
 ## Video

@@ -158,65 +158,16 @@ html {
 
 ## ソースからテーマ CSS をビルドする
 
-大幅な変更を加えたい場合は、Tailwind CSS の JIT コンパイラを利用して、テーマ CSS 全体を最初から再構築できます。これは、Tailwind 設定を調整したり、メインスタイルシートに追加の Tailwind クラスを追加したりする場合に便利です。
+大幅な変更を加えたい場合は、テーマ CSS 全体を最初から再構築できます。これは、Tailwind 設定を調整したり、メインスタイルシートに追加の Tailwind クラスを追加したりする場合に便利です。
 
-{{< alert >}}
-**注:** テーマの手動ビルドは上級者向けです。
-{{< /alert >}}
+> [!INFO]
+> テーマの手動ビルドは上級者向けです。
 
-Tailwind CSS のビルド方法を順番に説明します。
+### 仕組み
 
-### Tailwind 設定
+Tailwind は、[プロジェクトのファイルをスキャン](https://tailwindcss.com/docs/detecting-classes-in-source-files#which-files-are-scanned)してクラス名らしき文字列をプレーンテキストとして探し、認識できるユーティリティのうち、実際にファイル内で使われているものだけの CSS を生成します。
 
-実際に使用されている Tailwind クラスのみを含む CSS ファイルを生成するために、JIT コンパイラはすべての HTML テンプレートと Markdown コンテンツファイルをスキャンして、マークアップにどのスタイルが存在するかを確認する必要があります。コンパイラは、テーマディレクトリのルートに含まれる `tailwind.config.js` ファイルを調べてこれを行います。
-
-```js
-// themes/blowfish/tailwind.config.js
-
-module.exports = {
-  content: [
-    "./layouts/**/*.html",
-    "./content/**/*.{html,md}",
-    "./themes/blowfish/layouts/**/*.html",
-    "./themes/blowfish/content/**/*.{html,md}",
-  ],
-
-  // その他...
-};
-```
-
-このデフォルト設定には、これらのコンテンツパスが含まれているため、特定のプロジェクト構造に従う限り、変更することなく独自の CSS ファイルを簡単に生成できます。つまり、**Blowfish を `themes/blowfish/` のサブディレクトリとしてプロジェクトに含める必要があります**。これは、Hugo Modules を使用してテーマを簡単にインストールできないことを意味し、git サブモジュール（推奨）または手動インストールルートのいずれかを選択する必要があります。[インストールドキュメント]({{< ref "installation" >}}) では、これらのいずれかの方法を使用してテーマをインストールする方法について説明しています。
-
-### プロジェクト構造
-
-デフォルト設定を利用するために、プロジェクトは次のようになります...
-
-```shell
-.
-├── assets
-│   └── css
-│       └── compiled
-│           └── main.css  # これが生成するファイル
-├── config  # サイト設定
-│   └── _default
-├── content  # サイトコンテンツ
-│   ├── _index.md
-│   ├── projects
-│   │   └── _index.md
-│   └── blog
-│       └── _index.md
-├── layouts  # サイトのカスタムレイアウト
-│   ├── partials
-│   │   └── extend-article-link/simple.html
-│   ├── projects
-│   │   └── list.html
-│   └── shortcodes
-│       └── disclaimer.html
-└── themes
-    └── blowfish  # git サブモジュールまたは手動テーマインストール
-```
-
-この例の構造では、独自のカスタムレイアウトを持つ新しい `projects` コンテンツタイプと、カスタムショートコードと拡張パーシャルが追加されています。プロジェクトがこの構造に従っている場合、必要なのは `main.css` ファイルを再コンパイルすることだけです。
+以下の手順では、Tailwind をインストールし、テーマのソースファイルが正しくスキャン対象に含まれるように設定する方法を説明します。コマンドはすべて、テーマを [Git サブモジュール]({{< ref "installation" >}})としてインストールしたユーザー向けの例です。Hugo モジュールを使用している場合は、まず `hugo mod vendor` でテーマのソースを `_vendor` ディレクトリに取り込み、コマンドのパスを適宜読み替えてください。
 
 ### 依存関係のインストール
 
@@ -236,9 +187,7 @@ cd ../..
 node ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit
 ```
 
-関係するパスのため少し見苦しいコマンドですが、基本的に Tailwind CLI を呼び出し、Tailwind 設定ファイルの場所（上で見たもの）、テーマの `main.css` ファイルの場所、そしてコンパイル済み CSS ファイルを配置する場所（Hugo プロジェクトの `assets/css/compiled/` フォルダ）を渡しています。
-
-設定ファイルは、プロジェクト内のすべてのコンテンツとレイアウト、およびテーマ内のすべてのコンテンツとレイアウトを自動的にスキャンし、ウェブサイトに必要なすべての CSS を含む新しい CSS ファイルを作ります。Hugo のファイル階層を処理する方法のため、プロジェクト内のこのファイルは、テーマに付属のファイルを自動的にオーバーライドするようになります。
+関係するパスのため少し見苦しいコマンドですが、基本的に Tailwind CLI を呼び出し、Tailwind 設定ファイルの場所、テーマの `main.css` ファイルの場所、そしてコンパイル済み CSS ファイルを配置する場所を渡しています。Hugo がファイル階層を処理する仕組みにより、プロジェクト内のコンパイル済み CSS ファイルは、テーマに付属のファイルを自動的にオーバーライドするようになります。
 
 レイアウトに変更を加え、新しい Tailwind CSS スタイルが必要になるたびに、コマンドを再実行して新しい CSS ファイルを生成するだけです。 コマンドの最後に `-w` を追加して、JIT コンパイラをウォッチモードで実行することもできます。
 

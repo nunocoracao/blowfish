@@ -46,11 +46,11 @@ Itatur? Quiatae cullecum rem ent aut odis in re eossequodi nonsequ idebis ne sap
 > Don't communicate by sharing memory, share memory by communicating.<br>
 > — <cite>Rob Pike[^1]</cite>
 
-[^1]: 上記の引用は、2015年11月18日に開催された Gopherfest での Rob Pike’s の [`講演`](https://www.youtube.com/watch?v=PAAkCSZUG1c) からの抜粋です。
+[^1]: 上記の引用は、2015年11月18日に開催された Gopherfest での Rob Pike の [`講演`](https://www.youtube.com/watch?v=PAAkCSZUG1c) からの抜粋です。
 
 ## テーブル
 
-テーブルは Markdown の仕様には含まれていません。しかし Hugp はテーブルをすぐに利用できるようサポートしています。
+テーブルは Markdown の仕様には含まれていません。しかし Hugo はテーブルをすぐに利用できるようサポートしています。
 
 | 名前  | 年齢 |
 | ----- | ---- |
@@ -131,26 +131,26 @@ X<sup>n</sup> + Y<sup>n</sup> = Z<sup>n</sup>
 
 多くの<mark>サラマンダー</mark>は夜行性で、昆虫やミミズ、その他の生物を狩ります。
 
-## Images
+## 画像
 
-In addition to the [Figure Shortcode]({{< ref "../../docs/shortcodes-media#figure" >}}), you can define images using the following Markdown syntax:
+[Figure ショートコード]({{< ref "../../docs/shortcodes-media#figure" >}})に加えて、次の Markdown 構文でも画像を挿入できます。
 
 ```md
-![Alt text](image.jpg "Image caption")
+![代替テキスト](image.jpg "画像のキャプション")
 ```
 
-![Alt text](../../docs/shortcodes-media/abstract.jpg "Image caption")
+![代替テキスト](../../docs/shortcodes-media/abstract.jpg "画像のキャプション")
 
-You can also leverage Hugos ['Markdown attributes'](https://gohugo.io/content-management/markdown-attributes/) feature to add custom attributes to the created HTML element.
-For example, to set the width of an image to 50%:
+Hugo の [Markdown 属性](https://gohugo.io/content-management/markdown-attributes/)機能を使うと、生成される HTML 要素に独自の属性を追加することもできます。
+例えば、画像の幅を 50% に設定するには次のようにします。
 
 ```md
-![Alt text](image.jpg "Image caption")
+![代替テキスト](image.jpg "画像のキャプション")
 {style="width:50%;"}
 ```
 
-![Alt text](../../docs/shortcodes-media/abstract.jpg "Half width image caption")
+![代替テキスト](../../docs/shortcodes-media/abstract.jpg "半分の幅の画像のキャプション")
 {style="width:50%;"}
 
-Note that the 'Markdown attributes' feature requires configuration of the Goldmark renderer.
-See the Hugo [documentation](https://gohugo.io/content-management/markdown-attributes/) for more information.
+Markdown 属性機能を使うには、Goldmark レンダラーの設定が必要です。
+詳細については、Hugo の[ドキュメント](https://gohugo.io/content-management/markdown-attributes/)を参照してください。

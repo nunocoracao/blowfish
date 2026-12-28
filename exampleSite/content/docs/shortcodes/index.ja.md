@@ -3,6 +3,7 @@ title: "ショートコード"
 weight: 60
 draft: false
 description: "Blowfish で使えるすべてのショートコード"
+featureimage: "images/v3/shortcodes.png"
 slug: "shortcodes"
 tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 series: ["Documentation"]

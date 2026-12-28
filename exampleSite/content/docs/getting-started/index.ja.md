@@ -3,6 +3,7 @@ title: "始める"
 weight: 30
 draft: false
 description: "Blowfish で利用可能なすべてのフロントマター変数。"
+featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["installation", "docs"]
 series: ["Documentation"]
@@ -59,11 +60,11 @@ links = [
 
 ## カラースキーム
 
-Blowfish には複数のカラースキームが用意されている。以下の組み込みスキームを試すことができます：
+Blowfish には複数のカラースキームが用意されています。以下の組み込みスキームを試すことができます：
 
 {{< theme-switcher >}}
 
-Blowfish の各カラースキームは三色のパレットに基づき、テーマ全体で一貫して使用される。各主色は [Tailwind CSS](https://tailwindcss.com/docs/customizing-colors#color-palette-reference) に含まれる十段階のカラーパレットを基礎として構成される。
+Blowfish の各カラースキームは三色のパレットに基づき、テーマ全体で一貫して使用されます。各主色は [Tailwind CSS](https://tailwindcss.com/docs/customizing-colors#color-palette-reference) に含まれる十段階のカラーパレットを基礎として構成されています。
 
 これらはデフォルトのスキームですが、独自のスキームを作成することもできます。詳細については、[高度なカスタマイズ]({{< ref "advanced-customisation#カラースキーム" >}})セクションを参照してください。
 
@@ -105,7 +106,7 @@ Hugo はデフォルトで posts、tags、categories を使用するように設
 topic = "topics"
 ```
 
-これにより、デフォルトの _tags_ と _categories_ が _topic_ に置き換えられます。タクソノミーの命名の詳細については、[Hugo タクソノミードキュメント](https://gohugo.io/content-management/taxonomies/)を参照してください。
+これにより、デフォルトの _tags_ と _categories_ が _topics_ に置き換えられます。タクソノミーの命名の詳細については、[Hugo タクソノミードキュメント](https://gohugo.io/content-management/taxonomies/)を参照してください。
 
 新しいタクソノミーを作成する場合は、ウェブサイトのナビゲーションリンクを調整して、正しいセクションを指すようにする必要があります。これについては以下で説明します。
 
@@ -113,7 +114,7 @@ topic = "topics"
 
 Blowfish には、サイトのコンテンツとレイアウトに合わせてカスタマイズできる2つのメニューがあります。`main` メニューはサイトヘッダーに表示され、`footer` メニューはページの下部、著作権表示のすぐ上に表示されます。
 
-どちらのメニューも `menus.ja.toml` ファイルで設定できます。言語設定ファイルと同様に、別の言語を使用したい場合は、このファイルの名前を変更して、`en` を使用したい言語コードに置き換えます。
+どちらのメニューも `menus.en.toml` ファイルで設定できます。言語設定ファイルと同様に、別の言語を使用したい場合は、このファイルの名前を変更して、`en` を使用したい言語コードに置き換えます。
 
 ```toml
 # config/_default/menus.ja.toml
@@ -205,7 +206,7 @@ Blowfish には、サイトのコンテンツとレイアウトに合わせて�
   weight = 20
 ```
 
-デフォルトの `name` は、`pageRef` のタイトルになります。
+デフォルトの `name` は、`pageRef` をタイトルケースにしたものです。
 
 ## サムネイルと背景
 

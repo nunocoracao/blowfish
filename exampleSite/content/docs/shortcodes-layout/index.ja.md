@@ -35,33 +35,33 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ```md
 {{</* accordion mode="open" separated=true */>}}
-  {{</* accordionItem title="Markdown example" icon="code" open=true */>}}
-  This item demonstrates Markdown rendering:
-  - **Bold text**
-  - Lists
-  - `inline code`
+  {{</* accordionItem title="Markdown の例" icon="code" open=true */>}}
+  この項目は Markdown の表示例です:
+  - **太字**
+  - リスト
+  - `インラインコード`
   {{</* /accordionItem */>}}
 
-  {{</* accordionItem title="Shortcode example" md=false */>}}
-  This item demonstrates shortcode rendering with <code>md=false</code>:
+  {{</* accordionItem title="ショートコードの例" md=false */>}}
+  この項目は <code>md=false</code> を使ったショートコードの表示例です:
   
-  {{</* alert */>}}This is an inline alert.{{</* /alert */>}}
+  {{</* alert */>}}これはインラインのアラートです。{{</* /alert */>}}
   {{</* /accordionItem */>}}
 {{</* /accordion */>}}
 ```
 
 {{< accordion mode="open" separated=true >}}
-  {{< accordionItem title="Markdown example" icon="code" open=true >}}
-  This item demonstrates Markdown rendering:
-  - **Bold text**
-  - Lists
-  - `inline code`
+  {{< accordionItem title="Markdown の例" icon="code" open=true >}}
+  この項目は Markdown の表示例です:
+  - **太字**
+  - リスト
+  - `インラインコード`
   {{< /accordionItem >}}
 
-  {{< accordionItem title="Shortcode example" md=false >}}
-  This item demonstrates shortcode rendering with <code>md=false</code>:
+  {{< accordionItem title="ショートコードの例" md=false >}}
+  この項目は <code>md=false</code> を使ったショートコードの表示例です:
   
-  {{< alert >}}This is an inline alert.{{< /alert >}}
+  {{< alert >}}これはインラインのアラートです。{{< /alert >}}
   {{< /accordionItem >}}
 {{< /accordion >}}
 
@@ -69,37 +69,37 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ```md
 {{</* accordion mode="collapse" */>}}
-  {{</* accordionItem title="First item" open=true */>}}
-  This item uses Markdown with a short list:
-  1. One
-  2. Two
-  3. Three
+  {{</* accordionItem title="最初の項目" open=true */>}}
+  この項目は Markdown の短いリストを使っています:
+  1. いち
+  2. に
+  3. さん
   {{</* /accordionItem */>}}
 
-  {{</* accordionItem title="Second item" md=false */>}}
-  This item includes another shortcode:
-  {{</* badge */>}}Tip{{</* /badge */>}}
+  {{</* accordionItem title="2 番目の項目" md=false */>}}
+  この項目には別のショートコードが含まれています:
+  {{</* badge */>}}ヒント{{</* /badge */>}}
   {{</* /accordionItem */>}}
 {{</* /accordion */>}}
 ```
 
 {{< accordion mode="collapse" >}}
-  {{< accordionItem title="First item" open=true >}}
-  This item uses Markdown with a short list:
-  1. One
-  2. Two
-  3. Three
+  {{< accordionItem title="最初の項目" open=true >}}
+  この項目は Markdown の短いリストを使っています:
+  1. いち
+  2. に
+  3. さん
   {{< /accordionItem >}}
 
-  {{< accordionItem title="Second item" md=false >}}
-  This item includes another shortcode:
-  {{< badge >}}Tip{{< /badge >}}
+  {{< accordionItem title="2 番目の項目" md=false >}}
+  この項目には別のショートコードが含まれています:
+  {{< badge >}}ヒント{{< /badge >}}
   {{< /accordionItem >}}
 {{< /accordion >}}
 
 ## 記事
 
-`Article` は、1つの記事を Markdown ファイルに埋め込みます。埋め込むファイルへの `link` は、埋め込むファイルの `.RelPermalink` である必要があります。ショートコードは、親を参照している場合は何も表示しないことに注意してください。*注: Blowfish (/blowfish/ など) のようなサブフォルダでウェブサイトを実行している場合は、そのパスをリンクに含めてください。*
+`Article` は、1つの記事を Markdown ファイルに埋め込みます。埋め込むファイルへの `link` は、埋め込むファイルの `.RelPermalink` である必要があります。ショートコードは、親を参照している場合は何も表示しないことに注意してください。_注: ウェブサイトをサブフォルダ（/blowfish/ など）で運用している場合、そのパスはリンクから省略できます。_
 
 <!-- prettier-ignore-start -->
 | パラメータ | 説明                                              |
@@ -119,7 +119,7 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ## ボタン
 
-`button` は、主要なアクションを強調するために使用できる、スタイリッシュなボタンコンポーネントを出力します。リンクの URL、ターゲット、および関係を指定するために使用できる、3 つのオプション変数 `href`、`target`、`rel` があります。
+`button` は、主要なアクションを強調するために使用できる、スタイリッシュなボタンコンポーネントを出力します。オプションの変数は `pageRef`、`href`、`target`、`rel` の 4 つです。`pageRef` は現在のページのコンテキストを使ってサイト内のページ参照を解決し、テーマのナビゲーションメニューと同じように、言語と末尾のスラッシュを考慮した URL を生成します。`href` には任意の URL またはパスを指定できます。両方を指定した場合は `pageRef` が優先されます。
 
 **例:**
 
@@ -131,6 +131,18 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 {{< button href="#ボタン" target="_self" >}}
 アクションを呼び出す
+{{< /button >}}
+
+**`pageRef` を使った例:**
+
+```md
+{{</* button pageRef="docs/getting-started" */>}}
+はじめる
+{{</* /button */>}}
+```
+
+{{< button pageRef="docs/getting-started" >}}
+はじめる
 {{< /button >}}
 
 **アイコンとバージョン表示の例:**
@@ -148,12 +160,12 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ```md
 {{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
-Download
+ダウンロード
 {{</* /button */>}}
 ```
 
 {{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
-Download
+ダウンロード
 {{< /button >}}
 
 ## CTA ボタン
@@ -164,58 +176,58 @@ Download
 | パラメータ | 説明 |
 | --- | --- |
 | `url` | リンク先の URL。デフォルトは `#` です。 |
-| `label` | ボタンのテキスト。デフォルトは `Learn more` です。 |
+| `label` | ボタンのテキスト。デフォルトは、サイトの言語での `Learn more`（日本語では「詳しく見る」）です。 |
 | `style` | `primary`(デフォルト)または `outline`。 |
 <!-- prettier-ignore-end -->
 
 ```md
-{{</* cta url="/docs/installation/" label="Start building" */>}}
-{{</* cta url="/docs/configuration/" label="Explore configuration" style="outline" */>}}
+{{</* cta url="/docs/installation/" label="作り始める" */>}}
+{{</* cta url="/docs/configuration/" label="設定を見る" style="outline" */>}}
 ```
 
-{{< cta url="/docs/installation/" label="Start building" >}}
+{{< cta url="/docs/installation/" label="作り始める" >}}
 &nbsp;
-{{< cta url="/docs/configuration/" label="Explore configuration" style="outline" >}}
+{{< cta url="/docs/configuration/" label="設定を見る" style="outline" >}}
 
 ## 機能グリッド
 
-表示用のマークアップを繰り返すことなく、洗練されたレスポンシブな機能紹介セクションを作成できます。`feature-grid` をコンテナとして使用し、各項目ごとに `feature` ショートコードを追加します。グリッドは大画面ではデフォルトで3列になり、4列に設定することもできます。
+表示用のマークアップを繰り返すことなく、洗練されたレスポンシブな機能紹介セクションを作成できます。`feature-grid` をコンテナとして使用し、各項目ごとに `feature` ショートコードを追加します。グリッドはデフォルトで最大3列で、1〜5列を指定できます。周囲のスペースが狭い場合は列数が減ります。
 
 <!-- prettier-ignore-start -->
 | パラメータ | 説明 |
 | --- | --- |
-| `columns` | 大画面での列数(オプション): `3`(デフォルト)または `4`。 |
+| `columns` | 最大列数(オプション): `1`、`2`、`3`(デフォルト)、`4`、`5`。それ以外の値ではデフォルトの `3` が使用されます。 |
 | `icon` | 機能のアイコン名。デフォルトは `wand-magic-sparkles` です。 |
 | `title` | 機能のタイトル。Markdown がサポートされています。 |
 | `url` | 機能リンクのリンク先(オプション)。 |
-| `label` | リンクのラベル。デフォルトは `Learn more` です。 |
+| `label` | リンクのラベル。デフォルトは、サイトの言語での `Learn more`（日本語では「詳しく見る」）です。 |
 <!-- prettier-ignore-end -->
 
 **例:**
 
 ```md
 {{</* feature-grid columns="3" */>}}
-{{</* feature icon="wand-magic-sparkles" title="Make it yours" url="/docs/configuration/" */>}}
-Start from a thoughtful default, then adjust every meaningful detail.
+{{</* feature icon="wand-magic-sparkles" title="自分好みに" url="/docs/configuration/" */>}}
+よく考えられたデフォルトから始めて、必要な部分を細かく調整できます。
 {{</* /feature */>}}
-{{</* feature icon="file-lines" title="Publish faster" url="/docs/shortcodes/" label="Browse shortcodes" */>}}
-Compose rich content with small, reusable building blocks.
+{{</* feature icon="file-lines" title="より速く公開" url="/docs/shortcodes/" label="ショートコードを見る" */>}}
+再利用できる小さな部品で、豊かなコンテンツを組み立てられます。
 {{</* /feature */>}}
-{{</* feature icon="heart" title="Built for people" */>}}
-Accessible defaults, responsive layouts, and dark mode included.
+{{</* feature icon="heart" title="人のための設計" */>}}
+アクセシブルなデフォルト設定、レスポンシブなレイアウト、ダークモードを備えています。
 {{</* /feature */>}}
 {{</* /feature-grid */>}}
 ```
 
 {{< feature-grid >}}
-{{< feature icon="wand-magic-sparkles" title="Make it yours" url="/docs/configuration/" >}}
-Start from a thoughtful default, then adjust every meaningful detail.
+{{< feature icon="wand-magic-sparkles" title="自分好みに" url="/docs/configuration/" >}}
+よく考えられたデフォルトから始めて、必要な部分を細かく調整できます。
 {{< /feature >}}
-{{< feature icon="file-lines" title="Publish faster" url="/docs/shortcodes/" label="Browse shortcodes" >}}
-Compose rich content with small, reusable building blocks.
+{{< feature icon="file-lines" title="より速く公開" url="/docs/shortcodes/" label="ショートコードを見る" >}}
+再利用できる小さな部品で、豊かなコンテンツを組み立てられます。
 {{< /feature >}}
-{{< feature icon="heart" title="Built for people" >}}
-Accessible defaults, responsive layouts, and dark mode included.
+{{< feature icon="heart" title="人のための設計" >}}
+アクセシブルなデフォルト設定、レスポンシブなレイアウト、ダークモードを備えています。
 {{< /feature >}}
 {{< /feature-grid >}}
 
@@ -256,20 +268,20 @@ Accessible defaults, responsive layouts, and dark mode included.
 
 ## 統計
 
-`stats` と `stat` を使用すると、簡潔で分かりやすい指標をレスポンシブなグリッドで表示できます。グリッドは大画面ではデフォルトで3列、`columns="4"` を指定すると4列になります。
+`stats` と `stat` を使用すると、簡潔で分かりやすい指標をレスポンシブなグリッドで表示できます。グリッドは周囲のスペースに応じて最大3列、`columns="4"` を指定すると最大4列になります。
 
 ```md
 {{</* stats */>}}
-{{</* stat value="40+" label="Shortcodes" */>}}Compose pages without bespoke templates.{{</* /stat */>}}
-{{</* stat value="100%" label="Portable" */>}}Keep your content in Markdown.{{</* /stat */>}}
-{{</* stat value="0" label="Required plugins" */>}}Start with Hugo and Blowfish.{{</* /stat */>}}
+{{</* stat value="40+" label="ショートコード" */>}}専用のテンプレートなしでページを組み立てられます。{{</* /stat */>}}
+{{</* stat value="100%" label="ポータブル" */>}}コンテンツは Markdown のまま保てます。{{</* /stat */>}}
+{{</* stat value="0" label="必須プラグイン" */>}}Hugo と Blowfish だけで始められます。{{</* /stat */>}}
 {{</* /stats */>}}
 ```
 
 {{< stats >}}
-{{< stat value="40+" label="Shortcodes" >}}Compose pages without bespoke templates.{{< /stat >}}
-{{< stat value="100%" label="Portable" >}}Keep your content in Markdown.{{< /stat >}}
-{{< stat value="0" label="Required plugins" >}}Start with Hugo and Blowfish.{{< /stat >}}
+{{< stat value="40+" label="ショートコード" >}}専用のテンプレートなしでページを組み立てられます。{{< /stat >}}
+{{< stat value="100%" label="ポータブル" >}}コンテンツは Markdown のまま保てます。{{< /stat >}}
+{{< stat value="0" label="必須プラグイン" >}}Hugo と Blowfish だけで始められます。{{< /stat >}}
 {{< /stats >}}
 
 ## ステップ
@@ -278,19 +290,19 @@ Accessible defaults, responsive layouts, and dark mode included.
 
 ```md
 {{</* steps */>}}
-{{</* step number="1" title="Configure the theme" */>}}Choose a colour scheme and homepage layout.{{</* /step */>}}
-{{</* step number="2" title="Write your content" */>}}Use standard Markdown and shortcodes.{{</* /step */>}}
+{{</* step number="1" title="テーマを設定する" */>}}カラースキームとホームページレイアウトを選びます。{{</* /step */>}}
+{{</* step number="2" title="コンテンツを書く" */>}}標準の Markdown とショートコードを使います。{{</* /step */>}}
 {{</* /steps */>}}
 ```
 
 {{< steps >}}
-{{< step number="1" title="Configure the theme" >}}Choose a colour scheme and homepage layout.{{< /step >}}
-{{< step number="2" title="Write your content" >}}Use standard Markdown and shortcodes.{{< /step >}}
+{{< step number="1" title="テーマを設定する" >}}カラースキームとホームページレイアウトを選びます。{{< /step >}}
+{{< step number="2" title="コンテンツを書く" >}}標準の Markdown とショートコードを使います。{{< /step >}}
 {{< /steps >}}
 
 ## Tabs
 
-`tabs` ショートコードは、特定の手順における異なるバリアントを提示する際によく使用される。例えば、VS Code を各種プラットフォームにインストールする方法を示す場合などに利用できる。
+`tabs` ショートコードは、特定の手順における異なるバリアントを提示する際によく使用されます。例えば、VS Code を各種プラットフォームにインストールする方法を示す場合などに利用できます。
 
 | パラメータ | 説明 |
 | --- | --- |
@@ -300,9 +312,9 @@ Accessible defaults, responsive layouts, and dark mode included.
 | `icon` | **オプション。** ラベルの前に表示するアイコンの名前。 |
 | `md` | **オプション。** 内容を Markdown として処理します（デフォルトは `true`）。内容がすでに HTML の場合は `md=false` を指定します。 |
 
-**例**
+**例1: 基本的な使い方**
 
-````md
+`````md
 {{</* tabs */>}}
 
     {{</* tab label="Windows" */>}}
@@ -326,11 +338,11 @@ Accessible defaults, responsive layouts, and dark mode included.
     {{</* /tab */>}}
 
     {{</* tab label="Linux" */>}}
-    [ドキュメント](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux)を参照。
+    {{</* alert */>}}[ドキュメント](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux)を参照。{{</* /alert */>}}
     {{</* /tab */>}}
 
 {{</* /tabs */>}}
-````
+`````
 
 **出力**
 
@@ -352,15 +364,129 @@ Accessible defaults, responsive layouts, and dark mode included.
 
     {{< tab label="macOS" >}}
     ```bash
-    brew install --cask visual-studio-codeqweqwe
+    brew install --cask visual-studio-code
     ```
     {{< /tab >}}
 
     {{< tab label="Linux" >}}
-    [ドキュメント](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux)を参照。
+    {{< alert >}}[ドキュメント](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux)を参照。{{< /alert >}}
     {{< /tab >}}
 
 {{< /tabs >}}
+
+入れ子のショートコードは、デフォルトの Markdown 処理のまま使えます。例えば、タブの中にアコーディオンを置いても、生成された HTML がもう一度 Markdown として処理されることはありません。
+
+`````md
+{{</* tabs */>}}
+{{</* tab label="詳細" */>}}
+{{</* accordion mode="open" */>}}
+{{</* accordionItem title="何が含まれていますか？" */>}}
+- レスポンシブな動作
+- アクセシブルなマークアップ
+{{</* /accordionItem */>}}
+{{</* /accordion */>}}
+{{</* /tab */>}}
+{{</* /tabs */>}}
+`````
+
+{{< tabs >}}
+{{< tab label="詳細" >}}
+{{< accordion mode="open" >}}
+{{< accordionItem title="何が含まれていますか？" >}}
+- レスポンシブな動作
+- アクセシブルなマークアップ
+{{< /accordionItem >}}
+{{< /accordion >}}
+{{< /tab >}}
+{{< /tabs >}}
+
+**例2: グループ、デフォルト、アイコンの指定**
+
+`````md
+{{</* tabs group="lang" default="Python" */>}}
+    {{</* tab label="JavaScript" icon="code" */>}}
+    ```javascript
+    console.log("Hello");
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Python" icon="sun" */>}}
+    ```python
+    print("Hello")
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Go" icon="moon" */>}}
+    ```go
+    fmt.Println("Hello")
+    ```
+    {{</* /tab */>}}
+{{</* /tabs */>}}
+
+{{</* tabs group="lang" default="Python" */>}}
+    {{</* tab label="JavaScript" icon="code" */>}}
+    ```javascript
+    const add = (a, b) => a + b;
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Python" icon="sun" */>}}
+    ```python
+    def add(a, b): return a + b
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Go" icon="moon" */>}}
+    ```go
+    func add(a, b int) int { return a + b }
+    ```
+    {{</* /tab */>}}
+{{</* /tabs */>}}
+`````
+
+**出力**
+
+{{< tabs group="lang" default="Python" >}}
+    {{< tab label="JavaScript" icon="code" >}}
+    ```javascript
+    console.log("Hello");
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Python" icon="sun" >}}
+    ```python
+    print("Hello")
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Go" icon="moon" >}}
+    ```go
+    fmt.Println("Hello")
+    ```
+    {{< /tab >}}
+{{< /tabs >}}
+
+{{< tabs group="lang" default="Python" >}}
+    {{< tab label="JavaScript" icon="code" >}}
+    ```javascript
+    const add = (a, b) => a + b;
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Python" icon="sun" >}}
+    ```python
+    def add(a, b): return a + b
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Go" icon="moon" >}}
+    ```go
+    func add(a, b int) int { return a + b }
+    ```
+    {{< /tab >}}
+{{< /tabs >}}
+
+この例では、両方のタブグループが同じ `group="lang"` パラメータを共有しているため、どのタブをクリックしても両方のグループが連動して切り替わります。`default="Python"` パラメータにより最初に Python のタブが開き、`icon="code"` は各ラベルの前にアイコンを追加します。
 
 ## タイムライン
 
@@ -371,7 +497,7 @@ Accessible defaults, responsive layouts, and dark mode included.
 | ----------- | -------------------------------------------- |
 | `md`        |  コンテンツを Markdown としてレンダリングする  (true/false) |
 | `icon`      | タイムラインのビジュアルで使用するアイコン |
-| `header`    | 各エントリのヘッダーー                        |
+| `header`    | 各エントリのヘッダー                        |
 | `badge`     | 右上のバッジ内に配置するテキスト     |
 | `subheader` | エントリのサブヘッダー                            |
 

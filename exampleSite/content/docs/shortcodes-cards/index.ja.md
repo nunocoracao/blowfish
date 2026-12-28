@@ -76,7 +76,7 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ## Gitea カード
 
-`gitea` を使用すると、gitea API を介して Gitea リポジトリをすばやくリンクでき、スターやフォークなどの統計に関するリアルタイムに更新できます。
+`gitea` を使用すると、gitea API を介して Gitea リポジトリをすばやくリンクでき、スターやフォークなどの統計をリアルタイムに更新できます。
 
 <!-- prettier-ignore-start -->
 | パラメータ | 説明                                           |
@@ -100,16 +100,16 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 | パラメータ | 説明                                           |
 | --------- | ----------------------------------------------------- |
 | `repo`    | [文字列] `username/repo` 形式の github リポジトリ |
-| `showThumbnail` | [ブール値] サムネイルを表示するかどうか。デフォルトは `true`。 |
+| `showThumbnail` | **オプション** [ブール値] リポジトリのサムネイルを表示するかどうか。デフォルトは `true`。 |
 <!-- prettier-ignore-end -->
 
 **例1:**
 
 ```md
-{{</* github repo="nunocoracao/blowfish" */>}}
+{{</* github repo="nunocoracao/blowfish" showThumbnail=true */>}}
 ```
 
-{{< github repo="nunocoracao/blowfish" >}}
+{{< github repo="nunocoracao/blowfish" showThumbnail=true >}}
 
 ## GitLab カード
 

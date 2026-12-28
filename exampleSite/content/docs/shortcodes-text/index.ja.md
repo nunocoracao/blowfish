@@ -18,7 +18,7 @@ Admonitions は alert ショートコードと同様の目的を持ちますが�
 > [!TIP]
 > Tip タイプの表示例。
 
-> [!TIP]+ カスタムタイトル
+> [!TIP]+ カスタムタイトル + カスタムアイコン
 > タイトルを指定した折りたたみ可能な表示例。
 {icon="twitter"}
 ```
@@ -26,7 +26,7 @@ Admonitions は alert ショートコードと同様の目的を持ちますが�
 > [!TIP]
 > Tip タイプの表示例。
 
-> [!TIP]+ カスタムタイトル
+> [!TIP]+ カスタムタイトル + カスタムアイコン
 > タイトルを指定した折りたたみ可能な表示例。
 {icon="twitter"}
 
@@ -38,6 +38,9 @@ Admonitions は alert ショートコードと同様の目的を持ちますが�
 > **GitHub タイプ：** `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`  
 > **Obsidian タイプ：** `note`, `abstract`, `info`, `todo`, `tip`, `success`, `question`, `warning`, `failure`, `danger`, `bug`, `example`, `quote`
 
+> [!INFO]- Admonition のカスタマイズ
+> [Admonition のカスタマイズガイド](https://github.com/nunocoracao/blowfish/blob/main/layouts/_default/_markup/render-blockquote.html)を参照してください。
+
 ## アラート
 
 `alert` ショートコードを使うと、記事の中にスタイリッシュなメッセージボックスを表示できます。読者に見逃してほしくない重要な情報を目立たせるのに便利です。
@@ -45,7 +48,7 @@ Admonitions は alert ショートコードと同様の目的を持ちますが�
 <!-- prettier-ignore-start -->
 | パラメータ | 説明 |
 | --- | --- |
-| `icon` | **オプション** 左端に表示するアイコン。<br>**デフォルト:** `exclamation triangle icon` (アイコンの使用方法の詳細については、[アイコンショートコード](#アイコン)をご覧ください。) |
+| `icon` | **オプション** 左端に表示するアイコン。<br>**デフォルト:** `triangle-exclamation` (アイコンの使用方法の詳細については、[アイコンショートコード](#アイコン)をご覧ください。) |
 | `iconColor` | **オプション** 基本的な CSS スタイルのアイコンの色。<br>HEX値 (`#FFFFFF`) または色の名前 (`white`) のいずれかで指定できます。<br>デフォルトでは、現在のカラースキームに基づいて選択されます。 |
 | `cardColor` | **オプション** 基本的な CSS スタイルのカードの背景色。<br>HEX値 (`#FFFFFF`) または色の名前 (`white`) のいずれかを指定できます。<br>デフォルトでは、現在のカラースキームに基づいて選択されます。 |
 | `textColor` | **オプション** 基本的な CSS スタイルのテキストの色。<br>HEX値 (`#FFFFFF`) または色の名前 (`white`) のいずれかを指定できます。<br>デフォルトでは、現在のカラースキームに基づいて選択されます。 |

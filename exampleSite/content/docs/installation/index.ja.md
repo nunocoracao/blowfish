@@ -1,5 +1,6 @@
 ---
 title: "インストール"
+featureimage: "images/v3/installation.png"
 weight: 20
 draft: false
 description: "Blowfish テーマのインストール方法"
