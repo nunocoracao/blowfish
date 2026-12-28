@@ -195,9 +195,12 @@
     {{ $jsResources = $jsResources | append (resources.Get "js/scroll-to-top.js") }}
   {{ end }}
   {{ if .Site.Params.enableSearch | default false }}
-    {{ $fuseRaw := resources.Get "lib/fuse/fuse.min.cjs" }}
-    {{ $fuse := resources.FromString "lib/fuse/fuse.min.js" (replace $fuseRaw.Content "module.exports=" "window.Fuse=") }}
-    {{ $jsResources = $jsResources | append $fuse | append (resources.Get "js/search.js") }}
+    {{ if not (partial "functions/search-client.html" .) }}
+      {{ $fuseRaw := resources.Get "lib/fuse/fuse.min.cjs" }}
+      {{ $fuse := resources.FromString "lib/fuse/fuse.min.js" (replace $fuseRaw.Content "module.exports=" "window.Fuse=") }}
+      {{ $jsResources = $jsResources | append $fuse }}
+    {{ end }}
+    {{ $jsResources = $jsResources | append (resources.Get "js/search.js") }}
   {{ end }}
   {{ if .Site.Params.enableCodeCopy | default false }}
     {{ $jsResources = $jsResources | append (resources.Get "js/code.js") }}
@@ -221,9 +224,6 @@
       data-copied="{{ i18n "code.copied" }}"></script>
   {{ end }}
 
-  {{/* Conditional loaded resources */}}
-  {{ partial "vendor.html" . }}
-
   {{ if .Site.Params.requireConsent | default false }}
     {{ $jsConsent := resources.Get "js/consent.js" | resources.Minify | resources.Fingerprint $alg }}
     <script
@@ -232,6 +232,9 @@
       src="{{ $jsConsent.RelPermalink }}"
       integrity="{{ $jsConsent.Data.Integrity }}"></script>
   {{ end }}
+
+  {{/* Conditional loaded resources */}}
+  {{ partial "vendor.html" . }}
 
   {{/* Icons */}}
   {{ if templates.Exists "partials/favicons.html" }}

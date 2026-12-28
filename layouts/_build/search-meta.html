@@ -1,0 +1,15 @@
+{{- /* What a search result shows besides Hugo's own fields. Hugo 0.173 and later. */ -}}
+{{- $meta := dict -}}
+{{- with .Site.GetPage "section" .Section -}}
+  {{- $meta = merge $meta (dict "section" (.Title | emojify)) -}}
+{{- end -}}
+{{- if .Date -}}
+  {{- $meta = merge $meta (dict "date" (.Date | time.Format (.Site.Language.Params.dateFormat | default ":date_long"))) -}}
+{{- end -}}
+{{- with .Params.externalUrl -}}
+  {{- $meta = merge $meta (dict "externalUrl" .) -}}
+{{- end -}}
+{{- if .Params.excludeFromSearch -}}
+  {{- $meta = merge $meta (dict "exclude" true) -}}
+{{- end -}}
+{{- return $meta -}}
