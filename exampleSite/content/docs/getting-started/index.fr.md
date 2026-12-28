@@ -3,6 +3,7 @@ title: "Premiers Pas"
 weight: 30
 draft: false
 description: "Toutes les variables front matter disponibles dans Blowfish."
+featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["installation", "documentation"]
 series: ["Documentation"]
@@ -113,7 +114,7 @@ Lorsque vous créez une nouvelle taxonomie, vous devrez ajuster les liens de nav
 
 Blowfish dispose de deux menus qui peuvent être personnalisés pour s'adapter au contenu et à la mise en page de votre site. Le menu `main` apparaît dans l'en-tête du site et le menu `footer` apparaît en bas de la page, juste avant la mention de copyright.
 
-Les deux menus sont configurés dans le fichier `menus.fr.toml`. De même que pour le fichier de configuration de langue, si vous souhaitez utiliser une autre langue, renommez ce fichier et remplacez `en` par le code de langue que vous souhaitez utiliser.
+Les deux menus sont configurés dans le fichier `menus.en.toml`. De même que pour le fichier de configuration de langue, si vous souhaitez utiliser une autre langue, renommez ce fichier et remplacez `en` par le code de langue que vous souhaitez utiliser.
 
 ```toml
 # config/_default/menus.toml
@@ -151,7 +152,7 @@ Le paramètre `pageRef` vous permet de référencer facilement les pages de cont
 
 Le paramètre `pre` vous permet de placer une icône du [jeu d'icônes de Blowfish]({{< ref "samples/icons" >}}) sur l'entrée de menu. Ce paramètre peut être utilisé avec le paramètre `name` ou seul. Si vous souhaitez utiliser plusieurs entrées de menu avec seulement des icônes, veuillez définir le paramètre `identifier` sinon Hugo utilisera par défaut le tag de nommage comme id et n'affichera probablement pas toutes les entrées de menu.
 
-Les liens de menu seront triés du poids le plus bas au plus élevé, puis par ordre alphabétique de `name`.
+Les liens de menu seront triés du `weight` le plus bas au plus élevé, puis par ordre alphabétique de `name`.
 
 Les deux menus sont entièrement optionnels et peuvent être commentés s'ils ne sont pas nécessaires. Utilisez le modèle fourni dans le fichier comme guide.
 
@@ -205,7 +206,7 @@ Cela affichera une deuxième ligne avec des sous-catégories sous le menu d'en-t
   weight = 20
 ```
 
-Le `name` par défaut est le `pageRef` en majuscules.
+Le `name` par défaut est le `pageRef` avec une majuscule à chaque mot.
 
 ## Vignettes et arrière-plans
 

@@ -47,8 +47,14 @@ Pour activer la prise en charge d'Umami Analytics, fournissez simplement votre [
 Si vous utilisez également la fonctionnalité de domaine personnalisé d'Umami et souhaitez servir leur script depuis votre domaine, vous pouvez également fournir la valeur de configuration `domain`. Si vous ne fournissez pas de valeur `domain`, le script se chargera directement depuis le DNS d'Umami (analytics.umami.is).
 Si vous souhaitez que le tracker ne s'exécute que sur des domaines spécifiques, vous pouvez fournir la valeur de configuration `dataDomains`. Si vous ne fournissez pas de valeur `dataDomains`, le script s'exécutera sur tout site web où `domain` et `websiteid` correspondent. Si la variable d'environnement `TRACKER_SCRIPT_NAME` est configurée, vous pouvez spécifier un nom de script personnalisé `scriptName`. Si elle n'est pas configurée, commentez-la ou utilisez la valeur par défaut `script.js`.
 
+Si vous souhaitez respecter le réglage Do Not Track du navigateur des utilisateurs, définissez `doNotTrack` sur `true`. Par défaut, Blowfish ne respecte pas ce réglage.
+
+Pour activer Subresource Integrity (SRI) pour le script de suivi Umami, définissez le paramètre optionnel `integrity` avec un hachage SHA-256, SHA-384 ou SHA-512 valide. Blowfish ajoute automatiquement `crossorigin="anonymous"` lorsque ce paramètre est configuré.
+
 {{< alert >}}
 **Note :** Si vous activez Umami Analytics, Blowfish prendra en charge [Umami Track Event](https://umami.is/docs/track-events) automatiquement. Si vous ne souhaitez pas prendre en charge Track Event, le paramètre `enableTrackEvent` doit être défini sur `false`.
+
+**SRI :** L'hôte du script doit prendre en charge CORS. Si le script d'origine change, le hachage d'intégrité doit être mis à jour ; sinon, les navigateurs bloqueront le script et le suivi analytics s'arrêtera.
 {{< /alert >}}
 
 ```toml
@@ -60,6 +66,8 @@ Si vous souhaitez que le tracker ne s'exécute que sur des domaines spécifiques
   dataDomains = "yoursite.com,yoursite2.com"
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
+  doNotTrack = false
+  # integrity = "sha384-YOUR_HASH"
   # beforeSend = "umamiBeforeSend"
 ```
 

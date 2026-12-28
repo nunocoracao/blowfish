@@ -64,7 +64,7 @@ Ouvrez l'adresse affichée par Hugo. Pour illustrer l'article, enregistrez une i
 
 ## Et ensuite
 
-Tous les réglages fonctionnent dans ce seul fichier, car le thème fournit les valeurs par défaut. Les grands sites [répartissent souvent la configuration sur plusieurs fichiers]({{< ref "docs/installation" >}}).
+Tous les réglages fonctionnent dans ce seul fichier, car le thème fournit les valeurs par défaut. Les grands sites [répartissent souvent la configuration sur plusieurs fichiers]({{< ref "docs/installation#configurer-les-fichiers-de-configuration-du-thème" >}}).
 
 - Choisissez une [mise en page d'accueil]({{< ref "docs/homepage-layout" >}}).
 - Cherchez un réglage dans [Configuration]({{< ref "docs/configuration" >}}).

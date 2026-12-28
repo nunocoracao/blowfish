@@ -1,5 +1,6 @@
 ---
 title: "Installation"
+featureimage: "images/v3/installation.png"
 weight: 20
 draft: false
 description: "Comment installer le thème Blowfish."

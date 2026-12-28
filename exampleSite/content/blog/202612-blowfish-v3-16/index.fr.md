@@ -78,7 +78,7 @@ Un bloc de code `mermaid` s'affiche maintenant comme un diagramme, exactement co
 
 ## Une recherche pour les grands sites
 
-Fuse.js reste la recherche par défaut. Si votre site est grand, vous pouvez maintenant utiliser la recherche intégrée à Hugo dans la même fenêtre : elle charge son index par petites parties au lieu de tout charger d'un coup. Elle demande Hugo 0.173 ou plus récent et reste expérimentale dans Hugo. La [documentation de configuration (en anglais)]({{< ref path="docs/configuration#theme-parameters" lang="en" >}}) explique comment l'activer.
+Fuse.js reste la recherche par défaut. Si votre site est grand, vous pouvez maintenant utiliser la recherche intégrée à Hugo dans la même fenêtre : elle charge son index par petites parties au lieu de tout charger d'un coup. Elle demande Hugo 0.173 ou plus récent et reste expérimentale dans Hugo. La [documentation de configuration]({{< ref "docs/configuration#paramètres-du-thème" >}}) explique comment l'activer.
 
 ## Des outils d'analyse qui attendent le consentement
 
@@ -87,8 +87,8 @@ Avec `requireConsent = true`, Blowfish retient les outils d'analyse et Firebase 
 ## Une documentation pour démarrer
 
 - Le [démarrage rapide]({{< ref "docs/quick-start" >}}) vous mène de zéro à un premier article en cinq minutes.
-- Les [recettes (en anglais)]({{< ref path="docs/recipes" lang="en" >}}) sont des configurations complètes à copier : un blog, une documentation, un portfolio, une page de photos et plus encore.
-- Le [guide pour changer de thème (en anglais)]({{< ref path="docs/switching-themes" lang="en" >}}) vous aide à venir de PaperMod, Congo ou Stack.
+- Les [recettes]({{< ref "docs/recipes" >}}) sont des configurations complètes à copier : un blog, une documentation, un portfolio, une page de photos et plus encore.
+- Le [guide pour changer de thème]({{< ref "docs/switching-themes" >}}) vous aide à venir de PaperMod, Congo ou Stack.
 - La page des shortcodes, très longue, est maintenant répartie sur cinq pages. Les anciens liens fonctionnent toujours.
 - La [page des utilisateurs]({{< ref "users" >}}) peut être filtrée par type de site, et vous ajoutez le vôtre avec un court formulaire au lieu d'une pull request.
 

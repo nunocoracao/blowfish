@@ -21,6 +21,8 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "documentation"]
 | `interval` | **Optionnel.** Temps entre les diapositives, en millisecondes. Par défaut `2000` (2 s). Utilisez `0` pour désactiver la lecture automatique. Elle s'arrête aussi quand le lecteur choisit une diapositive ou préfère réduire les animations. |
 <!-- prettier-ignore-end -->
 
+Les légendes sont associées par clé. Pour les images locales, utilisez le nom du fichier (par ex. `01.jpg`). Pour les images distantes, utilisez l'URL complète.
+
 **Exemple 1 :** Ratio d'aspect 16:9 et liste d'images détaillée
 
 ```md
@@ -36,6 +38,14 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "documentation"]
 ```
 
 {{< carousel images="gallery/*" aspectRatio="21-9" interval="2500" >}}
+
+**Exemple 3 :** Ajouter des légendes
+
+```md
+{{</* carousel images="gallery/*" captions="{01.jpg:Première image avec *mise en forme*,02.jpg:Deuxième image avec un [lien](https://example.com)}" */>}}
+```
+
+{{< carousel images="gallery/*" captions="{01.jpg:Première image avec *mise en forme*,02.jpg:Deuxième image avec un [lien](https://example.com)}" >}}
 
 ## Figure
 
@@ -79,13 +89,15 @@ Blowfish prend également en charge la conversion automatique des images incluse
 ![Œuvre d'art abstraite violette](abstract.jpg "Photo par [Jr Korpa](https://unsplash.com/@jrkorpa) sur [Unsplash](https://unsplash.com/)")
 ```
 
-{{< figure src="abstract.jpg" alt="Abstract purple artwork" caption="Photo par [Jr Korpa](https://unsplash.com/@jrkorpa) sur [Unsplash](https://unsplash.com/)" >}}
+{{< figure src="abstract.jpg" alt="Œuvre d'art abstraite violette" caption="Photo par [Jr Korpa](https://unsplash.com/@jrkorpa) sur [Unsplash](https://unsplash.com/)" >}}
 
 ## Gallery
 
 `gallery` vous permet de présenter plusieurs images à la fois, de manière responsive avec des mises en page plus variées et intéressantes.
 
 Pour ajouter des images à la galerie, utilisez des balises `img` pour chaque image et ajoutez `class="grid-wXX"` pour que la galerie puisse identifier la largeur de colonne pour chaque image. Les largeurs disponibles par défaut commencent à 10% et vont jusqu'à 100% par incréments de 5%. Par exemple, pour définir la largeur à 65%, définissez la classe sur `grid-w65`. De plus, des largeurs pour 33% et 66% sont également disponibles pour construire des galeries à 3 colonnes. Vous pouvez également utiliser les indicateurs responsive de Tailwind pour avoir une grille responsive.
+
+Si vous avez besoin de légendes, vous pouvez utiliser le shortcode `figure` dans la galerie. Dans ce cas, définissez la largeur de grille sur le `figure` avec `figureClass`, et utilisez `caption` pour le texte.
 
 Pour afficher un dossier entier d'images, utilisez `images` au lieu de balises `img`. Les légendes viennent du `title` de l'image dans les [ressources de page](https://gohugo.io/content-management/page-resources/#metadata) et le texte alternatif de `params.alt`.
 
@@ -150,6 +162,24 @@ Pour afficher un dossier entier d'images, utilisez `images` au lieu de balises `
   <img alt="" src="gallery/05.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
   <img alt="" src="gallery/06.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
   <img alt="" src="gallery/07.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
+{{< /gallery >}}
+
+<br/><br/><br/>
+
+**Exemple 3 : galerie avec légendes (avec `figure`)**
+
+```md
+{{</* gallery */>}}
+  {{</* figure src="gallery/01.jpg" alt="Image 1 de la galerie" caption="Première légende" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/02.jpg" alt="Image 2 de la galerie" caption="Deuxième légende" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/03.jpg" alt="Image 3 de la galerie" caption="Troisième légende" figureClass="grid-w33" */>}}
+{{</* /gallery */>}}
+```
+
+{{< gallery >}}
+  {{< figure src="gallery/01.jpg" alt="Image 1 de la galerie" caption="Première légende" figureClass="grid-w33" >}}
+  {{< figure src="gallery/02.jpg" alt="Image 2 de la galerie" caption="Deuxième légende" figureClass="grid-w33" >}}
+  {{< figure src="gallery/03.jpg" alt="Image 3 de la galerie" caption="Troisième légende" figureClass="grid-w33" >}}
 {{< /gallery >}}
 
 ## Video
