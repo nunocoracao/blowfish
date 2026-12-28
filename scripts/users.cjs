@@ -89,6 +89,13 @@ const siteIds = () =>
     .filter((file) => file.endsWith(".json"))
     .map((file) => file.slice(0, -5));
 
+// New sites go to the end of the page.
+const nextOrder = () =>
+  Math.max(
+    0,
+    ...siteIds().map((id) => readJson(path.join(dataDir, `${id}.json`)).order),
+  ) + 1;
+
 async function get(url) {
   const response = await fetch(url, {
     signal: AbortSignal.timeout(20000),
@@ -106,7 +113,12 @@ async function get(url) {
 async function inspect(url) {
   for (let attempt = 1; ; attempt++) {
     try {
-      const page = await get(url);
+      let page = await get(url);
+      // Multilingual sites often send visitors on to a language with this tag.
+      const refresh = page.text.match(
+        /<meta[^>]*http-equiv=["']?refresh[^>]*url=([^"'> ]+)/i,
+      );
+      if (refresh) page = await get(new URL(refresh[1], page.url));
       if (/blowfish/i.test(page.text)) return { status: "ok" };
       const css = page.text.match(
         /href=["']?([^"' >]*main\.bundle\.min[^"' >]*\.css)/,
@@ -194,6 +206,7 @@ async function create({ title, address, source, tags }, dataTo, imagesTo) {
     tags,
     added: today(),
     screenshot: today(),
+    order: nextOrder(),
   });
   return { status: "ok", id };
 }
@@ -272,6 +285,7 @@ const commands = {
         tags: types.filter((type) => site.tags.includes(type)),
         added: today(),
         screenshot: today(),
+        order: nextOrder(),
       });
       fs.writeFileSync(path.join(imageDir, `${id}.webp`), image);
     }

@@ -1,10 +1,10 @@
-{{/* The sites in data/users/, newest first. See scripts/users.cjs. */}}
+{{/* The sites in data/users/, in the order they were added. See scripts/users.cjs. */}}
 {{ define "main" }}
   {{ $sites := slice }}
   {{ range $id, $site := hugo.Data.users }}
-    {{ $sites = $sites | append (merge $site (dict "id" $id)) }}
+    {{ $sites = $sites | append (merge $site (dict "id" $id "key" (printf "%06d %s %s" (int $site.order) $site.added $id))) }}
   {{ end }}
-  {{ $sites = sort $sites "added" "desc" }}
+  {{ $sites = sort $sites "key" }}
   {{ $types := slice "Personal site" "Blog" "Portfolio" "Business" "Project" "Community" "Education" "Photography" }}
 
   {{ $list := slice }}
