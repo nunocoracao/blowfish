@@ -1,0 +1,4 @@
+/* The animated background is dark, so light mode needs a thicker veil over it. */
+html:not(.dark) #background-canvas > div {
+  background-color: rgba(var(--color-neutral), 0.9);
+}
