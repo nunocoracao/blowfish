@@ -23,7 +23,7 @@ heroImage: "images/v3/welcome.png"
 {{< /stats >}}
 
 {{< feature-grid >}}
-{{< feature icon="list-check" title="Rendilo tuo" url="/it/docs/configuration/" >}}
+{{< feature icon="list-check" title="Rendilo tuo" url="/it/docs/configurazioni/" >}}
 Un sistema coerente di layout, colori, tipografia e controlli dei contenuti.
 {{< /feature >}}
 {{< feature icon="code" title="Componi più velocemente" url="/it/docs/shortcodes/" label="Sfoglia gli shortcode" >}}

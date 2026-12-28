@@ -20,7 +20,7 @@ Blowfish 提供了灵活的主页布局，每种设计都有相应的参数可�
 
 {{< figure src="img/home-profile.png" class="thumbnailshadow" >}}
 
-作者信息是在语言配置文件中提供的。具体的参数详情，请参考[快速入门]({{< ref "getting-started" >}})和[语言配置]({{< ref "configuration##language-and-i18n" >}})的内容。
+作者信息是在语言配置文件中提供的。具体的参数详情，请参考[快速入门]({{< ref "getting-started" >}})和[语言配置]({{< ref "configuration#语言和i18n" >}})的内容。
 
 此外，主页内容中提供的任何 Markdown 都会显示在作者资料的下方。这对使用短代码显示简介或其他主页的自定义内容提供了更多的灵活性。
 
@@ -86,7 +86,7 @@ heroButtons:
 | ------------ | ----------- |
 | `heroCaption` | 显示在标题上方的小号大写眉标。默认为 `params.Author.name`。 |
 | `heroLead` | 渲染在标题下方的导语段落。支持 Markdown。 |
-| `heroButtons` | 号召性按钮列表（`label`、`url` 以及可选的 `style`）。样式与 [`cta` 短代码]({{< ref "shortcodes-layout#cta-button" >}})相同。 |
+| `heroButtons` | 号召性按钮列表（`label`、`url` 以及可选的 `style`）。样式与 [`cta` 短代码]({{< ref "shortcodes-layout#cta-按钮" >}})相同。 |
 
 `_index.md` 的 Markdown 正文会渲染在 hero 下方，因此可以使用统计数据、特性网格、步骤以及其他任意短代码来构建页面的其余部分。landing 布局与[配置文档]({{< ref "configuration" >}})中介绍的站点级 `backgroundCanvas` 选项搭配使用效果很好。
 

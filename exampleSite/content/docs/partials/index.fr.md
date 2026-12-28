@@ -121,7 +121,7 @@ Pour ajouter des commentaires à vos articles, Blowfish inclut la prise en charg
 
 Vous pouvez utiliser soit le modèle Disqus intégré de Hugo, soit fournir votre propre code personnalisé. Consultez la [documentation Hugo](https://gohugo.io/content-management/comments/) pour plus d'informations.
 
-Une fois le partial fourni, le contrôle plus fin de l'endroit où les commentaires sont affichés est ensuite géré via le paramètre `showComments`. Cette valeur peut être définie au niveau du thème dans le [fichier de configuration]({{< ref "configuration#theme-parameters" >}}) `params.toml`, ou par article en l'incluant dans le [front matter]({{< ref "front-matter" >}}). Le paramètre est par défaut `false`, il doit donc être défini sur `true` dans l'un de ces emplacements pour que les commentaires soient affichés.
+Une fois le partial fourni, le contrôle plus fin de l'endroit où les commentaires sont affichés est ensuite géré via le paramètre `showComments`. Cette valeur peut être définie au niveau du thème dans le [fichier de configuration]({{< ref "configuration#paramètres-du-thème" >}}) `params.toml`, ou par article en l'incluant dans le [front matter]({{< ref "front-matter" >}}). Le paramètre est par défaut `false`, il doit donc être défini sur `true` dans l'un de ces emplacements pour que les commentaires soient affichés.
 
 ## Favicons
 

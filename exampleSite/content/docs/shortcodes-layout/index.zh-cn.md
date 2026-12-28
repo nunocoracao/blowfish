@@ -124,12 +124,12 @@ tags: ["简码", "mermaid", "图标", "lead", "docs"]
 **例如：**
 
 ```md
-{{</* button href="#button" target="_self" */>}}
+{{</* button href="#按钮" target="_self" */>}}
 Call to action
 {{</* /button */>}}
 ```
 
-{{< button href="#button" target="_self" >}}
+{{< button href="#按钮" target="_self" >}}
 Call to action
 {{< /button >}}
 

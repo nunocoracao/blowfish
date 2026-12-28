@@ -23,7 +23,7 @@ AI コーディングエージェントを使っていますか？Blowfish に�
 デフォルトのテーマ設定は各ファイルに記載されているため、必要に応じて設定を自由に調整できます。
 
 {{< alert >}}
-[インストール手順]({{< ref "/docs/installation#set-up-theme-configuration-files" >}})で概説されているように、Hugo プロジェクトの `config/_default/` フォルダ内のファイルを修正し、プロジェクトルートの `hugo.toml` ファイルを削除することで、テーマ設定を調整する必要があります。
+[インストール手順]({{< ref "/docs/installation#テーマ設定ファイルを作成する" >}})で概説されているように、Hugo プロジェクトの `config/_default/` フォルダ内のファイルを修正し、プロジェクトルートの `hugo.toml` ファイルを削除することで、テーマ設定を調整する必要があります。
 {{< /alert >}}
 
 ## サイト設定
@@ -150,7 +150,7 @@ Blowfish は、言語固有のメニュー設定もサポートしています�
 
 メニュー設定ファイルの名前は、 `menus.[language-code].toml` 形式です。メニュー設定で使用される言語コードが言語設定と一致していることを常に確認してください。
 
-[はじめに]({{< ref "getting-started#menus" >}})セクションでは、このファイルの構造について詳しく説明しています。詳細な設定例については、[Hugo メニュー ドキュメント](https://gohugo.io/content-management/menus/)も参照できます。
+[はじめに]({{< ref "getting-started#メニュー" >}})セクションでは、このファイルの構造について詳しく説明しています。詳細な設定例については、[Hugo メニュー ドキュメント](https://gohugo.io/content-management/menus/)も参照できます。
 
 ## テーマパラメーター(Theme parameters)
 
@@ -359,7 +359,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `umamiAnalytics.scriptName` | script.js | アンチ広告ブロックに使用される `script.js` の名前は、環境変数 `TRACKER_SCRIPT_NAME` で設定されます。 |
 | `umamiAnalytics.enableTrackEvent` | `true` | `true` に設定すると、トラックイベントが自動的に追加されます。トラックイベントを追加したくない場合は、`false` に設定してください。 |
 | `umamiAnalytics.integrity` | _未設定_ | Umami トラッキングスクリプトのオプションの SRI ハッシュ。設定すると `crossorigin="anonymous"` が追加されます。スクリプトの配信元は CORS に対応している必要があり、スクリプトが変更された場合はハッシュの更新が必要です。 |
-| `umamiAnalytics.beforeSend` | _未設定_ | Umami がデータを送信する前に呼び出すグローバル JavaScript 関数の名前。データを変更または破棄できます。例は [Analytics のドキュメント]({{< ref "partials#analytics" >}}) を参照してください。 |
+| `umamiAnalytics.beforeSend` | _未設定_ | Umami がデータを送信する前に呼び出すグローバル JavaScript 関数の名前。データを変更または破棄できます。例は [Analytics のドキュメント]({{< ref "partials#アナリティクス" >}}) を参照してください。 |
 
 ### Seline Analytics
 
@@ -415,7 +415,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 
 | 名前 | デフォルト | 説明 |
 | --- | --- | --- |
-| `release.lookup` | `true` | [`button` ショートコード]({{< ref "shortcodes-layout#button" >}}) の `version="latest"` をビルド時に `repo` の GitHub または Forgejo/Gitea API で解決するかどうか（最新リリース、次に最新タグ）。オフラインビルドでは `false` に設定します。 |
+| `release.lookup` | `true` | [`button` ショートコード]({{< ref "shortcodes-layout#ボタン" >}}) の `version="latest"` をビルド時に `repo` の GitHub または Forgejo/Gitea API で解決するかどうか（最新リリース、次に最新タグ）。オフラインビルドでは `false` に設定します。 |
 | `release.version` | _未設定_ | 検索結果がない場合、または検索が無効な場合に `version="latest"` で表示されるバージョン。 |
 
 ## その他の設定ファイル

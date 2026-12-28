@@ -53,7 +53,7 @@ Os valores padrão dos parâmetros de front matter são herdados da [configuraç
 | `showTaxonomies` | `article.showTaxonomies` | Se as taxonomias relacionadas a este artigo são exibidas. |
 | `showTableOfContents` | `article.showTableOfContents` | Se o índice é exibido neste artigo. |
 | `showWordCount` | `article.showWordCount` | Se a contagem de palavras do artigo é exibida. |
-| `showComments` | `article.showComments` | Se o [partial de comentários]({{< ref "partials#comments" >}}) é incluído após o rodapé do artigo. |
+| `showComments` | `article.showComments` | Se o [partial de comentários]({{< ref "partials#comentários" >}}) é incluído após o rodapé do artigo. |
 | `showSummary` | `list.showSummary` | Se o resumo do artigo deve ser exibido nas páginas de lista. |
 | `showDescription` | `list.showDescription` | Mostra a `description` do artigo em vez do resumo. Artigos sem descrição mostram o resumo quando `showSummary` está ativo. |
 | `showViews` | `article.showViews` | Se as visualizações do artigo devem ser exibidas em listas e visualização detalhada. Isso requer uma integração com Firebase. Consulte [esta página]({{< ref "firebase-views" >}}) para um guia sobre como integrar o Firebase. |
@@ -61,7 +61,7 @@ Os valores padrão dos parâmetros de front matter são herdados da [configuraç
 | `seriesOpened` | `article.seriesOpened` | Se o módulo de série será exibido aberto por padrão ou não. |
 | `series` | _Não definido_ | Array de séries às quais o artigo pertence, recomendamos usar apenas uma série por artigo. |
 | `series_order` | _Não definido_ | Número do artigo dentro da série. |
-| `summary` | Gerado automaticamente usando `summaryLength` (veja [configuração do site]({{< ref "configuration#site-configuration" >}})) | Quando `showSummary` está habilitado, esta é a string Markdown a ser usada como resumo para este artigo. |
+| `summary` | Gerado automaticamente usando `summaryLength` (veja [configuração do site]({{< ref "configuration#configuração-do-site" >}})) | Quando `showSummary` está habilitado, esta é a string Markdown a ser usada como resumo para este artigo. |
 | `xml` | `true` a menos que excluído por `sitemap.excludedKinds` | Se este artigo é incluído no arquivo `/sitemap.xml` gerado. |
 | `excludeFromSearch` | `false` | Se este artigo deve ser excluído do sitemap e índice de pesquisa. Quando `true`, a página não aparecerá em `sitemap.xml` ou `index.json`. |
 | `layoutBackgroundBlur` | `true` | Faz a imagem de fundo no heroStyle background desfocar com a rolagem |

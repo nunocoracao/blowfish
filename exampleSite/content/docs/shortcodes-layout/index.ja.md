@@ -124,12 +124,12 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 **例:**
 
 ```md
-{{</* button href="#button" target="_self" */>}}
+{{</* button href="#ボタン" target="_self" */>}}
 アクションを呼び出す
 {{</* /button */>}}
 ```
 
-{{< button href="#button" target="_self" >}}
+{{< button href="#ボタン" target="_self" >}}
 アクションを呼び出す
 {{< /button >}}
 

@@ -53,7 +53,7 @@ Les valeurs par défaut des paramètres front matter sont héritées de la [conf
 | `showTaxonomies` | `article.showTaxonomies` | Si les taxonomies liées à cet article sont affichées. |
 | `showTableOfContents` | `article.showTableOfContents` | Si la table des matières est affichée sur cet article. |
 | `showWordCount` | `article.showWordCount` | Si le nombre de mots de l'article est affiché. |
-| `showComments` | `article.showComments` | Si le [partial commentaires]({{< ref "partials#comments" >}}) est inclus après le pied de page de l'article. |
+| `showComments` | `article.showComments` | Si le [partial commentaires]({{< ref "partials#commentaires" >}}) est inclus après le pied de page de l'article. |
 | `showSummary` | `list.showSummary` | Si le résumé de l'article doit être affiché sur les pages de liste. |
 | `showDescription` | `list.showDescription` | Affiche la `description` de l'article au lieu du résumé. Les articles sans description affichent le résumé si `showSummary` est activé. |
 | `showViews` | `article.showViews` | Si les vues de l'article doivent être affichées dans les listes et la vue détaillée. Cela nécessite une intégration Firebase. Consultez [cette page]({{< ref "firebase-views" >}}) pour un guide sur l'intégration de Firebase. |
@@ -61,7 +61,7 @@ Les valeurs par défaut des paramètres front matter sont héritées de la [conf
 | `seriesOpened` | `article.seriesOpened` | Si le module de série sera affiché ouvert par défaut ou non. |
 | `series` | _Non défini_ | Tableau des séries auxquelles l'article appartient, nous recommandons d'utiliser une seule série par article. |
 | `series_order` | _Non défini_ | Numéro de l'article dans la série. |
-| `summary` | Généré automatiquement avec `summaryLength` (voir [configuration du site]({{< ref "configuration#site-configuration" >}})) | Lorsque `showSummary` est activé, c'est la chaîne Markdown à utiliser comme résumé pour cet article. |
+| `summary` | Généré automatiquement avec `summaryLength` (voir [configuration du site]({{< ref "configuration#configuration-du-site" >}})) | Lorsque `showSummary` est activé, c'est la chaîne Markdown à utiliser comme résumé pour cet article. |
 | `xml` | `true` sauf exclusion par `sitemap.excludedKinds` | Si cet article est inclus dans le fichier `/sitemap.xml` généré. |
 | `excludeFromSearch` | `false` | Si cet article doit être exclu du sitemap et de l'index de recherche. Lorsque `true`, la page n'apparaîtra pas dans `sitemap.xml` ou `index.json`. |
 | `layoutBackgroundBlur` | `true` | Fait flouter l'image d'arrière-plan dans le heroStyle background avec le défilement |

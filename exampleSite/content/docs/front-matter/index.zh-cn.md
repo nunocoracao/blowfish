@@ -53,7 +53,7 @@ front matter 参数中的默认值是从[基础配置]({{< ref "configuration" >
 | `showTaxonomies` | `article.showTaxonomies` | 是否显示文章关联的分类/标签。 |
 | `showTableOfContents` | `article.showTableOfContents` | 是否显示文章目录。 |
 | `showWordCount` | `article.showWordCount` | 是否显示文章字数统计。如果你的语言属于 CJK 语言，需要在 `hugo.toml` 中开启 `hasCJKLanguage` 参数。 |
-| `showComments` | `article.showComments` | 是否在文章页脚显示 [评论部分]({{< ref "partials#comments" >}})。 |
+| `showComments` | `article.showComments` | 是否在文章页脚显示 [评论部分]({{< ref "partials#评论" >}})。 |
 | `showSummary` | `list.showSummary` | 是否在文章或列表页显示摘要。 |
 | `showDescription` | `list.showDescription` | 显示文章的 `description` 而不是摘要。没有描述的文章在启用 `showSummary` 时显示摘要。 |
 | `showViews` | `article.showViews` | 是否显示文章和列表页面的阅读量。这需要集成 firebase ，具体可以看[这个页面]({{< ref "firebase-views" >}})来了解如何在 Blowfish 中集成firebase。 |
@@ -61,7 +61,7 @@ front matter 参数中的默认值是从[基础配置]({{< ref "configuration" >
 | `seriesOpened` | `article.seriesOpened` | 是否打开系列模块。 |
 | `series` | 无 | 文章所属的系列数组，我们建议每篇文章只属于一个系列。 |
 | `series_order` | 无 | 文章在系列中的编号。 |
-| `summary` | Auto generated using `summaryLength` (see [site configuration]({{< ref "configuration#site-configuration" >}})) | 当启用 `showSummary` 时，这是作为这篇文章摘要的Markdown字符串。 |
+| `summary` | Auto generated using `summaryLength` (see [site configuration]({{< ref "configuration#网站配置" >}})) | 当启用 `showSummary` 时，这是作为这篇文章摘要的Markdown字符串。 |
 | `xml` | `true` unless excluded by `sitemap.excludedKinds` | 是否将这篇文章包含在生成的 `/sitemap.xml` 文件中。 |
 | `layoutBackgroundBlur` | `true` | 向下滚动主页时，是否模糊背景图。 |
 | `layoutBackgroundHeaderSpace` | `true` | 在标题和正文之间添加空白区域间隔。 |

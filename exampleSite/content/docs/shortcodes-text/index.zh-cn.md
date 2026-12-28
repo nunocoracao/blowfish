@@ -134,7 +134,7 @@ New article!
 
 可以通过在项目的 `assets/icons/` 目录中提供您自己的图标来添加自定义图标。然后可以使用不带 `.svg` 扩展名的 SVG 文件名在简码中引用该图标。
 
-还可以通过调用 [iconpartial]({{< ref "partials#icon" >}}) 在 partials 中使用图标。
+还可以通过调用 [iconpartial]({{< ref "partials#icon-图标" >}}) 在 partials 中使用图标。
 
 ## 重点突出
 

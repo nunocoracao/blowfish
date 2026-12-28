@@ -128,7 +128,7 @@ Blowfish 支持了在每篇文章底部添加一个评论功能。只需要提�
 
 你可以使用 Hugo 中内置的 Disqus 模板，也可以提供自定义代码。更多内容和细节可以参考 [Hugo 文档](https://gohugo.io/content-management/comments/).
 
-一旦提供了评论的 partial，你就可以使用 `showComments` 更细致地控制评论的显隐。此参数可以在 `params.toml` [配置文件]({{< ref "configuration#theme-parameters" >}}) 中全局设置，也可以在每篇文章的 [扉页参数]({{< ref "front-matter" >}}) 中单独针对特定文章设置。该参数默认为  `false`，因此需要在上面两个位置设置为 `true` 才能显示评论。
+一旦提供了评论的 partial，你就可以使用 `showComments` 更细致地控制评论的显隐。此参数可以在 `params.toml` [配置文件]({{< ref "configuration#主题参数" >}}) 中全局设置，也可以在每篇文章的 [扉页参数]({{< ref "front-matter" >}}) 中单独针对特定文章设置。该参数默认为  `false`，因此需要在上面两个位置设置为 `true` 才能显示评论。
 
 ## 网站图标（Favicons）
 
@@ -151,7 +151,7 @@ static/
 
 ## Icon 图标
 
-与 [图标简码]（{{< ref "shortcodes-text#icon" >}}）类似，您也可以通过使用 Blowfish 的 `icon.html` partial，在自己的模板和 partial 中加入图标。该部分包含一个参数，即要包含的图标名称。
+与 [图标简码]（{{< ref "shortcodes-text#图标" >}}）类似，您也可以通过使用 Blowfish 的 `icon.html` partial，在自己的模板和 partial 中加入图标。该部分包含一个参数，即要包含的图标名称。
 
 **示例：**
 
@@ -163,7 +163,7 @@ static/
 
 可以通过在项目的 `assets/icons/` 目录中提供自己的图标资源来添加自定义图标。然后，可以通过使用 SVG 文件名（不含`.svg`扩展名）在局部中引用图标。
 
-图标还可通过调用[图标简码]（{{< ref "shortcodes-text#icon" >}}）在文章内容中使用。
+图标还可通过调用[图标简码]（{{< ref "shortcodes-text#图标" >}}）在文章内容中使用。
 
 ## 扩展
 
@@ -171,7 +171,7 @@ Blowfish 还提供了许多扩展 partial，可以扩展基本功能。
 
 ### 文章链接
 
-如果您希望在文章链接后插入附加代码，请创建一个 `layouts/partials/extend-article-link.html` 文件。如果与[`badge`]({{< ref "shortcodes-text#badge" >}})简码结合使用，该功能将尤为强大，可用于突出显示某些文章的元数据。
+如果您希望在文章链接后插入附加代码，请创建一个 `layouts/partials/extend-article-link.html` 文件。如果与[`badge`]({{< ref "shortcodes-text#徽章" >}})简码结合使用，该功能将尤为强大，可用于突出显示某些文章的元数据。
 
 ### 头部和尾部
 

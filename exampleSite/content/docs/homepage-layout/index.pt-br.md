@@ -20,7 +20,7 @@ O layout padrão é o layout de perfil, que é ótimo para sites pessoais e blog
 
 {{< figure src="img/home-profile.png" class="thumbnailshadow" >}}
 
-As informações do autor são fornecidas no arquivo de configuração de idiomas. Consulte as seções [Primeiros Passos]({{< ref "getting-started" >}}) e [Configuração de Idioma]({{< ref "configuration##language-and-i18n" >}}) para detalhes dos parâmetros.
+As informações do autor são fornecidas no arquivo de configuração de idiomas. Consulte as seções [Primeiros Passos]({{< ref "getting-started" >}}) e [Configuração de Idioma]({{< ref "configuration#idioma-e-i18n" >}}) para detalhes dos parâmetros.
 
 Além disso, qualquer conteúdo Markdown fornecido no conteúdo da página inicial será colocado abaixo do perfil do autor. Isso permite flexibilidade extra para exibir uma biografia ou outro conteúdo personalizado usando shortcodes.
 

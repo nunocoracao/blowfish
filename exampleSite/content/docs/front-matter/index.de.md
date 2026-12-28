@@ -53,7 +53,7 @@ Die Standardwerte der Front-Matter-Parameter werden von der [Basiskonfiguration]
 | `showTaxonomies` | `article.showTaxonomies` | Ob die mit diesem Artikel verbundenen Taxonomien angezeigt werden. |
 | `showTableOfContents` | `article.showTableOfContents` | Ob das Inhaltsverzeichnis bei diesem Artikel angezeigt wird. |
 | `showWordCount` | `article.showWordCount` | Ob die Artikel-Wortanzahl angezeigt wird. |
-| `showComments` | `article.showComments` | Ob das [Kommentar-Partial]({{< ref "partials#comments" >}}) nach der Artikelfußzeile eingefügt wird. |
+| `showComments` | `article.showComments` | Ob das [Kommentar-Partial]({{< ref "partials#kommentare" >}}) nach der Artikelfußzeile eingefügt wird. |
 | `showSummary` | `list.showSummary` | Ob die Artikelzusammenfassung auf Listenseiten angezeigt werden soll. |
 | `showDescription` | `list.showDescription` | Zeigt die `description` des Artikels statt der Zusammenfassung. Artikel ohne Beschreibung zeigen die Zusammenfassung, wenn `showSummary` aktiv ist. |
 | `showViews` | `article.showViews` | Ob Artikelaufrufe in Listen und Detailansicht angezeigt werden sollen. Dies erfordert eine Firebase-Integration. Siehe [diese Seite]({{< ref "firebase-views" >}}) für eine Anleitung zur Firebase-Integration. |
@@ -61,7 +61,7 @@ Die Standardwerte der Front-Matter-Parameter werden von der [Basiskonfiguration]
 | `seriesOpened` | `article.seriesOpened` | Ob das Serien-Modul standardmäßig geöffnet angezeigt wird oder nicht. |
 | `series` | _Nicht gesetzt_ | Array von Serien, zu denen der Artikel gehört, wir empfehlen nur eine Serie pro Artikel. |
 | `series_order` | _Nicht gesetzt_ | Nummer des Artikels innerhalb der Serie. |
-| `summary` | Automatisch generiert mit `summaryLength` (siehe [Website-Konfiguration]({{< ref "configuration#site-configuration" >}})) | Wenn `showSummary` aktiviert ist, ist dies der Markdown-String, der als Zusammenfassung für diesen Artikel verwendet wird. |
+| `summary` | Automatisch generiert mit `summaryLength` (siehe [Website-Konfiguration]({{< ref "configuration#website-konfiguration" >}})) | Wenn `showSummary` aktiviert ist, ist dies der Markdown-String, der als Zusammenfassung für diesen Artikel verwendet wird. |
 | `xml` | `true` außer wenn durch `sitemap.excludedKinds` ausgeschlossen | Ob dieser Artikel in der generierten `/sitemap.xml`-Datei enthalten ist. |
 | `excludeFromSearch` | `false` | Ob dieser Artikel von der Sitemap und dem Suchindex ausgeschlossen werden soll. Wenn `true`, erscheint die Seite nicht in `sitemap.xml` oder `index.json`. |
 | `layoutBackgroundBlur` | `true` | Lässt das Hintergrundbild im background heroStyle beim Scrollen verschwimmen |

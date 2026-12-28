@@ -52,7 +52,7 @@ Consulta los [docs de Hugo sobre procesamiento de imágenes](https://gohugo.io/c
 
 ## Esquemas de color
 
-Blowfish viene con varios esquemas de color listos para usar. Para cambiar el esquema de color básico, puedes establecer el parámetro del tema `colorScheme`. Consulta la sección [Primeros pasos]({{< ref "getting-started#colour-schemes" >}}) para aprender más sobre los esquemas incorporados.
+Blowfish viene con varios esquemas de color listos para usar. Para cambiar el esquema de color básico, puedes establecer el parámetro del tema `colorScheme`. Consulta la sección [Primeros pasos]({{< ref "getting-started#esquemas-de-colores" >}}) para aprender más sobre los esquemas incorporados.
 
 Además de los esquemas predeterminados, también puedes crear los tuyos propios y re-estilizar todo el sitio web a tu gusto. Los esquemas se crean colocando un archivo `<nombre-esquema>.css` en la carpeta `assets/css/schemes/`. Una vez creado el archivo, simplemente refiérete a él por su nombre en la configuración del tema.
 
@@ -114,7 +114,7 @@ html {
 
 Cambiar el tamaño de fuente de tu sitio web es un ejemplo de anular la hoja de estilos predeterminada. Blowfish hace esto simple ya que usa tamaños de fuente escalados en todo el tema que se derivan del tamaño de fuente HTML base. Por defecto, Tailwind establece el tamaño predeterminado en `12pt`, pero puede cambiarse a cualquier valor que prefieras.
 
-Crea un archivo `custom.css` usando las [instrucciones de arriba]({{< ref "#overriding-the-stylesheet" >}}) y añade la siguiente declaración CSS:
+Crea un archivo `custom.css` usando las [instrucciones de arriba]({{< ref "#anular-la-hoja-de-estilos" >}}) y añade la siguiente declaración CSS:
 
 ```css
 /* Aumentar el tamaño de fuente predeterminado */

@@ -20,7 +20,7 @@ El diseño predeterminado es el diseño de perfil, que es ideal para sitios web 
 
 {{< figure src="img/home-profile.png" class="thumbnailshadow" >}}
 
-La información del autor se proporciona en el archivo de configuración de idiomas. Consulta las secciones [Primeros Pasos]({{< ref "getting-started" >}}) y [Configuración de idioma]({{< ref "configuration##language-and-i18n" >}}) para detalles de los parámetros.
+La información del autor se proporciona en el archivo de configuración de idiomas. Consulta las secciones [Primeros Pasos]({{< ref "getting-started" >}}) y [Configuración de idioma]({{< ref "configuration#idioma-e-i18n" >}}) para detalles de los parámetros.
 
 Además, cualquier contenido Markdown que se proporcione en el contenido de la página de inicio se colocará debajo del perfil del autor. Esto permite flexibilidad adicional para mostrar una biografía u otro contenido personalizado usando shortcodes.
 

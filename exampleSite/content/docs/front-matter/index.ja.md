@@ -53,7 +53,7 @@ series_order: 7
 | `showTaxonomies` | `article.showTaxonomies` | この記事に関連するタクソノミーを表示するかどうか。 |
 | `showTableOfContents` | `article.showTableOfContents` | この記事に目次を表示するかどうか。 |
 | `showWordCount` | `article.showWordCount` | 記事の単語数を表示するかどうか。 |
-| `showComments` | `article.showComments` | 記事のフッターの後に[コメントパーシャル]({{< ref "partials#comments" >}})を含めるかどうか。 |
+| `showComments` | `article.showComments` | 記事のフッターの後に[コメントパーシャル]({{< ref "partials#コメント" >}})を含めるかどうか。 |
 | `showSummary` | `list.showSummary` | リストページに記事の要約を表示するかどうか。 |
 | `showDescription` | `list.showDescription` | 要約の代わりに記事の `description` を表示します。説明のない記事では、`showSummary` が有効なら要約を表示します。 |
 | `showViews` | `article.showViews` | リストと詳細ビューに記事の閲覧数を表示するかどうか。これには Firebase の統合が必要です。Firebase を Blowfish に統合する方法については、[このページ]({{< ref "firebase-views" >}})をご覧ください。 |
@@ -61,7 +61,7 @@ series_order: 7
 | `seriesOpened` | `article.seriesOpened` | シリーズモジュールをデフォルトで開いて表示するかどうか。 |
 | `series` | _未設定_ | 記事が属するシリーズの配列。記事ごとに 1 つのシリーズのみを使用することをお勧めします。 |
 | `series_order` | _未設定_ | シリーズ内の記事の番号。 |
-| `summary` | `summaryLength` を使用して自動生成されます ([サイト設定]({{< ref "configuration#site-configuration" >}})を参照) | `showSummary` が有効な場合、この記事の要約として使用される Markdown 文字列。 |
+| `summary` | `summaryLength` を使用して自動生成されます ([サイト設定]({{< ref "configuration#サイト設定" >}})を参照) | `showSummary` が有効な場合、この記事の要約として使用される Markdown 文字列。 |
 | `xml` | `sitemap.excludedKinds` によって除外されない限り `true` | この記事が生成された `/sitemap.xml` ファイルに含まれるかどうか。 |
 | `layoutBackgroundBlur` | `true` | background heroStyle の背景画像をスクロールでぼかします |
 | `layoutBackgroundHeaderSpace` | `true` | ヘッダーと本文の間にスペースを追加します |
