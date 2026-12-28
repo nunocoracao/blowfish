@@ -97,6 +97,24 @@ Para habilitar o suporte ao Seline Analytics, simplesmente forneça seu [token d
 
 Se você deseja usar um provedor de analytics diferente em seu site, você também pode sobrescrever o partial de analytics e fornecer seu próprio script. Simplesmente crie o arquivo `layouts/partials/extend-head.html` em seu projeto e ele será automaticamente incluído no `<head>` do site.
 
+### Pedir consentimento
+
+Ative `requireConsent` para segurar os provedores de analytics acima e o Firebase até o leitor concordar. O Blowfish não tem banner próprio: chame `window.blowfishConsent` a partir do que você usa.
+
+```toml
+# config/_default/params.toml
+requireConsent = true
+```
+
+```js
+window.blowfishConsent.grant();
+window.blowfishConsent.revoke();
+```
+
+A escolha fica salva no navegador e vale para as próximas visitas. `status()` retorna `"granted"`, `"denied"` ou `null`, e cada escolha envia um evento `blowfish:consent`. Depois de `revoke()`, os scripts já em execução param na próxima página.
+
+Os scripts têm o tipo `text/plain` e `data-category="analytics"`, então banners que procuram esses atributos também podem executá-los. Seus próprios scripts em `extend-head.html` são retidos se tiverem os mesmos atributos.
+
 ## Comentários
 
 Para adicionar comentários aos seus artigos, o Blowfish inclui suporte para um partial de comentários que é incluído na base de cada página de artigo. Simplesmente forneça um `layouts/partials/comments.html` contendo o código necessário para exibir seus comentários escolhidos.

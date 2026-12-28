@@ -1,0 +1,10 @@
+{{- /*
+  Input: HTML with script tags. With params.requireConsent the scripts get the
+  type text/plain, which keeps the browser from running them until consent.js,
+  or a consent banner, turns them on.
+  */ -}}
+{{- $html := . -}}
+{{- if site.Params.requireConsent | default false -}}
+  {{- $html = replaceRE `<script(\s+type="[^"]*")?` `<script type="text/plain" data-category="analytics"` $html -}}
+{{- end -}}
+{{- return ($html | safeHTML) -}}

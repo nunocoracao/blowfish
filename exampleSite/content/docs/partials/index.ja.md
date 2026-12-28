@@ -102,6 +102,24 @@ Seline Analytics のサポートを有効にするには、`config/_default/para
 
 ウェブサイトで別のアナリティクスプロバイダーを使用したい場合は、アナリティクスパーシャルをオーバーライドして、独自のスクリプトを提供することもできます。プロジェクトに `layouts/partials/extend-head.html` ファイルを作成するだけで、ウェブサイトの `<head>` に自動的に含まれます。
 
+### 同意の取得
+
+`requireConsent` を設定すると、読者が同意するまで上記のアナリティクスと Firebase の読み込みを保留します。Blowfish にバナーは含まれません。お使いのバナーから `window.blowfishConsent` を呼び出してください。
+
+```toml
+# config/_default/params.toml
+requireConsent = true
+```
+
+```js
+window.blowfishConsent.grant();
+window.blowfishConsent.revoke();
+```
+
+選択はブラウザに保存され、次回以降の訪問にも適用されます。`status()` は `"granted"`、`"denied"`、`null` のいずれかを返し、選択のたびに `blowfish:consent` イベントが送られます。`revoke()` の後、すでに実行中のスクリプトは次のページから停止します。
+
+スクリプトには `text/plain` タイプと `data-category="analytics"` が付くため、これらの属性を探すバナーから直接実行することもできます。`extend-head.html` の独自スクリプトも、同じ 2 つの属性を付ければ保留されます。
+
 ## コメント
 
 記事にコメントを追加するために、Blowfish には、各記事ページの下部に含まれるコメントパーシャルのサポートが含まれています。選択したコメントを表示するために必要なコードを含む `layouts/partials/comments.html` を指定するだけです。

@@ -16,6 +16,7 @@ enableStructuredBreadcrumbs = false
 # enableStyledScrollbar = true # disable to use native scrollbar style (defaults to true)
 
 replyByEmail = false
+# requireConsent = false # hold back analytics and Firebase until window.blowfishConsent.grant() is called
 
 # mainSections = ["section1", "section2"]
 # robots = ""

@@ -64,6 +64,8 @@ Point users (and yourself) at the specific page:
 - Multi-author setup (`data/authors/*.json` + `authors` taxonomy): https://blowfish.page/docs/multi-author/
 - Thumbnails & feature images: https://blowfish.page/docs/thumbnails/
 - Partials (analytics, comments, extend-head/extend-footer hooks): https://blowfish.page/docs/partials/
+- Search: `enableSearch` uses Fuse and `index.json`; `[search] enable = true` in `hugo.toml` (Hugo 0.173+) switches the same dialog to Hugo's built-in index.
+- Consent: `requireConsent = true` holds back analytics and Firebase until `window.blowfishConsent.grant()` is called; the theme ships no banner.
 - Advanced customisation (fonts, custom schemes, overrides, npm build): https://blowfish.page/docs/advanced-customisation/
 - Firebase views/likes: https://blowfish.page/docs/firebase-views/
 - Hosting & deployment (Netlify, Vercel, GitHub Pages, …): https://blowfish.page/docs/hosting-deployment/

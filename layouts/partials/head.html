@@ -224,6 +224,15 @@
   {{/* Conditional loaded resources */}}
   {{ partial "vendor.html" . }}
 
+  {{ if .Site.Params.requireConsent | default false }}
+    {{ $jsConsent := resources.Get "js/consent.js" | resources.Minify | resources.Fingerprint $alg }}
+    <script
+      defer
+      type="text/javascript"
+      src="{{ $jsConsent.RelPermalink }}"
+      integrity="{{ $jsConsent.Data.Integrity }}"></script>
+  {{ end }}
+
   {{/* Icons */}}
   {{ if templates.Exists "partials/favicons.html" }}
     {{ partialCached "favicons.html" .Site }}
@@ -239,7 +248,7 @@
 
   {{/* Analytics */}}
   {{ if hugo.IsProduction }}
-    {{ partial "analytics/main.html" . }}
+    {{ partial "functions/require-consent.html" (partial "analytics/main.html" .) }}
   {{ end }}
 
   {{/* Extend head - eg. for custom analytics scripts, etc. */}}

@@ -104,6 +104,24 @@ googleAnalytics = "G-MEASUREMENT_ID"
 如果你想在你的网站提供其他站点分析，你可以自己提供脚本，并覆盖 Blowfish 主题中内置的 partial。
 只需要创建 `layouts/partials/extend-head.html` 文件并在内容中提供脚本即可，Blowfish 主题会自动将 `extend-head.html` 中的内容添加到整个站点的 `<head>` 中。
 
+### 征求同意
+
+设置 `requireConsent` 后，在读者同意之前不会加载上述分析服务和 Firebase。Blowfish 不自带横幅，请在你使用的横幅中调用 `window.blowfishConsent`。
+
+```toml
+# config/_default/params.toml
+requireConsent = true
+```
+
+```js
+window.blowfishConsent.grant();
+window.blowfishConsent.revoke();
+```
+
+选择保存在浏览器中，并适用于以后的访问。`status()` 返回 `"granted"`、`"denied"` 或 `null`，每次选择都会发送 `blowfish:consent` 事件。调用 `revoke()` 后，已在运行的脚本会在打开下一个页面时停止。
+
+这些脚本的类型为 `text/plain`，并带有 `data-category="analytics"`，因此识别这些属性的横幅也可以直接运行它们。`extend-head.html` 中你自己的脚本加上同样的两个属性后也会被拦截。
+
 ## 评论
 
 Blowfish 支持了在每篇文章底部添加一个评论功能。只需要提供一个 `layouts/partials/comments.html` 文件，并在其中添加显示评论的代码即可。
