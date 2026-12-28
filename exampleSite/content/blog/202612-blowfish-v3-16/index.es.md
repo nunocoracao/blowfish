@@ -78,7 +78,7 @@ Un bloque de código `mermaid` se muestra ahora como diagrama, igual que en GitH
 
 ## Búsqueda para sitios grandes
 
-Fuse.js sigue siendo la búsqueda predeterminada. Si tu sitio es grande, ahora puedes usar la búsqueda propia de Hugo en el mismo cuadro: carga su índice en partes pequeñas en lugar de todo de una vez. Necesita Hugo 0.173 o posterior y todavía es experimental en Hugo. La [documentación de configuración (en inglés)]({{< ref path="docs/configuration#theme-parameters" lang="en" >}}) explica cómo activarla.
+Fuse.js sigue siendo la búsqueda predeterminada. Si tu sitio es grande, ahora puedes usar la búsqueda propia de Hugo en el mismo cuadro: carga su índice en partes pequeñas en lugar de todo de una vez. Necesita Hugo 0.173 o posterior y todavía es experimental en Hugo. La [documentación de configuración]({{< ref "docs/configuration#parámetros-del-tema" >}}) explica cómo activarla.
 
 ## Analítica que espera el consentimiento
 
@@ -87,8 +87,8 @@ Con `requireConsent = true`, Blowfish retiene la analítica y Firebase hasta que
 ## Documentación para empezar
 
 - El [inicio rápido]({{< ref "docs/quick-start" >}}) te lleva de cero a un primer artículo en cinco minutos.
-- Las [recetas (en inglés)]({{< ref path="docs/recipes" lang="en" >}}) son configuraciones completas para copiar: un blog, documentación, un portafolio, una página de fotos y más.
-- La [guía para cambiar de tema (en inglés)]({{< ref path="docs/switching-themes" lang="en" >}}) te ayuda a pasar desde PaperMod, Congo o Stack.
+- Las [recetas]({{< ref "docs/recipes" >}}) son configuraciones completas para copiar: un blog, documentación, un portafolio, una página de fotos y más.
+- La [guía para cambiar de tema]({{< ref "docs/switching-themes" >}}) te ayuda a pasar desde PaperMod, Congo o Stack.
 - La página de shortcodes era muy larga y ahora son cinco. Los enlaces antiguos siguen funcionando.
 - La [página de usuarios]({{< ref "users" >}}) se puede filtrar por tipo de sitio, y puedes añadir el tuyo con un formulario breve en lugar de un pull request.
 

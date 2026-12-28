@@ -47,8 +47,14 @@ Para habilitar el soporte de Umami Analytics, simplemente proporciona tu [códig
 Si también utilizas la función de dominio personalizado de Umami y deseas servir su script desde tu dominio, también puedes proporcionar adicionalmente el valor de configuración `domain`. Si no proporcionas un valor `domain`, el script se cargará directamente desde el DNS de Umami (analytics.umami.is).
 Si quieres que el rastreador solo se ejecute en dominios específicos, puedes proporcionar el valor de configuración `dataDomains`. Si no proporcionas un valor `dataDomains`, el script se ejecutará en cualquier sitio web donde coincidan `domain` y `websiteid`. Si la variable de entorno `TRACKER_SCRIPT_NAME` está configurada, puedes especificar un nombre de script personalizado `scriptName`. Si no está configurada, coméntala o usa el valor predeterminado `script.js`.
 
+Si quieres respetar el ajuste Do Not Track del navegador de los usuarios, tienes que establecer `doNotTrack` en `true`. Blowfish no respeta el ajuste Do Not Track por defecto.
+
+Para habilitar Subresource Integrity (SRI) en el script de seguimiento de Umami, define el parámetro opcional `integrity` con un hash SHA-256, SHA-384 o SHA-512 válido. Blowfish añadirá automáticamente `crossorigin="anonymous"` cuando este parámetro esté configurado.
+
 {{< alert >}}
 **Nota:** Si habilitas Umami Analytics, Blowfish soportará [Umami Track Event](https://umami.is/docs/track-events) automáticamente. Si no deseas soportar Track Event, el parámetro `enableTrackEvent` debe establecerse en `false`.
+
+**SRI:** El servidor del script debe admitir CORS. Si el script original cambia, hay que actualizar el hash de integridad; de lo contrario, los navegadores bloquearán el script y el seguimiento dejará de funcionar.
 {{< /alert >}}
 
 ```toml
@@ -60,6 +66,8 @@ Si quieres que el rastreador solo se ejecute en dominios específicos, puedes pr
   dataDomains = "yoursite.com,yoursite2.com"
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
+  doNotTrack = false
+  # integrity = "sha384-YOUR_HASH"
   # beforeSend = "umamiBeforeSend"
 ```
 

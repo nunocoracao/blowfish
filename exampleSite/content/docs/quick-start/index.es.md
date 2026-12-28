@@ -64,7 +64,7 @@ Abre la dirección que muestra Hugo. Para ponerle una imagen al artículo, guár
 
 ## Siguientes pasos
 
-Todos los ajustes funcionan desde este único archivo, porque el tema aporta los valores predeterminados. Los sitios grandes suelen [dividir la configuración en varios archivos]({{< ref "docs/installation" >}}).
+Todos los ajustes funcionan desde este único archivo, porque el tema aporta los valores predeterminados. Los sitios grandes suelen [dividir la configuración en varios archivos]({{< ref "docs/installation#configurar-archivos-de-configuración-del-tema" >}}).
 
 - Elige un [diseño de página de inicio]({{< ref "docs/homepage-layout" >}}).
 - Busca un ajuste en [Configuración]({{< ref "docs/configuration" >}}).

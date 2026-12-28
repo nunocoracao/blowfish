@@ -15,26 +15,31 @@ Las admonitions te permiten insertar llamativos cuadros de aviso en tu contenido
 Las admonitions sirven un propósito similar al shortcode alert pero se implementan mediante hooks de renderizado de Hugo. La diferencia clave es la sintaxis: las admonitions usan sintaxis Markdown, haciéndolas más portables entre diferentes plataformas, mientras que los shortcodes son específicos de Hugo. La sintaxis se parece a las alertas de GitHub:
 
 ```md
-> [!NOTE]
-> Una admonition de tipo Note.
+> [!TIP]
+> Una admonition de tipo Tip.
 
-> [!TIP]+ Título personalizado
+> [!TIP]+ Título personalizado + icono personalizado
 > Una admonition plegable con título personalizado.
+{icon="twitter"}
 ```
 
-> [!NOTE]
-> Una admonition de tipo Note.
+> [!TIP]
+> Una admonition de tipo Tip.
 
-> [!TIP]+ Título personalizado
+> [!TIP]+ Título personalizado + icono personalizado
 > Una admonition plegable con título personalizado.
+{icon="twitter"}
 
 El signo de alerta (`+` o `-`) es opcional para controlar si la admonition está plegada o no. Ten en cuenta que el signo de alerta solo es compatible con Obsidian.
 
 > [!INFO]- Tipos soportados
 > Los tipos válidos de admonition incluyen [tipos de alerta de GitHub](https://github.blog/changelog/2023-12-14-new-markdown-extension-alerts-provide-distinctive-styling-for-significant-content/) y [tipos de callout de Obsidian](https://help.obsidian.md/callouts). Los tipos no distinguen entre mayúsculas y minúsculas.
 >
-> **Tipos de GitHub:** `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`
+> **Tipos de GitHub:** `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`  
 > **Tipos de Obsidian:** `note`, `abstract`, `info`, `todo`, `tip`, `success`, `question`, `warning`, `failure`, `danger`, `bug`, `example`, `quote`
+
+> [!INFO]- Personalizar admonitions
+> Consulta la [guía de personalización de admonitions](https://github.com/nunocoracao/blowfish/blob/main/layouts/_default/_markup/render-blockquote.html).
 
 ## Alert
 

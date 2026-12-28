@@ -32,7 +32,7 @@ Blowfish también resuelve lo que rodea al contenido: imágenes destacadas y min
 
 ## Para cada lector
 
-Crea sitios multilingües con contenido traducido, menús específicos por idioma y traducciones de interfaz incluidas. Blowfish admite idiomas RTL y LTR en el mismo proyecto, además de selector de apariencia, navegación responsiva y búsqueda accesible por teclado.
+Crea sitios multilingües con contenido traducido, menús específicos por idioma y traducciones de interfaz incluidas. Blowfish admite idiomas RTL y LTR en el mismo proyecto, además de selector de apariencia, navegación responsiva y búsqueda accesible por teclado. Los enlaces con icono propios del tema, como los sociales, los de compartir y los del menú, avisan a los usuarios de lectores de pantalla cuando abren una nueva pestaña, tanto en su etiqueta como en su descripción emergente.
 
 Bajo el capó, Blowfish usa capacidades actuales de Hugo y Tailwind CSS 4, manteniendo un modelo de contenido y configuración claro y bajo tu control.
 

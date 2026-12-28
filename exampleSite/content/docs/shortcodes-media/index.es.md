@@ -21,6 +21,8 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "documentación"]
 | `interval` | **Opcional.** Tiempo entre diapositivas, en milisegundos. Por defecto es `2000` (2 s). Usa `0` para desactivar la reproducción automática. También se detiene cuando el lector elige una diapositiva o prefiere menos movimiento. |
 <!-- prettier-ignore-end -->
 
+Las leyendas se asocian por clave. Para imágenes locales, usa el nombre de archivo (p. ej. `01.jpg`). Para imágenes remotas, usa la URL completa.
+
 **Ejemplo 1:** Relación de aspecto 16:9 y lista de imágenes detallada
 
 ```md
@@ -36,6 +38,14 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "documentación"]
 ```
 
 {{< carousel images="gallery/*" aspectRatio="21-9" interval="2500" >}}
+
+**Ejemplo 3:** Añadir leyendas
+
+```md
+{{</* carousel images="gallery/*" captions="{01.jpg:Primera imagen con *formato*,02.jpg:Segunda imagen con un [enlace](https://example.com)}" */>}}
+```
+
+{{< carousel images="gallery/*" captions="{01.jpg:Primera imagen con *formato*,02.jpg:Segunda imagen con un [enlace](https://example.com)}" >}}
 
 ## Figure
 
@@ -79,13 +89,15 @@ Blowfish también soporta la conversión automática de imágenes incluidas usan
 ![Obra de arte abstracta púrpura](abstract.jpg "Foto de [Jr Korpa](https://unsplash.com/@jrkorpa) en [Unsplash](https://unsplash.com/)")
 ```
 
-{{< figure src="abstract.jpg" alt="Abstract purple artwork" caption="Foto de [Jr Korpa](https://unsplash.com/@jrkorpa) en [Unsplash](https://unsplash.com/)" >}}
+{{< figure src="abstract.jpg" alt="Obra de arte abstracta púrpura" caption="Foto de [Jr Korpa](https://unsplash.com/@jrkorpa) en [Unsplash](https://unsplash.com/)" >}}
 
 ## Gallery
 
 `gallery` te permite mostrar múltiples imágenes a la vez, de manera responsive con diseños más variados e interesantes.
 
 Para añadir imágenes a la galería, usa etiquetas `img` para cada imagen y añade `class="grid-wXX"` para que la galería pueda identificar el ancho de columna para cada imagen. Los anchos disponibles por defecto empiezan en 10% y van hasta 100% en incrementos de 5%. Por ejemplo, para establecer el ancho al 65%, establece la clase a `grid-w65`. Además, también están disponibles anchos para 33% y 66% para construir galerías de 3 columnas. También puedes aprovechar los indicadores responsive de Tailwind para tener una cuadrícula responsive.
+
+Si necesitas leyendas, puedes usar el shortcode `figure` dentro de la galería. En ese caso, establece el ancho de la cuadrícula en `figure` con `figureClass` y usa `caption` para el texto.
 
 Para mostrar una carpeta entera de imágenes, usa `images` en lugar de etiquetas `img`. Las leyendas salen del `title` de la imagen en los [recursos de página](https://gohugo.io/content-management/page-resources/#metadata) y el texto alternativo de `params.alt`.
 
@@ -152,6 +164,24 @@ Para mostrar una carpeta entera de imágenes, usa `images` en lugar de etiquetas
   <img alt="" src="gallery/07.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
 {{< /gallery >}}
 
+<br/><br/><br/>
+
+**Ejemplo 3: Galería con leyendas (usando `figure`)**
+
+```md
+{{</* gallery */>}}
+  {{</* figure src="gallery/01.jpg" alt="Imagen de galería 1" caption="Primera leyenda" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/02.jpg" alt="Imagen de galería 2" caption="Segunda leyenda" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/03.jpg" alt="Imagen de galería 3" caption="Tercera leyenda" figureClass="grid-w33" */>}}
+{{</* /gallery */>}}
+```
+
+{{< gallery >}}
+  {{< figure src="gallery/01.jpg" alt="Imagen de galería 1" caption="Primera leyenda" figureClass="grid-w33" >}}
+  {{< figure src="gallery/02.jpg" alt="Imagen de galería 2" caption="Segunda leyenda" figureClass="grid-w33" >}}
+  {{< figure src="gallery/03.jpg" alt="Imagen de galería 3" caption="Tercera leyenda" figureClass="grid-w33" >}}
+{{< /gallery >}}
+
 ## Video
 
 Blowfish incluye un shortcode `video` para incrustar vídeos locales o externos en el contenido. El shortcode renderiza un contenedor `<figure>` con un reproductor de vídeo adaptable y un pie de foto opcional.
@@ -216,7 +246,7 @@ Un atajo para incrustar videos de YouTube usando la biblioteca [lite-youtube-emb
 {{</* youtubeLite id="SgXhGb-7QbU" label="Demo de Blowfish-tools" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Demo de Blowfish-tools" >}}
 
 **Ejemplo 2:**
 
@@ -236,6 +266,6 @@ Para concatenar múltiples opciones como se muestra a continuación, necesitas a
 {{</* youtubeLite id="SgXhGb-7QbU" label="Demo de Blowfish-tools" params="start=130&end=10&controls=0" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Demo de Blowfish-tools" params="start=130&end=10&controls=0" >}}
 
 Más información puede encontrarse en el [repo de GitHub de youtubeLite](https://github.com/paulirish/lite-youtube-embed/blob/master/readme.md#custom-player-parameters) y la página de [parámetros del reproductor](https://developers.google.com/youtube/player_parameters#Parameters) de YouTube.

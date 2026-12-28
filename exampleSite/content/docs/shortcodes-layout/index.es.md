@@ -35,33 +35,33 @@ Parámetros de `accordionItem`:
 
 ```md
 {{</* accordion mode="open" separated=true */>}}
-  {{</* accordionItem title="Markdown example" icon="code" open=true */>}}
-  This item demonstrates Markdown rendering:
-  - **Bold text**
-  - Lists
-  - `inline code`
+  {{</* accordionItem title="Ejemplo de Markdown" icon="code" open=true */>}}
+  Este elemento muestra el renderizado de Markdown:
+  - **Texto en negrita**
+  - Listas
+  - `código en línea`
   {{</* /accordionItem */>}}
 
-  {{</* accordionItem title="Shortcode example" md=false */>}}
-  This item demonstrates shortcode rendering with <code>md=false</code>:
+  {{</* accordionItem title="Ejemplo de shortcode" md=false */>}}
+  Este elemento muestra el renderizado de shortcodes con <code>md=false</code>:
   
-  {{</* alert */>}}This is an inline alert.{{</* /alert */>}}
+  {{</* alert */>}}Esta es una alerta en línea.{{</* /alert */>}}
   {{</* /accordionItem */>}}
 {{</* /accordion */>}}
 ```
 
 {{< accordion mode="open" separated=true >}}
-  {{< accordionItem title="Markdown example" icon="code" open=true >}}
-  This item demonstrates Markdown rendering:
-  - **Bold text**
-  - Lists
-  - `inline code`
+  {{< accordionItem title="Ejemplo de Markdown" icon="code" open=true >}}
+  Este elemento muestra el renderizado de Markdown:
+  - **Texto en negrita**
+  - Listas
+  - `código en línea`
   {{< /accordionItem >}}
 
-  {{< accordionItem title="Shortcode example" md=false >}}
-  This item demonstrates shortcode rendering with <code>md=false</code>:
+  {{< accordionItem title="Ejemplo de shortcode" md=false >}}
+  Este elemento muestra el renderizado de shortcodes con <code>md=false</code>:
   
-  {{< alert >}}This is an inline alert.{{< /alert >}}
+  {{< alert >}}Esta es una alerta en línea.{{< /alert >}}
   {{< /accordionItem >}}
 {{< /accordion >}}
 
@@ -69,37 +69,37 @@ Parámetros de `accordionItem`:
 
 ```md
 {{</* accordion mode="collapse" */>}}
-  {{</* accordionItem title="First item" open=true */>}}
-  This item uses Markdown with a short list:
-  1. One
-  2. Two
-  3. Three
+  {{</* accordionItem title="Primer elemento" open=true */>}}
+  Este elemento usa Markdown con una lista corta:
+  1. Uno
+  2. Dos
+  3. Tres
   {{</* /accordionItem */>}}
 
-  {{</* accordionItem title="Second item" md=false */>}}
-  This item includes another shortcode:
-  {{</* badge */>}}Tip{{</* /badge */>}}
+  {{</* accordionItem title="Segundo elemento" md=false */>}}
+  Este elemento incluye otro shortcode:
+  {{</* badge */>}}Consejo{{</* /badge */>}}
   {{</* /accordionItem */>}}
 {{</* /accordion */>}}
 ```
 
 {{< accordion mode="collapse" >}}
-  {{< accordionItem title="First item" open=true >}}
-  This item uses Markdown with a short list:
-  1. One
-  2. Two
-  3. Three
+  {{< accordionItem title="Primer elemento" open=true >}}
+  Este elemento usa Markdown con una lista corta:
+  1. Uno
+  2. Dos
+  3. Tres
   {{< /accordionItem >}}
 
-  {{< accordionItem title="Second item" md=false >}}
-  This item includes another shortcode:
-  {{< badge >}}Tip{{< /badge >}}
+  {{< accordionItem title="Segundo elemento" md=false >}}
+  Este elemento incluye otro shortcode:
+  {{< badge >}}Consejo{{< /badge >}}
   {{< /accordionItem >}}
 {{< /accordion >}}
 
 ## Article
 
-`Article` incrustará un solo artículo en un archivo markdown. El `link` al archivo debe ser el `.RelPermalink` del archivo a incrustar. Ten en cuenta que el shortcode no mostrará nada si hace referencia a su página padre. _Nota: si estás ejecutando tu sitio web en una subcarpeta como Blowfish (es decir, /blowfish/), incluye esa ruta en el enlace._
+`Article` incrustará un solo artículo en un archivo markdown. El `link` al archivo debe ser el `.RelPermalink` del archivo a incrustar. Ten en cuenta que el shortcode no mostrará nada si hace referencia a su página padre. _Nota: si estás ejecutando tu sitio web en una subcarpeta (es decir, /blowfish/), puedes omitir esa ruta en el enlace._
 
 <!-- prettier-ignore-start -->
 | Parámetro | Descripción                                              |
@@ -119,7 +119,7 @@ Parámetros de `accordionItem`:
 
 ## Button
 
-`button` muestra un componente de botón estilizado que puede usarse para resaltar una acción principal. Tiene tres variables opcionales `href`, `target` y `rel` que pueden usarse para especificar la URL, el destino y la relación del enlace.
+`button` muestra un componente de botón estilizado que puede usarse para resaltar una acción principal. Tiene cuatro variables opcionales: `pageRef`, `href`, `target` y `rel`. `pageRef` resuelve una referencia a una página interna usando el contexto de la página actual y genera una URL que tiene en cuenta el idioma y la barra final, igual que los menús de navegación del tema. `href` acepta cualquier URL o ruta. Si se definen ambas, `pageRef` tiene prioridad.
 
 **Ejemplo:**
 
@@ -133,6 +133,18 @@ Llamada a la acción
 Llamada a la acción
 {{< /button >}}
 
+**Ejemplo con `pageRef`:**
+
+```md
+{{</* button pageRef="docs/getting-started" */>}}
+Primeros pasos
+{{</* /button */>}}
+```
+
+{{< button pageRef="docs/getting-started" >}}
+Primeros pasos
+{{< /button >}}
+
 **Ejemplo con icono y versión:**
 
 Los botones de descarga pueden mostrar un icono y una insignia de versión junto al texto.
@@ -142,18 +154,18 @@ Los botones de descarga pueden mostrar un icono y una insignia de versión junto
 | --- | --- |
 | `icon` | **Opcional.** Nombre de un icono de `assets/icons`, p. ej. `download`, `apple` o `microsoft`. |
 | `iconPosition` | **Opcional.** `left` (predeterminado) o `right`. |
-| `version` | **Opcional.** Muestra una insignia de versión después del texto. Un valor fijo como `v1.2.0` se muestra tal cual. `latest` se resuelve al compilar: la versión más reciente de `repo`, luego su etiqueta más reciente y luego `params.release.version`. Sin `version` no se muestra ninguna insignia. |
+| `version` | **Opcional.** Muestra una insignia de versión después del texto. Un valor fijo como `v1.2.0` se muestra tal cual. `latest` se resuelve al compilar: la versión más reciente de `repo`, luego su etiqueta más reciente y luego [`release.version`]({{< ref "configuration#versión" >}}). Sin `version` no se muestra ninguna insignia. |
 | `repo` | **Obligatorio para `version="latest"`** salvo que `release.version` esté definido. URL del repositorio en GitHub, Codeberg u otro servidor Forgejo/Gitea, p. ej. `https://github.com/owner/name`. |
 <!-- prettier-ignore-end -->
 
 ```md
 {{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
-Download
+Descargar
 {{</* /button */>}}
 ```
 
 {{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
-Download
+Descargar
 {{< /button >}}
 
 ## CTA button
@@ -164,58 +176,58 @@ Utiliza `cta` para una llamada a la acción clara y accesible dentro de document
 | Parámetro | Descripción |
 | --- | --- |
 | `url` | URL de destino. Por defecto `#`. |
-| `label` | Texto del botón. Por defecto `Learn more`. |
+| `label` | Texto del botón. Por defecto `Más información`, en el idioma del sitio. |
 | `style` | `primary` (por defecto) u `outline`. |
 <!-- prettier-ignore-end -->
 
 ```md
-{{</* cta url="/docs/installation/" label="Start building" */>}}
-{{</* cta url="/docs/configuration/" label="Explore configuration" style="outline" */>}}
+{{</* cta url="/docs/installation/" label="Empezar a construir" */>}}
+{{</* cta url="/docs/configuration/" label="Explorar la configuración" style="outline" */>}}
 ```
 
-{{< cta url="/docs/installation/" label="Start building" >}}
+{{< cta url="/docs/installation/" label="Empezar a construir" >}}
 &nbsp;
-{{< cta url="/docs/configuration/" label="Explore configuration" style="outline" >}}
+{{< cta url="/docs/configuration/" label="Explorar la configuración" style="outline" >}}
 
 ## Feature grid
 
-Crea secciones de características pulidas y adaptables sin repetir el marcado de presentación. Utiliza `feature-grid` como contenedor y añade un shortcode `feature` por cada elemento. La cuadrícula usa por defecto tres columnas en pantallas grandes y puede configurarse en cuatro.
+Crea secciones de características pulidas y adaptables sin repetir el marcado de presentación. Utiliza `feature-grid` como contenedor y añade un shortcode `feature` por cada elemento. La cuadrícula tiene hasta tres columnas por defecto y admite de una a cinco. Usa menos cuando el espacio a su alrededor es estrecho.
 
 <!-- prettier-ignore-start -->
 | Parámetro | Descripción |
 | --- | --- |
-| `columns` | Número opcional de columnas en pantallas grandes: `3` (por defecto) o `4`. |
+| `columns` | Número máximo de columnas, opcional: `1`, `2`, `3` (por defecto), `4` o `5`. Con otros valores se usan las `3` predeterminadas. |
 | `icon` | Nombre del icono de una característica. Por defecto `wand-magic-sparkles`. |
 | `title` | Título de la característica. Se admite Markdown. |
 | `url` | Destino opcional para el enlace de la característica. |
-| `label` | Etiqueta del enlace. Por defecto `Learn more`. |
+| `label` | Etiqueta del enlace. Por defecto `Más información`, en el idioma del sitio. |
 <!-- prettier-ignore-end -->
 
 **Ejemplo:**
 
 ```md
 {{</* feature-grid columns="3" */>}}
-{{</* feature icon="wand-magic-sparkles" title="Make it yours" url="/docs/configuration/" */>}}
-Start from a thoughtful default, then adjust every meaningful detail.
+{{</* feature icon="wand-magic-sparkles" title="Hazlo tuyo" url="/docs/configuration/" */>}}
+Parte de una buena configuración predeterminada y ajusta cada detalle importante.
 {{</* /feature */>}}
-{{</* feature icon="file-lines" title="Publish faster" url="/docs/shortcodes/" label="Browse shortcodes" */>}}
-Compose rich content with small, reusable building blocks.
+{{</* feature icon="file-lines" title="Publica más rápido" url="/docs/shortcodes/" label="Ver los shortcodes" */>}}
+Crea contenido enriquecido con bloques pequeños y reutilizables.
 {{</* /feature */>}}
-{{</* feature icon="heart" title="Built for people" */>}}
-Accessible defaults, responsive layouts, and dark mode included.
+{{</* feature icon="heart" title="Hecho para las personas" */>}}
+Accesible por defecto, con diseños adaptables y modo oscuro incluido.
 {{</* /feature */>}}
 {{</* /feature-grid */>}}
 ```
 
 {{< feature-grid >}}
-{{< feature icon="wand-magic-sparkles" title="Make it yours" url="/docs/configuration/" >}}
-Start from a thoughtful default, then adjust every meaningful detail.
+{{< feature icon="wand-magic-sparkles" title="Hazlo tuyo" url="/docs/configuration/" >}}
+Parte de una buena configuración predeterminada y ajusta cada detalle importante.
 {{< /feature >}}
-{{< feature icon="file-lines" title="Publish faster" url="/docs/shortcodes/" label="Browse shortcodes" >}}
-Compose rich content with small, reusable building blocks.
+{{< feature icon="file-lines" title="Publica más rápido" url="/docs/shortcodes/" label="Ver los shortcodes" >}}
+Crea contenido enriquecido con bloques pequeños y reutilizables.
 {{< /feature >}}
-{{< feature icon="heart" title="Built for people" >}}
-Accessible defaults, responsive layouts, and dark mode included.
+{{< feature icon="heart" title="Hecho para las personas" >}}
+Accesible por defecto, con diseños adaptables y modo oscuro incluido.
 {{< /feature >}}
 {{< /feature-grid >}}
 
@@ -252,24 +264,24 @@ Los valores `where` y `value` se usan en la siguiente consulta `where .Site.Regu
 {{</* list title="Muestras" cardView=true limit=6 where="Type" value="sample" */>}}
 ```
 
-{{< list title="Samples" cardView=true limit=6 where="Type" value="sample">}}
+{{< list title="Muestras" cardView=true limit=6 where="Type" value="sample">}}
 
 ## Stats
 
-Utiliza `stats` y `stat` para presentar métricas concisas y de alto impacto en una cuadrícula adaptable. La cuadrícula usa tres columnas en pantallas grandes por defecto, o cuatro con `columns="4"`.
+Utiliza `stats` y `stat` para presentar métricas concisas y de alto impacto en una cuadrícula adaptable. La cuadrícula usa hasta tres columnas, o hasta cuatro con `columns="4"`, según el espacio a su alrededor.
 
 ```md
 {{</* stats */>}}
-{{</* stat value="40+" label="Shortcodes" */>}}Compose pages without bespoke templates.{{</* /stat */>}}
-{{</* stat value="100%" label="Portable" */>}}Keep your content in Markdown.{{</* /stat */>}}
-{{</* stat value="0" label="Required plugins" */>}}Start with Hugo and Blowfish.{{</* /stat */>}}
+{{</* stat value="40+" label="Shortcodes" */>}}Crea páginas sin plantillas a medida.{{</* /stat */>}}
+{{</* stat value="100%" label="Portátil" */>}}Mantén tu contenido en Markdown.{{</* /stat */>}}
+{{</* stat value="0" label="Plugins necesarios" */>}}Empieza con Hugo y Blowfish.{{</* /stat */>}}
 {{</* /stats */>}}
 ```
 
 {{< stats >}}
-{{< stat value="40+" label="Shortcodes" >}}Compose pages without bespoke templates.{{< /stat >}}
-{{< stat value="100%" label="Portable" >}}Keep your content in Markdown.{{< /stat >}}
-{{< stat value="0" label="Required plugins" >}}Start with Hugo and Blowfish.{{< /stat >}}
+{{< stat value="40+" label="Shortcodes" >}}Crea páginas sin plantillas a medida.{{< /stat >}}
+{{< stat value="100%" label="Portátil" >}}Mantén tu contenido en Markdown.{{< /stat >}}
+{{< stat value="0" label="Plugins necesarios" >}}Empieza con Hugo y Blowfish.{{< /stat >}}
 {{< /stats >}}
 
 ## Steps
@@ -278,14 +290,14 @@ Utiliza `steps` y `step` para procesos de incorporación, flujos de trabajo, hoj
 
 ```md
 {{</* steps */>}}
-{{</* step number="1" title="Configure the theme" */>}}Choose a colour scheme and homepage layout.{{</* /step */>}}
-{{</* step number="2" title="Write your content" */>}}Use standard Markdown and shortcodes.{{</* /step */>}}
+{{</* step number="1" title="Configura el tema" */>}}Elige un esquema de colores y un diseño de página de inicio.{{</* /step */>}}
+{{</* step number="2" title="Escribe tu contenido" */>}}Usa Markdown estándar y shortcodes.{{</* /step */>}}
 {{</* /steps */>}}
 ```
 
 {{< steps >}}
-{{< step number="1" title="Configure the theme" >}}Choose a colour scheme and homepage layout.{{< /step >}}
-{{< step number="2" title="Write your content" >}}Use standard Markdown and shortcodes.{{< /step >}}
+{{< step number="1" title="Configura el tema" >}}Elige un esquema de colores y un diseño de página de inicio.{{< /step >}}
+{{< step number="2" title="Escribe tu contenido" >}}Usa Markdown estándar y shortcodes.{{< /step >}}
 {{< /steps >}}
 
 ## Tabs
@@ -300,7 +312,7 @@ El shortcode `tabs` se usa comúnmente para presentar diferentes variantes de un
 | `icon` | **Opcional.** Nombre del icono que va antes de la etiqueta. |
 | `md` | **Opcional.** Procesa el contenido como Markdown (por defecto `true`). Usa `md=false` si el contenido ya es HTML. |
 
-**Ejemplo**
+**Ejemplo 1: Uso básico**
 
 `````md
 {{</* tabs */>}}
@@ -326,7 +338,7 @@ El shortcode `tabs` se usa comúnmente para presentar diferentes variantes de un
     {{</* /tab */>}}
 
     {{</* tab label="Linux" */>}}
-    Ver [documentación](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux).
+    {{</* alert */>}}Ver [documentación](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux).{{</* /alert */>}}
     {{</* /tab */>}}
 
 {{</* /tabs */>}}
@@ -357,10 +369,124 @@ El shortcode `tabs` se usa comúnmente para presentar diferentes variantes de un
     {{< /tab >}}
 
     {{< tab label="Linux" >}}
-    Ver [documentación](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux).
+    {{< alert >}}Ver [documentación](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux).{{< /alert >}}
     {{< /tab >}}
 
 {{< /tabs >}}
+
+Los shortcodes anidados funcionan con el comportamiento Markdown predeterminado. Por ejemplo, un acordeón puede ir dentro de una pestaña sin que su HTML generado se procese como Markdown por segunda vez:
+
+`````md
+{{</* tabs */>}}
+{{</* tab label="Detalles" */>}}
+{{</* accordion mode="open" */>}}
+{{</* accordionItem title="¿Qué incluye?" */>}}
+- Comportamiento adaptable
+- Marcado accesible
+{{</* /accordionItem */>}}
+{{</* /accordion */>}}
+{{</* /tab */>}}
+{{</* /tabs */>}}
+`````
+
+{{< tabs >}}
+{{< tab label="Detalles" >}}
+{{< accordion mode="open" >}}
+{{< accordionItem title="¿Qué incluye?" >}}
+- Comportamiento adaptable
+- Marcado accesible
+{{< /accordionItem >}}
+{{< /accordion >}}
+{{< /tab >}}
+{{< /tabs >}}
+
+**Ejemplo 2: Con grupo, pestaña predeterminada e icono**
+
+`````md
+{{</* tabs group="lang" default="Python" */>}}
+    {{</* tab label="JavaScript" icon="code" */>}}
+    ```javascript
+    console.log("Hello");
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Python" icon="sun" */>}}
+    ```python
+    print("Hello")
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Go" icon="moon" */>}}
+    ```go
+    fmt.Println("Hello")
+    ```
+    {{</* /tab */>}}
+{{</* /tabs */>}}
+
+{{</* tabs group="lang" default="Python" */>}}
+    {{</* tab label="JavaScript" icon="code" */>}}
+    ```javascript
+    const add = (a, b) => a + b;
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Python" icon="sun" */>}}
+    ```python
+    def add(a, b): return a + b
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Go" icon="moon" */>}}
+    ```go
+    func add(a, b int) int { return a + b }
+    ```
+    {{</* /tab */>}}
+{{</* /tabs */>}}
+`````
+
+**Salida**
+
+{{< tabs group="lang" default="Python" >}}
+    {{< tab label="JavaScript" icon="code" >}}
+    ```javascript
+    console.log("Hello");
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Python" icon="sun" >}}
+    ```python
+    print("Hello")
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Go" icon="moon" >}}
+    ```go
+    fmt.Println("Hello")
+    ```
+    {{< /tab >}}
+{{< /tabs >}}
+
+{{< tabs group="lang" default="Python" >}}
+    {{< tab label="JavaScript" icon="code" >}}
+    ```javascript
+    const add = (a, b) => a + b;
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Python" icon="sun" >}}
+    ```python
+    def add(a, b): return a + b
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Go" icon="moon" >}}
+    ```go
+    func add(a, b int) int { return a + b }
+    ```
+    {{< /tab >}}
+{{< /tabs >}}
+
+En este ejemplo, ambos grupos de pestañas comparten el mismo parámetro `group="lang"`, así que al hacer clic en cualquier pestaña se sincronizan los dos. El parámetro `default="Python"` hace que Python sea la pestaña activa al principio, e `icon="code"` añade un icono antes de la etiqueta.
 
 ## Timeline
 
@@ -414,11 +540,11 @@ Con otros shortcodes
 
 {{< timeline >}}
 
-{{< timelineItem icon="github" header="header" badge="badge test" subheader="subheader" >}}
+{{< timelineItem icon="github" header="Encabezado" badge="Prueba badge" subheader="Subencabezado" >}}
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus non magna ex. Donec sollicitudin ut lorem quis lobortis. Nam ac ipsum libero. Sed a ex eget ipsum tincidunt venenatis quis sed nisl. Pellentesque sed urna vel odio consequat tincidunt id ut purus. Nam sollicitudin est sed dui interdum rhoncus.
 {{</ timelineItem >}}
 
-{{< timelineItem icon="code" header="Another Awesome Header" badge="date - present" subheader="Awesome Subheader">}}
+{{< timelineItem icon="code" header="Otro gran encabezado" badge="fecha - presente" subheader="Gran subencabezado">}}
 Con código HTML
 <ul>
   <li>Café</li>
@@ -427,7 +553,7 @@ Con código HTML
 </ul>
 {{</ timelineItem >}}
 
-{{< timelineItem icon="star" header="Shortcodes" badge="AWESOME" >}}
+{{< timelineItem icon="star" header="Shortcodes" badge="INCREÍBLE" >}}
 Con otros shortcodes
 {{< gallery >}}
   <img alt="" src="gallery/01.jpg" class="grid-w33" />
@@ -435,7 +561,7 @@ Con otros shortcodes
   <img alt="" src="gallery/03.jpg" class="grid-w33" />
 {{< /gallery >}}
 {{</ timelineItem >}}
-{{< timelineItem icon="code" header="Another Awesome Header">}}
+{{< timelineItem icon="code" header="Otro gran encabezado">}}
 {{< github repo="nunocoracao/blowfish" >}}
 {{</ timelineItem >}}
 {{</ timeline >}}

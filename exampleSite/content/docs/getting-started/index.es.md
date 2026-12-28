@@ -3,6 +3,7 @@ title: "Primeros Pasos"
 weight: 30
 draft: false
 description: "Todas las variables de front matter disponibles en Blowfish."
+featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["instalación", "documentación"]
 series: ["Documentación"]
