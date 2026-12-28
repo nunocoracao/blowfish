@@ -1,7 +1,7 @@
 {{ $icon := .Get "icon" | default "wand-magic-sparkles" }}
 {{ $title := .Get "title" | default "Feature" }}
 {{ $url := .Get "url" }}
-{{ $label := .Get "label" | default "Learn more" }}
+{{ $label := .Get "label" | default (i18n "global.learn_more" | default "Learn more") }}
 {{ $headingLevel := .Get "headingLevel" | default "h2" }}
 {{ if not (in (slice "h1" "h2" "h3" "h4" "h5" "h6") $headingLevel) }}
   {{ $headingLevel = "h2" }}
@@ -16,7 +16,7 @@
   {{ with $url }}
     <a class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary-600 hover:text-primary-500 dark:text-primary-400" href="{{ . | safeURL }}">
       <span>{{ $label | markdownify }}{{ if not ($.Get "label") }}<span class="sr-only">: {{ $title | markdownify }}</span>{{ end }}</span>
-      {{ partial "icon.html" "link" }}
+      <span class="rtl:rotate-180">{{ partial "icon.html" "arrow-right" }}</span>
     </a>
   {{ end }}
 </article>

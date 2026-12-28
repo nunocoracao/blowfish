@@ -1,5 +1,5 @@
 {{- $url := .url | default "#" -}}
-{{- $label := .label | default "Learn more" -}}
+{{- $label := .label | default (i18n "global.learn_more" | default "Learn more") -}}
 {{- $style := .style | default "primary" -}}
 {{- $github := .github -}}
 {{- $stars := "" -}}
@@ -30,6 +30,6 @@
       {{ $stars }}
     </span>
   {{- else }}
-    {{ partial "icon.html" "link" }}
+    <span class="rtl:rotate-180">{{ partial "icon.html" "arrow-right" }}</span>
   {{- end }}
 </a>
