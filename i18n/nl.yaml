@@ -10,27 +10,27 @@ article:
   edit_title: "Inhoud bewerken"
   reading_time:
     one: "{{ .Count }} min"
-    other: "{{ .Count }} mins"
+    other: "{{ .Count }} min"
   reading_time_title: "Leestijd"
   table_of_contents: "Inhoudsopgave"
   word_count:
     one: "{{ .Count }} woord"
     other: "{{ .Count }} woorden"
   views:
-    one: "{{ .Count }} uitzicht"
-    other: "{{ .Count }} uitzichten"
+    one: "{{ .Count }} weergave"
+    other: "{{ .Count }} weergaven"
   likes:
-    one: "{{ .Count }} leuk"
-    other: "{{ .Count }} leuk"
+    one: "{{ .Count }} like"
+    other: "{{ .Count }} likes"
   part_of_series: "Dit artikel is onderdeel van een serie."
   part: "Deel"
   this_article: "Dit artikel"
   related_articles: "Gerelateerde artikelen"
-  reply_by_email: "Reageren via email"
+  reply_by_email: "Reageren via e-mail"
   reply_to: "Reactie op {{ .Title }}"
   zen_mode_title:
-    enable: "Zen-modus inschakelen"
-    disable: "Zen-modus uitschakelen"
+    enable: "Zenmodus inschakelen"
+    disable: "Zenmodus uitschakelen"
   opens_new_tab: "opent in een nieuw tabblad"
 
 a11y:
@@ -72,19 +72,19 @@ nav:
   toggle_submenu: "Submenu in- of uitklappen"
 
 search:
-  open_button_title: "Zoeken (/)"
+  open_button_title: "Zoeken (/ of ⌘K)"
   close_button_title: "Sluiten (Esc)"
   input_placeholder: "Zoeken"
   no_results: "Geen resultaten"
   results_count: "Resultaten: %d"
 
 sharing:
-  email: "Delen via email"
+  email: "Delen via e-mail"
   facebook: "Delen op Facebook"
   line: "Delen op LINE"
   linkedin: "Delen op LinkedIn"
   pinterest: "Delen op Pinterest"
-  reddit: "Indienen op Reddit"
+  reddit: "Delen op Reddit"
   twitter: "Delen op X"
   bluesky: "Delen op Bluesky"
   whatsapp: "Delen op WhatsApp"
@@ -92,7 +92,7 @@ sharing:
   mastodon: "Delen op Mastodon"
 
 shortcode:
-  recent_articles: "Recente"
+  recent_articles: "Recent"
 
 recent:
   show_more: "Meer tonen"
