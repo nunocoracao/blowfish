@@ -6,7 +6,8 @@
       {{ $html := partial (printf "home/%s.html" $layout) $ }}
       {{ if ne $index 0 }}
         {{/* Hidden panels must not eagerly fetch their imagery. */}}
-        {{ $html = replace $html `loading="eager"` `loading="lazy"` }}
+        {{ $html = replaceRE `\sloading="[a-z]+"` "" $html }}
+        {{ $html = replace $html "<img" `<img loading="lazy"` }}
         {{ $html = replace $html `fetchpriority="high"` `fetchpriority="low"` }}
       {{ end }}
       <div id="layout-panel-{{ $layout }}" data-layout-switcher-panel="{{ $layout }}" role="tabpanel" aria-labelledby="layout-tab-{{ $layout }}" tabindex="0"{{ if ne $index 0 }} hidden{{ end }}>
