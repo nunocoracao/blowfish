@@ -55,7 +55,7 @@ Blowfish is designed to be a powerful, lightweight theme for [Hugo](https://gohu
 - TypeIt integration
 - Youtube embeds with performance improvements
 - Mathematical notation using KaTeX
-- SVG icons from FontAwesome 6
+- SVG icons from [Font Awesome Free](https://fontawesome.com) 6 ([CC BY 4.0](https://fontawesome.com/license/free))
 - Automatic image resizing using Hugo Pipes
 - Heading anchors, Tables of Contents, Code copy, Buttons, Badges and more
 - HTML and Emoji support in articles 🎉
