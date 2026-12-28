@@ -46,11 +46,13 @@ All development occurs on the `main` branch and new PRs should be forked from he
 
 - Indent using 2 spaces (soft tabs).
 - Put spaces between list items (ie. `[1, 2, 3]`, not `[1,2,3]`), around operators (ie. `1 + 1`, not `1+1`) and inside go templating tags (ie. `{{< alert >}}`, not `{{<alert>}}`).
-- Avoid code reuse in templates by extracting components into partials.
+- Avoid duplicated code in templates by extracting components into partials.
 - Layout code in a logical manner that prioritises readability.
 - Add comments when the intent of the code isn't immediately apparent or to break up large blocks of logic.
 - Use relative paths to assets without including the preceding slash but, when referring to a folder, including a trailing slash (ie. `static/img/`, not `/static/img/` or `/static/img`).
 - Any static text must be referenced using the `i18n` methods and included in the localisation assets.
+- If your templates use new Tailwind classes, run `npm run build` and commit `assets/css/compiled/main.css` too.
+- If you add or change a config option, shortcode or layout, update the docs in `exampleSite/content/docs/` and the agent skill in `.claude/skills/blowfish/SKILL.md` in the same PR.
 - Commit often, preferring incremental changes rather than bundling everything into a single, large commit.
 
 The project includes a Prettier config that helps to format code in line with these guidelines.
