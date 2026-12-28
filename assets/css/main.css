@@ -338,6 +338,43 @@ pre {
   }
 }
 
+/* The same for grids whose column count follows their container */
+@container (min-width: 28rem) and (max-width: 35.98rem) {
+  .grid-fit-3 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 28rem) and (max-width: 47.98rem) {
+  .grid-fit-4 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 28rem) and (max-width: 51.98rem) {
+  .grid-fit-5 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 28rem) {
+  .grid-fit-2 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 36rem) {
+  .grid-fit-3 > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 48rem) {
+  .grid-fit-4 > :last-child:nth-child(4n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 52rem) {
+  .grid-fit-5 > :last-child:nth-child(5n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
 .thumbnail_card {
   aspect-ratio: var(--thumbnail-aspect-ratio, 1.5);
   height: auto;

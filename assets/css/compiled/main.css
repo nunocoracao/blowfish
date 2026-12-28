@@ -214,6 +214,9 @@
   }
 }
 @layer utilities {
+  .\@container {
+    container-type: inline-size;
+  }
   .pointer-events-auto {
     pointer-events: auto;
   }
@@ -1480,6 +1483,9 @@
   .max-w-md {
     max-width: var(--container-md);
   }
+  .max-w-none {
+    max-width: none;
+  }
   .max-w-prose {
     max-width: 65ch;
   }
@@ -2364,6 +2370,10 @@
     --tw-leading: calc(var(--spacing) * 8);
     line-height: calc(var(--spacing) * 8);
   }
+  .leading-\[1\.1\] {
+    --tw-leading: 1.1;
+    line-height: 1.1;
+  }
   .leading-\[1\.05\] {
     --tw-leading: 1.05;
     line-height: 1.05;
@@ -2434,6 +2444,9 @@
   }
   .text-balance {
     text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
   }
   .break-normal {
     overflow-wrap: normal;
@@ -3133,6 +3146,10 @@
       font-size: var(--text-2xl);
       line-height: var(--tw-leading, var(--text-2xl--line-height));
     }
+    .sm\:text-5xl {
+      font-size: var(--text-5xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
+    }
     .sm\:text-7xl {
       font-size: var(--text-7xl);
       line-height: var(--tw-leading, var(--text-7xl--line-height));
@@ -3281,6 +3298,26 @@
   }
   @media (width >= 1536px) {
     .\32 xl\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  @container (width >= 28rem) {
+    .\@md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container (width >= 36rem) {
+    .\@xl\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container (width >= 48rem) {
+    .\@min-\[48rem\]\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @container (width >= 52rem) {
+    .\@min-\[52rem\]\:grid-cols-5 {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
@@ -3653,6 +3690,27 @@
   }
   .\[\&\>li\]\:ps-0 > li {
     padding-inline-start: 0px;
+  }
+  .\[\&\>ol\]\:mx-auto > ol {
+    margin-inline: auto;
+  }
+  .\[\&\>ol\]\:max-w-3xl > ol {
+    max-width: var(--container-3xl);
+  }
+  .\[\&\>p\]\:mx-auto > p {
+    margin-inline: auto;
+  }
+  .\[\&\>p\]\:max-w-3xl > p {
+    max-width: var(--container-3xl);
+  }
+  .\[\&\>p\]\:max-w-prose > p {
+    max-width: 65ch;
+  }
+  .\[\&\>ul\]\:mx-auto > ul {
+    margin-inline: auto;
+  }
+  .\[\&\>ul\]\:max-w-3xl > ul {
+    max-width: var(--container-3xl);
   }
   .highlight-wrapper {
     position: relative;
@@ -4916,6 +4974,41 @@ pre {
     grid-column: 1 / -1;
   }
   .grid-balance-5 > :last-child:nth-child(5n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 28rem) and (max-width: 35.98rem) {
+  .grid-fit-3 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 28rem) and (max-width: 47.98rem) {
+  .grid-fit-4 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 28rem) and (max-width: 51.98rem) {
+  .grid-fit-5 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 28rem) {
+  .grid-fit-2 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 36rem) {
+  .grid-fit-3 > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 48rem) {
+  .grid-fit-4 > :last-child:nth-child(4n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 52rem) {
+  .grid-fit-5 > :last-child:nth-child(5n + 1) {
     grid-column: 1 / -1;
   }
 }

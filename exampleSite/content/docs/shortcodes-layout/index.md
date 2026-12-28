@@ -191,12 +191,12 @@ Use `cta` for a clear, accessible call to action inside documentation, landing p
 
 ## Feature grid
 
-Build polished, responsive feature sections without repeating presentation markup. Use `feature-grid` as the container, then add one `feature` shortcode for each item. The grid defaults to three columns on large screens and supports one to five columns.
+Build polished, responsive feature sections without repeating presentation markup. Use `feature-grid` as the container, then add one `feature` shortcode for each item. The grid has up to three columns by default and supports one to five. It uses fewer when the space around it is narrow.
 
 <!-- prettier-ignore-start -->
 | Parameter | Description |
 | --- | --- |
-| `columns` | Optional number of large-screen columns: `1`, `2`, `3` (default), `4`, or `5`. Other values use the default of `3`. |
+| `columns` | Optional highest number of columns: `1`, `2`, `3` (default), `4`, or `5`. Other values use the default of `3`. |
 | `icon` | Icon name for a feature. Defaults to `wand-magic-sparkles`. |
 | `title` | Feature title. Markdown is supported. |
 | `url` | Optional destination for the feature link. |
@@ -268,7 +268,7 @@ The `where` and `value` values are used in the following query `where .Site.Regu
 
 ## Stats
 
-Use `stats` and `stat` to present concise, high-signal metrics in a responsive grid. The grid uses three columns on large screens by default, or four with `columns="4"`.
+Use `stats` and `stat` to present concise, high-signal metrics in a responsive grid. The grid uses up to three columns, or up to four with `columns="4"`, depending on the space around it.
 
 ```md
 {{</* stats */>}}
