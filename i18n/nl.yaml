@@ -35,6 +35,10 @@ article:
 
 a11y:
   title: "Toegankelijkheidsinstellingen"
+  disable_blur: "Vervaging uitschakelen"
+  disable_images: "Achtergrondafbeelding uitschakelen"
+  show_link_underline: "Links onderstrepen"
+  font_size: "Lettergrootte"
 
 author:
   byline_title: "Auteur"
@@ -47,6 +51,7 @@ error:
   404_title: "Pagina niet gevonden :confused:"
   404_error: "Error 404"
   404_description: "De pagina die je zoekt, is niet gevonden."
+  404_home: "Naar de homepage"
 
 footer:
   dark_appearance: "Schakel over naar donkere weergave"
@@ -58,8 +63,13 @@ list:
   no_articles: "Er zijn nog geen artikelen om hier te vermelden."
 
 nav:
+  close_menu: "Menu sluiten"
+  footer_menu: "Footermenu"
+  main_menu: "Hoofdmenu"
+  mobile_menu: "Mobiel menu"
   scroll_to_top_title: "Scroll naar boven"
   skip_to_main: "Naar de hoofdinhoud gaan"
+  toggle_submenu: "Submenu in- of uitklappen"
 
 search:
   open_button_title: "Zoeken (/)"
@@ -79,6 +89,7 @@ sharing:
   bluesky: "Delen op Bluesky"
   whatsapp: "Delen op WhatsApp"
   telegram: "Delen op Telegram"
+  mastodon: "Delen op Mastodon"
 
 shortcode:
   recent_articles: "Recente"
