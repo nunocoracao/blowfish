@@ -35,19 +35,7 @@
   */}}
   {{- $imgObj := .imgObj -}}
   {{- $alt := .alt -}}
-  {{- $originalWidth := $imgObj.Width -}}
-
-  {{- $img800 := $imgObj -}}
-  {{- $img1280 := $imgObj -}}
-  {{- if gt $originalWidth 800 -}}
-    {{- $img800 = $imgObj.Resize "800x" -}}
-  {{- end -}}
-  {{- if gt $originalWidth 1280 -}}
-    {{- $img1280 = $imgObj.Resize "1280x" -}}
-  {{- end -}}
-
-  {{- $srcset := printf "%s 800w, %s 1280w" $img800.RelPermalink $img1280.RelPermalink -}}
-
+  {{- $image := partial "functions/responsive-image.html" (dict "resource" $imgObj "widths" (slice 480 800 1280) "src" 800 "optimize" true) -}}
 
   <img
     class="my-0 rounded-md"
@@ -57,9 +45,8 @@
     alt="{{ $alt }}"
     {{ with $imgObj.Width }}width="{{ . }}"{{ end }}
     {{ with $imgObj.Height }}height="{{ . }}"{{ end }}
-    src="{{ $img800.RelPermalink }}"
-    srcset="{{ $srcset }}"
-    sizes="(min-width: 768px) 50vw, 65vw"
+    src="{{ $image.src }}"
+    {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 768px) 50vw, 65vw"{{ end }}
     data-zoom-src="{{ $imgObj.RelPermalink }}">
 {{- end -}}
 

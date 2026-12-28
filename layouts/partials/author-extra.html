@@ -11,7 +11,7 @@
       {{ $final := $authorImage }}
       {{ $squareImage := $authorImage }}
       {{ if not (or $disableImageOptimization (eq $authorImage.MediaType.SubType "svg")) }}
-        {{ $final = $authorImage.Fill "192x192" }}
+        {{ $final = $authorImage.Fill (print "192x192 " (cond (site.Params.enableWebP | default true) "webp " "")) }}
         {{ $shortSide := int (math.Min $authorImage.Width $authorImage.Height) }}
         {{ $squareImage = $authorImage.Crop (printf "%dx%d" $shortSide $shortSide ) }}
       {{ end }}

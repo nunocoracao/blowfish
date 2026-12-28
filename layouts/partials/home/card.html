@@ -35,9 +35,11 @@
         {{ with $.Params.imagePosition | default $defaultPosition }}
           {{ $style = printf "object-position: %s;" . }}
         {{ end }}
+        {{ $image := partial "functions/responsive-image.html" (dict "resource" $homepageImage "widths" (partial "functions/background-widths.html" 1920)) }}
         <img
           class="nozoom aspect-[4/3] w-full rounded-2xl border border-neutral-200/80 object-cover shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80"
-          src="{{ $homepageImage.RelPermalink }}"
+          src="{{ $image.src }}"
+          {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 1024px) 480px, 90vw"{{ end }}
           role="presentation"
           {{ if $style }}style="{{ $style | safeCSS }}"{{ end }}>
       {{ end }}

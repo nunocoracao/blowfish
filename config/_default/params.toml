@@ -22,6 +22,7 @@ replyByEmail = false
 
 disableImageOptimization = false
 disableImageOptimizationMD = false
+# enableWebP = true # convert resized images to WebP. Set to false to keep their original format
 disableTextInHeader = false
 # backgroundImageWidth = 1200
 

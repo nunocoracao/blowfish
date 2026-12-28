@@ -4,7 +4,6 @@
   3. Shortcode list.html
 */}}
 {{ $constrainItemsWidth := site.Params.list.constrainItemsWidth | default false }}
-{{ $disableImageOptimization := site.Store.Get "disableImageOptimization" }}
 
 {{ $cardClasses := "flex flex-col md:flex-row relative" }}
 {{ $imgWrapperClasses := "" }}
@@ -27,6 +26,7 @@
 {{ $page := .Page }}
 {{ $featured := "" }}
 {{ $featuredURL := "" }}
+{{ $featuredSrcset := "" }}
 {{ $featureImageHover := site.Params.list.featureImageHover | default false }}
 {{ if isset .Params "featureImageHover" }}{{ $featureImageHover = .Params.featureImageHover }}{{ end }}
 {{ $featureImagePosition := .Params.imagePositionFeature | default site.Params.imagePositionFeature | default site.Params.imagePosition }}
@@ -70,12 +70,9 @@
     {{/* generate image URL if not hotlink */}}
     {{ if not $featuredURL }}
       {{ with $featured }}
-        {{ $featuredURL = .RelPermalink }}
-        {{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
-          {{ with try (.Resize "600x") }}
-            {{ with .Value }}{{ $featuredURL = .RelPermalink }}{{ end }}
-          {{ end }}
-        {{ end }}
+        {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 600 900) "src" 600) }}
+        {{ $featuredURL = $image.src }}
+        {{ $featuredSrcset = $image.srcset }}
       {{ end }}
     {{ end }}
   {{ end }}
@@ -87,6 +84,7 @@
     <div class="flex-none relative overflow-hidden {{ $imgWrapperClasses }} thumbnail">
       <img
         src="{{ . }}"
+        {{ with $featuredSrcset }}srcset="{{ . }}" sizes="(min-width: 853px) 320px, 90vw"{{ end }}
         alt="{{ $page.Title }}"
         loading="lazy"
         decoding="async"

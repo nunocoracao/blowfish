@@ -10,8 +10,9 @@
               {{ $logo.Content | safeHTML }}
             </span>
           {{ else }}
+            {{ $image := partial "functions/responsive-image.html" (dict "resource" $logo "widths" (slice 400)) }}
             <img
-              src="{{ $logo.RelPermalink }}"
+              src="{{ $image.src }}"
               width="{{ div $logo.Width 2 }}"
               height="{{ div $logo.Height 2 }}"
               class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"

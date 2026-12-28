@@ -3,11 +3,11 @@
   2. Recent articles template (when the cardView option is enabled)
   3. Shortcode list.html
 */}}
-{{ $disableImageOptimization := site.Store.Get "disableImageOptimization" }}
 
 {{ $page := .Page }}
 {{ $featured := "" }}
 {{ $featuredURL := "" }}
+{{ $featuredSrcset := "" }}
 {{ $thumbnailAspectRatio := site.Params.thumbnailAspectRatio | default "1.5" }}
 {{ $thumbnailAspectRatio = replaceRE "[^0-9.]" "" $thumbnailAspectRatio }}
 {{ if eq $thumbnailAspectRatio "" }}{{ $thumbnailAspectRatio = "1.5" }}{{ end }}
@@ -54,12 +54,9 @@
     {{/* generate image URL if not hotlink */}}
     {{ if not $featuredURL }}
       {{ with $featured }}
-        {{ $featuredURL = .RelPermalink }}
-        {{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
-          {{ with try (.Resize "600x") }}
-            {{ with .Value }}{{ $featuredURL = .RelPermalink }}{{ end }}
-          {{ end }}
-        {{ end }}
+        {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 600 900) "src" 600) }}
+        {{ $featuredURL = $image.src }}
+        {{ $featuredSrcset = $image.srcset }}
       {{ end }}
     {{ end }}
   {{ end }}
@@ -74,6 +71,7 @@
       style="--thumbnail-aspect-ratio: {{ $thumbnailAspectRatio }}">
       <img
         src="{{ . }}"
+        {{ with $featuredSrcset }}srcset="{{ . }}" sizes="(min-width: 853px) 360px, (min-width: 640px) 45vw, 90vw"{{ end }}
         alt="{{ $page.Title }}"
         loading="lazy"
         decoding="async"

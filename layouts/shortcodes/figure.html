@@ -30,6 +30,7 @@
           alt="{{ $altText }}"
         />
       {{- else }}
+        {{- $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 480 800 1280) "src" 800) }}
         <img
           class="my-0 rounded-md{{ with $nozoom }} nozoom{{ end }}{{ with $class }} {{ . }}{{ end }}"
           loading="lazy"
@@ -38,11 +39,8 @@
           alt="{{ $altText }}"
           {{ with .Width }}width="{{ . }}"{{ end }}
           {{ with .Height }}height="{{ . }}"{{ end }}
-          src="{{ (.Resize "800x").RelPermalink }}"
-          srcset="
-          {{- (.Resize "800x").RelPermalink }} 800w,
-          {{- (.Resize "1280x").RelPermalink }} 1280w"
-          sizes="(min-width: 768px) 50vw, 65vw"
+          src="{{ $image.src }}"
+          {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 768px) 50vw, 65vw"{{ end }}
           data-zoom-src="{{ .RelPermalink }}"
         />
       {{- end }}

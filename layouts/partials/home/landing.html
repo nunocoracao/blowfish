@@ -12,9 +12,13 @@
     <div
       id="landing-hero-background"
       class="hero-canvas-fade nozoom fixed inset-x-0 top-0 -z-10 h-[640px]">
+      {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (partial "functions/background-widths.html" 1920)) }}
+      {{ $aspect := 1.5 }}
+      {{ with $image.height }}{{ $aspect = div (float $image.width) . }}{{ end }}
       <img
         class="absolute inset-0 h-full w-full object-cover"
-        src="{{ .RelPermalink }}"
+        src="{{ $image.src }}"
+        {{ with $image.srcset }}srcset="{{ . }}" sizes="max(100vw, {{ mul 640 $aspect | math.Round }}px)"{{ end }}
         role="presentation"
         loading="eager"
         decoding="async"

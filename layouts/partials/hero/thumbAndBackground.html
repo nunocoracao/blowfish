@@ -1,10 +1,10 @@
-{{ $disableImageOptimization := site.Store.Get "disableImageOptimization" }}
-
 {{/* === Background === */}}
 {{ $useDefault := false }}
 {{ $images := .Resources.ByType "image" }}
 {{ $background := $images.GetMatch "*background*" }}
 {{ $backgroundURL := "" }}
+{{ $backgroundSrcset := "" }}
+{{ $backgroundAspect := 1.5 }}
 
 {{/* When the site-wide background canvas is active it already renders the
   default background image, so only fall back to it here when disabled. */}}
@@ -28,17 +28,17 @@
 {{/* generate image URL if not hotlink */}}
 {{ if not $backgroundURL }}
   {{ with $background }}
-    {{ $backgroundURL = .RelPermalink }}
-    {{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
-      {{ $size := site.Store.Get "backgroundImageWidth" }}
-      {{ $backgroundURL = (partial "functions/resize.html" (dict "resource" . "spec" $size)).RelPermalink }}
-    {{ end }}
+    {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (partial "functions/background-widths.html" 1200)) }}
+    {{ $backgroundURL = $image.src }}
+    {{ $backgroundSrcset = $image.srcset }}
+    {{ with $image.height }}{{ $backgroundAspect = div (float $image.width) . }}{{ end }}
   {{ end }}
 {{ end }}
 
 {{/* === Featured === */}}
 {{ $featured := "" }}
 {{ $featuredURL := "" }}
+{{ $featuredSrcset := "" }}
 {{ with partial "functions/feature-image.html" . }}
   {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
     {{ if site.Params.hotlinkFeatureImage }}
@@ -73,11 +73,9 @@
 {{/* generate image URL if not hotlink */}}
 {{ if not $featuredURL }}
   {{ with $featured }}
-    {{ $featuredURL = .RelPermalink }}
-    {{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
-      {{ $size := site.Store.Get "backgroundImageWidth" }}
-      {{ $featuredURL = (partial "functions/resize.html" (dict "resource" . "spec" $size)).RelPermalink }}
-    {{ end }}
+    {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (partial "functions/background-widths.html" 1200)) }}
+    {{ $featuredURL = $image.src }}
+    {{ $featuredSrcset = $image.srcset }}
   {{ end }}
 {{ end }}
 
@@ -94,6 +92,7 @@
   <div class="overflow-hidden rounded-md h-36 md:h-56 lg:h-72 nozoom">
     <img
       src="{{ . }}"
+      {{ with $featuredSrcset }}srcset="{{ . }}" sizes="(min-width: 1280px) 1024px, 90vw"{{ end }}
       role="presentation"
       loading="eager"
       decoding="async"
@@ -119,6 +118,7 @@
     <img
       id="background-image-main"
       src="{{ . }}"
+      {{ with $backgroundSrcset }}srcset="{{ . }}" sizes="max(100vw, {{ mul 800 $backgroundAspect | math.Round }}px)"{{ end }}
       role="presentation"
       loading="eager"
       decoding="async"
