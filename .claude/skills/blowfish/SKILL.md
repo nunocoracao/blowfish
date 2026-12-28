@@ -55,7 +55,8 @@ Point users (and yourself) at the specific page:
 - Getting started & colour schemes: https://blowfish.page/docs/getting-started/
 - Homepage layouts (incl. `landing` hero with `heroCaption`/`heroLead`/`heroButtons`/`heroImage` front matter): https://blowfish.page/docs/homepage-layout/
 - Front matter reference: https://blowfish.page/docs/front-matter/
-- All 40+ shortcodes with examples: https://blowfish.page/docs/shortcodes/ (download buttons: `button` with `icon`, `version="latest"` and `repo` as a GitHub or Forgejo/Gitea repository URL resolves the newest release or tag at build time)
+- Smallest working setup (one `hugo.toml`): https://blowfish.page/docs/quick-start/ · complete settings for a blog, docs site, portfolio, photo page: https://blowfish.page/docs/recipes/ · renamed settings when moving from PaperMod, Congo or Stack: https://blowfish.page/docs/switching-themes/
+- All 40+ shortcodes, linked by topic with examples: https://blowfish.page/docs/shortcodes/ (download buttons: `button` with `icon`, `version="latest"` and `repo` as a GitHub or Forgejo/Gitea repository URL resolves the newest release or tag at build time)
 - `carousel` (scroll-snap, `interval="0"` turns autoplay off) and `gallery` (`img class="grid-wXX"` tags, or `images="gallery/*" columns="3"` for a whole folder) resize their images. A `mermaid` code block renders as a diagram, like the `mermaid` shortcode.
 - `sidenote` (a note behind a small inline button) and `linkCard url="…"` (preview card for an external page, Open Graph data fetched at build time; `title`, `description`, `image` override it).
 - For `$...$` inline math on pages with `{{< katex >}}`, set `enableSingleDollar = true` under `[katex]` in `params.toml` and append `['$', '$']` to Goldmark's passthrough `inline` delimiters in `markup.toml`. Leave it off (the default) if dollar amounts could be mistaken for math.

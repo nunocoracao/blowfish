@@ -45,3 +45,23 @@ Then you just need to add an image like explained earlier. If you want to see a 
 ## Hero Images
 
 Thumbnails will be used by default as hero images within each article. Use the global `article.showHero` or the front-matter parameter `showHero` to control this feature across the entire site or for each specific post. If you want to override the style of the hero image, you can create a file called `hero.html` in `./layouts/partials/` that will override the original partial from the theme.
+
+## Scegliere e ritagliare le immagini
+
+Le immagini hero e le miniature riempiono uno spazio la cui forma cambia con lo schermo, quindi i bordi vengono spesso tagliati. Tieni il soggetto vicino al centro e usa un'immagine orizzontale larga almeno 1200 pixel.
+
+| Dove | Forma |
+| --- | --- |
+| Schede ed elenchi | Circa 3:2, ritagliata |
+| Hero `basic` | Larga e bassa, ritagliata |
+| Hero `big` | La forma dell'immagine, fino a un'altezza massima |
+| Hero `background` e `thumbAndBackground` | Tutta la larghezza dietro il titolo, la più ritagliata |
+
+Se viene tagliata la parte sbagliata, indica quale deve restare visibile o mostra l'immagine intera:
+
+```yaml
+imagePosition: "50% 20%"
+imageFit: "contain"
+imagePositionFeature: "left"
+imageFitFeature: "contain"
+```

@@ -17,7 +17,7 @@ heroImage: "images/v3/welcome.png"
 ---
 
 {{< stats >}}
-{{< stat value="5" label="首页布局" >}}选择最适合你网站的结构。{{< /stat >}}
+{{< stat value="7" label="首页布局" >}}选择最适合你网站的结构。{{< /stat >}}
 {{< stat value="40+" label="短代码" >}}无需维护一次性模板，即可创作富有表现力的内容。{{< /stat >}}
 {{< stat value="100%" label="内容完全属于你" >}}可移植的 Markdown、熟悉的 Hugo 配置、没有锁定。{{< /stat >}}
 {{< /stats >}}
@@ -38,7 +38,7 @@ Blowfish 附带一个智能体技能，教 Claude Code 等编程智能体安装�
 {{< /feature-grid >}}
 
 {{< alert >}}
-**Blowfish v3.12 已发布。** 使用 `npx blowfish-tools new <site>` 创建新网站，或[升级现有网站]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}})。
+**第一次使用？** [快速开始]({{< ref "docs/quick-start" >}})只需五分钟。使用 `npx blowfish-tools new <site>` 创建新网站，或[升级现有网站]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}})。新功能请参阅[发行说明](https://github.com/nunocoracao/blowfish/releases/latest)。
 
 **正在使用编程智能体？** 在 Claude Code 中运行 `/plugin marketplace add nunocoracao/blowfish`，然后运行 `/plugin install blowfish@blowfish`。对于会读取项目技能的其他智能体，将 [`blowfish` 技能文件夹](https://github.com/nunocoracao/blowfish/tree/main/.claude/skills/blowfish)复制到网站中的 `.claude/skills/blowfish/`。
 {{< /alert >}}

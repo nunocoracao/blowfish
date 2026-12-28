@@ -17,7 +17,7 @@ heroImage: "images/v3/welcome.png"
 ---
 
 {{< stats >}}
-{{< stat value="5" label="Homepage-Layouts" >}}Wähle die Struktur, die zu deiner Website passt.{{< /stat >}}
+{{< stat value="7" label="Homepage-Layouts" >}}Wähle die Struktur, die zu deiner Website passt.{{< /stat >}}
 {{< stat value="40+" label="Shortcodes" >}}Gestalte ausdrucksstarke Inhalte, ohne eigene Templates zu pflegen.{{< /stat >}}
 {{< stat value="100%" label="Deine Inhalte" >}}Portables Markdown, vertraute Hugo-Konfiguration, kein Lock-in.{{< /stat >}}
 {{< /stats >}}
@@ -38,7 +38,7 @@ Blowfish enthält einen Agent-Skill, der Claude Code und anderen Coding-Agents b
 {{< /feature-grid >}}
 
 {{< alert >}}
-**Blowfish v3.12 ist verfügbar.** Starte eine neue Website mit `npx blowfish-tools new <site>` oder [aktualisiere eine bestehende Website]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}}).
+**Neu hier?** Der [Schnellstart]({{< ref "docs/quick-start" >}}) dauert fünf Minuten. Starte eine neue Website mit `npx blowfish-tools new <site>` oder [aktualisiere eine bestehende Website]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}}). Neuigkeiten stehen in den [Release Notes](https://github.com/nunocoracao/blowfish/releases/latest).
 
 **Du arbeitest mit einem Coding-Agent?** Führe in Claude Code `/plugin marketplace add nunocoracao/blowfish` und anschließend `/plugin install blowfish@blowfish` aus. Bei einem anderen Agent, der Projekt-Skills liest, kopiere den [`blowfish`-Skill-Ordner](https://github.com/nunocoracao/blowfish/tree/main/.claude/skills/blowfish) in deine Website nach `.claude/skills/blowfish/`.
 {{< /alert >}}

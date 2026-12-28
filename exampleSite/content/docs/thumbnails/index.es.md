@@ -45,3 +45,23 @@ Luego solo necesitas añadir una imagen como se explicó anteriormente. Si quier
 ## Imágenes hero
 
 Las miniaturas se usarán por defecto como imágenes hero dentro de cada artículo. Usa el parámetro global `article.showHero` o el parámetro front matter `showHero` para controlar esta característica en todo el sitio o para cada publicación específica. Si quieres anular el estilo de la imagen hero, puedes crear un archivo llamado `hero.html` en `./layouts/partials/` que anulará el partial original del tema.
+
+## Elegir y recortar imágenes
+
+Las imágenes hero y las miniaturas llenan un espacio cuya forma cambia con la pantalla, así que los bordes suelen recortarse. Mantén el motivo cerca del centro y usa una imagen apaisada de al menos 1200 píxeles de ancho.
+
+| Dónde | Forma |
+| --- | --- |
+| Tarjetas y listas | Aproximadamente 3:2, recortada |
+| Hero `basic` | Ancha y baja, recortada |
+| Hero `big` | La forma de la imagen, hasta una altura máxima |
+| Hero `background` y `thumbAndBackground` | Todo el ancho detrás del título, la más recortada |
+
+Si se corta la parte equivocada, indica cuál debe quedar visible o muestra la imagen entera:
+
+```yaml
+imagePosition: "50% 20%"
+imageFit: "contain"
+imagePositionFeature: "left"
+imageFitFeature: "contain"
+```

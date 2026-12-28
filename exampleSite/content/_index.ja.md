@@ -17,7 +17,7 @@ heroImage: "images/v3/welcome.png"
 ---
 
 {{< stats >}}
-{{< stat value="5" label="ホームページレイアウト" >}}作りたいサイトに合った構成を選べます。{{< /stat >}}
+{{< stat value="7" label="ホームページレイアウト" >}}作りたいサイトに合った構成を選べます。{{< /stat >}}
 {{< stat value="40+" label="ショートコード" >}}独自テンプレートを管理せずに、表現力豊かなコンテンツを作成できます。{{< /stat >}}
 {{< stat value="100%" label="あなたのコンテンツ" >}}ポータブルな Markdown、おなじみの Hugo 設定、ロックインなし。{{< /stat >}}
 {{< /stats >}}
@@ -38,7 +38,7 @@ Blowfish には、Claude Code などのコーディングエージェントに�
 {{< /feature-grid >}}
 
 {{< alert >}}
-**Blowfish v3.12 が利用可能になりました。** `npx blowfish-tools new <site>` で新しいサイトを始めるか、[既存サイトをアップグレード]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}})してください。
+**はじめての方へ:** [クイックスタート]({{< ref "docs/quick-start" >}})は 5 分で終わります。`npx blowfish-tools new <site>` で新しいサイトを始めるか、[既存サイトをアップグレード]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}})してください。新機能は[リリースノート](https://github.com/nunocoracao/blowfish/releases/latest)をご覧ください。
 
 **コーディングエージェントを使っていますか？** Claude Code では `/plugin marketplace add nunocoracao/blowfish` を実行し、次に `/plugin install blowfish@blowfish` を実行します。プロジェクトスキルを読み取る別のエージェントでは、[`blowfish` スキルフォルダ](https://github.com/nunocoracao/blowfish/tree/main/.claude/skills/blowfish)をサイトの `.claude/skills/blowfish/` にコピーしてください。
 {{< /alert >}}

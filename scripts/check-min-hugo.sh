@@ -8,7 +8,7 @@ min="$(sed -nE 's/^min = "([0-9.]+)"/\1/p' config.toml)"
 [[ -n "$min" ]] || { echo "No minimum Hugo version in config.toml" >&2; exit 1; }
 
 status=0
-for file in README*.md exampleSite/content/docs/installation/index*.md; do
+for file in README*.md exampleSite/content/docs/{installation,quick-start}/index*.md; do
   if ! grep -qF "$min" "$file"; then
     echo "$file does not name the minimum Hugo version $min" >&2
     status=1
