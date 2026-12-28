@@ -10,20 +10,20 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ## Ansible Galaxy Card
 
-`ansible` renders a card for an [Ansible Galaxy](https://galaxy.ansible.com/) entry, fetched at build time. It accepts either a `role` or a `collection` parameter, both in `namespace.name` form.
+`ansible` mostra una scheda per una voce di [Ansible Galaxy](https://galaxy.ansible.com/), recuperata in fase di build. Accetta un parametro `role` oppure `collection`, entrambi nel formato `namespace.name`.
 
 <!-- prettier-ignore-start -->
-| Parameter    | Description                                                                          |
-| ------------ | ------------------------------------------------------------------------------------ |
-| `role`       | [String] Galaxy role in the format `namespace.name`, e.g. `geerlingguy.docker`       |
-| `collection` | [String] Galaxy collection in the format `namespace.name`, e.g. `community.general`  |
+| Parametro | Descrizione |
+| --- | --- |
+| `role` | [String] Ruolo Galaxy nel formato `namespace.name`, ad es. `geerlingguy.docker` |
+| `collection` | [String] Collezione Galaxy nel formato `namespace.name`, ad es. `community.general` |
 <!-- prettier-ignore-end -->
 
-Set exactly one of `role` or `collection` per call.
+Imposta esattamente uno tra `role` e `collection` per ogni chiamata.
 
-All card values are fetched at build time via Hugo's `resources.GetRemote`. Galaxy does not allow cross-origin requests, so the card is not refreshed in the browser — rebuild the site to update the values.
+Tutti i valori della scheda vengono recuperati in fase di build tramite `resources.GetRemote` di Hugo. Galaxy non consente richieste cross-origin, quindi la scheda non viene aggiornata nel browser: ricompila il sito per aggiornare i valori.
 
-**Example 1: Role**
+**Esempio 1: ruolo**
 
 ```md
 {{</* ansible role="geerlingguy.docker" */>}}
@@ -31,7 +31,7 @@ All card values are fetched at build time via Hugo's `resources.GetRemote`. Gala
 
 {{< ansible role="geerlingguy.docker" >}}
 
-**Example 2: Collection**
+**Esempio 2: collezione**
 
 ```md
 {{</* ansible collection="community.general" */>}}
@@ -41,15 +41,15 @@ All card values are fetched at build time via Hugo's `resources.GetRemote`. Gala
 
 ## Codeberg Card
 
-`codeberg` allows you to quickly link a Codeberg repository via the Codeberg API, providing real-time updates on stats such as stars and forks.
+`codeberg` permette di collegare rapidamente un repository Codeberg tramite l'API di Codeberg, con aggiornamenti in tempo reale di statistiche come stelle e fork.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                           |
-| --------- | ----------------------------------------------------- |
-| `repo`    | [String] codeberg repo in the format of `username/repo` |
+| Parametro | Descrizione |
+| --- | --- |
+| `repo` | [String] repository Codeberg nel formato `username/repo` |
 <!-- prettier-ignore-end -->
 
-**Example 1:**
+**Esempio 1:**
 
 ```md
 {{</* codeberg repo="forgejo/forgejo" */>}}
@@ -59,16 +59,16 @@ All card values are fetched at build time via Hugo's `resources.GetRemote`. Gala
 
 ## Forgejo Card
 
-`forgejo` allows you to quickly link a Forgejo repository via the forgejo API, providing real-time updates on stats such as stars and forks.
+`forgejo` permette di collegare rapidamente un repository Forgejo tramite l'API di Forgejo, con aggiornamenti in tempo reale di statistiche come stelle e fork.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                           |
-| --------- | ----------------------------------------------------- |
-| `repo`    | [String] forgejo repo in the format of `username/repo`|
-| `server`  | [String] server URL like `https://codeberg.org`|
+| Parametro | Descrizione |
+| --- | --- |
+| `repo` | [String] repository Forgejo nel formato `username/repo` |
+| `server` | [String] URL del server, ad es. `https://codeberg.org` |
 <!-- prettier-ignore-end -->
 
-**Example 1:**
+**Esempio 1:**
 
 ```md
 {{</* forgejo server="https://codeberg.org" repo="forgejo/forgejo" */>}}
@@ -78,16 +78,16 @@ All card values are fetched at build time via Hugo's `resources.GetRemote`. Gala
 
 ## Gitea Card
 
-`gitea` allows you to quickly link a Gitea repository via the gitea API, providing real-time updates on stats such as stars and forks.
+`gitea` permette di collegare rapidamente un repository Gitea tramite l'API di Gitea, con aggiornamenti in tempo reale di statistiche come stelle e fork.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                           |
-| --------- | ----------------------------------------------------- |
-| `repo`    | [String] gitea repo in the format of `username/repo`  |
-| `server`  | [String] server URL like `https://git.fsfe.org`       |
+| Parametro | Descrizione |
+| --- | --- |
+| `repo` | [String] repository Gitea nel formato `username/repo` |
+| `server` | [String] URL del server, ad es. `https://git.fsfe.org` |
 <!-- prettier-ignore-end -->
 
-**Example 1:**
+**Esempio 1:**
 
 ```md
 {{</* gitea server="https://git.fsfe.org" repo="FSFE/fsfe-website" */>}}
@@ -97,38 +97,38 @@ All card values are fetched at build time via Hugo's `resources.GetRemote`. Gala
 
 ## GitHub Card
 
-`github` allows you to quickly link a github repository, all while showing and updating in realtime stats about it, such as the number of stars and forks it has.
+`github` permette di collegare rapidamente un repository GitHub, mostrando e aggiornando in tempo reale le sue statistiche, come il numero di stelle e di fork.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                           |
-| --------- | ----------------------------------------------------- |
-| `repo`    | [String] github repo in the format of `username/repo` |
-| `showThumbnail` | **Optional.** [Boolean] Whether to show the thumbnail, defaults to `true` |
+| Parametro | Descrizione |
+| --- | --- |
+| `repo` | [String] repository GitHub nel formato `username/repo` |
+| `showThumbnail` | **Opzionale.** [boolean] Indica se mostrare la miniatura del repository, il valore predefinito è `true` |
 <!-- prettier-ignore-end -->
 
-**Example 1:**
+**Esempio 1:**
 
 ```md
-{{</* github repo="nunocoracao/blowfish" */>}}
+{{</* github repo="nunocoracao/blowfish" showThumbnail=true */>}}
 ```
 
-{{< github repo="nunocoracao/blowfish" >}}
+{{< github repo="nunocoracao/blowfish" showThumbnail=true >}}
 
 ## GitLab Card
 
-`gitlab` allows you to quickly link a GitLab Project (GitLab's jargon for repo).
-It displays realtime stats about it, such as the number of stars and forks it has.
-Unlike `github` it can't display the main programming language of a project.
-Finally, custom GitLab instance URL can be provided, as long as the `api/v4/projects/` endpoint is available, making this shortcode compatible with most self-hosted / enterprise deployments.
+`gitlab` permette di collegare rapidamente un progetto GitLab (il termine con cui GitLab chiama i repository).
+Mostra in tempo reale le sue statistiche, come il numero di stelle e di fork.
+A differenza di `github`, non può mostrare il linguaggio di programmazione principale di un progetto.
+Infine, si può indicare l'URL di un'istanza GitLab personalizzata, purché l'endpoint `api/v4/projects/` sia disponibile, il che rende questo shortcode compatibile con la maggior parte delle installazioni self-hosted o enterprise.
 
 <!-- prettier-ignore-start -->
-| Parameter   | Description                                                             |
-| ----------- | ----------------------------------------------------------------------- |
-| `projectID` | [String] gitlab numeric ProjectID                                       |
-| `baseURL`   | [String] optional gitlab instance URL, default is `https://gitlab.com/` |
+| Parametro | Descrizione |
+| --- | --- |
+| `projectID` | [String] ProjectID numerico di GitLab |
+| `baseURL` | [String] URL opzionale dell'istanza GitLab, il valore predefinito è `https://gitlab.com/` |
 <!-- prettier-ignore-end -->
 
-**Example 1:**
+**Esempio 1:**
 
 ```md
 {{</* gitlab projectID="278964" */>}}
@@ -138,16 +138,16 @@ Finally, custom GitLab instance URL can be provided, as long as the `api/v4/proj
 
 ## Hugging Face Card
 
-`huggingface` allows you to quickly link a Hugging Face model or dataset, displaying real-time information such as the number of likes and downloads, along with type and description.
+`huggingface` permette di collegare rapidamente un modello o un dataset di Hugging Face, mostrando informazioni in tempo reale come il numero di like e di download, insieme al tipo e alla descrizione.
 
-| Parameter  | Description                                                    |
-|------------|----------------------------------------------------------------|
-| `model`    | [String] Hugging Face model in the format of `username/model` |
-| `dataset`  | [String] Hugging Face dataset in the format of `username/dataset` |
+| Parametro | Descrizione |
+| --- | --- |
+| `model` | [String] Modello Hugging Face nel formato `username/model` |
+| `dataset` | [String] Dataset Hugging Face nel formato `username/dataset` |
 
-**Note:** Use either `model` or `dataset` parameter, not both.
+**Nota:** usa il parametro `model` oppure `dataset`, non entrambi.
 
-**Example 1 (Model):**
+**Esempio 1 (modello):**
 
 ```md
 {{</* huggingface model="google-bert/bert-base-uncased" */>}}
@@ -155,7 +155,7 @@ Finally, custom GitLab instance URL can be provided, as long as the `api/v4/proj
 
 {{< huggingface model="google-bert/bert-base-uncased" >}}
 
-**Example 2 (Dataset):**
+**Esempio 2 (dataset):**
 
 ```md
 {{</* huggingface dataset="stanfordnlp/imdb" */>}}

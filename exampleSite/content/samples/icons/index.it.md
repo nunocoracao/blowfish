@@ -1,18 +1,18 @@
 ---
-title: "Icons"
+title: "Icone"
 date: 2020-08-14
 lastmod: 2022-03-09
 draft: false
-description: "Icon support in Blowfish."
+description: "Il supporto per le icone in Blowfish."
 slug: "icons"
 tags: ["icons", "sample", "shortcodes"]
 type: 'sample'
 ---
 
-Blowfish has built-in support for a number of [FontAwesome 6](https://fontawesome.com/icons) icons. These can be included in your website through either the [icon partial]({{< ref "docs/partials#icon" >}}) or [icon shortcode]({{< ref "docs/shortcodes-text#icon" >}}).
+Blowfish include il supporto per diverse icone di [FontAwesome 6](https://fontawesome.com/icons). Puoi inserirle nel tuo sito web con il [partial icon]({{< ref "docs/partials#icon" >}}) o con lo [shortcode icon]({{< ref "docs/shortcodes-text#icon" >}}).
 
-Additionally, custom icons are also fully supported. Simply provide your own SVG icon assets by placing them in the `assets/icons/` directory in the root of your project. Any icons in the icons directory will then be available to use throughout the theme. In order achieve automatic color filling every SVG path needs fill="currentColor" XML attribute.
+Sono supportate anche le icone personalizzate. Basta mettere i tuoi file SVG nella cartella `assets/icons/` nella radice del progetto. Tutte le icone in questa cartella saranno poi disponibili nell'intero tema. Perché il colore venga applicato automaticamente, ogni path SVG deve avere l'attributo XML `fill="currentColor"`.
 
-The full list of built-in icons and their corresponding names can referenced below.
+Qui sotto trovi l'elenco completo delle icone incluse e dei nomi corrispondenti.
 
 {{< icon-ref >}}

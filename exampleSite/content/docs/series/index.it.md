@@ -1,20 +1,20 @@
 ---
-title: "Series"
+title: "Serie"
 featureimage: "images/v3/series.png"
 weight: 120
 draft: false
-description: "Learn how to group articles under a series."
+description: "Scopri come raggruppare gli articoli in una serie."
 slug: "series"
 tags: ["series", "docs"]
-series: ["Documentation"]
+series: ["Documentazione"]
 series_order: 11
 seriesOpened: true
 ---
 
-Blowfish provides a feature to group a set of articles together under a "series". Placing an article under a series will display the rest of the series articles in each single page and provide a quick way to navigate amongst them. You can see an example of this above.
+Blowfish permette di raggruppare più articoli in una "serie". Se inserisci un articolo in una serie, la sua pagina mostra anche gli altri articoli della serie e offre un modo rapido per spostarsi tra loro. Puoi vederne un esempio qui sopra.
 
-## Create Taxonomy
-The first step to enable series is to create the `series` taxonomy. For doing this just add the `series` taxonomy to your taxonomy list in the `hugo.toml`.
+## Creare la tassonomia
+Il primo passo per attivare le serie è creare la tassonomia `series`. Basta aggiungerla all'elenco delle tassonomie nel file `hugo.toml`.
 
 ```toml
 [taxonomies]
@@ -24,14 +24,14 @@ The first step to enable series is to create the `series` taxonomy. For doing th
   series = "series"
 ```
 
-## Mark Articles
+## Contrassegnare gli articoli
 
-Then you just need to mark each article using the `series` parameter and the `series_order`. The `series` parameter will be the id and name of the series you are placing the article into (even though the variable is an array we recommend keeping each article to a single series.). And the `series_order` defines the order of that article within the series. In the example below the article is number `11` in the `Documentation` series.
+Poi devi solo contrassegnare ogni articolo con i parametri `series` e `series_order`. Il parametro `series` è l'id e il nome della serie in cui inserisci l'articolo (anche se la variabile è un array, consigliamo di assegnare ogni articolo a una sola serie). Il parametro `series_order` definisce la posizione dell'articolo nella serie. Nell'esempio seguente l'articolo è il numero `11` della serie `Documentazione`.
 
 ```md
-series: ["Documentation"]
+series: ["Documentazione"]
 series_order: 11
 ```
 
-## Series Behavior
-Marking an article as part of a series will automatically display the series module as you see in this page for example. You can choose whether that module starts opened or not using the `article.seriesOpened` global variable in `params.toml` or the front-matter parameter `seriesOpened` to specify an override at the article level.
+## Comportamento delle serie
+Quando un articolo fa parte di una serie, il modulo della serie compare automaticamente, come vedi per esempio in questa pagina. Puoi scegliere se il modulo è aperto all'inizio con la variabile globale `article.seriesOpened` in `params.toml`, oppure con il parametro `seriesOpened` del front matter per il singolo articolo.

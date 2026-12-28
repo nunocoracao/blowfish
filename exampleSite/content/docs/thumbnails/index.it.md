@@ -1,18 +1,18 @@
 ---
-title: "Thumbnails"
+title: "Miniature"
 featureimage: "images/v3/thumbnails.png"
 weight: 100
 draft: false
-description: "Turn on thumbnails for your articles."
+description: "Attiva le miniature per i tuoi articoli."
 slug: "thumbnails"
 tags: ["thumbnail", "config", "docs"]
-series: ["Documentation"]
+series: ["Documentazione"]
 series_order: 6
 ---
 
-## Thumbnails
+## Miniature
 
-Blowfish was enhanced in order to make it easy to add visual support to your posts. To do so, you just need to place an image file (almost all formats are supported but we recommend `.png` or `.jpg`) that starts with `feature*` inside your article's main directory, as shown in the example below.
+Con Blowfish è facile aggiungere un supporto visivo ai tuoi articoli. Basta mettere nella cartella principale dell'articolo un file immagine (quasi tutti i formati sono supportati, ma consigliamo `.png` o `.jpg`) il cui nome inizia con `feature*`, come nell'esempio seguente.
 
 ```shell
 content
@@ -21,18 +21,18 @@ content
     └── featured.png
 ```
 
-This will tell Blowfish that this article has a feature image that can be used both as a thumbnail across your website as well as for <a target="_blank" href="https://oembed.com/">oEmbed</a> cards across social platforms. 
+In questo modo Blowfish sa che l'articolo ha un'immagine in evidenza, da usare sia come miniatura nel sito web sia per le schede <a target="_blank" href="https://oembed.com/">oEmbed</a> sulle piattaforme social.
 
-## Folder Structure
+## Struttura delle cartelle
 
-If you are using single `.md` files for your articles and have a file structure similar to this:
+Se usi singoli file `.md` per i tuoi articoli e hai una struttura simile a questa:
 
 ```shell
 content
 └── awesome_article.md
 ```
 
-You need to change it from a single Markdown file into a folder. Create a directory with the same name of the article, inside create a `index.md` file. You'll get a structure similar to what's below. 
+Devi trasformare il singolo file Markdown in una cartella. Crea una cartella con lo stesso nome dell'articolo e al suo interno un file `index.md`. Otterrai una struttura simile a quella qui sotto.
 
 ```shell
 content
@@ -40,11 +40,11 @@ content
     └── index.md
 ```
 
-Then you just need to add an image like explained earlier. If you want to see a sample of this, you can consult [this sample]({{< ref "thumbnail_sample" >}}).
+Poi basta aggiungere un'immagine come spiegato prima. Se vuoi vedere un esempio, puoi consultare [questa pagina]({{< ref "thumbnail_sample" >}}).
 
-## Hero Images
+## Immagini hero
 
-Thumbnails will be used by default as hero images within each article. Use the global `article.showHero` or the front-matter parameter `showHero` to control this feature across the entire site or for each specific post. If you want to override the style of the hero image, you can create a file called `hero.html` in `./layouts/partials/` that will override the original partial from the theme.
+Per impostazione predefinita, le miniature vengono usate come immagini hero in ogni articolo. Usa l'impostazione globale `article.showHero` o il parametro `showHero` del front matter per controllare questa funzione in tutto il sito o in un singolo articolo. Se vuoi cambiare lo stile dell'immagine hero, puoi creare un file `hero.html` in `./layouts/partials/`, che sostituirà il partial originale del tema.
 
 ## Scegliere e ritagliare le immagini
 

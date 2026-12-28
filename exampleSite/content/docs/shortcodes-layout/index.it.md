@@ -10,127 +10,139 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ## Accordion
 
-`accordion` creates a collapsible set of panels. Use the `accordionItem` sub-shortcode to define each item. You can control whether multiple items can be open at the same time using the `mode` parameter.
+`accordion` crea un insieme di pannelli comprimibili. Usa il sotto-shortcode `accordionItem` per definire ogni elemento. Con il parametro `mode` puoi controllare se più elementi possono restare aperti contemporaneamente.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                                                                       |
-| --------- | ------------------------------------------------------------------------------------------------- |
-| `mode`       | **Optional.** `collapse` (single open) or `open` (multiple open). Defaults to `collapse`.      |
-| `separated`  | **Optional.** `true` to show each item as a separate card. Defaults to `false` (joined list).  |
+| Parametro | Descrizione |
+| --- | --- |
+| `mode` | **Opzionale.** `collapse` (un solo elemento aperto) o `open` (più elementi aperti). Il valore predefinito è `collapse`. |
+| `separated` | **Opzionale.** `true` per mostrare ogni elemento come scheda separata. Il valore predefinito è `false` (elenco unito). |
 <!-- prettier-ignore-end -->
 
-`accordionItem` parameters:
+Parametri di `accordionItem`:
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                                                                         |
-| --------- | --------------------------------------------------------------------------------------------------- |
-| `title`   | **Required.** Title shown in the item header.                                                       |
-| `open`    | **Optional.** Set to `true` to have the item open by default.                                       |
-| `header`  | **Optional.** Alias for `title`, kept for compatibility with other shortcodes.                      |
-| `icon`    | **Optional.** Icon name to display before the title.                                                |
-| `align`   | **Optional.** Align text within the item: `left`, `center`, `right`                                 |
+| Parametro | Descrizione |
+| --- | --- |
+| `title` | **Obbligatorio.** Titolo mostrato nell'intestazione dell'elemento. |
+| `open` | **Opzionale.** Imposta `true` per avere l'elemento aperto per impostazione predefinita. |
+| `header` | **Opzionale.** Alias di `title`, mantenuto per compatibilità con altri shortcode. |
+| `icon` | **Opzionale.** Nome dell'icona da mostrare prima del titolo. |
+| `align` | **Opzionale.** Allineamento del testo nell'elemento: `left`, `center`, `right` |
 <!-- prettier-ignore-end -->
 
-**Example 1: `mode="open"` (multiple items can be open) + `separated=true`**
+**Esempio 1: `mode="open"` (più elementi possono restare aperti) + `separated=true`**
 
 ```md
 {{</* accordion mode="open" separated=true */>}}
-  {{</* accordionItem title="Markdown example" icon="code" open=true */>}}
-  This item demonstrates Markdown rendering:
-  - **Bold text**
-  - Lists
-  - `inline code`
+  {{</* accordionItem title="Esempio Markdown" icon="code" open=true */>}}
+  Questo elemento mostra il rendering del Markdown:
+  - **Testo in grassetto**
+  - Elenchi
+  - `codice in linea`
   {{</* /accordionItem */>}}
 
-  {{</* accordionItem title="Shortcode example" md=false */>}}
-  This item demonstrates shortcode rendering with <code>md=false</code>:
+  {{</* accordionItem title="Esempio di shortcode" md=false */>}}
+  Questo elemento mostra il rendering degli shortcode con <code>md=false</code>:
   
-  {{</* alert */>}}This is an inline alert.{{</* /alert */>}}
+  {{</* alert */>}}Questo è un avviso in linea.{{</* /alert */>}}
   {{</* /accordionItem */>}}
 {{</* /accordion */>}}
 ```
 
 {{< accordion mode="open" separated=true >}}
-  {{< accordionItem title="Markdown example" icon="code" open=true >}}
-  This item demonstrates Markdown rendering:
-  - **Bold text**
-  - Lists
-  - `inline code`
+  {{< accordionItem title="Esempio Markdown" icon="code" open=true >}}
+  Questo elemento mostra il rendering del Markdown:
+  - **Testo in grassetto**
+  - Elenchi
+  - `codice in linea`
   {{< /accordionItem >}}
 
-  {{< accordionItem title="Shortcode example" md=false >}}
-  This item demonstrates shortcode rendering with <code>md=false</code>:
+  {{< accordionItem title="Esempio di shortcode" md=false >}}
+  Questo elemento mostra il rendering degli shortcode con <code>md=false</code>:
   
-  {{< alert >}}This is an inline alert.{{< /alert >}}
+  {{< alert >}}Questo è un avviso in linea.{{< /alert >}}
   {{< /accordionItem >}}
 {{< /accordion >}}
 
-**Example 2: `mode="collapse"` (only one item open at a time)**
+**Esempio 2: `mode="collapse"` (un solo elemento aperto alla volta)**
 
 ```md
 {{</* accordion mode="collapse" */>}}
-  {{</* accordionItem title="First item" open=true */>}}
-  This item uses Markdown with a short list:
-  1. One
-  2. Two
-  3. Three
+  {{</* accordionItem title="Primo elemento" open=true */>}}
+  Questo elemento usa Markdown con un breve elenco:
+  1. Uno
+  2. Due
+  3. Tre
   {{</* /accordionItem */>}}
 
-  {{</* accordionItem title="Second item" md=false */>}}
-  This item includes another shortcode:
-  {{</* badge */>}}Tip{{</* /badge */>}}
+  {{</* accordionItem title="Secondo elemento" md=false */>}}
+  Questo elemento include un altro shortcode:
+  {{</* badge */>}}Suggerimento{{</* /badge */>}}
   {{</* /accordionItem */>}}
 {{</* /accordion */>}}
 ```
 
 {{< accordion mode="collapse" >}}
-  {{< accordionItem title="First item" open=true >}}
-  This item uses Markdown with a short list:
-  1. One
-  2. Two
-  3. Three
+  {{< accordionItem title="Primo elemento" open=true >}}
+  Questo elemento usa Markdown con un breve elenco:
+  1. Uno
+  2. Due
+  3. Tre
   {{< /accordionItem >}}
 
-  {{< accordionItem title="Second item" md=false >}}
-  This item includes another shortcode:
-  {{< badge >}}Tip{{< /badge >}}
+  {{< accordionItem title="Secondo elemento" md=false >}}
+  Questo elemento include un altro shortcode:
+  {{< badge >}}Suggerimento{{< /badge >}}
   {{< /accordionItem >}}
 {{< /accordion >}}
 
 ## Article
 
-`Article` will embed a single article into a markdown file. The `link` to the file should be the `.RelPermalink` of the file to be embedded. Note that the shortcode will not display anything if it's referencing it's parent. *Note: if you are running your website in a subfolder like Blowfish (i.e. /blowfish/) please include that path in the link.*
+`Article` incorpora un singolo articolo in un file Markdown. Il `link` deve essere il `.RelPermalink` del file da incorporare. Nota che lo shortcode non mostra nulla se fa riferimento alla pagina che lo contiene. _Nota: se il tuo sito si trova in una sottocartella (ad es. /blowfish/), puoi omettere quel percorso dal link._
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                              |
-| --------- | -------------------------------------------------------- |
-| `link`    | **Required.** the `.RelPermalink` to the target article. |
-| `showSummary` | **Optional.** A boolean value indicating whether to show the article summary. If not set, the site's default configuration will be used. |
-| `compactSummary` | **Optional.** A boolean value indicating whether to display the summary in compact mode. Default to false. |
+| Parametro | Descrizione |
+| --- | --- |
+| `link` | **Obbligatorio.** Il `.RelPermalink` dell'articolo di destinazione. |
+| `showSummary` | **Opzionale.** Valore booleano che indica se mostrare il riepilogo dell'articolo. Se non è impostato, viene usata la configurazione predefinita del sito. |
+| `compactSummary` | **Opzionale.** Valore booleano che indica se mostrare il riepilogo in modalità compatta. Il valore predefinito è false. |
 <!-- prettier-ignore-end -->
 
-**Example:**
+**Esempio:**
 
 ```md
-{{</* article link="/it/docs/welcome/" showSummary=true compactSummary=true */>}}
+{{</* article link="/docs/welcome/" showSummary=true compactSummary=true */>}}
 ```
 
-{{< article link="/it/docs/welcome/" showSummary=true compactSummary=true >}}
+{{< article link="/docs/welcome/" showSummary=true compactSummary=true >}}
 
 ## Button
 
-`button` outputs a styled button component which can be used to highlight a primary action. It has three optional variables `href`, `target` and `rel` which can be used to specify the URL, target and relation of the link.
+`button` mostra un pulsante stilizzato che può essere usato per mettere in evidenza un'azione principale. Ha quattro variabili opzionali: `pageRef`, `href`, `target` e `rel`. `pageRef` risolve un riferimento a una pagina interna usando il contesto della pagina corrente e produce un URL che tiene conto della lingua e della barra finale, coerente con i menu di navigazione del tema. `href` accetta qualsiasi URL o percorso. Se sono impostati entrambi, `pageRef` ha la precedenza.
 
-**Example:**
+**Esempio:**
 
 ```md
 {{</* button href="#button" target="_self" */>}}
-Call to action
+Invito all'azione
 {{</* /button */>}}
 ```
 
 {{< button href="#button" target="_self" >}}
-Call to action
+Invito all'azione
+{{< /button >}}
+
+**Esempio con `pageRef`:**
+
+```md
+{{</* button pageRef="docs/getting-started" */>}}
+Inizia ora
+{{</* /button */>}}
+```
+
+{{< button pageRef="docs/getting-started" >}}
+Inizia ora
 {{< /button >}}
 
 **Esempio con icona e versione:**
@@ -158,87 +170,87 @@ Download
 
 ## CTA button
 
-Use `cta` for a clear, accessible call to action inside documentation, landing pages, or long-form content.
+Usa `cta` per un invito all'azione chiaro e accessibile nella documentazione, nelle landing page o nei contenuti lunghi.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description |
+| Parametro | Descrizione |
 | --- | --- |
-| `url` | Destination URL. Defaults to `#`. |
-| `label` | Button text. Defaults to `Learn more`. |
-| `style` | `primary` (default) or `outline`. |
+| `url` | URL di destinazione. Il valore predefinito è `#`. |
+| `label` | Testo del pulsante. Il valore predefinito è `Learn more` nella lingua del sito. |
+| `style` | `primary` (predefinito) o `outline`. |
 <!-- prettier-ignore-end -->
 
 ```md
-{{</* cta url="/docs/installation/" label="Start building" */>}}
-{{</* cta url="/docs/configuration/" label="Explore configuration" style="outline" */>}}
+{{</* cta url="/docs/installation/" label="Inizia a creare" */>}}
+{{</* cta url="/docs/configuration/" label="Esplora la configurazione" style="outline" */>}}
 ```
 
-{{< cta url="/docs/installation/" label="Start building" >}}
+{{< cta url="/docs/installation/" label="Inizia a creare" >}}
 &nbsp;
-{{< cta url="/docs/configuration/" label="Explore configuration" style="outline" >}}
+{{< cta url="/docs/configuration/" label="Esplora la configurazione" style="outline" >}}
 
 ## Feature grid
 
-Build polished, responsive feature sections without repeating presentation markup. Use `feature-grid` as the container, then add one `feature` shortcode for each item. The grid defaults to three columns on large screens and can be set to four.
+Crea sezioni di funzionalità curate e responsive senza ripetere il markup di presentazione. Usa `feature-grid` come contenitore, poi aggiungi uno shortcode `feature` per ogni elemento. La griglia ha fino a tre colonne per impostazione predefinita e ne supporta da una a cinque. Ne usa meno quando lo spazio intorno è ridotto.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description |
+| Parametro | Descrizione |
 | --- | --- |
-| `columns` | Optional number of large-screen columns: `3` (default) or `4`. |
-| `icon` | Icon name for a feature. Defaults to `wand-magic-sparkles`. |
-| `title` | Feature title. Markdown is supported. |
-| `url` | Optional destination for the feature link. |
-| `label` | Link label. Defaults to `Learn more`. |
+| `columns` | Numero massimo di colonne, opzionale: `1`, `2`, `3` (predefinito), `4` o `5`. Con altri valori viene usato il valore predefinito `3`. |
+| `icon` | Nome dell'icona della funzionalità. Il valore predefinito è `wand-magic-sparkles`. |
+| `title` | Titolo della funzionalità. Supporta Markdown. |
+| `url` | Destinazione opzionale del link della funzionalità. |
+| `label` | Etichetta del link. Il valore predefinito è `Learn more` nella lingua del sito. |
 <!-- prettier-ignore-end -->
 
-**Example:**
+**Esempio:**
 
 ```md
 {{</* feature-grid columns="3" */>}}
-{{</* feature icon="wand-magic-sparkles" title="Make it yours" url="/docs/configuration/" */>}}
-Start from a thoughtful default, then adjust every meaningful detail.
+{{</* feature icon="wand-magic-sparkles" title="Rendilo tuo" url="/docs/configuration/" */>}}
+Parti da impostazioni predefinite ben studiate, poi regola ogni dettaglio importante.
 {{</* /feature */>}}
-{{</* feature icon="file-lines" title="Publish faster" url="/docs/shortcodes/" label="Browse shortcodes" */>}}
-Compose rich content with small, reusable building blocks.
+{{</* feature icon="file-lines" title="Pubblica più in fretta" url="/docs/shortcodes/" label="Sfoglia gli shortcode" */>}}
+Componi contenuti ricchi con piccoli blocchi riutilizzabili.
 {{</* /feature */>}}
-{{</* feature icon="heart" title="Built for people" */>}}
-Accessible defaults, responsive layouts, and dark mode included.
+{{</* feature icon="heart" title="Pensato per le persone" */>}}
+Impostazioni predefinite accessibili, layout responsive e modalità scura inclusi.
 {{</* /feature */>}}
 {{</* /feature-grid */>}}
 ```
 
 {{< feature-grid >}}
-{{< feature icon="wand-magic-sparkles" title="Make it yours" url="/docs/configuration/" >}}
-Start from a thoughtful default, then adjust every meaningful detail.
+{{< feature icon="wand-magic-sparkles" title="Rendilo tuo" url="/docs/configuration/" >}}
+Parti da impostazioni predefinite ben studiate, poi regola ogni dettaglio importante.
 {{< /feature >}}
-{{< feature icon="file-lines" title="Publish faster" url="/docs/shortcodes/" label="Browse shortcodes" >}}
-Compose rich content with small, reusable building blocks.
+{{< feature icon="file-lines" title="Pubblica più in fretta" url="/docs/shortcodes/" label="Sfoglia gli shortcode" >}}
+Componi contenuti ricchi con piccoli blocchi riutilizzabili.
 {{< /feature >}}
-{{< feature icon="heart" title="Built for people" >}}
-Accessible defaults, responsive layouts, and dark mode included.
+{{< feature icon="heart" title="Pensato per le persone" >}}
+Impostazioni predefinite accessibili, layout responsive e modalità scura inclusi.
 {{< /feature >}}
 {{< /feature-grid >}}
 
 ## List
 
-`List` will display a list of recent articles. This shortcode requires a limit value to constraint the list. Additionally, it supports a `where` and a `value` in order to filter articles by their parameters. Note that this shortcode will not display its parent page but it will count for the limit value.
+`List` mostra un elenco di articoli recenti. Questo shortcode richiede un valore limite per delimitare l'elenco. Supporta inoltre `where` e `value` per filtrare gli articoli in base ai loro parametri. Nota che lo shortcode non mostra la pagina che lo contiene, ma la conta nel valore limite.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description |
+| Parametro | Descrizione |
 | --- | --- |
-| `limit` | **Required.** the number of recent articles to display. |
-| `title` | Optional title for the list, default is `Recent` |
-| `cardView` | Optional card view enabled for the list, default is `false` |
-| `where` | The variable to be used for the query of articles e.g. `Type` |
-| `value` | The value that will need to match the parameter defined in `where` for the query of articles e.g. for `where` == `Type` a valid value could be `sample` |
+| `limit` | **Obbligatorio.** Il numero di articoli recenti da mostrare. |
+| `title` | Titolo opzionale dell'elenco, il valore predefinito è `Recent` |
+| `cardView` | Vista a schede opzionale per l'elenco, il valore predefinito è `false` |
+| `where` | La variabile da usare per la query degli articoli, ad es. `Type` |
+| `value` | Il valore che deve corrispondere al parametro definito in `where` per la query degli articoli, ad es. per `where` == `Type` un valore valido potrebbe essere `sample` |
 
 {{< alert >}}
-The `where` and `value` values are used in the following query `where .Site.RegularPages $where $value` in the code of the shortcode. Check [Hugo docs](https://gohugo.io/methods/page/) to learn more about which parameters are available to use.
+I valori `where` e `value` vengono usati nella query `where .Site.RegularPages $where $value` nel codice dello shortcode. Consulta la [documentazione di Hugo](https://gohugo.io/methods/page/) per scoprire quali parametri sono disponibili.
 {{</ alert >}}
 
 <!-- prettier-ignore-end -->
 
-**Example #1:**
+**Esempio 1:**
 
 ```md
 {{</* list limit=2 */>}}
@@ -246,51 +258,51 @@ The `where` and `value` values are used in the following query `where .Site.Regu
 
 {{< list limit=2 >}}
 
-**Example #2:**
+**Esempio 2:**
 
 ```md
-{{</* list title="Samples" cardView=true limit=6 where="Type" value="sample" */>}}
+{{</* list title="Esempi" cardView=true limit=6 where="Type" value="sample" */>}}
 ```
 
-{{< list title="Samples" cardView=true limit=6 where="Type" value="sample">}}
+{{< list title="Esempi" cardView=true limit=6 where="Type" value="sample">}}
 
 ## Stats
 
-Use `stats` and `stat` to present concise, high-signal metrics in a responsive grid. The grid uses three columns on large screens by default, or four with `columns="4"`.
+Usa `stats` e `stat` per presentare metriche concise e significative in una griglia responsive. La griglia usa fino a tre colonne, o fino a quattro con `columns="4"`, a seconda dello spazio intorno.
 
 ```md
 {{</* stats */>}}
-{{</* stat value="40+" label="Shortcodes" */>}}Compose pages without bespoke templates.{{</* /stat */>}}
-{{</* stat value="100%" label="Portable" */>}}Keep your content in Markdown.{{</* /stat */>}}
-{{</* stat value="0" label="Required plugins" */>}}Start with Hugo and Blowfish.{{</* /stat */>}}
+{{</* stat value="40+" label="Shortcode" */>}}Componi pagine senza template su misura.{{</* /stat */>}}
+{{</* stat value="100%" label="Portabile" */>}}Mantieni i tuoi contenuti in Markdown.{{</* /stat */>}}
+{{</* stat value="0" label="Plugin richiesti" */>}}Inizia con Hugo e Blowfish.{{</* /stat */>}}
 {{</* /stats */>}}
 ```
 
 {{< stats >}}
-{{< stat value="40+" label="Shortcodes" >}}Compose pages without bespoke templates.{{< /stat >}}
-{{< stat value="100%" label="Portable" >}}Keep your content in Markdown.{{< /stat >}}
-{{< stat value="0" label="Required plugins" >}}Start with Hugo and Blowfish.{{< /stat >}}
+{{< stat value="40+" label="Shortcode" >}}Componi pagine senza template su misura.{{< /stat >}}
+{{< stat value="100%" label="Portabile" >}}Mantieni i tuoi contenuti in Markdown.{{< /stat >}}
+{{< stat value="0" label="Plugin richiesti" >}}Inizia con Hugo e Blowfish.{{< /stat >}}
 {{< /stats >}}
 
 ## Steps
 
-Use `steps` and `step` for onboarding, processes, roadmaps, and tutorials.
+Usa `steps` e `step` per onboarding, processi, roadmap e tutorial.
 
 ```md
 {{</* steps */>}}
-{{</* step number="1" title="Configure the theme" */>}}Choose a colour scheme and homepage layout.{{</* /step */>}}
-{{</* step number="2" title="Write your content" */>}}Use standard Markdown and shortcodes.{{</* /step */>}}
+{{</* step number="1" title="Configura il tema" */>}}Scegli una combinazione di colori e un layout per la homepage.{{</* /step */>}}
+{{</* step number="2" title="Scrivi i tuoi contenuti" */>}}Usa Markdown standard e shortcode.{{</* /step */>}}
 {{</* /steps */>}}
 ```
 
 {{< steps >}}
-{{< step number="1" title="Configure the theme" >}}Choose a colour scheme and homepage layout.{{< /step >}}
-{{< step number="2" title="Write your content" >}}Use standard Markdown and shortcodes.{{< /step >}}
+{{< step number="1" title="Configura il tema" >}}Scegli una combinazione di colori e un layout per la homepage.{{< /step >}}
+{{< step number="2" title="Scrivi i tuoi contenuti" >}}Usa Markdown standard e shortcode.{{< /step >}}
 {{< /steps >}}
 
 ## Tabs
 
-The `tabs` shortcode is commonly used to present different variants of a particular step. For example, it can be used to show how to install VS Code on different platforms.
+Lo shortcode `tabs` si usa di solito per presentare diverse varianti di un determinato passaggio. Ad esempio, può mostrare come installare VS Code su piattaforme diverse.
 
 | Parametro | Descrizione |
 | --- | --- |
@@ -300,19 +312,19 @@ The `tabs` shortcode is commonly used to present different variants of a particu
 | `icon` | **Opzionale.** Nome dell'icona prima dell'etichetta. |
 | `md` | **Opzionale.** Elabora il contenuto come Markdown (predefinito `true`). Usa `md=false` se il contenuto è già HTML. |
 
-**Example**
+**Esempio 1: uso di base**
 
 `````md
 {{</* tabs */>}}
 
     {{</* tab label="Windows" */>}}
-    Install using Chocolatey:
+    Installa con Chocolatey:
 
     ```pwsh
     choco install vscode.install
     ```
 
-    or install using WinGet
+    oppure installa con WinGet
 
     ```pwsh
     winget install -e --id Microsoft.VisualStudioCode
@@ -326,24 +338,24 @@ The `tabs` shortcode is commonly used to present different variants of a particu
     {{</* /tab */>}}
 
     {{</* tab label="Linux" */>}}
-    See [documentation](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux).
+    {{</* alert */>}}Consulta la [documentazione](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux).{{</* /alert */>}}
     {{</* /tab */>}}
 
 {{</* /tabs */>}}
 `````
 
-**Output**
+**Risultato**
 
 {{< tabs >}}
 
     {{< tab label="Windows" >}}
-    Install using Chocolatey:
+    Installa con Chocolatey:
 
     ```pwsh
     choco install vscode.install
     ```
 
-    or install using WinGet
+    oppure installa con WinGet
 
     ```pwsh
     winget install -e --id Microsoft.VisualStudioCode
@@ -357,47 +369,161 @@ The `tabs` shortcode is commonly used to present different variants of a particu
     {{< /tab >}}
 
     {{< tab label="Linux" >}}
-    See [documentation](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux).
+    {{< alert >}}Consulta la [documentazione](https://code.visualstudio.com/docs/setup/linux#_install-vs-code-on-linux).{{< /alert >}}
     {{< /tab >}}
 
 {{< /tabs >}}
 
+Gli shortcode annidati sono supportati con il comportamento Markdown predefinito. Ad esempio, un accordion può stare dentro una scheda senza che l'HTML generato venga renderizzato una seconda volta come Markdown:
+
+`````md
+{{</* tabs */>}}
+{{</* tab label="Dettagli" */>}}
+{{</* accordion mode="open" */>}}
+{{</* accordionItem title="Che cosa è incluso?" */>}}
+- Comportamento responsive
+- Markup accessibile
+{{</* /accordionItem */>}}
+{{</* /accordion */>}}
+{{</* /tab */>}}
+{{</* /tabs */>}}
+`````
+
+{{< tabs >}}
+{{< tab label="Dettagli" >}}
+{{< accordion mode="open" >}}
+{{< accordionItem title="Che cosa è incluso?" >}}
+- Comportamento responsive
+- Markup accessibile
+{{< /accordionItem >}}
+{{< /accordion >}}
+{{< /tab >}}
+{{< /tabs >}}
+
+**Esempio 2: con gruppo, scheda predefinita e icona**
+
+`````md
+{{</* tabs group="lang" default="Python" */>}}
+    {{</* tab label="JavaScript" icon="code" */>}}
+    ```javascript
+    console.log("Hello");
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Python" icon="sun" */>}}
+    ```python
+    print("Hello")
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Go" icon="moon" */>}}
+    ```go
+    fmt.Println("Hello")
+    ```
+    {{</* /tab */>}}
+{{</* /tabs */>}}
+
+{{</* tabs group="lang" default="Python" */>}}
+    {{</* tab label="JavaScript" icon="code" */>}}
+    ```javascript
+    const add = (a, b) => a + b;
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Python" icon="sun" */>}}
+    ```python
+    def add(a, b): return a + b
+    ```
+    {{</* /tab */>}}
+
+    {{</* tab label="Go" icon="moon" */>}}
+    ```go
+    func add(a, b int) int { return a + b }
+    ```
+    {{</* /tab */>}}
+{{</* /tabs */>}}
+`````
+
+**Risultato**
+
+{{< tabs group="lang" default="Python" >}}
+    {{< tab label="JavaScript" icon="code" >}}
+    ```javascript
+    console.log("Hello");
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Python" icon="sun" >}}
+    ```python
+    print("Hello")
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Go" icon="moon" >}}
+    ```go
+    fmt.Println("Hello")
+    ```
+    {{< /tab >}}
+{{< /tabs >}}
+
+{{< tabs group="lang" default="Python" >}}
+    {{< tab label="JavaScript" icon="code" >}}
+    ```javascript
+    const add = (a, b) => a + b;
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Python" icon="sun" >}}
+    ```python
+    def add(a, b): return a + b
+    ```
+    {{< /tab >}}
+
+    {{< tab label="Go" icon="moon" >}}
+    ```go
+    func add(a, b int) int { return a + b }
+    ```
+    {{< /tab >}}
+{{< /tabs >}}
+
+In questo esempio entrambi i gruppi di schede condividono lo stesso parametro `group="lang"`, quindi un clic su una scheda sincronizza entrambi i gruppi. Il parametro `default="Python"` rende Python la scheda attiva all'inizio, e `icon="code"` aggiunge un'icona prima dell'etichetta.
+
 ## Timeline
 
-The `timeline` creates a visual timeline that can be used in different use-cases, e.g. professional experience, a project's achievements, etc. The `timeline` shortcode relies on the `timelineItem` sub-shortcode to define each item within the main timeline. Each item can have the following properties.
+`timeline` crea una linea temporale visiva utilizzabile in diversi casi, ad es. esperienze professionali o i traguardi di un progetto. Lo shortcode `timeline` si basa sul sotto-shortcode `timelineItem` per definire ogni elemento della linea temporale principale. Ogni elemento può avere le seguenti proprietà.
 
 <!-- prettier-ignore-start -->
-| Parameter   | Description                                  |
-| ----------- | -------------------------------------------- |
-| `md`        | render the content as Markdown (true/false)  |
-| `icon`      | the icon to be used in the timeline visuals. |
-| `header`    | header for each entry                        |
-| `badge`     | text to place within the top right badge     |
-| `subheader` | entry's subheader                            |
+| Parametro | Descrizione |
+| --- | --- |
+| `md` | renderizza il contenuto come Markdown (true/false) |
+| `icon` | l'icona da usare nella grafica della linea temporale |
+| `header` | intestazione di ogni voce |
+| `badge` | testo da inserire nel badge in alto a destra |
+| `subheader` | sottotitolo della voce |
 
 <!-- prettier-ignore-end -->
 
-**Example:**
+**Esempio:**
 
 ```md
 {{</* timeline */>}}
 
-{{</* timelineItem icon="github" header="header" badge="badge test" subheader="subheader" */>}}
+{{</* timelineItem icon="github" header="intestazione" badge="badge di prova" subheader="sottotitolo" */>}}
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus non magna ex. Donec sollicitudin ut lorem quis lobortis. Nam ac ipsum libero. Sed a ex eget ipsum tincidunt venenatis quis sed nisl. Pellentesque sed urna vel odio consequat tincidunt id ut purus. Nam sollicitudin est sed dui interdum rhoncus. 
 {{</* /timelineItem */>}}
 
 
-{{</* timelineItem icon="code" header="Another Awesome Header" badge="date - present" subheader="Awesome Subheader" */>}}
-With html code
+{{</* timelineItem icon="code" header="Un'altra intestazione fantastica" badge="data - oggi" subheader="Sottotitolo fantastico" */>}}
+Con codice HTML
 <ul>
-  <li>Coffee</li>
-  <li>Tea</li>
-  <li>Milk</li>
+  <li>Caffè</li>
+  <li>Tè</li>
+  <li>Latte</li>
 </ul>
 {{</* /timelineItem */>}}
 
-{{</* timelineItem icon="star" header="Shortcodes" badge="AWESOME" */>}}
-With other shortcodes
+{{</* timelineItem icon="star" header="Shortcode" badge="FANTASTICO" */>}}
+Con altri shortcode
 {{</* gallery */>}}
   <img src="gallery/01.jpg" class="grid-w33" />
   <img src="gallery/02.jpg" class="grid-w33" />
@@ -405,7 +531,7 @@ With other shortcodes
 {{</* /gallery */>}}
 {{</* /timelineItem */>}}
 
-{{</* timelineItem icon="code" header="Another Awesome Header"*/>}}
+{{</* timelineItem icon="code" header="Un'altra intestazione fantastica"*/>}}
 {{</* github repo="nunocoracao/blowfish" */>}}
 {{</* /timelineItem */>}}
 
@@ -414,28 +540,28 @@ With other shortcodes
 
 {{< timeline >}}
 
-{{< timelineItem icon="github" header="header" badge="badge test" subheader="subheader" >}}
+{{< timelineItem icon="github" header="intestazione" badge="badge di prova" subheader="sottotitolo" >}}
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus non magna ex. Donec sollicitudin ut lorem quis lobortis. Nam ac ipsum libero. Sed a ex eget ipsum tincidunt venenatis quis sed nisl. Pellentesque sed urna vel odio consequat tincidunt id ut purus. Nam sollicitudin est sed dui interdum rhoncus.
 {{</ timelineItem >}}
 
-{{< timelineItem icon="code" header="Another Awesome Header" badge="date - present" subheader="Awesome Subheader">}}
-With html code
+{{< timelineItem icon="code" header="Un'altra intestazione fantastica" badge="data - oggi" subheader="Sottotitolo fantastico">}}
+Con codice HTML
 <ul>
-  <li>Coffee</li>
-  <li>Tea</li>
-  <li>Milk</li>
+  <li>Caffè</li>
+  <li>Tè</li>
+  <li>Latte</li>
 </ul>
 {{</ timelineItem >}}
 
-{{< timelineItem icon="star" header="Shortcodes" badge="AWESOME" >}}
-With other shortcodes
+{{< timelineItem icon="star" header="Shortcode" badge="FANTASTICO" >}}
+Con altri shortcode
 {{< gallery >}}
   <img alt="" src="gallery/01.jpg" class="grid-w33" />
   <img alt="" src="gallery/02.jpg" class="grid-w33" />
   <img alt="" src="gallery/03.jpg" class="grid-w33" />
 {{< /gallery >}}
 {{</ timelineItem >}}
-{{< timelineItem icon="code" header="Another Awesome Header">}}
+{{< timelineItem icon="code" header="Un'altra intestazione fantastica">}}
 {{< github repo="nunocoracao/blowfish" >}}
 {{</ timelineItem >}}
 {{</ timeline >}}

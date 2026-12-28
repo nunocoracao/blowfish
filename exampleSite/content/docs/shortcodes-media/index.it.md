@@ -10,26 +10,28 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ## Carousel
 
-`carousel` is used to showcase multiple images in an interactive and visually appealing way. This allows a user to slide through multiple images while only taking up the vertical space of a single one. All images are displayed using the full width of the parent component and using one of the predefined aspect ratios of `16:9`, `21:9` or `32:9`.
+`carousel` serve a presentare più immagini in modo interattivo e visivamente accattivante. L'utente può scorrere più immagini occupando solo lo spazio verticale di una. Tutte le immagini vengono mostrate a tutta larghezza rispetto al componente padre e con il rapporto d'aspetto che imposti, che per impostazione predefinita è `16:9`.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description |
+| Parametro | Descrizione |
 | --- | --- |
-| `images` | **Required.** A regex string to match image names or URLs. |
+| `images` | **Obbligatorio.** Un'espressione regolare che corrisponde ai nomi o agli URL delle immagini. |
 | `captions` | **Opzionale.** Un elenco di coppie `chiave:didascalia`. Le chiavi sono nomi di file (immagini locali) o URL completi (immagini remote). Supporta Markdown. |
-| `aspectRatio` | **Optional.** The aspect ratio for the carousel. Either `16-9`, `21-9` or `32-9`. It is set to `16-9` by default. |
+| `aspectRatio` | **Opzionale.** Il rapporto d'aspetto del carosello. Il valore predefinito è `16-9`. |
 | `interval` | **Opzionale.** Tempo tra le diapositive, in millisecondi. Il valore predefinito è `2000` (2 s). Usa `0` per disattivare la riproduzione automatica. Si ferma anche quando il lettore sceglie una diapositiva o preferisce meno movimento. |
 <!-- prettier-ignore-end -->
 
-**Example 1:** 16:9 aspect ratio and verbose list of images
+Le didascalie vengono associate tramite la chiave. Per le immagini locali usa il nome del file (ad es. `01.jpg`). Per le immagini remote usa l'URL completo.
+
+**Esempio 1:** Rapporto d'aspetto 16:9 ed elenco esplicito di immagini
 
 ```md
-{{</* carousel images="{https://cdn.pixabay.com/photo/2016/12/11/12/02/mountains-1899264_960_720.jpg, gallery/03.jpg, gallery/01.jpg, gallery/02.jpg, gallery/04.jpg}" */>}}
+{{</* carousel images="{https://cdn.pixabay.com/photo/2016/12/11/12/02/mountains-1899264_960_720.jpg,gallery/03.jpg,gallery/01.jpg,gallery/02.jpg,gallery/04.jpg}" */>}}
 ```
 
 {{< carousel images="{https://cdn.pixabay.com/photo/2016/12/11/12/02/mountains-1899264_960_720.jpg,gallery/03.jpg,gallery/01.jpg,gallery/02.jpg,gallery/04.jpg}" >}}
 
-**Example 2:** 21:9 aspect ratio and regex-ed list of images
+**Esempio 2:** Rapporto d'aspetto 21:9 ed elenco di immagini tramite espressione regolare
 
 ```md
 {{</* carousel images="gallery/*" aspectRatio="21-9" interval="2500" */>}}
@@ -37,55 +39,65 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 {{< carousel images="gallery/*" aspectRatio="21-9" interval="2500" >}}
 
-## Figure
-
-Blowfish includes a `figure` shortcode for adding images to content. The shortcode replaces the base Hugo functionality in order to provide additional performance benefits.
-
-When a provided image is a page resource, it will be optimised using Hugo Pipes and scaled in order to provide images appropriate to different device resolutions. If a static asset or URL to an external image is provided, it will be included as-is without any image processing by Hugo.
-
-The `figure` shortcode accepts six parameters:
-
-<!-- prettier-ignore-start -->
-| Parameter | Description |
-| --- | --- |
-| `src` | **Required.** The local path/filename or URL of the image. When providing a path and filename, the theme will attempt to locate the image using the following lookup order: Firstly, as a [page resource](https://gohugo.io/content-management/page-resources/) bundled with the page; then an asset in the `assets/` directory; then finally, a static image in the `static/` directory. |
-| `alt` | [Alternative text description](https://moz.com/learn/seo/alt-text) for the image. |
-| `caption` | Markdown for the image caption, which will be displayed below the image. |
-| `class` | Additional CSS classes to apply to the image. |
-| `figureClass` | Classi CSS aggiuntive per l'elemento `<figure>` che contiene l'immagine. Utile nelle gallerie. |
-| `href` | URL that the image should be linked to. |
-| `target` | The target attribute for the `href` URL. |
-| `nozoom` | `nozoom=true` disables the image "zoom" functionality. This is most useful in combination with a `href` link. |
-| `default` | Special parameter to revert to default Hugo `figure` behaviour. Simply provide `default=true` and then use normal [Hugo shortcode syntax](https://gohugo.io/content-management/shortcodes/#figure). |
-<!-- prettier-ignore-end -->
-
-Blowfish also supports automatic conversion of images included using standard Markdown syntax. Simply use the following format and the theme will handle the rest:
+**Esempio 3:** Aggiungere didascalie
 
 ```md
-![Alt text](image.jpg "Image caption")
+{{</* carousel images="gallery/*" captions="{01.jpg:Prima immagine con *formattazione*,02.jpg:Seconda immagine con un [link](https://example.com)}" */>}}
 ```
 
-**Example:**
+{{< carousel images="gallery/*" captions="{01.jpg:Prima immagine con *formattazione*,02.jpg:Seconda immagine con un [link](https://example.com)}" >}}
+
+## Figure
+
+Blowfish include uno shortcode `figure` per aggiungere immagini ai contenuti. Lo shortcode sostituisce la funzionalità di base di Hugo per offrire ulteriori vantaggi in termini di prestazioni.
+
+Quando l'immagine indicata è una risorsa di pagina, viene ottimizzata con Hugo Pipes e ridimensionata per fornire immagini adatte alle diverse risoluzioni dei dispositivi. Se invece si indica un file statico o l'URL di un'immagine esterna, l'immagine viene inclusa così com'è, senza alcuna elaborazione da parte di Hugo.
+
+Lo shortcode `figure` accetta i seguenti parametri:
+
+<!-- prettier-ignore-start -->
+| Parametro | Descrizione |
+| --- | --- |
+| `src` | **Obbligatorio.** Il percorso/nome file locale o l'URL dell'immagine. Se indichi un percorso e un nome file, il tema cerca l'immagine in quest'ordine: prima come [risorsa di pagina](https://gohugo.io/content-management/page-resources/) inclusa nel bundle della pagina, poi come file nella directory `assets/`, infine come immagine statica nella directory `static/`. |
+| `alt` | [Testo alternativo](https://moz.com/learn/seo/alt-text) che descrive l'immagine. |
+| `caption` | Markdown per la didascalia, mostrata sotto l'immagine. |
+| `class` | Classi CSS aggiuntive da applicare all'immagine. |
+| `figureClass` | Classi CSS aggiuntive per l'elemento `<figure>` che contiene l'immagine. Utile nelle gallerie. |
+| `href` | URL a cui deve rimandare l'immagine. |
+| `target` | L'attributo target per l'URL `href`. |
+| `nozoom` | `nozoom=true` disattiva la funzionalità di "zoom" dell'immagine. È utile soprattutto in combinazione con un link `href`. |
+| `default` | Parametro speciale per tornare al comportamento predefinito di `figure` in Hugo. Basta indicare `default=true` e usare la normale [sintassi dello shortcode di Hugo](https://gohugo.io/content-management/shortcodes/#figure). |
+<!-- prettier-ignore-end -->
+
+Blowfish supporta anche la conversione automatica delle immagini incluse con la sintassi Markdown standard. Usa il formato seguente e il tema penserà al resto:
+
+```md
+![Testo alternativo](image.jpg "Didascalia dell'immagine")
+```
+
+**Esempio:**
 
 ```md
 {{</* figure
     src="abstract.jpg"
-    alt="Abstract purple artwork"
-    caption="Photo by [Jr Korpa](https://unsplash.com/@jrkorpa) on [Unsplash](https://unsplash.com/)"
+    alt="Opera astratta viola"
+    caption="Foto di [Jr Korpa](https://unsplash.com/@jrkorpa) su [Unsplash](https://unsplash.com/)"
     */>}}
 
-<!-- OR -->
+<!-- OPPURE -->
 
-![Abstract purple artwork](abstract.jpg "Photo by [Jr Korpa](https://unsplash.com/@jrkorpa) on [Unsplash](https://unsplash.com/)")
+![Opera astratta viola](abstract.jpg "Foto di [Jr Korpa](https://unsplash.com/@jrkorpa) su [Unsplash](https://unsplash.com/)")
 ```
 
-{{< figure src="abstract.jpg" alt="Abstract purple artwork" caption="Photo by [Jr Korpa](https://unsplash.com/@jrkorpa) on [Unsplash](https://unsplash.com/)" >}}
+{{< figure src="abstract.jpg" alt="Opera astratta viola" caption="Foto di [Jr Korpa](https://unsplash.com/@jrkorpa) su [Unsplash](https://unsplash.com/)" >}}
 
 ## Gallery
 
-`gallery` allows you to showcase multiple images at once, in a responsive manner with more varied and interesting layouts.
+`gallery` permette di presentare più immagini insieme, in modo responsive e con layout più vari e interessanti.
 
-In order to add images to the gallery, use `img` tags for each image and add `class="grid-wXX"` in order for the gallery to be able to identify the column width for each image. The widths available by default start at 10% and go all the way to 100% in 5% increments. For example, to set the width to 65%, set the class to `grid-w65`. Additionally, widths for 33% and 66% are also available in order to build galleries with 3 cols. You can also leverage tailwind's responsive indicators to have a reponsive grid.
+Per aggiungere immagini alla galleria, usa un tag `img` per ogni immagine e aggiungi `class="grid-wXX"`, così la galleria può riconoscere la larghezza della colonna di ciascuna. Le larghezze disponibili partono dal 10% e arrivano al 100% con incrementi del 5%. Ad esempio, per impostare la larghezza al 65%, usa la classe `grid-w65`. Sono disponibili anche le larghezze 33% e 66% per creare gallerie a 3 colonne. Puoi inoltre sfruttare gli indicatori responsive di Tailwind per avere una griglia responsive.
+
+Se ti servono le didascalie, puoi usare lo shortcode `figure` dentro la galleria. In questo caso imposta la larghezza della griglia su `figure` con `figureClass` e usa `caption` per il testo.
 
 Per mostrare un'intera cartella di immagini, usa `images` al posto dei tag `img`. Le didascalie vengono dal `title` dell'immagine nelle [risorse della pagina](https://gohugo.io/content-management/page-resources/#metadata) e il testo alternativo da `params.alt`.
 
@@ -102,7 +114,7 @@ Per mostrare un'intera cartella di immagini, usa `images` al posto dei tag `img`
 
 {{< gallery images="gallery/*" columns="4" />}}
 
-**Example 1: normal gallery**
+**Esempio 1: galleria normale**
 
 ```md
 {{</* gallery */>}}
@@ -128,7 +140,7 @@ Per mostrare un'intera cartella di immagini, usa `images` al posto dei tag `img`
 
 <br/><br/><br/>
 
-**Example 2: responsive gallery**
+**Esempio 2: galleria responsive**
 
 ```md
 {{</* gallery */>}}
@@ -150,6 +162,24 @@ Per mostrare un'intera cartella di immagini, usa `images` al posto dei tag `img`
   <img alt="" src="gallery/05.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
   <img alt="" src="gallery/06.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
   <img alt="" src="gallery/07.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
+{{< /gallery >}}
+
+<br/><br/><br/>
+
+**Esempio 3: galleria con didascalie (usando `figure`)**
+
+```md
+{{</* gallery */>}}
+  {{</* figure src="gallery/01.jpg" alt="Immagine della galleria 1" caption="Prima didascalia" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/02.jpg" alt="Immagine della galleria 2" caption="Seconda didascalia" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/03.jpg" alt="Immagine della galleria 3" caption="Terza didascalia" figureClass="grid-w33" */>}}
+{{</* /gallery */>}}
+```
+
+{{< gallery >}}
+  {{< figure src="gallery/01.jpg" alt="Immagine della galleria 1" caption="Prima didascalia" figureClass="grid-w33" >}}
+  {{< figure src="gallery/02.jpg" alt="Immagine della galleria 2" caption="Seconda didascalia" figureClass="grid-w33" >}}
+  {{< figure src="gallery/03.jpg" alt="Immagine della galleria 3" caption="Terza didascalia" figureClass="grid-w33" >}}
 {{< /gallery >}}
 
 ## Video
@@ -200,42 +230,42 @@ Se il browser non riesce a riprodurre il video, il lettore mostrerà un breve me
 
 ## Youtube Lite
 
-A shortcut to embed youtube videos using the [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) library. This library is a lightweight alternative to the standard youtube embeds, and it's designed to be faster and more efficient.
+Una scorciatoia per incorporare video di YouTube con la libreria [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed). Questa libreria è un'alternativa leggera agli embed standard di YouTube, pensata per essere più veloce ed efficiente.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                  |
-| --------- | -------------------------------------------- |
-| `id`      | [String] Youtube video id to embed.          |
-| `label`   | [String] Label for the video                 |
-| `params`  | [String] Extras parameters for video playing |
+| Parametro | Descrizione |
+| --- | --- |
+| `id` | [String] ID del video di YouTube da incorporare. |
+| `label` | [String] Etichetta del video |
+| `params` | [String] Parametri aggiuntivi per la riproduzione del video |
 <!-- prettier-ignore-end -->
 
-**Example 1:**
+**Esempio 1:**
 
 ```md
-{{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" */>}}
+{{</* youtubeLite id="SgXhGb-7QbU" label="Demo di Blowfish-tools" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Demo di Blowfish-tools" >}}
 
-**Example 2:**
+**Esempio 2:**
 
-You can use all of Youtube's [player parameters](https://developers.google.com/youtube/player_parameters#Parameters) for the `params` variable, as demonstrated below:
+Puoi usare tutti i [parametri del player](https://developers.google.com/youtube/player_parameters#Parameters) di YouTube per la variabile `params`, come mostrato di seguito:
 
-> This video will start after 130 seconds (2m10)
+> Questo video partirà dopo 130 secondi (2m10)
 
 ```md
-{{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130" */>}}
+{{</* youtubeLite id="SgXhGb-7QbU" label="Demo di Blowfish-tools" params="start=130" */>}}
 ```
 
-> This video will not have UI controls, will start playing at 130 seconds and will stop 10 seconds later.
+> Questo video non avrà i controlli dell'interfaccia, partirà a 130 secondi e si fermerà 10 secondi dopo.
 
-To concatenate multiple options as shown below, you need to add the `&` character between them.
+Per concatenare più opzioni come mostrato di seguito, devi inserire il carattere `&` tra l'una e l'altra.
 
 ```md
-{{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" */>}}
+{{</* youtubeLite id="SgXhGb-7QbU" label="Demo di Blowfish-tools" params="start=130&end=10&controls=0" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Demo di Blowfish-tools" params="start=130&end=10&controls=0" >}}
 
-More informations can be found on the [youtubeLite GitHub repo](https://github.com/paulirish/lite-youtube-embed/blob/master/readme.md#custom-player-parameters) and Youtube's [player parameters](https://developers.google.com/youtube/player_parameters#Parameters) page.
+Per maggiori informazioni consulta il [repository GitHub di youtubeLite](https://github.com/paulirish/lite-youtube-embed/blob/master/readme.md#custom-player-parameters) e la pagina dei [parametri del player](https://developers.google.com/youtube/player_parameters#Parameters) di YouTube.

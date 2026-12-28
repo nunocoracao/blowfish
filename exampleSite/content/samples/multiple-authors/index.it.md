@@ -1,10 +1,10 @@
 ---
-title: "Multiple Authors"
+title: "Più autori"
 date: 2022-10-12
 draft: false
-description: "Sample for a multiple author setup"
+description: "Esempio di configurazione con più autori"
 tags: ["authors", "sample"]
-summary: "A quick example of how multiple authors could be used."
+summary: "Un rapido esempio di come usare più autori."
 showAuthor: false
 authors:
   - "nunocoracao"
@@ -12,4 +12,4 @@ authors:
 type: 'sample'
 ---
 
-This is an example of how an article with multiple authors will look like. 
+Questo è un esempio dell'aspetto di un articolo con più autori.

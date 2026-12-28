@@ -10,19 +10,19 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ## Chart
 
-`chart` uses the Chart.js library to embed charts into articles using simple structured data. It supports a number of [different chart styles](https://www.chartjs.org/docs/latest/samples/) and everything can be configured from within the shortcode. Simply provide the chart parameters between the shortcode tags and Chart.js will do the rest.
+`chart` usa la libreria Chart.js per incorporare grafici negli articoli a partire da semplici dati strutturati. Supporta diversi [stili di grafico](https://www.chartjs.org/docs/latest/samples/) e tutto può essere configurato dall'interno dello shortcode. Basta inserire i parametri del grafico tra i tag dello shortcode e Chart.js farà il resto.
 
-Refer to the [official Chart.js docs](https://www.chartjs.org/docs/latest/general/) for details on syntax and supported chart types.
+Consulta la [documentazione ufficiale di Chart.js](https://www.chartjs.org/docs/latest/general/) per i dettagli sulla sintassi e sui tipi di grafico supportati.
 
-**Example:**
+**Esempio:**
 
 ```js
 {{</* chart */>}}
 type: 'bar',
 data: {
-  labels: ['Tomato', 'Blueberry', 'Banana', 'Lime', 'Orange'],
+  labels: ['Pomodoro', 'Mirtillo', 'Banana', 'Lime', 'Arancia'],
   datasets: [{
-    label: '# of votes',
+    label: 'Numero di voti',
     data: [12, 19, 3, 5, 3],
   }]
 }
@@ -33,32 +33,32 @@ data: {
 {{< chart >}}
 type: 'bar',
 data: {
-  labels: ['Tomato', 'Blueberry', 'Banana', 'Lime', 'Orange'],
+  labels: ['Pomodoro', 'Mirtillo', 'Banana', 'Lime', 'Arancia'],
   datasets: [{
-    label: '# of votes',
+    label: 'Numero di voti',
     data: [12, 19, 3, 5, 3],
   }]
 }
 {{< /chart >}}
 <!-- prettier-ignore-end -->
 
-You can see some additional Chart.js examples on the [charts samples]({{< ref "charts" >}}) page.
+Puoi vedere altri esempi di Chart.js nella pagina degli [esempi di grafici]({{< ref "charts" >}}).
 
 ## Code Importer
 
-This shortcode is for importing code from external sources easily without copying and pasting.
+Questo shortcode serve a importare facilmente codice da fonti esterne senza copia e incolla.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                             |
-| --------- | ------------------------------------------------------- |
-| `url`     | **Required** URL to an externally hosted code file.     |
-| `type`    | Code type used for syntax highlighting.                 |
-| `startLine` | **Optional** The line number to start the import from.    |
-| `endLine` | **Optional** The line number to end the import at.        |
+| Parametro | Descrizione |
+| --- | --- |
+| `url` | **Obbligatorio.** URL di un file di codice ospitato esternamente. |
+| `type` | Tipo di codice usato per l'evidenziazione della sintassi. |
+| `startLine` | **Opzionale.** Il numero di riga da cui iniziare l'importazione. |
+| `endLine` | **Opzionale.** Il numero di riga a cui terminare l'importazione. |
 
 <!-- prettier-ignore-end -->
 
-**Example:**
+**Esempio:**
 
 ```md
 {{</* codeimporter url="https://raw.githubusercontent.com/nunocoracao/blowfish/main/layouts/shortcodes/mdimporter.html" type="go" */>}}
@@ -76,15 +76,15 @@ This shortcode is for importing code from external sources easily without copyin
 
 ## Gist
 
-`gist` shortcode allows you to embed a GitHub Gist directly into your content by specifying the Gist user, ID, and optionally a specific file.
+Lo shortcode `gist` permette di incorporare un Gist di GitHub direttamente nei contenuti indicando l'utente, l'ID del Gist e, facoltativamente, un file specifico.
 
-| Parameter      | Description                                                        |
-| -------------- | ------------------------------------------------------------------ |
-| `[0]`          | [String] GitHub username                                           |
-| `[1]`          | [String] Gist ID                                                   |
-| `[2]` (optional)| [String] Filename within the Gist to embed (optional)             |
+| Parametro | Descrizione |
+| --- | --- |
+| `[0]` | [String] Nome utente GitHub |
+| `[1]` | [String] ID del Gist |
+| `[2]` (opzionale) | [String] Nome del file nel Gist da incorporare (opzionale) |
 
-**Example 1: Embed entire Gist**
+**Esempio 1: incorporare un intero Gist**
 
 ```md
 {{</* gist "octocat" "6cad326836d38bd3a7ae" */>}}
@@ -92,7 +92,7 @@ This shortcode is for importing code from external sources easily without copyin
 
 {{< gist "octocat" "6cad326836d38bd3a7ae" >}}
 
-**Example 2: Embed specific file from Gist**
+**Esempio 2: incorporare un file specifico di un Gist**
 
 ```md
 {{</* gist "rauchg" "2052694" "README.md" */>}}
@@ -102,13 +102,13 @@ This shortcode is for importing code from external sources easily without copyin
 
 ## KaTeX
 
-The `katex` shortcode can be used to add mathematical expressions to article content using the KaTeX package. Refer to the online reference of [supported TeX functions](https://katex.org/docs/supported.html) for the available syntax.
+Lo shortcode `katex` permette di aggiungere espressioni matematiche agli articoli usando il pacchetto KaTeX. Consulta il riferimento online delle [funzioni TeX supportate](https://katex.org/docs/supported.html) per la sintassi disponibile.
 
-To include mathematical expressions in an article, simply place the shortcode anywhere with the content. It only needs to be included once per article and KaTeX will automatically render any markup on that page. Both inline and block notation are supported.
+Per includere espressioni matematiche in un articolo, inserisci lo shortcode in un punto qualsiasi del contenuto. Basta includerlo una volta per articolo e KaTeX renderizzerà automaticamente tutto il markup presente nella pagina. Sono supportate sia la notazione in linea sia quella a blocchi.
 
-Inline notation can be generated by wrapping the expression in `\(` and `\)` delimiters. Alternatively, block notation can be generated using `$$` delimiters.
+La notazione in linea si ottiene racchiudendo l'espressione tra i delimitatori `\(` e `\)`. In alternativa, la notazione a blocchi si ottiene con i delimitatori `$$`.
 
-**Example:**
+**Esempio:**
 
 ```md
 {{</* katex */>}}
@@ -120,20 +120,20 @@ Inline notation can be generated by wrapping the expression in `\(` and `\)` del
 
 Per scrivere formule in linea come `$x_i$`, imposta `enableSingleDollar = true` nella sezione `[katex]` di `config/_default/params.toml`. In `config/_default/markup.toml`, aggiungi `['$', '$']` all’elenco `inline` della sezione `[goldmark.extensions.passthrough.delimiters]`. Mantieni i delimitatori esistenti e verifica che passthrough sia attivo. L’opzione è disattivata per impostazione predefinita perché due prezzi in dollari nella stessa frase possono essere interpretati come una formula.
 
-Check out the [mathematical notation samples]({{< ref "mathematical-notation" >}}) page for more examples.
+Consulta la pagina degli [esempi di notazione matematica]({{< ref "mathematical-notation" >}}) per altri esempi.
 
 ## Markdown Importer
 
-This shortcode allows you to import markdown files from external sources. This is useful for including content from other repositories or websites without having to copy and paste the content.
+Questo shortcode permette di importare file Markdown da fonti esterne. È utile per includere contenuti di altri repository o siti web senza doverli copiare e incollare.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                                             |
-| --------- | ------------------------------------------------------- |
-| `url`     | **Required** URL to an externally hosted markdown file. |
+| Parametro | Descrizione |
+| --- | --- |
+| `url` | **Obbligatorio.** URL di un file Markdown ospitato esternamente. |
 
 <!-- prettier-ignore-end -->
 
-**Example:**
+**Esempio:**
 
 ```md
 {{</* mdimporter url="https://raw.githubusercontent.com/nunocoracao/nunocoracao/master/README.md" */>}}
@@ -144,13 +144,13 @@ This shortcode allows you to import markdown files from external sources. This i
 
 ## Mermaid
 
-`mermaid` allows you to draw detailed diagrams and visualisations using text. It uses Mermaid under the hood and supports a wide variety of diagrams, charts and other output formats.
+`mermaid` permette di disegnare diagrammi e visualizzazioni dettagliate usando del testo. Si basa su Mermaid e supporta una grande varietà di diagrammi, grafici e altri formati di output.
 
-Simply write your Mermaid syntax within the `mermaid` shortcode and let the plugin do the rest.
+Scrivi la sintassi Mermaid all'interno dello shortcode `mermaid` e lascia che il plugin faccia il resto.
 
-Refer to the [official Mermaid docs](https://mermaid-js.github.io/) for details on syntax and supported diagram types.
+Consulta la [documentazione ufficiale di Mermaid](https://mermaid-js.github.io/) per i dettagli sulla sintassi e sui tipi di diagramma supportati.
 
-**Example:**
+**Esempio:**
 
 ```md
 {{</* mermaid */>}}
@@ -176,4 +176,4 @@ B-->C[Profit]
 ```
 ````
 
-You can see some additional Mermaid examples on the [diagrams and flowcharts samples]({{< ref "diagrams-flowcharts" >}}) page.
+Puoi vedere altri esempi di Mermaid nella pagina degli [esempi di diagrammi e diagrammi di flusso]({{< ref "diagrams-flowcharts" >}}).

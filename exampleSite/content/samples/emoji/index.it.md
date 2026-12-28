@@ -1,20 +1,20 @@
 ---
 title: "Emoji :parachute:"
 date: 2019-03-05
-description: "Guide to Emoji usage in Blowfish"
+description: "Guida all'uso delle emoji in Blowfish"
 summary: "📖🏞️🧗🏽🐉🧙🏽‍♂️🧚🏽👸"
 tags: ["emoji", "sample"]
 type: 'sample'
 ---
 
-Emoji is supported throughout Blowfish by default. Emoji can be used in titles, menu items and article content.
+Blowfish supporta le emoji ovunque, senza bisogno di configurazione. Puoi usarle nei titoli, nelle voci di menu e nel contenuto degli articoli.
 
 {{< alert >}}
-**Note:** The rendering of these glyphs depends on the browser and the platform. To style the emoji you can either use a third party emoji font or a font stack.
+**Nota:** l'aspetto di questi simboli dipende dal browser e dalla piattaforma. Per definirne lo stile puoi usare un font di emoji di terze parti oppure uno stack di font.
 {{< /alert >}}
 
-Emoji replacements are automatic throughout Blowfish, so you can use shorthand codes in your content and front matter and they will be converted to their corresponding symbols at build time.
+In tutto Blowfish la conversione delle emoji è automatica. Puoi quindi usare i codici abbreviati nei contenuti e nel front matter: verranno convertiti nei simboli corrispondenti durante la build.
 
-**Example:** `see_no_evil` :see_no_evil:, `hear_no_evil` :hear_no_evil:, `speak_no_evil` :speak_no_evil:.
+**Esempio:** `see_no_evil` :see_no_evil:, `hear_no_evil` :hear_no_evil:, `speak_no_evil` :speak_no_evil:.
 
-Use Hugo's [emoji reference](https://gohugo.io/quick-reference/emojis/) for supported shorthand codes.
+Consulta il [riferimento delle emoji](https://gohugo.io/quick-reference/emojis/) di Hugo per i codici abbreviati supportati.

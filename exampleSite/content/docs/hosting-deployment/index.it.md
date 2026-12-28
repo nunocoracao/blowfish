@@ -1,39 +1,39 @@
 ---
-title: "Hosting & Deployment"
+title: "Hosting e deployment"
 featureimage: "images/v3/publishing-system.png"
 weight: 140
 draft: false
-description: "Learn how to deploy a Blowfish site."
+description: "Scopri come pubblicare un sito Blowfish."
 slug: "hosting-deployment"
 tags: ["docs", "hosting", "deployment", "github", "netlify", "render"]
-series: ["Documentation"]
+series: ["Documentazione"]
 series_order: 14
 ---
 
-There are many ways to deploy your Hugo website built with Blowfish. The theme is designed to be flexible in almost any deployment scenario.
+Ci sono molti modi per pubblicare un sito web Hugo creato con Blowfish. Il tema è pensato per adattarsi a quasi ogni situazione.
 
-Blowfish is built using relative URLs throughout the theme. This enables sites to easily be deployed to sub-folders and hosts like GitHub Pages. There's usually no special configuration required for this to work as long as the `baseURL` parameter has been configured in the `hugo.toml` file.
+Blowfish usa URL relativi in tutto il tema. Così è facile pubblicare i siti in sottocartelle e su host come GitHub Pages. Di solito non serve alcuna configurazione speciale, purché il parametro `baseURL` sia impostato nel file `hugo.toml`.
 
-The official Hugo [Hosting and Deployment](https://gohugo.io/hosting-and-deployment/) docs are the best place to learn how to deploy your site. The sections below contain some specific theme configuration details that can help you deploy smoothly with certain providers.
+La documentazione ufficiale di Hugo su [hosting e deployment](https://gohugo.io/hosting-and-deployment/) è il posto migliore per imparare a pubblicare il tuo sito. Le sezioni seguenti contengono alcuni dettagli di configurazione del tema che ti aiutano con determinati provider.
 
-**Choose your provider:**
+**Scegli il tuo provider:**
 
 - [GitHub Pages](#github-pages)
 - [Netlify](#netlify)
 - [Render](#render)
 - [Cloudflare Pages](#cloudflare-pages)
-- [Shared hosting, VPS or private web server](#shared-hosting-vps-or-private-web-server)
+- [Hosting condiviso, VPS o server web privato](#hosting-condiviso-vps-o-server-web-privato)
 
 ---
 
 ## GitHub Pages
 
-GitHub allows hosting on [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) using Actions. To enable this functionality, enable Pages on your repo and create a new Actions workflow to build and deploy your site.
+GitHub offre l'hosting su [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) tramite Actions. Per usarlo, attiva Pages nel tuo repository e crea un nuovo workflow di Actions che compili e pubblichi il sito.
 
-The file needs to be in YAML format, placed within the `.github/workflows/` directory of your GitHub repository and named with a `.yml` extension.
+Il file deve essere in formato YAML, trovarsi nella cartella `.github/workflows/` del tuo repository GitHub e avere l'estensione `.yml`.
 
 {{< alert >}}
-**Important:** Ensure you set the correct branch name under `branches` and in the deploy step `if` parameter to the source branch used in your project.
+**Importante:** controlla che il nome del branch sotto `branches` e nel parametro `if` del passaggio di deploy corrisponda al branch sorgente usato nel tuo progetto.
 {{< /alert >}}
 
 ```yaml
@@ -75,19 +75,19 @@ jobs:
           publish_dir: ./public
 ```
 
-Push the config file to GitHub and the action should automatically run. It may fail the first time and you'll need to visit the **Settings > Pages** section of your GitHub repo to check the source is correct. It should be set to use the `gh-pages` branch.
+Invia il file di configurazione a GitHub e l'azione dovrebbe partire automaticamente. La prima volta potrebbe fallire: in tal caso, vai alla sezione **Settings > Pages** del tuo repository GitHub e controlla che la sorgente sia corretta. Deve essere impostata sul branch `gh-pages`.
 
-{{< screenshot src="github-pages-source.jpg" alt="Screen capture of GitHub Pages source" >}}
+{{< screenshot src="github-pages-source.jpg" alt="Schermata della sorgente di GitHub Pages" >}}
 
-Once the settings are configured, re-run the action and the site should build and deploy correctly. You can consult the actions log to check everything deployed successfully.
+Una volta configurate le impostazioni, esegui di nuovo l'azione: il sito dovrebbe essere compilato e pubblicato correttamente. Puoi consultare il log dell'azione per verificare che tutto sia andato a buon fine.
 
 ## Netlify
 
-To deploy to [Netlify](https://www.netlify.com), create a new continuous deployment site and link it to your source code. The build settings can be left blank in the Netlify UI. You will only need to configure the domain you'll be using.
+Per pubblicare su [Netlify](https://www.netlify.com), crea un nuovo sito con deployment continuo e collegalo al tuo codice sorgente. Puoi lasciare vuote le impostazioni di build nell'interfaccia di Netlify. Devi solo configurare il dominio che userai.
 
-{{< screenshot src="netlify-build-settings.jpg" alt="Screen capture of Netlify build settings" >}}
+{{< screenshot src="netlify-build-settings.jpg" alt="Schermata delle impostazioni di build di Netlify" >}}
 
-Then in the root of your site repository, create a `netlify.toml` file:
+Poi crea un file `netlify.toml` nella cartella principale del repository del sito:
 
 ```toml
 # netlify.toml
@@ -99,7 +99,7 @@ Then in the root of your site repository, create a `netlify.toml` file:
 [build.environment]
   NODE_ENV = "production"
   GO_VERSION = "1.16"
-  TZ = "UTC"  # Set to preferred timezone
+  TZ = "UTC"  # Imposta il fuso orario che preferisci
 
 [context.production.environment]
   HUGO_VERSION = "0.104.1"
@@ -109,41 +109,41 @@ Then in the root of your site repository, create a `netlify.toml` file:
   HUGO_VERSION = "0.104.1"
 ```
 
-This configuration assumes you are deploying Blowfish as a Hugo module. If you have installed the theme using another method, change the build command to simply `hugo --gc --minify -b $URL`.
+Questa configurazione presuppone che tu pubblichi Blowfish come modulo Hugo. Se hai installato il tema in un altro modo, cambia il comando di build in `hugo --gc --minify -b $URL`.
 
-When you push the config file to your repo, Netlify should automatically deploy your site. You can check the deploy logs in the Netlify UI to check for any errors.
+Quando invii il file di configurazione al repository, Netlify dovrebbe pubblicare automaticamente il sito. Puoi controllare eventuali errori nei log di deploy dell'interfaccia di Netlify.
 
 ## Render
 
-Deploying to [Render](https://render.com) is very straightforward and all configuration is via the Render UI.
+Pubblicare su [Render](https://render.com) è molto semplice e tutta la configurazione si fa dall'interfaccia di Render.
 
-Create a new **Static Site** and link it to your project's code repository. Then simply configure the build command to be `hugo --gc --minify` and publish directory to be `public`.
+Crea un nuovo **Static Site** e collegalo al repository del tuo progetto. Poi imposta `hugo --gc --minify` come comando di build e `public` come cartella di pubblicazione.
 
-{{< screenshot src="render-settings.jpg" alt="Screen capture of Render settings" >}}
+{{< screenshot src="render-settings.jpg" alt="Schermata delle impostazioni di Render" >}}
 
-The site will automatically build and deploy whenever you push a change to your repo.
+Il sito verrà compilato e pubblicato automaticamente ogni volta che invii una modifica al repository.
 
 ## Cloudflare Pages
 
-Cloudflare offers the [Pages](https://pages.cloudflare.com/) service that can host Hugo blogs. It builds the site from a git repository and then hosts it on Cloudflare's CDN. Follow their [Hugo deployment guide](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hugo-site) to get started.
+Cloudflare offre il servizio [Pages](https://pages.cloudflare.com/), che può ospitare blog Hugo. Compila il sito da un repository git e poi lo ospita sulla CDN di Cloudflare. Per iniziare, segui la loro [guida al deployment di Hugo](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hugo-site).
 
-The Rocket Loader™ feature offered by Cloudflare tries to speed up rendering of web pages with JavaScript, but it breaks the appearance switcher in the theme. It can also cause an annoying light/dark screen flash when browsing your site due to scripts loading in the wrong order.
+La funzione Rocket Loader™ di Cloudflare cerca di velocizzare il rendering delle pagine web con JavaScript, ma impedisce al selettore dell'aspetto del tema di funzionare. Può anche causare un fastidioso lampo chiaro/scuro mentre navighi nel sito, perché gli script vengono caricati nell'ordine sbagliato.
 
-This problem can be fixed by disabling it:
+Per risolvere il problema basta disattivarla:
 
-- Go to the [Cloudflare dashboard](https://dash.cloudflare.com)
-- Click on your domain name in the list
-- Click _Optimization_ in the _Speed_ section
-- Scroll down to _Rocket Loader™_ and disable it
+- Vai alla [dashboard di Cloudflare](https://dash.cloudflare.com)
+- Fai clic sul nome del tuo dominio nell'elenco
+- Fai clic su _Optimization_ nella sezione _Speed_
+- Scorri fino a _Rocket Loader™_ e disattivalo
 
-Hugo sites built with Blowfish still load very quickly, even with this feature disabled.
+I siti Hugo creati con Blowfish si caricano molto velocemente anche con questa funzione disattivata.
 
-## Shared hosting, VPS or private web server
+## Hosting condiviso, VPS o server web privato
 
-Using traditional web hosting, or deploying to your own web server, is as simple as building your Hugo site and transferring the files to your host.
+Usare un hosting web tradizionale, o pubblicare sul tuo server web, è semplice: compila il sito Hugo e trasferisci i file sul tuo host.
 
-Make sure that the `baseURL` parameter in `hugo.toml` is set to the full URL to the root of your website (including any sub domains or sub-folders).
+Controlla che il parametro `baseURL` in `hugo.toml` sia impostato sull'URL completo della radice del tuo sito web (compresi eventuali sottodomini o sottocartelle).
 
-Then build your site using `hugo` and copy the contents of the output directory to the root of your web server and you will be ready to go. By default, the output directory is named `public`.
+Poi compila il sito con `hugo` e copia il contenuto della cartella di output nella cartella principale del tuo server web. Per impostazione predefinita, la cartella di output si chiama `public`.
 
-_If you need a hosting provider, check out [Vultr](https://www.vultr.com/?ref=8957394-8H) or [DigitalOcean](https://m.do.co/c/36841235e565). Signing up using these affiliate links will give you up to $100 in free credit so you can try the service._
+_Se ti serve un provider di hosting, dai un'occhiata a [Vultr](https://www.vultr.com/?ref=8957394-8H) o [DigitalOcean](https://m.do.co/c/36841235e565). Se ti registri con questi link di affiliazione ricevi fino a 100 $ di credito gratuito per provare il servizio._

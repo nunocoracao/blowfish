@@ -1,7 +1,7 @@
 ---
-title: Advanced
+title: Avanzato
 ---
 
-This is the advanced tag. Just like other listing pages in Blowfish, you can add custom content to individual taxonomy terms and it will be displayed at the top of the term listing. :rocket:
+Questo è il tag "advanced". Come per le altre pagine elenco di Blowfish, puoi aggiungere contenuti personalizzati ai singoli termini di una tassonomia, che verranno mostrati in cima all'elenco del termine. :rocket:
 
-You can also use these content pages to define Hugo metadata like titles and descriptions that will be used for SEO and other purposes.
+Puoi anche usare queste pagine per definire metadati di Hugo, come titoli e descrizioni, utili per la SEO e per altri scopi.

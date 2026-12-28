@@ -1,21 +1,21 @@
 ---
-title: "Firebase: Views & Likes"
+title: "Firebase: visualizzazioni e like"
 featureimage: "images/v3/content-network.png"
 weight: 150
 draft: false
-description: "Learn how to integrate Firebase and get dynamic data for views and likes."
+description: "Scopri come integrare Firebase per avere dati dinamici su visualizzazioni e like."
 slug: "firebase-views"
 tags: ["firebase", "views", likes]
-series: ["Documentation"]
+series: ["Documentazione"]
 series_order: 15
 ---
 
-In order to be able to support dynamic data across your website we've added the support to integrate Firebase. This will allow you to use the views feature across lists and posts. 
+Per permetterti di usare dati dinamici nel tuo sito web, abbiamo aggiunto l'integrazione con Firebase. Potrai così usare le visualizzazioni negli elenchi e negli articoli.
 
-1. Go to <a target="_blank" href="https://firebase.com">Firebase website</a> and create an account for free
-2. Create a new project
-3. Select analytics location
-4. Setup firebase in Blowfish by getting the variables for your project and setting them inside `params.toml` file. More details can be found in <a target="_blank" href="{{< ref "configuration/#theme-parameters" >}}">this page</a>. You can find an example of the file Firebase will provide below, notice the parameters within the FirebaseConfig object.
+1. Vai al <a target="_blank" href="https://firebase.com">sito di Firebase</a> e crea un account gratuito
+2. Crea un nuovo progetto
+3. Scegli la località per le analytics
+4. Configura Firebase in Blowfish: prendi le variabili del tuo progetto e impostale nel file `params.toml`. Trovi maggiori dettagli in <a target="_blank" href="{{< ref "configuration/#parametri-del-tema" >}}">questa pagina</a>. Qui sotto c'è un esempio del file che Firebase ti fornirà: nota i parametri dentro l'oggetto FirebaseConfig.
 
 ```js
 // Import the functions you need from the SDKs you need
@@ -41,7 +41,7 @@ const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 ```
 
-5. Setup Firestore - Select Build and open Firestore. Create a new database and choose to start in production mode. Select server location and wait. Once that is started you need to configure the rules. Just copy and paste the file below and press publish. These rules ensure that views can only be incremented by 1, and likes can only be changed by +1 or -1 (and never go below 0).
+5. Configura Firestore - Seleziona Build e apri Firestore. Crea un nuovo database e scegli di avviarlo in modalità produzione. Seleziona la località del server e attendi. Quando è pronto, devi configurare le regole. Copia e incolla il file qui sotto e premi Pubblica. Queste regole garantiscono che le visualizzazioni possano aumentare solo di 1 e che i like possano cambiare solo di +1 o -1 (senza mai scendere sotto 0).
 ```txt
 rules_version = '2';
 service cloud.firestore {
@@ -77,5 +77,5 @@ service cloud.firestore {
   }
 }
 ```
-6. Enable anonymous authorization - Select Build and open Authentication. Select get started, click Anonymous and turn it on, save.
-7. Enjoy - you can now activate views and likes on Blowfish for all (or specific) articles.
+6. Attiva l'autorizzazione anonima - Seleziona Build e apri Authentication. Seleziona Inizia, fai clic su Anonimo, attivalo e salva.
+7. Buon divertimento - ora puoi attivare visualizzazioni e like su Blowfish per tutti gli articoli (o solo per alcuni).

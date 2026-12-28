@@ -1,24 +1,24 @@
 ---
-title: "Thumbnails"
+title: "Miniature"
 date: 2022-09-26
 draft: false
-description: "Turn on thumbnails for your articles."
+description: "Attiva le miniature per i tuoi articoli."
 slug: "thumbnail_sample"
 tags: ["thumbnail", "sample"]
-summary: "A quick example of how to start using Thumbnails in your artciles."
+summary: "Un rapido esempio di come iniziare a usare le miniature nei tuoi articoli."
 type: 'sample'
 ---
 
-A quick example of how to start using Thumbnails in your articles.
+Un rapido esempio di come iniziare a usare le miniature nei tuoi articoli.
 
-If your average directory for an article looks like this: 
+Se la tipica cartella di un tuo articolo è simile a questa:
 
 ```shell
 content
 └── awesome_article.md
 ```
 
-You need to change it from a single markdown file into a folder. Create a directory with the same name of the article, inside create a `index.md` file. You'll get a structure similar to what's below.
+Devi trasformare il singolo file markdown in una cartella. Crea una cartella con lo stesso nome dell'articolo e al suo interno un file `index.md`. Otterrai una struttura simile a quella qui sotto.
 
 ```shell
 content
@@ -26,7 +26,7 @@ content
     └── featured.png
 ```
 
-Inside the article you can now add an image file (almost all formats are supported but we recommend `.png` or `.jpg`) that starts with `feature*`. Example below.
+Nella cartella dell'articolo puoi ora aggiungere un file immagine (quasi tutti i formati sono supportati, ma consigliamo `.png` o `.jpg`) il cui nome inizia con `feature*`. Ecco un esempio.
 
 ```shell
 content
@@ -35,4 +35,4 @@ content
     └── featured.png
 ```
 
-This will tell Blowfish that this article has a feature image that can be used both as a thumbnail across your website as well as for <a target="_blank" href="https://oembed.com/">oEmbed</a> cards across social platforms. As an example, you can try copy pasting the URL of this article into a platform that shows oEmbeds (e.g. Twitter, WhatsApp, Telegram, etc) and see what is displayed.
+In questo modo Blowfish sa che l'articolo ha un'immagine in evidenza, da usare sia come miniatura nel sito web sia per le schede <a target="_blank" href="https://oembed.com/">oEmbed</a> sulle piattaforme social. Per fare una prova, copia e incolla l'URL di questo articolo in una piattaforma che mostra gli oEmbed (per esempio Twitter, WhatsApp o Telegram) e guarda il risultato.

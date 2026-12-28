@@ -1,28 +1,28 @@
 ---
-title: "Charts"
+title: "Grafici"
 date: 2019-03-06
-description: "Guide to Chart.js usage in Blowfish"
-summary: "Blowfish includes Chart.js for powerful charts and data visualisations."
+description: "Guida all'uso di Chart.js in Blowfish"
+summary: "Blowfish include Chart.js per creare grafici e visualizzazioni di dati efficaci."
 tags: ["chart", "sample", "graph", "shortcodes"]
 showDate: false
 type: 'sample'
 ---
 
-Blowfish includes support for Chart.js using the `chart` shortcode. Simply wrap the chart markup within the shortcode. Blowfish automatically themes charts to match the configured `colorScheme` parameter, however the colours can be customised using normal Chart.js syntax.
+Blowfish supporta Chart.js tramite lo shortcode `chart`. Basta racchiudere il markup del grafico nello shortcode. Blowfish adatta automaticamente i grafici al parametro `colorScheme` configurato, ma puoi personalizzare i colori con la normale sintassi di Chart.js.
 
-Refer to the [chart shortcode]({{< ref "docs/shortcodes-code#chart" >}}) docs for more details.
+Per maggiori dettagli, consulta la documentazione dello [shortcode chart]({{< ref "docs/shortcodes-code#chart" >}}).
 
-The examples below are a small selection taken from the [official Chart.js docs](https://www.chartjs.org/docs/latest/samples). You can also [view the page source](https://raw.githubusercontent.com/nunocoracao/blowfish/main/exampleSite/content/samples/charts/index.md) on GitHub to see the markup.
+Gli esempi seguenti sono una piccola selezione tratta dalla [documentazione ufficiale di Chart.js](https://www.chartjs.org/docs/latest/samples). Puoi anche [vedere il sorgente della pagina](https://raw.githubusercontent.com/nunocoracao/blowfish/main/exampleSite/content/samples/charts/index.md) su GitHub per esaminare il markup.
 
-## Bar chart
+## Grafico a barre
 
 <!-- prettier-ignore-start -->
 {{< chart >}}
 type: 'bar',
 data: {
-  labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+  labels: ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio'],
   datasets: [{
-    label: 'My First Dataset',
+    label: 'Il mio primo dataset',
     data: [65, 59, 80, 81, 56, 55, 40],
     backgroundColor: [
       'rgba(255, 99, 132, 0.2)',
@@ -48,15 +48,15 @@ data: {
 {{< /chart >}}
 <!-- prettier-ignore-end -->
 
-## Line chart
+## Grafico a linee
 
 <!-- prettier-ignore-start -->
 {{< chart >}}
 type: 'line',
 data: {
-  labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+  labels: ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio'],
   datasets: [{
-    label: 'My First Dataset',
+    label: 'Il mio primo dataset',
     data: [65, 59, 80, 81, 56, 55, 40],
     tension: 0.2
   }]
@@ -64,15 +64,15 @@ data: {
 {{< /chart >}}
 <!-- prettier-ignore-end -->
 
-## Doughnut chart
+## Grafico ad anello
 
 <!-- prettier-ignore-start -->
 {{< chart >}}
 type: 'doughnut',
 data: {
-  labels: ['Red', 'Blue', 'Yellow'],
+  labels: ['Rosso', 'Blu', 'Giallo'],
   datasets: [{
-    label: 'My First Dataset',
+    label: 'Il mio primo dataset',
     data: [300, 50, 100],
     backgroundColor: [
       'rgba(255, 99, 132, 0.7)',

@@ -1,12 +1,12 @@
 ---
-title: "Multiple Authors"
+title: "Più autori"
 featureimage: "images/v3/multiple-authors.png"
 weight: 80
 draft: false
-description: "Configure multiple authors for your articles."
+description: "Configura più autori per i tuoi articoli."
 slug: "multi-author"
 tags: ["authors", "config", "docs"]
-series: ["Documentation"]
+series: ["Documentazione"]
 series_order: 10
 showAuthor: true
 authors:
@@ -15,24 +15,24 @@ showAuthorsBadges : false
 ---
 
 
-Some websites have more than one author contributing with content and therefore require more than a single default author across the entire website. For those use-cases, Blowfish allows users to extend the list of authors using the multiple authors feature. 
+Alcuni siti web hanno più di un autore che contribuisce ai contenuti, quindi un solo autore predefinito per tutto il sito non basta. Per questi casi, Blowfish permette di estendere l'elenco degli autori.
 
-To keep everything backwards compatible, this feature only allows the definition of extra authors and does not change in any way the previous author functionality which is used via config files.  
+Per mantenere la retrocompatibilità, questa funzione permette solo di definire autori aggiuntivi e non cambia in alcun modo il funzionamento dell'autore già impostato nei file di configurazione.
 
 
-## Create Authors
+## Creare gli autori
 
-The first step to create new authors is to set up a new folder in `./data/authors`. Then you can simply add new `json` files inside, one for each new author. The name of the file will be the `key` for that author when referencing it in your articles. 
+Il primo passo per creare nuovi autori è preparare una nuova cartella in `./data/authors`. Poi basta aggiungervi dei nuovi file `json`, uno per ogni autore. Il nome del file sarà la chiave (`key`) con cui fare riferimento a quell'autore negli articoli.
 
-As an example, let’s create a file called `nunocoracao.json` within `./data/authors`. The contents of the file should be similar to the ones below. `name`, `image`, `bio`, and `social` are the 4 parameters supported right for authors. They mimic the configurations available for the default author in the config files.
+Per esempio, creiamo un file chiamato `nunocoracao.json` in `./data/authors`. Il contenuto del file dovrebbe essere simile a quello qui sotto. `name`, `image`, `bio` e `social` sono i 4 parametri attualmente supportati per gli autori. Rispecchiano le configurazioni disponibili per l'autore predefinito nei file di configurazione.
 
-_Note: the key in the social object will be used to fetch one of the theme’s icons, feel free to use any of the icons available in your setup._
+_Nota: la chiave nell'oggetto social serve a trovare una delle icone del tema. Puoi usare qualsiasi icona disponibile nella tua configurazione._
 
 ```json
 {
     "name": "Nuno Coração",
     "image" : "img/nuno_avatar.jpg",
-    "bio": "Theme Creator",
+    "bio": "Creatore del tema",
     "social": [
         { "link": "https://n9o.xyz" },
         { "email": "mailto:nuno@n9o.xyz" },
@@ -47,18 +47,18 @@ _Note: the key in the social object will be used to fetch one of the theme’s i
 ```
 
 
-## Reference Authors in Articles
+## Fare riferimento agli autori negli articoli
 
-Now that you created one author, the next step is to reference it in one or more articles. In the example below, we reference the author created in the previous step using its `key`.
+Ora che hai creato un autore, il passo successivo è indicarlo in uno o più articoli. Nell'esempio seguente facciamo riferimento, tramite la sua `key`, all'autore creato nel passaggio precedente.
 
-This will render an extra author using the data provided in the `json` file. This feature does not change in any way the default author configured for the overall site, and therefore, you can control both separately. Using the `showAuthor` parameter, you can configure whether to show the default author, that is the normal use-case for a single author blog. The new `authors` front-matter parameter allows you to define authors specifically to an article, and they will be rendered independently of the configurations for the default site author.
+In questo modo viene mostrato un autore in più, con i dati forniti nel file `json`. Questa funzione non cambia l'autore predefinito configurato per l'intero sito, quindi puoi controllare i due separatamente. Con il parametro `showAuthor` puoi scegliere se mostrare l'autore predefinito, come nel caso normale di un blog con un solo autore. Il nuovo parametro `authors` del front matter permette di definire gli autori di un singolo articolo, che vengono mostrati indipendentemente dalle impostazioni dell'autore predefinito del sito.
 
 ```md
 ---
-title: "Multiple Authors"
+title: "Più autori"
 date: 2020-08-10
 draft: false
-description: "Configure multiple authors for your articles."
+description: "Configura più autori per i tuoi articoli."
 slug: "multi-author"
 tags: ["authors", "config", "docs"]
 showAuthor: true
@@ -68,13 +68,13 @@ showAuthorsBadges : false
 ---
 ```
 
-In the example, which matches the markdown of the current page, both the default author and the new one will be displayed. You can scroll now to see the outcome.
+Nell'esempio, che corrisponde al markdown di questa pagina, vengono mostrati sia l'autore predefinito sia quello nuovo. Scorri la pagina per vedere il risultato.
 
-## Create the Authors Taxonomy
+## Creare la tassonomia degli autori
 
-To get lists of articles for each of your authors you can configure the `authors` taxonomy, which opens up some more configurations that might be interesting. This is an optional step in the process that is not required to display the authors in your articles.
+Per ottenere l'elenco degli articoli di ogni autore puoi configurare la tassonomia `authors`, che offre anche altre configurazioni interessanti. È un passaggio facoltativo, non necessario per mostrare gli autori negli articoli.
 
-First step is to configure the `authors` taxonomy in your `hugo.toml` file, like in the example below. Even though `tag` and `category` are defined by default with Hugo, once you add a specific taxonomies section you need to add them again otherwise the site will not process them.
+Il primo passo è configurare la tassonomia `authors` nel file `hugo.toml`, come nell'esempio seguente. Anche se Hugo definisce già `tag` e `category`, quando aggiungi una sezione taxonomies devi inserirli di nuovo, altrimenti il sito non li elaborerà.
 
 ```toml
 [taxonomies]
@@ -83,21 +83,21 @@ First step is to configure the `authors` taxonomy in your `hugo.toml` file, like
   author = "authors"
 ```
 
-And that’s just about it. Now you will have pages that reference your authors and, for each, show the respective list of articles where they participate. You can also use the `article.showAuthorsBadges` on the config file, or `showAuthorsBadges` on each article to chose whether to display the `authors` taxonomy as badges in each post item. As an example, this doc is configured to not display authors but if you look at the sample referenced below you will see the authors displayed as badges.
+È tutto. Ora avrai pagine dedicate ai tuoi autori, ognuna con l'elenco degli articoli a cui hanno partecipato. Puoi anche usare `article.showAuthorsBadges` nel file di configurazione, o `showAuthorsBadges` in ogni articolo, per scegliere se mostrare la tassonomia `authors` come badge negli elenchi. Questa pagina, per esempio, è configurata per non mostrare gli autori, ma nell'esempio qui sotto li vedrai come badge.
 
-Lastly, you can add more detail to each author page so that it displays a little bio, links, or whatever information fits your use-case. To achieve that, create a folder with the `key` to each author inside `./content/authors` and inside each folder place a `_index.md` file. For the example above, we would end up with a `.content/authors/nunocoracao/_index.md` file. Inside, you can configure the actual name of the author and the contents of their page. Authors in this documentation website are configured like this, so you can have a look by playing around with the site.
+Infine, puoi aggiungere altri dettagli alla pagina di ogni autore, come una breve biografia, dei link o qualsiasi informazione utile al tuo caso. Per farlo, crea in `./content/authors` una cartella con la `key` di ogni autore e metti in ognuna un file `_index.md`. Per l'esempio precedente, avremmo un file `./content/authors/nunocoracao/_index.md`. Al suo interno puoi configurare il nome dell'autore e il contenuto della sua pagina. Gli autori di questo sito di documentazione sono configurati così, quindi puoi vedere il risultato esplorando il sito.
 
 ```md
 ---
 title: "Nuno Coração"
 ---
 
-Nuno's awesome dummy bio.
+La fantastica biografia di prova di Nuno.
 
 ```
 
-## Sample
+## Esempio
 
-This sample sample below shows an example where the default site author is turned off and the article has multiple authors.
+L'esempio qui sotto mostra un articolo con più autori in cui l'autore predefinito del sito è disattivato.
 
 {{< article link="/samples/multiple-authors/" >}}

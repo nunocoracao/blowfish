@@ -10,199 +10,202 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "docs"]
 
 ## Admonition
 
-Admonitions allow you to insert eye-catching callout boxes in your content.
+Le admonition permettono di inserire nei contenuti riquadri che catturano l'attenzione.
 
-Admonitions serve a similar purpose as the alert shortcode but are implemented via Hugo render hooks. The key difference is syntax: admonitions use Markdown syntax, making them more portable across different platforms, whereas shortcodes are specific to Hugo. The syntax resembles GitHub alerts:
+Le admonition hanno uno scopo simile allo shortcode `alert`, ma sono implementate tramite i render hook di Hugo. La differenza principale è la sintassi: le admonition usano la sintassi Markdown, che le rende più portabili tra piattaforme diverse, mentre gli shortcode sono specifici di Hugo. La sintassi somiglia a quella degli avvisi di GitHub:
 
 ```md
 > [!TIP]
-> A Tip type admonition.
+> Un'admonition di tipo Tip.
 
-> [!TIP]+ Custom Title
-> A collapsible admonition with custom title.
+> [!TIP]+ Titolo personalizzato + icona personalizzata
+> Un'admonition comprimibile con titolo personalizzato.
 {icon="twitter"}
 ```
 
 > [!TIP]
-> A Tip type admonition.
+> Un'admonition di tipo Tip.
 
-> [!TIP]+ Custom Title
-> A collapsible admonition with custom title.
+> [!TIP]+ Titolo personalizzato + icona personalizzata
+> Un'admonition comprimibile con titolo personalizzato.
 {icon="twitter"}
 
-The alert sign (`+` or `-`) is optional to control whether the admonition is folded or not. Note that alert sign is only compatible in Obsidian.
+Il segno (`+` o `-`) è facoltativo e controlla se l'admonition è compressa o meno. Nota che questo segno è compatibile solo con Obsidian.
 
-> [!INFO]- Supported types
-> Valid admonition types include [GitHub alert types](https://github.blog/changelog/2023-12-14-new-markdown-extension-alerts-provide-distinctive-styling-for-significant-content/) and [Obsidian callout types](https://help.obsidian.md/callouts). The types are case-insensitive.
+> [!INFO]- Tipi supportati
+> I tipi di admonition validi comprendono i [tipi di avviso di GitHub](https://github.blog/changelog/2023-12-14-new-markdown-extension-alerts-provide-distinctive-styling-for-significant-content/) e i [tipi di callout di Obsidian](https://help.obsidian.md/callouts). I tipi non distinguono tra maiuscole e minuscole.
 >
-> **GitHub types:** `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`  
-> **Obsidian types:** `note`, `abstract`, `info`, `todo`, `tip`, `success`, `question`, `warning`, `failure`, `danger`, `bug`, `example`, `quote`
+> **Tipi di GitHub:** `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`  
+> **Tipi di Obsidian:** `note`, `abstract`, `info`, `todo`, `tip`, `success`, `question`, `warning`, `failure`, `danger`, `bug`, `example`, `quote`
+
+> [!INFO]- Personalizzare le admonition
+> Consulta la [guida alla personalizzazione delle admonition](https://github.com/nunocoracao/blowfish/blob/main/layouts/_default/_markup/render-blockquote.html).
 
 ## Alert
 
-`alert` outputs its contents as a stylised message box within your article. It's useful for drawing attention to important information that you don't want the reader to miss.
+`alert` mostra il suo contenuto come un riquadro di messaggio stilizzato all'interno dell'articolo. È utile per attirare l'attenzione su informazioni importanti che il lettore non deve perdersi.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description |
+| Parametro | Descrizione |
 | --- | --- |
-| `icon` | **Optional.** the icon to display on the left side.<br>**Default:** `triangle-exclamation` (Check out the [icon shortcode](#icon) for more details on using icons.) |
-| `iconColor` | **Optional.** the color for the icon in basic CSS style.<br>Can be either hex values (`#FFFFFF`) or color names (`white`)<br>By default chosen based on the current color theme . |
-| `cardColor` | **Optional.** the color for the card background in basic CSS style.<br>Can be either hex values (`#FFFFFF`) or color names (`white`)<br>By default chosen based on the current color theme . |
-| `textColor` | **Optional.** the color for the text in basic CSS style.<br>Can be either hex values (`#FFFFFF`) or color names (`white`)<br>By default chosen based on the current color theme . |
+| `icon` | **Opzionale.** L'icona da mostrare sul lato sinistro.<br>**Predefinito:** `triangle-exclamation` (consulta lo [shortcode icon](#icon) per maggiori dettagli sull'uso delle icone). |
+| `iconColor` | **Opzionale.** Il colore dell'icona in stile CSS di base.<br>Può essere un valore esadecimale (`#FFFFFF`) o il nome di un colore (`white`).<br>Per impostazione predefinita dipende dal tema di colori in uso. |
+| `cardColor` | **Opzionale.** Il colore di sfondo del riquadro in stile CSS di base.<br>Può essere un valore esadecimale (`#FFFFFF`) o il nome di un colore (`white`).<br>Per impostazione predefinita dipende dal tema di colori in uso. |
+| `textColor` | **Opzionale.** Il colore del testo in stile CSS di base.<br>Può essere un valore esadecimale (`#FFFFFF`) o il nome di un colore (`white`).<br>Per impostazione predefinita dipende dal tema di colori in uso. |
 <!-- prettier-ignore-end -->
 
-The input is written in Markdown so you can format it however you please.
+Il contenuto è scritto in Markdown, quindi puoi formattarlo come preferisci.
 
-**Example 1:** No params
+**Esempio 1:** Senza parametri
 
 ```md
 {{</* alert */>}}
-**Warning!** This action is destructive!
+**Attenzione!** Questa azione è distruttiva!
 {{</* /alert */>}}
 ```
 
 {{< alert >}}
-**Warning!** This action is destructive!
+**Attenzione!** Questa azione è distruttiva!
 {{< /alert >}}
 
-**Example 2:** Unnamed param
+**Esempio 2:** Parametro senza nome
 
 ```md
 {{</* alert "twitter" */>}}
-Don't forget to [follow me](https://twitter.com/nunocoracao) on Twitter.
+Non dimenticare di [seguirmi](https://twitter.com/nunocoracao) su Twitter.
 {{</* /alert */>}}
 ```
 
 {{< alert "twitter" >}}
-Don't forget to [follow me](https://twitter.com/nunocoracao) on Twitter.
+Non dimenticare di [seguirmi](https://twitter.com/nunocoracao) su Twitter.
 {{< /alert >}}
 
-**Example 3:** Named params
+**Esempio 3:** Parametri con nome
 
 ```md
 {{</* alert icon="fire" cardColor="#e63946" iconColor="#1d3557" textColor="#f1faee" */>}}
-This is an error!
+Questo è un errore!
 {{</* /alert */>}}
 ```
 
 {{< alert icon="fire" cardColor="#e63946" iconColor="#1d3557" textColor="#f1faee" >}}
-This is an error!
+Questo è un errore!
 {{< /alert >}}
 
 ## Badge
 
-`badge` outputs a styled badge component which is useful for displaying metadata.
+`badge` mostra un badge stilizzato, utile per visualizzare metadati.
 
-**Example:**
+**Esempio:**
 
 ```md
 {{</* badge */>}}
-New article!
+Nuovo articolo!
 {{</* /badge */>}}
 ```
 
 {{< badge >}}
-New article!
+Nuovo articolo!
 {{< /badge >}}
 
 ## Email
 
-Creates an obfuscated mailto link:
+Crea un link mailto offuscato:
 
 ```md
-{{</* email email="mailto:hello@test.com" text="text" subject="Reply to awesome article" */>}}
+{{</* email email="mailto:hello@test.com" text="testo" subject="Risposta a un articolo fantastico" */>}}
 ```
 
-{{< email email="mailto:hello@test.com" text="text" subject="Reply to awesome article" >}}
+{{< email email="mailto:hello@test.com" text="testo" subject="Risposta a un articolo fantastico" >}}
 
 ## Icon
 
-`icon` outputs an SVG icon and takes the icon name as its only parameter. The icon is scaled to match the current text size.
+`icon` mostra un'icona SVG e accetta come unico parametro il nome dell'icona. L'icona viene ridimensionata in base alla dimensione del testo corrente.
 
-**Example:**
+**Esempio:**
 
 ```md
 {{</* icon "github" */>}}
 ```
 
-**Output:** {{< icon "github" >}}
+**Risultato:** {{< icon "github" >}}
 
-Icons are populated using Hugo pipelines which makes them very flexible. Blowfish includes a number of built-in icons for social, links and other purposes. Check the [icon samples]({{< ref "samples/icons" >}}) page for a full list of supported icons.
+Le icone vengono inserite tramite le pipeline di Hugo, il che le rende molto flessibili. Blowfish include diverse icone integrate per social, link e altri scopi. Consulta la pagina degli [esempi di icone]({{< ref "samples/icons" >}}) per l'elenco completo delle icone supportate.
 
-Custom icons can be added by providing your own icon assets in the `assets/icons/` directory of your project. The icon can then be referenced in the shortcode by using the SVG filename without the `.svg` extension.
+Puoi aggiungere icone personalizzate inserendo i tuoi file nella directory `assets/icons/` del progetto. L'icona può poi essere richiamata nello shortcode usando il nome del file SVG senza l'estensione `.svg`.
 
-Icons can also be used in partials by calling the [icon partial]({{< ref "partials#icon" >}}).
+Le icone possono essere usate anche nei partial richiamando il [partial icon]({{< ref "partials#icon" >}}).
 
 ## Keyword
 
-The `keyword` component can be used to visually highlight certain important words or phrases, e.g. professional skills etc. The `keywordList` shortcode can be used to group together multiple `keyword` items. Each item can have the following properties.
+Il componente `keyword` serve a evidenziare visivamente parole o frasi importanti, ad es. competenze professionali. Lo shortcode `keywordList` permette di raggruppare più elementi `keyword`. Ogni elemento può avere le seguenti proprietà.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description                             |
-| --------- | --------------------------------------- |
-| `icon`    | Optional icon to be used in the keyword |
+| Parametro | Descrizione                                   |
+| --------- | --------------------------------------------- |
+| `icon`    | Icona opzionale da usare nella parola chiave |
 <!-- prettier-ignore-end -->
 
-The input is written in Markdown so you can format it however you please.
+Il contenuto è scritto in Markdown, quindi puoi formattarlo come preferisci.
 
-**Example1 :**
+**Esempio 1:**
 
 ```md
-{{</* keyword */>}} *Super* skill {{</* /keyword */>}}
+{{</* keyword */>}} Competenza *super* {{</* /keyword */>}}
 ```
 
-{{< keyword >}} *Super* skill {{< /keyword >}}
+{{< keyword >}} Competenza *super* {{< /keyword >}}
 
-**Example2 :**
+**Esempio 2:**
 
 ```md
 {{</* keywordList */>}}
 {{</* keyword icon="github" */>}} Lorem ipsum dolor. {{</* /keyword */>}}
-{{</* keyword icon="code" */>}} **Important** skill {{</* /keyword */>}}
+{{</* keyword icon="code" */>}} Competenza **importante** {{</* /keyword */>}}
 {{</* /keywordList */>}}
 
-{{</* keyword */>}} *Standalone* skill {{</* /keyword */>}}
+{{</* keyword */>}} Competenza *singola* {{</* /keyword */>}}
 ```
 
 {{< keywordList >}}
 {{< keyword icon="github" >}} Lorem ipsum dolor {{< /keyword >}}
-{{< keyword icon="code" >}} **Important** skill {{< /keyword >}}
+{{< keyword icon="code" >}} Competenza **importante** {{< /keyword >}}
 {{< /keywordList >}}
-{{< keyword >}} *Standalone* skill {{< /keyword >}}
+{{< keyword >}} Competenza *singola* {{< /keyword >}}
 
 ## Lead
 
-`lead` is used to bring emphasis to the start of an article. It can be used to style an introduction, or to call out an important piece of information. Simply wrap any Markdown content in the `lead` shortcode.
+`lead` serve a dare risalto all'inizio di un articolo. Può essere usato per dare stile a un'introduzione o per mettere in evidenza un'informazione importante. Basta racchiudere un qualsiasi contenuto Markdown nello shortcode `lead`.
 
-**Example:**
+**Esempio:**
 
 ```md
 {{</* lead */>}}
-When life gives you lemons, make lemonade.
+Quando la vita ti dà limoni, fai una limonata.
 {{</* /lead */>}}
 ```
 
 {{< lead >}}
-When life gives you lemons, make lemonade.
+Quando la vita ti dà limoni, fai una limonata.
 {{< /lead >}}
 
 ## LTR/RTL
 
-`ltr` and `rtl` allows you to mix your contents. Many RTL language users want to include parts of the content in LTR. Using this shortcode will let you do so, and by leveraging `%` as the outer-most dilemeter in the shortcode [Hugo shortcodes](https://gohugo.io/content-management/shortcodes/#shortcodes-with-markdown), any markdown inside will be rendered normally.
+`ltr` e `rtl` permettono di combinare contenuti con direzioni diverse. Molti utenti di lingue RTL vogliono includere parti di contenuto in LTR. Questi shortcode lo consentono e, usando `%` come delimitatore più esterno [negli shortcode di Hugo](https://gohugo.io/content-management/shortcodes/#shortcodes-with-markdown), il Markdown al loro interno viene renderizzato normalmente.
 
-**Example:**
+**Esempio:**
 
 ```md
-- This is an markdown list.
-- Its per default a LTR direction
+- Questo è un elenco Markdown.
+- Per impostazione predefinita la direzione è LTR
 {{%/* rtl */%}}
 - هذه القائمة باللغة العربية
 - من اليمين الى اليسار
 {{%/* /rtl */%}}
 ```
 
-- This is an markdown list.
-- Its per default a LTR direction
+- Questo è un elenco Markdown.
+- Per impostazione predefinita la direzione è LTR
 {{% rtl %}}
 - هذه القائمة باللغة العربية
 - من اليمين الى اليسار
@@ -228,39 +231,39 @@ La ricetta è più antica di quanto sembri{{< sidenote >}}Apparve per la prima v
 
 ## Swatches
 
-`swatches` outputs a set of up to three different colors to showcase color elements like a color palette. This shortcode takes the `HEX` codes of each color and creates the visual elements for each.
+`swatches` mostra fino a tre colori diversi per presentare elementi cromatici come una palette. Lo shortcode riceve il codice `HEX` di ogni colore e crea i relativi elementi visivi.
 
-**Example**
+**Esempio:**
 
 ```md
 {{</* swatches "#64748b" "#3b82f6" "#06b6d4" */>}}
 ```
 
-**Output**
+**Risultato:**
 {{< swatches "#64748b" "#3b82f6" "#06b6d4" >}}
 
 ## TypeIt
 
-[TypeIt](https://www.typeitjs.com) is the most versatile JavaScript tool for creating typewriter effects on the planet. With a straightforward configuration, it allows you to type single or multiple strings that break lines, delete & replace each other, and it even handles strings that contain complex HTML.
+[TypeIt](https://www.typeitjs.com) è lo strumento JavaScript più versatile del pianeta per creare effetti macchina da scrivere. Con una configurazione semplice permette di digitare una o più stringhe che vanno a capo, si cancellano e si sostituiscono a vicenda, e gestisce anche stringhe che contengono HTML complesso.
 
-Blowfish implements a sub-set of TypeIt features using a `shortcode`. Write your text within the `typeit` shortcode and use the following parameters to configure the behavior you want.
+Blowfish implementa un sottoinsieme delle funzionalità di TypeIt tramite uno `shortcode`. Scrivi il testo all'interno dello shortcode `typeit` e usa i seguenti parametri per configurare il comportamento desiderato.
 
 <!-- prettier-ignore-start -->
-| Parameter | Description |
+| Parametro | Descrizione |
 | --- | --- |
-| `tag` | [String] `html` tag that will be used to render the strings. |
-| `classList` | [String] List of `css` classes to apply to the `html` element. |
-| `initialString` | [String] Initial string that will appear written and will be replaced. |
-| `speed` | [number] Typing speed, measured in milliseconds between each step. |
-| `lifeLike` | [boolean] Makes the typing pace irregular, as if a real person is doing it. |
-| `startDelay` | [number] The amount of time before the plugin begins typing after being initialized. |
-| `breakLines` | [boolean] Whether multiple strings are printed on top of each other (true), or if they're deleted and replaced by each other (false). |
-| `waitUntilVisible` | [boolean] Determines if the instance will begin when loaded or only when the target element becomes visible in the viewport. The default is `true` |
-| `loop` | [boolean] Whether your strings will continuously loop after completing |
+| `tag` | [String] Tag `html` da usare per renderizzare le stringhe. |
+| `classList` | [String] Elenco di classi `css` da applicare all'elemento `html`. |
+| `initialString` | [String] Stringa iniziale che appare già scritta e che verrà sostituita. |
+| `speed` | [number] Velocità di digitazione, misurata in millisecondi tra un passaggio e l'altro. |
+| `lifeLike` | [boolean] Rende irregolare il ritmo di digitazione, come se scrivesse una persona reale. |
+| `startDelay` | [number] Tempo di attesa prima che il plugin inizi a digitare dopo l'inizializzazione. |
+| `breakLines` | [boolean] Indica se più stringhe vengono mostrate una sopra l'altra (true) o se vengono cancellate e sostituite l'una dall'altra (false). |
+| `waitUntilVisible` | [boolean] Determina se l'istanza parte al caricamento o solo quando l'elemento diventa visibile nel viewport. Il valore predefinito è `true` |
+| `loop` | [boolean] Indica se le stringhe si ripetono in ciclo continuo una volta completate |
 
 <!-- prettier-ignore-end -->
 
-**Example 1:**
+**Esempio 1:**
 
 ```md
 {{</* typeit */>}}
@@ -272,7 +275,7 @@ Lorem ipsum dolor sit amet
 Lorem ipsum dolor sit amet
 {{< /typeit >}}
 
-**Example 2:**
+**Esempio 2:**
 
 ```md
 {{</* typeit 
@@ -292,7 +295,7 @@ Lorem ipsum dolor sit amet,
 consectetur adipiscing elit.
 {{< /typeit >}}
 
-**Example 3:**
+**Esempio 3:**
 
 ```md
 {{</* typeit 

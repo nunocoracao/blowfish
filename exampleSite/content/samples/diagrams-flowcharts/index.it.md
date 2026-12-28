@@ -1,19 +1,19 @@
 ---
-title: "Diagrams and Flowcharts"
+title: "Diagrammi e diagrammi di flusso"
 date: 2019-03-06
-description: "Guide to Mermaid usage in Blowfish"
-summary: "It's easy to add diagrams and flowcharts to articles using Mermaid."
+description: "Guida all'uso di Mermaid in Blowfish"
+summary: "Con Mermaid è facile aggiungere diagrammi e diagrammi di flusso agli articoli."
 tags: ["mermaid", "sample", "diagram", "shortcodes"]
 type: 'sample'
 ---
 
-Mermaid diagrams are supported in Blowfish using the `mermaid` shortcode. Simply wrap the diagram markup within the shortcode. Blowfish automatically themes Mermaid diagrams to match the configured `colorScheme` parameter.
+Blowfish supporta i diagrammi Mermaid tramite lo shortcode `mermaid`. Basta racchiudere il markup del diagramma nello shortcode. Blowfish adatta automaticamente i diagrammi Mermaid al parametro `colorScheme` configurato.
 
-Refer to the [mermaid shortcode]({{< ref "docs/shortcodes-code#mermaid" >}}) docs for more details.
+Per maggiori dettagli, consulta la documentazione dello [shortcode mermaid]({{< ref "docs/shortcodes-code#mermaid" >}}).
 
-The examples below are a small selection taken from the [official Mermaid docs](https://mermaid-js.github.io/mermaid/). You can also [view the page source](https://raw.githubusercontent.com/nunocoracao/blowfish/main/exampleSite/content/samples/diagrams-flowcharts/index.md) on GitHub to see the markup.
+Gli esempi seguenti sono una piccola selezione tratta dalla [documentazione ufficiale di Mermaid](https://mermaid-js.github.io/mermaid/). Puoi anche [vedere il sorgente della pagina](https://raw.githubusercontent.com/nunocoracao/blowfish/main/exampleSite/content/samples/diagrams-flowcharts/index.md) su GitHub per esaminare il markup.
 
-## Flowchart
+## Diagramma di flusso
 
 {{< mermaid >}}
 graph TD
@@ -32,7 +32,7 @@ G
 end
 {{< /mermaid >}}
 
-## Sequence diagram
+## Diagramma di sequenza
 
 {{< mermaid >}}
 sequenceDiagram
@@ -52,7 +52,7 @@ John-->Alice: Great!
 end
 {{< /mermaid >}}
 
-## Class diagram
+## Diagramma delle classi
 
 {{< mermaid >}}
 classDiagram
@@ -78,7 +78,7 @@ class Zebra{
 }
 {{< /mermaid >}}
 
-## Entity relationship diagram
+## Diagramma entità-relazione
 
 {{< mermaid >}}
 erDiagram

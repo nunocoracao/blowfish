@@ -2,7 +2,8 @@
 title: "Per iniziare"
 weight: 30
 draft: false
-description: "Tutte le variabili del front matter sono disponibili in Blowfish."
+description: "Configura Blowfish e organizza i tuoi primi contenuti."
+featureimage: "images/v3/publishing.png"
 slug: "per-iniziare"
 tags: ["installazione", "documenti"]
 series: ["Documentazione"]
@@ -21,8 +22,7 @@ I file di configurazione forniti con Blowfish contengono tutte le possibili impo
 
 ## Configurazione di base
 
-Prima di creare qualsiasi contenuto, è necessario impostare alcune cose per una nuova installazione. Iniziando dal file `hugo.toml`, imposta i parametri `baseURL` e `lingualCode`. Il `lingualCode` dovrebbe essere impostato sulla lingua principale che utilizzerai per creare i tuoi contenuti.
-=======
+Prima di creare qualsiasi contenuto, è necessario impostare alcune cose per una nuova installazione. Iniziando dal file `hugo.toml`, imposta i parametri `baseURL` e `locale`. Il parametro `locale` dovrebbe essere impostato sulla lingua principale che utilizzerai per creare i tuoi contenuti.
 
 ```toml
 # config/_default/hugo.toml
@@ -33,11 +33,11 @@ locale = "en"
 
 Il passo successivo è configurare le impostazioni della lingua. Sebbene Blowfish supporti le configurazioni multilingue, per ora basta configurare la lingua principale.
 
-Individua il file "languages.en.toml" nella cartella di configurazione. Se la tua lingua principale è l'inglese puoi utilizzare questo file così com'è. Altrimenti, rinominalo in modo che includa il codice della lingua corretto nel nome del file. Ad esempio, per il francese, rinominare il file in "languages.fr.toml".
+Individua il file `languages.en.toml` nella cartella di configurazione. Se la tua lingua principale è l'inglese puoi utilizzare questo file così com'è. Altrimenti, rinominalo in modo che includa il codice della lingua corretto nel nome del file. Ad esempio, per il francese, rinomina il file in `languages.fr.toml`.
 
 {{< alert >}}
 
-Tieni presente che il codice della lingua nel nome del file di configurazione della lingua deve corrispondere all'impostazione "locale" in "hugo.toml".
+Tieni presente che il codice della lingua nel nome del file di configurazione della lingua deve corrispondere all'impostazione `locale` in `hugo.toml`.
 
 {{< /alert >}}
 
@@ -68,7 +68,7 @@ Blowfish offre diversi schemi di colore predefiniti. Puoi provare gli schemi inc
 
 Ogni schema di colore in Blowfish si basa su una palette composta da tre colori, utilizzata in modo coerente all’interno del tema. Ciascuno di questi colori principali deriva dalle palette a dieci tonalità incluse in [Tailwind CSS](https://tailwindcss.com/docs/customizing-colors#color-palette-reference).
 
-Sebbene questi siano gli schemi predefiniti, è possibile crearne di propri. Per maggiori informazioni, consultare la sezione [Personalizzazione avanzata]({{< ref "advanced-customisation#colour-schemes" >}}).
+Sebbene questi siano gli schemi predefiniti, è possibile crearne di propri. Per maggiori informazioni, consultare la sezione [Personalizzazione avanzata]({{< ref "advanced-customisation#schemi-di-colori" >}}).
 
 ## Organizzazione dei contenuti
 
@@ -96,7 +96,7 @@ Ecco una rapida panoramica di un progetto base di Blowfish. Tutti i contenuti so
     └── blowfish
 ```
 
-È importante avere una conoscenza approfondita di come Hugo si aspetta che il contenuto sia organizzato, poiché il tema è progettato per sfruttare appieno i pacchetti di pagine di Hugo. Si consiglia di leggere i [documentazione ufficiale di Hugo](https://gohugo.io/content-management/organization/) per maggiori informazioni.
+È importante avere una conoscenza approfondita di come Hugo si aspetta che il contenuto sia organizzato, poiché il tema è progettato per sfruttare appieno i pacchetti di pagine di Hugo. Si consiglia di leggere la [documentazione ufficiale di Hugo](https://gohugo.io/content-management/organization/) per maggiori informazioni.
 
 Blowfish è flessibile anche per quanto riguarda le tassonomie. Alcuni preferiscono usare _tags_ e _categories_ per raggruppare i loro contenuti, altri preferiscono usare _topics_.
 
@@ -108,7 +108,7 @@ Hugo usa di default post, tag e categorie e questo funziona bene se è quello ch
 topic = "topics"
 ```
 
-Sostituirà i predefiniti _tags_ e _categorie_ con _topics_. Fare riferimento a [Hugo Taxonomy docs](https://gohugo.io/content-management/taxonomies/) per ulteriori informazioni sulla denominazione delle tassonomie.
+Sostituirà i predefiniti _tags_ e _categories_ con _topics_. Fai riferimento alla [documentazione di Hugo sulle tassonomie](https://gohugo.io/content-management/taxonomies/) per ulteriori informazioni sulla denominazione delle tassonomie.
 
 Quando crei una nuova tassonomia, è necessario sistemare i collegamenti di navigazione sul sito web per puntare alle sezioni corrette, come spiegato di seguito.
 
@@ -152,13 +152,13 @@ Il parametro `name` specifica il testo utilizzato nel collegamento al menu. Si p
 
 Il parametro `pageRef` consente di fare facilmente riferimento alle pagine di contenuto e alle tassonomie di Hugo. È il modo più rapido per configurare il menu, in quanto è sufficiente fare riferimento a qualsiasi elemento di contenuto di Hugo per creare automaticamente il collegamento corretto. Per collegarsi a URL esterni, si può usare il parametro `url`.
 
-Il parametro `pre` consente di inserire un'icona dal [Set di icone di Blowfish] ({{< ref "samples/icons" >}}) nella voce di menu. Questo parametro può essere usato con il parametro `name` o da solo. Se si vogliono usare più voci di menu con le sole icone, imposta il parametro `identifier`, altrimenti Hugo sceglierà come id il tag di denominazione e probabilmente non visualizzerà tutte le voci di menu.
+Il parametro `pre` consente di inserire un'icona dal [set di icone di Blowfish]({{< ref "samples/icons" >}}) nella voce di menu. Questo parametro può essere usato con il parametro `name` o da solo. Se si vogliono usare più voci di menu con le sole icone, imposta il parametro `identifier`, altrimenti Hugo sceglierà come id il tag di denominazione e probabilmente non visualizzerà tutte le voci di menu.
 
-I collegamenti al menu saranno ordinati dal più basso al più alto `peso`, e poi in ordine alfabetico per `name`.
+I collegamenti al menu saranno ordinati dal più basso al più alto `weight`, e poi in ordine alfabetico per `name`.
 
 Entrambi i menu sono completamente opzionali e possono essere commentati se non sono necessari. Utilizzare il modello fornito nel file come guida.
 
-### Nested Menu
+### Menu nidificati
 
 Il tema supporta anche i menu nidificati. Per usarli devi solo definire una voce genitore in `menu.toml` e i suoi sottomenu utilizzando il parametro `parent` per fare riferimento al genitore. Tutte le proprietà possono essere utilizzate per i sottomenu. `pageRef` e `url` possono essere utilizzati anche nella voce principale. I menu nidificati sono disponibili solo nel menu principale e non nel footer.
 
@@ -208,16 +208,15 @@ Questo renderà una seconda riga con le sottocategorie sotto il menu principale 
   weight = 20
 ```
 
-Il `name` predefinito è il titolo di `pageRef`, con le caselle.
+Il `name` predefinito è il titolo di `pageRef` con le iniziali maiuscole.
 
-## Thumbnails & Backgrounds
+## Miniature e sfondi
 
 Blowfish è stato creato in modo che sia facile aggiungere supporto visivo ai tuoi articoli. Se hai familiarità con la struttura degli articoli di Hugo, devi solo inserire un file immagine (quasi tutti i formati sono supportati ma consigliamo `.png` o `.jpg`) che inizi con `feature*` all'interno della cartella dell'articolo. E questo è tutto, Blowfish sarà quindi in grado di utilizzare l'immagine sia come miniatura all'interno del tuo sito web sia per le schede <a target="_blank" href="https://oembed.com/">oEmbed</a> attraverso le piattaforme social.
 
 Trovi maggiori informazioni nella [guida alle miniature]({{< ref "thumbnails" >}}) e un [esempio]({{< ref "thumbnail_sample" >}}) se vuoi vedere come puoi farlo.
 
-Additionally, Blowfish also supports background hero images in articles and lists. In order to use a different image than the featured one, add an image file in which the name starts with `background*`.
-Inoltre, Blowfish supporta anche una background hero  image in articoli ed elenchi. Per utilizzare un'immagine diversa da quella in primo piano, aggiungi un file immagine il cui nome inizia con `background*`.
+Inoltre, Blowfish supporta anche immagini hero di sfondo in articoli ed elenchi. Per utilizzare un'immagine diversa da quella in primo piano, aggiungi un file immagine il cui nome inizia con `background*`.
 
 ## Dettagli di configurazione
 

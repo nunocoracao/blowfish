@@ -1,18 +1,18 @@
 ---
 title: "Markdown"
 date: 2019-03-11
-description: "Sample article showcasing basic Markdown syntax and formatting for HTML elements."
+description: "Articolo di esempio che mostra la sintassi Markdown di base e la formattazione degli elementi HTML."
 tags: ["markdown", "css", "html", "sample"]
 type: 'sample'
 ---
 
-This article offers a sample of basic Markdown formatting that can be used in Blowfish, also it shows how some basic HTML elements are decorated.
+Questo articolo offre un esempio della formattazione Markdown di base che puoi usare in Blowfish. Mostra anche lo stile di alcuni elementi HTML di base.
 
 <!--more-->
 
-## Headings
+## Titoli
 
-The following HTML `<h1>`—`<h6>` elements represent six levels of section headings. `<h1>` is the highest section level while `<h6>` is the lowest.
+Gli elementi HTML da `<h1>` a `<h6>` rappresentano sei livelli di titoli di sezione. `<h1>` è il livello più alto, `<h6>` il più basso.
 
 # H1
 
@@ -26,53 +26,53 @@ The following HTML `<h1>`—`<h6>` elements represent six levels of section head
 
 ###### H6
 
-## Paragraph
+## Paragrafo
 
 Xerum, quo qui aut unt expliquam qui dolut labo. Aque venitatiusda cum, voluptionse latur sitiae dolessi aut parist aut dollo enim qui voluptate ma dolestendit peritin re plis aut quas inctum laceat est volestemque commosa as cus endigna tectur, offic to cor sequas etum rerum idem sintibus eiur? Quianimin porecus evelectur, cum que nis nust voloribus ratem aut omnimi, sitatur? Quiatem. Nam, omnis sum am facea corem alique molestrunt et eos evelece arcillit ut aut eos eos nus, sin conecerem erum fuga. Ri oditatquam, ad quibus unda veliamenimin cusam et facea ipsamus es exerum sitate dolores editium rerore eost, temped molorro ratiae volorro te reribus dolorer sperchicium faceata tiustia prat.
 
 Itatur? Quiatae cullecum rem ent aut odis in re eossequodi nonsequ idebis ne sapicia is sinveli squiatum, core et que aut hariosam ex eat.
 
-## Blockquotes
+## Citazioni
 
-The blockquote element represents content that is quoted from another source, optionally with a citation which must be within a `footer` or `cite` element, and optionally with in-line changes such as annotations and abbreviations.
+L'elemento blockquote rappresenta un contenuto citato da un'altra fonte. Può includere un riferimento alla fonte, che deve trovarsi in un elemento `footer` o `cite`, e modifiche nel testo come annotazioni e abbreviazioni.
 
-### Blockquote without attribution
+### Citazione senza attribuzione
 
 > Tiam, ad mint andaepu dandae nostion secatur sequo quae.
-> **Note** that you can use _Markdown syntax_ within a blockquote.
+> **Nota** che puoi usare la _sintassi Markdown_ all'interno di una citazione.
 
-### Blockquote with attribution
+### Citazione con attribuzione
 
 > Don't communicate by sharing memory, share memory by communicating.<br>
 > — <cite>Rob Pike[^1]</cite>
 
-[^1]: The above quote is excerpted from Rob Pike's [talk `about` nothing](https://www.youtube.com/watch?v=PAAkCSZUG1c) during Gopherfest, November 18, 2015.
+[^1]: La citazione è tratta dal [talk `about` nothing](https://www.youtube.com/watch?v=PAAkCSZUG1c) di Rob Pike al Gopherfest, 18 novembre 2015.
 
-## Tables
+## Tabelle
 
-Tables aren't part of the core Markdown spec, but Hugo supports supports them out-of-the-box.
+Le tabelle non fanno parte della specifica Markdown di base, ma Hugo le supporta senza bisogno di configurazione.
 
-| Name  | Age |
+| Nome  | Età |
 | ----- | --- |
 | Bob   | 27  |
 | Alice | 23  |
 
-### Inline Markdown within tables
+### Markdown in linea nelle tabelle
 
-| Italics   | Bold     | Code   |
+| Corsivo   | Grassetto | Codice |
 | --------- | -------- | ------ |
-| _italics_ | **bold** | `code` |
+| _corsivo_ | **grassetto** | `codice` |
 
-## Code Blocks
+## Blocchi di codice
 
-### General code block
+### Blocco di codice generico
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Example HTML5 Document</title>
+    <title>Documento HTML5 di esempio</title>
   </head>
   <body>
     <p>Test</p>
@@ -80,14 +80,14 @@ Tables aren't part of the core Markdown spec, but Hugo supports supports them ou
 </html>
 ```
 
-### Code block with title and line highlight
+### Blocco di codice con titolo e righe evidenziate
 
 ```html {title="example.html" lineNos=inline hl_lines=[4,"7-9"]}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Example HTML5 Document</title>
+  <title>Documento HTML5 di esempio</title>
 </head>
 <body>
   <p>Test</p>
@@ -95,62 +95,62 @@ Tables aren't part of the core Markdown spec, but Hugo supports supports them ou
 </html>
 ```
 
-## List Types
+## Tipi di elenco
 
-### Ordered List
+### Elenco ordinato
 
-1. First item
-2. Second item
-3. Third item
+1. Primo elemento
+2. Secondo elemento
+3. Terzo elemento
 
-### Unordered List
+### Elenco non ordinato
 
-- List item
-- Another item
-- And another item
+- Elemento dell'elenco
+- Un altro elemento
+- E un altro ancora
 
-### Nested list
+### Elenco annidato
 
-- Fruit
-  - Apple
-  - Orange
+- Frutta
+  - Mela
+  - Arancia
   - Banana
-- Dairy
-  - Milk
-  - Cheese
+- Latticini
+  - Latte
+  - Formaggio
 
-## Other Elements — abbr, sub, sup, kbd, mark
+## Altri elementi: abbr, sub, sup, kbd, mark
 
-<abbr title="Graphics Interchange Format">GIF</abbr> is a bitmap image format.
+<abbr title="Graphics Interchange Format">GIF</abbr> è un formato di immagine bitmap.
 
 H<sub>2</sub>O
 
 X<sup>n</sup> + Y<sup>n</sup> = Z<sup>n</sup>
 
-Press <kbd>CTRL</kbd>+<kbd>ALT</kbd>+<kbd>Delete</kbd> to end the session.
+Premi <kbd>CTRL</kbd>+<kbd>ALT</kbd>+<kbd>Canc</kbd> per terminare la sessione.
 
-Most <mark>salamanders</mark> are nocturnal, and hunt for insects, worms, and other small creatures.
+La maggior parte delle <mark>salamandre</mark> è notturna e caccia insetti, vermi e altre piccole creature.
 
-## Images
+## Immagini
 
-In addition to the [Figure Shortcode]({{< ref "../../docs/shortcodes-media#figure" >}}), you can define images using the following Markdown syntax:
+Oltre allo [shortcode figure]({{< ref "../../docs/shortcodes-media#figure" >}}), puoi definire le immagini con questa sintassi Markdown:
 
 ```md
-![Alt text](image.jpg "Image caption")
+![Testo alternativo](image.jpg "Didascalia dell'immagine")
 ```
 
-![Alt text](../../docs/shortcodes-media/abstract.jpg "Image caption")
+![Testo alternativo](../../docs/shortcodes-media/abstract.jpg "Didascalia dell'immagine")
 
-You can also leverage Hugos ['Markdown attributes'](https://gohugo.io/content-management/markdown-attributes/) feature to add custom attributes to the created HTML element.
-For example, to set the width of an image to 50%:
+Puoi anche sfruttare la funzione ['Markdown attributes'](https://gohugo.io/content-management/markdown-attributes/) di Hugo per aggiungere attributi personalizzati all'elemento HTML creato.
+Per esempio, per impostare la larghezza di un'immagine al 50%:
 
 ```md
-![Alt text](image.jpg "Image caption")
+![Testo alternativo](image.jpg "Didascalia dell'immagine")
 {style="width:50%;"}
 ```
 
-![Alt text](../../docs/shortcodes-media/abstract.jpg "Half width image caption")
+![Testo alternativo](../../docs/shortcodes-media/abstract.jpg "Didascalia dell'immagine a metà larghezza")
 {style="width:50%;"}
 
-Note that the 'Markdown attributes' feature requires configuration of the Goldmark renderer.
-See the Hugo [documentation](https://gohugo.io/content-management/markdown-attributes/) for more information.
+Nota che la funzione 'Markdown attributes' richiede la configurazione del renderer Goldmark.
+Per maggiori informazioni, consulta la [documentazione](https://gohugo.io/content-management/markdown-attributes/) di Hugo.

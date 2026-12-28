@@ -1,6 +1,6 @@
 ---
-title: "Showcase"
-description: "See what's possible with Blowfish."
+title: "Vetrina"
+description: "Scopri cosa puoi fare con Blowfish."
 cascade:
   showEdit: false
   showReadingTime: false
@@ -10,9 +10,9 @@ cascade:
 ---
 
 {{< lead >}}
-See what's possible with Blowfish.
+Scopri cosa puoi fare con Blowfish.
 {{< /lead >}}
 
-This section contains links to example templates and pages created using Blowfish to get you inspired.
+Questa sezione contiene link a template e pagine di esempio creati con Blowfish, per darti qualche ispirazione.
 
 ---

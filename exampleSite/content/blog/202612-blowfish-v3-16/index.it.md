@@ -78,7 +78,7 @@ Un blocco di codice `mermaid` ora viene mostrato come diagramma, proprio come su
 
 ## Ricerca per siti grandi
 
-Fuse.js resta la ricerca predefinita. Se il tuo sito è grande, ora puoi usare la ricerca di Hugo nella stessa finestra: carica il suo indice in piccole parti invece che tutto insieme. Richiede Hugo 0.173 o successivo ed è ancora sperimentale in Hugo. La [documentazione di configurazione]({{< ref "docs/configuration#theme-parameters" >}}) spiega come attivarla.
+Fuse.js resta la ricerca predefinita. Se il tuo sito è grande, ora puoi usare la ricerca di Hugo nella stessa finestra: carica il suo indice in piccole parti invece che tutto insieme. Richiede Hugo 0.173 o successivo ed è ancora sperimentale in Hugo. La [documentazione di configurazione]({{< ref "docs/configuration#parametri-del-tema" >}}) spiega come attivarla.
 
 ## Analisi che attendono il consenso
 
@@ -87,8 +87,8 @@ Con `requireConsent = true`, Blowfish trattiene gli strumenti di analisi e Fireb
 ## Una documentazione per iniziare
 
 - L'[avvio rapido]({{< ref "docs/quick-start" >}}) ti porta da zero al primo articolo in cinque minuti.
-- Le [ricette (in inglese)]({{< ref path="docs/recipes" lang="en" >}}) sono configurazioni complete da copiare: un blog, una documentazione, un portfolio, una pagina di foto e altro.
-- La [guida per cambiare tema (in inglese)]({{< ref path="docs/switching-themes" lang="en" >}}) ti aiuta a passare da PaperMod, Congo o Stack.
+- Le [ricette]({{< ref "docs/recipes" >}}) sono configurazioni complete da copiare: un blog, una documentazione, un portfolio, una pagina di foto e altro.
+- La [guida per cambiare tema]({{< ref "docs/switching-themes" >}}) ti aiuta a passare da PaperMod, Congo o Stack.
 - La pagina degli shortcode era molto lunga e ora è divisa in cinque pagine. I vecchi link funzionano ancora.
 - La [pagina degli utenti]({{< ref "users" >}}) si può filtrare per tipo di sito, e puoi aggiungere il tuo con un breve modulo invece di una pull request.
 
