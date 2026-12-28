@@ -16,9 +16,11 @@
         <ul class="{{ $ulClass }}">
           {{ range .Site.Menus.footer }}
             <li class=" {{ $liClass }}">
+              {{ $current := partial "menu-current.html" . }}
               <a
                 class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2 flex items-center"
                 href="{{ .URL }}"
+                {{ with $current }}aria-current="{{ . }}"{{ end }}
                 title="{{ .Title }}">
                 {{ if .Pre }}
                   <span {{ if and .Pre .Name }}class="mr-1"{{ end }}>
