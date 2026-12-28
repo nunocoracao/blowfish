@@ -58,6 +58,8 @@ Das Card-Layout ist eine Erweiterung des Seiten-Layouts. Es bietet das gleiche M
 
 Um das Card-Layout zu aktivieren, setzen Sie `homepage.layout = "card"` und `homepage.homepageImage` in der Konfigurationsdatei `params.toml`.
 
+Mit `heroLead` oder `heroButtons` im Front Matter von `content/_index.md` stehen dieser Text und diese Buttons neben dem Bild, und dein Inhalt bekommt darunter die volle Breite. Das passt zu Inhalten mit Rastern oder vielen Abschnitten. `heroImage` ersetzt `homepage.homepageImage`. Die Felder sind beim [Landing-Layout](#landing-layout) beschrieben.
+
 ## Landing-Layout
 
 Das Landing-Layout ist für Produkt-Websites, Dokumentations-Hubs und persönliche Websites gedacht, die ein stärkeres Eröffnungsstatement benötigen. Es beginnt mit einem großzügigen, redaktionellen Hero — Eyebrow, prägnante Headline, Lead-Absatz und Call-to-Action-Buttons — optional hinterlegt mit einem Hero-Bild in voller Breite, das in den globalen Hintergrund übergeht, mit einer gestaffelten Eingangsanimation, die für Besucher mit reduzierter Bewegungspräferenz automatisch deaktiviert wird. Alles unterhalb des Heros ist Standard-Markdown mit Blowfish-Shortcodes, sodass die gesamte Seite portabel und einfach zu pflegen bleibt.

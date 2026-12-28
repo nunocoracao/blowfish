@@ -58,6 +58,8 @@ O layout de cartão é uma extensão do layout de página. Fornece o mesmo níve
 
 Para ativar o layout Cartão, defina `homepage.layout = "card"` e `homepage.homepageImage` no ficheiro de configuração `params.toml`.
 
+Com `heroLead` ou `heroButtons` no front matter de `content/_index.md`, esse texto e esses botões ficam ao lado da imagem e o seu conteúdo ocupa toda a largura abaixo. Adequa-se a conteúdo com grelhas ou muitas secções. `heroImage` substitui `homepage.homepageImage`. Estes campos estão descritos no [layout Landing](#layout-landing).
+
 ## Layout Landing
 
 O layout Landing foi pensado para sites de produto, hubs de documentação e sites pessoais que precisam de uma abertura mais marcante. Abre com um hero espaçoso e editorial — legenda (eyebrow), título de destaque, parágrafo introdutório e botões de call-to-action — opcionalmente apoiado por uma imagem hero de largura total que se dissolve no fundo global, com uma animação de entrada faseada que é automaticamente desativada para os visitantes que preferem movimento reduzido. Tudo o que está abaixo do hero é Markdown padrão e shortcodes do Blowfish, pelo que a página completa se mantém portátil e fácil de manter.

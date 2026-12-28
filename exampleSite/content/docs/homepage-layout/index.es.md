@@ -58,6 +58,8 @@ El diseño de tarjeta es una extensión del diseño de página. Proporciona el m
 
 Para habilitar el diseño Tarjeta, establece `homepage.layout = "card"` y `homepage.homepageImage` en el archivo de configuración `params.toml`.
 
+Con `heroLead` o `heroButtons` en el front matter de `content/_index.md`, ese texto y esos botones aparecen junto a la imagen y tu contenido ocupa todo el ancho debajo. Va bien para contenido con cuadrículas o muchas secciones. `heroImage` sustituye a `homepage.homepageImage`. Estos campos se describen en el [diseño Landing](#diseño-landing).
+
 ## Diseño Landing
 
 El diseño Landing está pensado para sitios de producto, centros de documentación y sitios personales que necesitan una declaración de apertura más contundente. Se abre con un hero espacioso y editorial — eyebrow, titular destacado, párrafo introductorio y botones de llamada a la acción — opcionalmente respaldado por una imagen hero de ancho completo que se funde con el fondo global, con una animación de entrada escalonada que se desactiva automáticamente para los visitantes que prefieren el movimiento reducido. Todo lo que está debajo del hero es Markdown estándar y shortcodes de Blowfish, de modo que la página completa sigue siendo portátil y fácil de mantener.

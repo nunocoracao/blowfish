@@ -55,7 +55,9 @@ Il layout delle schede è un'estensione del layout di pagina. Offre lo stesso li
 
 {{< figure src="img/home-card.png" class="thumbnailshadow" >}}
 
-Per abilitare il layout a scheda, impostare `homepage.layout = “card”` e `homepage.homepageImage` nel file di configurazione `params.toml`. 
+Per abilitare il layout a scheda, impostare `homepage.layout = "card"` e `homepage.homepageImage` nel file di configurazione `params.toml`. 
+
+Con `heroLead` o `heroButtons` nel front matter di `content/_index.md`, quel testo e quei pulsanti stanno accanto all'immagine e il contenuto occupa tutta la larghezza sotto. È adatto a contenuti con griglie o molte sezioni. `heroImage` sostituisce `homepage.homepageImage`. Questi campi sono descritti nel [layout Landing](#landing-layout).
 
 ## Landing layout
 

@@ -58,6 +58,8 @@ The card layout is an extension of the page layout. It provides the same level o
 
 To enable the Card layout, set `homepage.layout = "card"` and `homepage.homepageImage` in the `params.toml` configuration file. 
 
+With `heroLead` or `heroButtons` in the front matter of `content/_index.md`, that text and those buttons sit beside the image and your content gets the full width below. This suits content with grids or many sections. `heroImage` replaces `homepage.homepageImage`. These fields are described under [Landing layout](#landing-layout).
+
 ## Landing layout
 
 The Landing layout is designed for product sites, documentation hubs, and personal sites that need a stronger opening statement. It opens with a spacious, editorial hero — eyebrow, statement headline, lead paragraph, and call-to-action buttons — optionally backed by a full-width hero image that dissolves into the global background, with a staggered entrance animation that is disabled automatically for visitors who prefer reduced motion. Everything below the hero is standard Markdown and Blowfish shortcodes, so the full page stays portable and easy to maintain.

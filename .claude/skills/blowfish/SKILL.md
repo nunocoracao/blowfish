@@ -53,7 +53,7 @@ Front matter overrides most section params per page. Reference table: https://bl
 Point users (and yourself) at the specific page:
 
 - Getting started & colour schemes: https://blowfish.page/docs/getting-started/
-- Homepage layouts (incl. `landing` hero with `heroCaption`/`heroLead`/`heroButtons`/`heroImage` front matter): https://blowfish.page/docs/homepage-layout/
+- Homepage layouts (incl. `landing` hero with `heroCaption`/`heroLead`/`heroButtons`/`heroImage` front matter; `card` uses the last three too, and then puts the content at full width below): https://blowfish.page/docs/homepage-layout/
 - Front matter reference: https://blowfish.page/docs/front-matter/
 - Smallest working setup (one `hugo.toml`): https://blowfish.page/docs/quick-start/ · complete settings for a blog, docs site, portfolio, photo page: https://blowfish.page/docs/recipes/ · renamed settings when moving from PaperMod, Congo or Stack: https://blowfish.page/docs/switching-themes/
 - All 40+ shortcodes, linked by topic with examples: https://blowfish.page/docs/shortcodes/ (download buttons: `button` with `icon`, `version="latest"` and `repo` as a GitHub or Forgejo/Gitea repository URL resolves the newest release or tag at build time)

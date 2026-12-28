@@ -58,6 +58,8 @@ La mise en page carte est une extension de la mise en page page. Elle offre le m
 
 Pour activer la mise en page Carte, définissez `homepage.layout = "card"` et `homepage.homepageImage` dans le fichier de configuration `params.toml`.
 
+Avec `heroLead` ou `heroButtons` dans le front matter de `content/_index.md`, ce texte et ces boutons se placent à côté de l'image et votre contenu occupe toute la largeur en dessous. Cela convient aux contenus avec des grilles ou de nombreuses sections. `heroImage` remplace `homepage.homepageImage`. Ces champs sont décrits dans la section [Landing](#mise-en-page-landing).
+
 ## Mise en page Landing
 
 La mise en page Landing est conçue pour les sites de produits, les hubs de documentation et les sites personnels qui ont besoin d'une entrée en matière plus affirmée. Elle s'ouvre sur un hero spacieux et éditorial — accroche, titre fort, paragraphe d'introduction et boutons d'appel à l'action — éventuellement adossé à une image hero pleine largeur qui se fond dans l'arrière-plan global, avec une animation d'entrée échelonnée qui est automatiquement désactivée pour les visiteurs préférant réduire les animations. Tout ce qui se trouve sous le hero est du Markdown standard et des shortcodes Blowfish, de sorte que la page complète reste portable et facile à maintenir.

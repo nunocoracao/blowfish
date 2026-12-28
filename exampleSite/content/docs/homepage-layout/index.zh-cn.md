@@ -58,6 +58,8 @@ Blowfish 提供了灵活的主页布局，每种设计都有相应的参数可�
 
 如果想要启用 card 布局，请在 `params.toml` 配置文件中设置 `homepage.layout = "card"` 和 `homepage.homepageImage` 。
 
+如果在 `content/_index.md` 的 front matter 中设置了 `heroLead` 或 `heroButtons`，这段文字和按钮会显示在图片旁边，你的内容则在下方占满整个宽度。这适合包含网格或多个章节的内容。`heroImage` 会替代 `homepage.homepageImage`。这些字段的说明见 [Landing 布局](#着陆页布局landing)。
+
 ## 着陆页布局（landing）
 
 着陆页布局（landing）专为产品网站、文档中心以及需要更强开场表达的个人网站而设计。它以一个宽敞、富有编辑感的 hero 区域开场 —— 包含眉标（eyebrow）、主标题、导语段落和号召性按钮 —— 并可选择以一张融入全局背景的全宽 hero 图片作为背景，同时带有错落的入场动画（对于偏好减少动效的访问者会自动禁用）。hero 下方的所有内容都是标准的 Markdown 和 Blowfish 短代码，因此整个页面依然便于迁移和维护。
