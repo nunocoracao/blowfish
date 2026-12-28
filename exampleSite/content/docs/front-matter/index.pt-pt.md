@@ -34,6 +34,8 @@ Os valores predefinidos dos parâmetros de front matter são herdados da [config
 | `featureimagecaption` | _Não definido_ | Legenda para a imagem de destaque. Apresentada apenas no heroStyle `big` |
 | `showHero` | `article.showHero` | Se a imagem em miniatura será mostrada como imagem hero dentro da página do artigo. |
 | `heroStyle` | `article.heroStyle` | Estilo para apresentar a imagem hero, opções válidas são: `basic`, `big`, `background`, `thumbAndBackground`. |
+| `contentWidth` | `article.contentWidth` | Largura do texto do artigo. As opções válidas são: `prose` (largura confortável para leitura), `wide`, `full`. |
+| `contentAlign` | `article.contentAlign` | Posição do texto do artigo em páginas sem índice. As opções válidas são: `center`, `start`. |
 | `imagePosition` | _Não definido_ | Define a posição da imagem de destaque utilizando o atributo `object-position`. Valores válidos são como especificado na [documentação MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
 | `showBreadcrumbs` | `article.showBreadcrumbs` ou `list.showBreadcrumbs` | Se as migalhas de pão são apresentadas no cabeçalho do artigo ou lista. |
 | `showDate` | `article.showDate` | Se a data do artigo é apresentada. A data é definida utilizando o parâmetro `date`. |

@@ -178,6 +178,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `disableImageZoom` | `false` | サイト内のすべての画像の画像ズーム機能を無効にします。 |
 | `disableImageOptimization` | `false` | サイト内のすべての画像の画像サイズ変更と最適化機能を無効にします。Markdown 記法（例：`![](image.jpg)`）の画像は対象外です。 |
 | `disableImageOptimizationMD` | `false` | Markdown 記法（例：`![](image.jpg)`）の画像の画像サイズ変更と最適化機能のみを無効にします。他の画像には適用されます。 |
+| `enableWebP` | `true` | リサイズした JPEG、PNG、TIFF、BMP 画像を WebP に変換します。元の形式を維持するには `false` に設定します。 |
 | `disableTextInHeader` | `false` | ヘッダーのテキストを無効にします。ロゴベースのヘッダーに役立ちます。 |
 | `defaultBackgroundImage` | _未設定_ | `background` ホームページレイアウトと `background` ヒーロースタイルの両方のデフォルトの背景画像です。 |
 | `backgroundCanvas` | `false` | `true` に設定すると、`defaultBackgroundImage` をすべてのページの背後に固定のフルビューポート背景として表示します。ヒーローが独自の固定背景を描画するページ（たとえば、アイキャッチ画像を使用した `background` ヒーロースタイル）では、キャンバスは自動的に抑制されます。また、キャンバスがすでに `defaultBackgroundImage` を表示しているため、ヒーローが `defaultBackgroundImage` にフォールバックすることはなくなります。 |
@@ -240,6 +241,8 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `article.heroStyle` | _未設定_ | ヒーロー画像を表示するスタイルです。有効なオプションは、`basic`、`big`、`background`、`thumbAndBackground` です。`article.showHero = true` の場合にのみ有効。 |
 | `article.layoutBackgroundBlur` | `true` | 背景記事 heroStyle の背景画像をスクロールに合わせてぼかします。 |
 | `article.layoutBackgroundHeaderSpace` | `true` | ヘッダーと本文の間にスペースを追加します。 |
+| `article.contentWidth` | `prose` | 記事本文の幅。有効なオプションは、`prose`（読みやすい幅）、`wide`、`full` です。 |
+| `article.contentAlign` | `center` | 目次のないページでの記事本文の位置。有効なオプションは、`center`、`start` です。 |
 | `article.showBreadcrumbs` | `false` | 記事のヘッダーにパンくずリストを表示するかどうかです。 |
 | `article.showDraftLabel` | `true` | サイトが `--buildDrafts` でビルドされたときに、記事の横にドラフトインジケータを表示するかどうかです。 |
 | `article.showEdit` | `false` | 記事コンテンツを編集するためのリンクを表示するかどうかです。 |

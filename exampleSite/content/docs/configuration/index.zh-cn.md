@@ -181,6 +181,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `disableImageZoom` | `false` | 禁用网站上所有图片缩放功能。 |
 | `disableImageOptimization` | `false` | 禁用图片上所有图片的调整大小和优化功能，使用 Markdown 语法插入的图片（`![](image.jpg)`）除外。 |
 | `disableImageOptimizationMD` | `false` | 所有以 Markdown 语法（`![](image.jpg)`）插入的图片，禁用其调整大小和优化功能。 |
+| `enableWebP` | `true` | 将调整大小后的 JPEG、PNG、TIFF 和 BMP 图片转换为 WebP。设为 `false` 可保留原始格式。 |
 | `backgroundImageWidth` | `1200` | 宽度（以像素为单位）用于缩放背景图像。 |
 | `disableTextInHeader` | `false` | 禁用文本类型的标题，对基于 logo 的标题很有用。 |
 | `defaultBackgroundImage` | 无 | 设置默认背景图，用于 `background` 和 `hero` 布局下的主页。 |
@@ -244,6 +245,8 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `article.heroStyle` | 无 | hero 图像的展示样式，可选的参数值有：`basic`、`big`、`background`、`thumbAndBackground`。仅在 `article.showHero = true` 时生效。 |
 | `article.layoutBackgroundBlur` | `true` | 向下滚动文章页时，是否模糊背景图。 |
 | `article.layoutBackgroundHeaderSpace` | `true` | 在标题和正文之间添加空白区域间隔。 |
+| `article.contentWidth` | `prose` | 文章正文的宽度。合法的值有：`prose`（适合阅读的宽度）、`wide`、`full`。 |
+| `article.contentAlign` | `center` | 没有目录的页面上文章正文的位置。合法的值有：`center`、`start`。 |
 | `article.showBreadcrumbs` | `false` | 是否在标题栏显示面包屑导航。 |
 | `article.showDraftLabel` | `true` | 当使用 `--buildDrafts` 构建网站时，是否在文章旁边显示草稿。 |
 | `article.showEdit` | `false` | 是否展示编辑文章的链接。 |

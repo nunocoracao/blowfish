@@ -33,6 +33,8 @@ I valori predefiniti dei parametri del front metter vengono ereditati dalla [con
 | `featureimagecaption` | _Not set_ | Didascalia per l'immagine in primo piano. Visualizzato solo in heroStyle "big". |
 | `showHero` | `article.showHero` | Se l'immagine in miniatura verrà mostrata come immagine hero all'interno della pagina dell'articolo. |
 | `heroStyle` | `article.heroStyle` | Stile per visualizzare l'immagine hero, le opzioni valide sono: `basic`, `big`, `background`, `thumbAndBackground`. |
+| `contentWidth` | `article.contentWidth` | Larghezza del testo dell'articolo. Le opzioni valide sono: `prose` (larghezza comoda per la lettura), `wide`, `full`. |
+| `contentAlign` | `article.contentAlign` | Posizione del testo dell'articolo nelle pagine senza indice. Le opzioni valide sono: `center`, `start`. |
 | `imagePosition` | _Not set_ | Imposta la posizione dell'immagine in evidenza utilizzando l'attributo `object-position`. I valori validi sono specificati nella [documentazione MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
 | `showBreadcrumbs` | `article.showBreadcrumbs` or `list.showBreadcrumbs` | Se i breadcrumb vengono visualizzati nell'articolo o nell'intestazione dell'elenco. |
 | `showDate` | `article.showDate` | Se viene visualizzata o meno la data dell'articolo. La data viene impostata utilizzando il parametro "data". |

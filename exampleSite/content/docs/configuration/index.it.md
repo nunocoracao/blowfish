@@ -178,6 +178,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `disableImageZoom` | `false` | Disables image zoom feature across all the images in the site. |
 | `disableImageOptimization` | `false` | Disables image resize and optimization features across all the images in the site, except images using markdown syntax (`![](image.jpg)`) |
 | `disableImageOptimizationMD` | `false` | Disables image resize and optimization features only for images using markdown syntax (`![](image.jpg)`). |
+| `enableWebP` | `true` | Converte in WebP le immagini JPEG, PNG, TIFF e BMP ridimensionate. Imposta `false` per mantenere il formato originale. |
 | `disableTextInHeader` | `false` | Disables text in header, useful for logo based headers. |
 | `defaultBackgroundImage` | _Not set_ | Default background image for both `background` homepage layout and `background` hero style |
 | `backgroundCanvas` | `false` | Quando è `true`, mostra `defaultBackgroundImage` come sfondo fisso a tutto schermo dietro ogni pagina. Le pagine il cui hero disegna già un proprio sfondo fisso (ad esempio lo stile hero `background` con un'immagine in evidenza) sopprimono automaticamente il canvas, e gli hero non ricorrono più a `defaultBackgroundImage` come ripiego, dato che il canvas la mostra già. |
@@ -240,6 +241,8 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `article.heroStyle` | _Not set_ | Style to display the hero image, valid options are: `basic`, `big`, `background`, `thumbAndBackground`. Effective only if `article.showHero = true`. |
 | `article.layoutBackgroundBlur` | `true` | Makes the background image in the background article heroStyle blur with the scroll |
 | `article.layoutBackgroundHeaderSpace` | `true` | Add space between the header and the body. |
+| `article.contentWidth` | `prose` | Larghezza del testo dell'articolo. Le opzioni valide sono: `prose` (larghezza comoda per la lettura), `wide`, `full`. |
+| `article.contentAlign` | `center` | Posizione del testo dell'articolo nelle pagine senza indice. Le opzioni valide sono: `center`, `start`. |
 | `article.showBreadcrumbs` | `false` | Whether or not breadcrumbs are displayed in the article header. |
 | `article.showDraftLabel` | `true` | Whether or not the draft indicator is shown next to articles when site is built with `--buildDrafts`. |
 | `article.showEdit` | `false` | Whether or not the link to edit the article content should be displayed. |

@@ -34,6 +34,8 @@ Les valeurs par défaut des paramètres front matter sont héritées de la [conf
 | `featureimagecaption` | _Non défini_ | Légende pour l'image mise en avant. Affichée uniquement dans le heroStyle `big` |
 | `showHero` | `article.showHero` | Si l'image vignette sera affichée comme image hero dans la page de l'article. |
 | `heroStyle` | `article.heroStyle` | Style d'affichage de l'image hero, les options valides sont : `basic`, `big`, `background`, `thumbAndBackground`. |
+| `contentWidth` | `article.contentWidth` | Largeur du texte de l'article. Les options valides sont : `prose` (largeur de lecture confortable), `wide`, `full`. |
+| `contentAlign` | `article.contentAlign` | Position du texte de l'article sur les pages sans table des matières. Les options valides sont : `center`, `start`. |
 | `imagePosition` | _Non défini_ | Définit la position de l'image mise en avant en utilisant l'attribut `object-position`. Les valeurs valides sont comme spécifié dans la [documentation MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
 | `showBreadcrumbs` | `article.showBreadcrumbs` ou `list.showBreadcrumbs` | Si les fils d'Ariane sont affichés dans l'en-tête de l'article ou de la liste. |
 | `showDate` | `article.showDate` | Si la date de l'article est affichée. La date est définie avec le paramètre `date`. |

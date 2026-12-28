@@ -34,6 +34,8 @@ front matter 参数中的默认值是从[基础配置]({{< ref "configuration" >
 | `featureimagecaption` | 无 | 特征图片的说明，仅在 hero 样式的 `big` 风格下展示。 |
 | `showHero` | `article.showHero` | 是否在文章页面将所裸土作为文章页面内的 hero 图片显示。 |
 | `heroStyle` | `article.heroStyle` | hero 图片的风格，合法的值有： `basic`、`big`、`background`、`thumbAndBackground`。 |
+| `contentWidth` | `article.contentWidth` | 文章正文的宽度。合法的值有：`prose`（适合阅读的宽度）、`wide`、`full`。 |
+| `contentAlign` | `article.contentAlign` | 没有目录的页面上文章正文的位置。合法的值有：`center`、`start`。 |
 | `imagePosition` | 无 | 使用 `object-position` 属性设置特色图片的位置。有效值如 [MDN 文档](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it) 所示。 |
 | `showBreadcrumbs` | `article.showBreadcrumbs` or `list.showBreadcrumbs` | 是否在文章或列表页面显示面包屑导航。 |
 | `showDate` | `article.showDate` | 是否显示文章的日期。具体日期使用 `date` 参数设置。 |
