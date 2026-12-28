@@ -1366,6 +1366,9 @@
   .h-full {
     height: 100%;
   }
+  .h-lvh {
+    height: 100lvh;
+  }
   .h-screen {
     height: 100vh;
   }
@@ -5181,6 +5184,11 @@ body:has(#mobile-menu-toggle:checked):not(:has(#mobile-menu-dialog.mobile-menu-s
 .nested-menu:hover .menuhide, .nested-menu:focus-within .menuhide {
   opacity: 1;
   visibility: visible;
+}
+.nested-menu[data-dismissed] .menuhide {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
 }
 .active {
   text-decoration-line: underline;

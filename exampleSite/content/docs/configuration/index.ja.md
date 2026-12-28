@@ -165,11 +165,11 @@ Blowfish は、まず完全に一致する言語、次に基本言語、最後�
 <!-- prettier-ignore-start -->
 | 名前 | デフォルト | 説明 |
 | --- | --- | --- |
-| `params.author.name` | _未設定_ | 著者の名前です。これは、記事のフッターと、プロフィールレイアウトが使用されている場合はホームページに表示されます。 |
+| `params.author.name` | _未設定_ | 著者の名前です。これは、記事のフッターと、プロフィールレイアウトが使用されている場合はトップページに表示されます。 |
 | `params.author.email` | _未設定_ | 著者のメールアドレスです。メールで返信する機能が有効な場合に使用されます。 |
 | `params.author.image` | _未設定_ | 著者の画像ファイルへのパスです。画像は縦横比 1:1 である必要があります。画像は、サイトの `assets/` フォルダに配置することも、外部 URL にすることもできます。 |
 | `params.author.imageQuality` | `96` | フロントページでの画質の劣化を抑えるため、著者の画像ファイルは「高品質」画像として処理されます。値の範囲は 1〜100 です。 |
-| `params.author.headline` | _未設定_ | 著者の見出しを含む Markdown 文字列です。プロフィールホームページの著者の名前の下に表示されます。 |
+| `params.author.headline` | _未設定_ | 著者の見出しを含む Markdown 文字列です。プロフィールレイアウトのトップページで、著者名の下に表示されます。 |
 | `params.author.bio` | _未設定_ | 著者の略歴を含む Markdown 文字列です。記事のフッターに表示されます。 |
 | `params.author.links` | _未設定_ | 著者の詳細と一緒に表示するリンクです。設定ファイルには、コメントを外すだけで有効になるリンクの例が含まれています。リンクが表示される順序は、配列に表示される順序によって決まります。`assets/icons/` に対応する SVG アイコンアセットを提供することで、カスタムリンクを追加できます。 |
 <!-- prettier-ignore-end -->
@@ -178,7 +178,7 @@ Blowfish は、まず完全に一致する言語、次に基本言語、最後�
 
 Blowfish では、訪問者を対応する翻訳ページへブラウザ内だけでリダイレクトできます。この機能はデフォルトでは無効で、サーバー側のコンポーネントは不要です。既存の言語ドロップダウンで選択した言語は、Cookie ではなく `localStorage` に保存されます。
 
-有効にすると、ブラウザの言語によるリダイレクトは、デフォルトではホームページでのみ実行されます。訪問者のブラウザの言語に一致する翻訳がない場合、`fallbackLanguage` の翻訳があればそこへリダイレクトできます。`fallbackLanguage` が設定されていない場合は、Hugo のデフォルトコンテンツ言語が使用されます。ドロップダウンで手動選択した言語は保存され、次回以降の訪問時に、現在のページに対応する翻訳 URL があれば優先されます。
+有効にすると、ブラウザの言語によるリダイレクトは、デフォルトではトップページでのみ実行されます。訪問者のブラウザの言語に一致する翻訳がない場合、`fallbackLanguage` の翻訳があればそこへリダイレクトできます。`fallbackLanguage` が設定されていない場合は、Hugo のデフォルトコンテンツ言語が使用されます。ドロップダウンで手動選択した言語は保存され、次回以降の訪問時に、現在のページに対応する翻訳 URL があれば優先されます。
 
 ```toml
 [languageRedirect]
@@ -226,14 +226,14 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `showLikes` | _未設定_ | 記事とリストのいいねを表示するかどうかです。これには Firebase 統合を有効にする必要があります。以下をご覧ください。 |
 | `robots` | _未設定_ | ロボットがサイトをどのように処理するかを示す文字列です。設定されている場合、ページの head に出力されます。有効な値については、[Google のドキュメント](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives)を参照してください。 |
 | `seo.metaDescriptionOrder` | `["summary", "description", "site"]` | HTML のメタディスクリプションに使用する値の優先順位を指定します。有効な値は `summary`、`description`、`site` です。フロントマターの `description` を `summary` より優先したい場合は、`["description", "summary", "site"]` を使用します。 |
-| `seo.disableTitleSuffix` | `false` | ホームページ以外のページの HTML `<title>` と `<meta name="title">` から、サイトタイトルの接尾辞（` · サイトタイトル`）を取り除き、ページタイトルのみを残します。 |
+| `seo.disableTitleSuffix` | `false` | トップページ以外のページの HTML `<title>` と `<meta name="title">` から、サイトタイトルの接尾辞（` · サイトタイトル`）を取り除き、ページタイトルのみを残します。 |
 | `disableImageZoom` | `false` | サイト内のすべての画像の画像ズーム機能を無効にします。 |
 | `disableImageOptimization` | `false` | サイト内のすべての画像の画像サイズ変更と最適化機能を無効にします。Markdown 記法（例：`![](image.jpg)`）の画像は対象外です。 |
 | `disableImageOptimizationMD` | `false` | Markdown 記法（例：`![](image.jpg)`）の画像の画像サイズ変更と最適化機能のみを無効にします。他の画像には適用されます。 |
 | `enableWebP` | `true` | リサイズした JPEG、PNG、TIFF、BMP 画像を WebP に変換します。元の形式を維持するには `false` に設定します。 |
 | `backgroundImageWidth` | `1200` | 背景画像をリサイズする際の幅（ピクセル単位）です。 |
 | `disableTextInHeader` | `false` | ヘッダーのテキストを無効にします。ロゴベースのヘッダーに役立ちます。 |
-| `defaultBackgroundImage` | _未設定_ | `background` ホームページレイアウトと `background` ヒーロースタイルの両方のデフォルトの背景画像です。 |
+| `defaultBackgroundImage` | _未設定_ | `background` トップページのレイアウトと `background` ヒーロースタイルの両方のデフォルトの背景画像です。 |
 | `backgroundCanvas` | `false` | `true` に設定すると、`defaultBackgroundImage` をすべてのページの背後に固定のフルビューポート背景として表示します。ヒーローが独自の固定背景を描画するページ（たとえば、アイキャッチ画像を使用した `background` ヒーロースタイル）では、キャンバスは自動的に抑制されます。また、キャンバスがすでに `defaultBackgroundImage` を表示しているため、ヒーローが `defaultBackgroundImage` にフォールバックすることはなくなります。 |
 | `defaultFeaturedImage` | _未設定_ | 記事全体のすべての `featured` 画像のデフォルトの背景画像です。ローカルの `featured` 画像によってオーバーライドされます。 |
 | `defaultSocialImage` | _未設定_ | ソーシャルメディア共有（Open Graph と Twitter）用のデフォルト画像。ローカルの `feature` 画像によってオーバーライドされます。 |
@@ -251,7 +251,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `languageRedirect.enabled` | `false` | 多言語サイトでクライアント側の言語リダイレクトを有効にします。後方互換性のため、デフォルトでは無効です。 |
 | `languageRedirect.storageKey` | `"blowfish_preferred_language"` | 言語ドロップダウンで手動選択した言語を保存する `localStorage` のキーです。 |
 | `languageRedirect.fallbackLanguage` | Hugo のデフォルトコンテンツ言語 | ブラウザの言語がどれも一致しない場合のリダイレクト先の言語です。その言語に現在のページの翻訳がある場合に使用されます。 |
-| `languageRedirect.browserRedirectHomeOnly` | `true` | ブラウザの言語によるリダイレクトをデフォルト言語のホームページに限定します。他の言語のホームページへのリンクも含め、個別のページへのリンクを開いた訪問者を戸惑わせないためです。 |
+| `languageRedirect.browserRedirectHomeOnly` | `true` | ブラウザの言語によるリダイレクトをデフォルト言語のトップページに限定します。他の言語のトップページへのリンクも含め、個別のページへのリンクを開いた訪問者を戸惑わせないためです。 |
 | `languageRedirect.storedLanguageRedirect` | `true` | 手動で選択して保存された言語に一致する翻訳がある場合、翻訳されたページへのリダイレクトを許可します。 |
 
 ### ヘッダー(Header)
@@ -271,14 +271,14 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `footer.showAppearanceSwitcher` | `true` | サイトのフッターに外観スイッチャーを表示するかどうかです。 ブラウザのローカルストレージを使用して、訪問者の設定が保持されます。 |
 | `footer.showScrollToTop` | `true` | `true` に設定すると、トップへスクロールの矢印が表示されます。 |
 
-### ホームページ(Homepage)
+### トップページ(Homepage)
 
 | 名前 | デフォルト | 説明 |
 | --- | --- | --- |
-| `homepage.layout` | `"profile"` | ホームページのレイアウトです。有効な値は、`page`、`profile`、`hero`、`card`、`background`、`landing`、`editorial`、`custom` です。`custom` に設定した場合、`/layouts/partials/home/custom.html` ファイルを作成して独自のレイアウトを提供する必要があります。詳細については、[ホームページレイアウト]({{< ref "homepage-layout" >}}) セクションを参照してください。 |
-| `homepage.layoutSwitcher` | `false` | 組み込みのホームページレイアウトをその場でプレビューできるインタラクティブなスイッチャーを表示します。すべてのプレビューレイアウトをレンダリングするため、デモやデザインレビューでの利用を想定しています。 |
-| `homepage.homepageImage` | _未設定_ | `hero` レイアウトと `card` レイアウトで使用される画像です。アセットディレクトリからのローカル画像または外部画像 URL として設定できます。詳細については、[ホームページレイアウト]({{< ref "homepage-layout" >}}) セクションを参照してください。 |
-| `homepage.showRecent` | `false` | ホームページに最近の記事リストを表示するかどうかです。 |
+| `homepage.layout` | `"profile"` | トップページのレイアウトです。有効な値は、`page`、`profile`、`hero`、`card`、`background`、`landing`、`editorial`、`custom` です。`custom` に設定した場合、`/layouts/partials/home/custom.html` ファイルを作成して独自のレイアウトを提供する必要があります。詳細については、[トップページのレイアウト]({{< ref "homepage-layout" >}}) セクションを参照してください。 |
+| `homepage.layoutSwitcher` | `false` | 組み込みのトップページのレイアウトをその場でプレビューできるインタラクティブなスイッチャーを表示します。すべてのプレビューレイアウトをレンダリングするため、デモやデザインレビューでの利用を想定しています。 |
+| `homepage.homepageImage` | _未設定_ | `hero` レイアウトと `card` レイアウトで使用される画像です。アセットディレクトリからのローカル画像または外部画像 URL として設定できます。詳細については、[トップページのレイアウト]({{< ref "homepage-layout" >}}) セクションを参照してください。 |
+| `homepage.showRecent` | `false` | トップページに最近の記事リストを表示するかどうかです。 |
 | `homepage.showRecentItems` | 5 | showRecent が true の場合に表示する記事の数です。変数が0に設定されている場合、または定義されていない場合は、システムはデフォルトで5つの記事に設定されます。 |
 | `homepage.showMoreLink` | `false` | ユーザーを事前に定義された場所に移動する「もっと見る」リンクを投稿の最後に表示するかどうかです。 |
 | `homepage.showMoreLinkDest` | `/posts/` | 「もっと見る」ボタンの移動先です。 |
@@ -286,8 +286,8 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `homepage.cardViewScreenWidth` | `false` | 最近の記事カードギャラリーの幅を拡張して、利用可能な幅全体を使用します。 |
 | `homepage.magazineView` | `false` | 大きな先頭記事とカードのグリッドを表示します。`cardView` より優先され、年ごとのグループ化は行いません。 |
 | `homepage.showRecentTitle` | `true` | 最近の記事の上に見出しを表示します。オフにしてもスクリーンリーダーには読み上げられます。 |
-| `homepage.layoutBackgroundBlur` | `false` | ホームページレイアウトの背景画像をスクロールに合わせてぼかします。 |
-| `homepage.disableHeroImageFilter` | `false` | ホームページの背景画像にフィルターを適用するかどうか。 |
+| `homepage.layoutBackgroundBlur` | `false` | トップページのレイアウトの背景画像をスクロールに合わせてぼかします。 |
+| `homepage.disableHeroImageFilter` | `false` | トップページの背景画像にフィルターを適用するかどうか。 |
 
 ### 記事(Article)
 
