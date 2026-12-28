@@ -1,6 +1,10 @@
 name: Build Theme
 
-on: [pull_request_target]
+# Runs from forks get a read-only token, and the job only runs for Dependabot.
+on: [pull_request]
+
+permissions:
+  contents: write
 
 jobs:
   build:
