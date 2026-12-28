@@ -3,6 +3,7 @@ title: "Erste Schritte"
 weight: 30
 draft: false
 description: "Alle in Blowfish verfügbaren Front-Matter-Variablen."
+featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["installation", "dokumentation"]
 series: ["Dokumentation"]

@@ -49,8 +49,12 @@ Wenn Sie möchten, dass der Tracker nur auf bestimmten Domains ausgeführt wird,
 
 Wenn Sie die Do Not Track Einstellung im Browser berücksichtigen möchten, dann setzen Sie `doNotTrack` auf `true`, Blowfish berücksichtigt die Do Not Track Einstellung standardmäßig nicht.
 
+Um Subresource Integrity (SRI) für das Tracking-Skript von Umami zu aktivieren, setzen Sie den optionalen Parameter `integrity` auf einen gültigen SHA-256-, SHA-384- oder SHA-512-Hash. Blowfish fügt dann automatisch `crossorigin="anonymous"` hinzu.
+
 {{< alert >}}
 **Hinweis:** Wenn Sie Umami Analytics aktivieren, unterstützt Blowfish [Umami Track Event](https://umami.is/docs/track-events) automatisch. Wenn Sie Track Event nicht unterstützen möchten, muss der Parameter `enableTrackEvent` auf `false` gesetzt werden.
+
+**SRI:** Der Host des Skripts muss CORS unterstützen. Wenn sich das Skript beim Anbieter ändert, muss der Integrity-Hash aktualisiert werden. Andernfalls blockieren Browser das Skript und es werden keine Analysedaten mehr erfasst.
 {{< /alert >}}
 
 ```toml
@@ -61,8 +65,9 @@ Wenn Sie die Do Not Track Einstellung im Browser berücksichtigen möchten, dann
   domain = "llama.yoursite.com"
   dataDomains = "yoursite.com,yoursite2.com"
   scriptName = "TRACKER_SCRIPT_NAME"
-  doNotTrack = false
   enableTrackEvent = true
+  doNotTrack = false
+  # integrity = "sha384-YOUR_HASH"
   # beforeSend = "umamiBeforeSend"
 ```
 

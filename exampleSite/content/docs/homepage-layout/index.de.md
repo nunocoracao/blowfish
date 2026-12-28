@@ -58,7 +58,7 @@ Das Card-Layout ist eine Erweiterung des Seiten-Layouts. Es bietet das gleiche M
 
 Um das Card-Layout zu aktivieren, setzen Sie `homepage.layout = "card"` und `homepage.homepageImage` in der Konfigurationsdatei `params.toml`.
 
-Mit `heroLead` oder `heroButtons` im Front Matter von `content/_index.md` stehen dieser Text und diese Buttons neben dem Bild, und dein Inhalt bekommt darunter die volle Breite. Das passt zu Inhalten mit Rastern oder vielen Abschnitten. `heroImage` ersetzt `homepage.homepageImage`. Die Felder sind beim [Landing-Layout](#landing-layout) beschrieben.
+Mit `heroLead` oder `heroButtons` im Front Matter von `content/_index.md` stehen dieser Text und diese Buttons neben dem Bild, und Ihr Inhalt bekommt darunter die volle Breite. Das passt zu Inhalten mit Rastern oder vielen Abschnitten. `heroImage` ersetzt `homepage.homepageImage`. Die Felder sind beim [Landing-Layout](#landing-layout) beschrieben.
 
 ## Landing-Layout
 

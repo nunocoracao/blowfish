@@ -21,6 +21,8 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "dokumentation"]
 | `interval` | **Optional.** Zeit zwischen den Bildern in Millisekunden. Standard ist `2000` (2 s). Mit `0` wird das automatische Abspielen deaktiviert. Es stoppt auch, wenn Leser selbst ein Bild wählen oder reduzierte Bewegung bevorzugen. |
 <!-- prettier-ignore-end -->
 
+Bildunterschriften werden über den Schlüssel zugeordnet. Verwenden Sie bei lokalen Bildern den Dateinamen (z. B. `01.jpg`), bei externen Bildern die vollständige URL.
+
 **Beispiel 1:** 16:9 Seitenverhältnis und ausführliche Bilderliste
 
 ```md
@@ -37,6 +39,14 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "dokumentation"]
 
 {{< carousel images="gallery/*" aspectRatio="21-9" interval="2500" >}}
 
+**Beispiel 3:** Bildunterschriften hinzufügen
+
+```md
+{{</* carousel images="gallery/*" captions="{01.jpg:Erstes Bild mit *Formatierung*,02.jpg:Zweites Bild mit einem [Link](https://example.com)}" */>}}
+```
+
+{{< carousel images="gallery/*" captions="{01.jpg:Erstes Bild mit *Formatierung*,02.jpg:Zweites Bild mit einem [Link](https://example.com)}" >}}
+
 ## Figure
 
 Blowfish enthält einen `figure`-Shortcode zum Hinzufügen von Bildern zu Inhalten. Der Shortcode ersetzt die grundlegende Hugo-Funktionalität, um zusätzliche Leistungsvorteile zu bieten.
@@ -49,7 +59,7 @@ Der `figure`-Shortcode akzeptiert sechs Parameter:
 | Parameter | Beschreibung |
 | --- | --- |
 | `src` | **Erforderlich.** Der lokale Pfad/Dateiname oder die URL des Bildes. Bei Angabe eines Pfads und Dateinamens versucht das Theme, das Bild in folgender Reihenfolge zu finden: Zuerst als [Seitenressource](https://gohugo.io/content-management/page-resources/), die mit der Seite gebündelt ist; dann als Asset im Verzeichnis `assets/`; und schließlich als statisches Bild im Verzeichnis `static/`. |
-| `alt` | [Alternativer Textbeschreibung](https://moz.com/learn/seo/alt-text) für das Bild. |
+| `alt` | [Alternative Textbeschreibung](https://moz.com/learn/seo/alt-text) für das Bild. |
 | `caption` | Markdown für die Bildunterschrift, die unter dem Bild angezeigt wird. |
 | `class` | Zusätzliche CSS-Klassen, die auf das Bild angewendet werden sollen. |
 | `figureClass` | Zusätzliche CSS-Klassen für das umgebende `<figure>`-Element. Nützlich für Galerien. |
@@ -79,13 +89,15 @@ Blowfish unterstützt auch die automatische Konvertierung von Bildern, die mit S
 ![Abstraktes lila Kunstwerk](abstract.jpg "Foto von [Jr Korpa](https://unsplash.com/@jrkorpa) auf [Unsplash](https://unsplash.com/)")
 ```
 
-{{< figure src="abstract.jpg" alt="Abstract purple artwork" caption="Foto von [Jr Korpa](https://unsplash.com/@jrkorpa) auf [Unsplash](https://unsplash.com/)" >}}
+{{< figure src="abstract.jpg" alt="Abstraktes lila Kunstwerk" caption="Foto von [Jr Korpa](https://unsplash.com/@jrkorpa) auf [Unsplash](https://unsplash.com/)" >}}
 
 ## Gallery
 
 `gallery` ermöglicht es Ihnen, mehrere Bilder auf einmal in einer responsiven Weise mit vielfältigeren und interessanteren Layouts zu präsentieren.
 
 Um Bilder zur Galerie hinzuzufügen, verwenden Sie `img`-Tags für jedes Bild und fügen Sie `class="grid-wXX"` hinzu, damit die Galerie die Spaltenbreite für jedes Bild identifizieren kann. Die standardmäßig verfügbaren Breiten beginnen bei 10% und gehen bis zu 100% in 5%-Schritten. Um beispielsweise die Breite auf 65% zu setzen, setzen Sie die Klasse auf `grid-w65`. Zusätzlich sind auch Breiten für 33% und 66% verfügbar, um Galerien mit 3 Spalten zu erstellen. Sie können auch Tailwinds responsive Indikatoren nutzen, um ein responsives Raster zu haben.
+
+Wenn Sie Bildunterschriften benötigen, können Sie den Shortcode `figure` innerhalb der Galerie verwenden. Legen Sie dabei die Rasterbreite mit `figureClass` am `figure` fest und geben Sie den Text mit `caption` an.
 
 Um einen ganzen Ordner mit Bildern zu zeigen, verwenden Sie `images` statt `img`-Tags. Bildunterschriften kommen aus dem `title` des Bildes in den [Page Resources](https://gohugo.io/content-management/page-resources/#metadata), Alternativtexte aus `params.alt`.
 
@@ -152,6 +164,24 @@ Um einen ganzen Ordner mit Bildern zu zeigen, verwenden Sie `images` statt `img`
   <img alt="" src="gallery/07.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
 {{< /gallery >}}
 
+<br/><br/><br/>
+
+**Beispiel 3: Galerie mit Bildunterschriften (mit `figure`)**
+
+```md
+{{</* gallery */>}}
+  {{</* figure src="gallery/01.jpg" alt="Galeriebild 1" caption="Erste Bildunterschrift" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/02.jpg" alt="Galeriebild 2" caption="Zweite Bildunterschrift" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/03.jpg" alt="Galeriebild 3" caption="Dritte Bildunterschrift" figureClass="grid-w33" */>}}
+{{</* /gallery */>}}
+```
+
+{{< gallery >}}
+  {{< figure src="gallery/01.jpg" alt="Galeriebild 1" caption="Erste Bildunterschrift" figureClass="grid-w33" >}}
+  {{< figure src="gallery/02.jpg" alt="Galeriebild 2" caption="Zweite Bildunterschrift" figureClass="grid-w33" >}}
+  {{< figure src="gallery/03.jpg" alt="Galeriebild 3" caption="Dritte Bildunterschrift" figureClass="grid-w33" >}}
+{{< /gallery >}}
+
 ## Video
 
 Blowfish enthält einen `video`-Shortcode, um lokale oder externe Videos in Inhalte einzubetten. Der Shortcode rendert einen `<figure>`-Wrapper mit einem responsiven Videoplayer und einer optionalen Bildunterschrift.
@@ -216,7 +246,7 @@ Eine Verknüpfung zum Einbetten von YouTube-Videos mit der [lite-youtube-embed](
 {{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools Demo" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools Demo" >}}
 
 **Beispiel 2:**
 
@@ -236,6 +266,6 @@ Um mehrere Optionen wie unten gezeigt zu verketten, müssen Sie das Zeichen `&` 
 {{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools Demo" params="start=130&end=10&controls=0" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools Demo" params="start=130&end=10&controls=0" >}}
 
 Weitere Informationen finden Sie im [youtubeLite GitHub-Repo](https://github.com/paulirish/lite-youtube-embed/blob/master/readme.md#custom-player-parameters) und auf der YouTube-Seite für [Player-Parameter](https://developers.google.com/youtube/player_parameters#Parameters).

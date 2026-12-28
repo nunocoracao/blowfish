@@ -15,18 +15,20 @@ Admonitions ermöglichen es Ihnen, auffällige Hinweisboxen in Ihren Inhalt einz
 Admonitions dienen einem ähnlichen Zweck wie der Alert-Shortcode, werden jedoch über Hugo-Render-Hooks implementiert. Der Hauptunterschied liegt in der Syntax: Admonitions verwenden Markdown-Syntax, was sie portabler über verschiedene Plattformen macht, während Shortcodes Hugo-spezifisch sind. Die Syntax ähnelt GitHub-Alerts:
 
 ```md
-> [!NOTE]
-> Eine Admonition vom Typ Note.
+> [!TIP]
+> Eine Admonition vom Typ Tip.
 
-> [!TIP]+ Benutzerdefinierter Titel
+> [!TIP]+ Benutzerdefinierter Titel + eigenes Icon
 > Eine einklappbare Admonition mit benutzerdefiniertem Titel.
+{icon="twitter"}
 ```
 
-> [!NOTE]
-> Eine Admonition vom Typ Note.
+> [!TIP]
+> Eine Admonition vom Typ Tip.
 
-> [!TIP]+ Benutzerdefinierter Titel
+> [!TIP]+ Benutzerdefinierter Titel + eigenes Icon
 > Eine einklappbare Admonition mit benutzerdefiniertem Titel.
+{icon="twitter"}
 
 Das Alert-Zeichen (`+` oder `-`) ist optional, um zu steuern, ob die Admonition eingeklappt ist oder nicht. Beachten Sie, dass das Alert-Zeichen nur mit Obsidian kompatibel ist.
 
