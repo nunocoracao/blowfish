@@ -1,0 +1,89 @@
+name: Check users page
+
+on:
+  schedule:
+    - cron: "0 5 1 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  # Opens all the listed sites, so it gets a read-only token and no secrets.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --ignore-scripts
+      - run: mkdir "$RUNNER_TEMP/users"
+      - name: Look for sites that are gone or changed theme
+        run: node scripts/users.cjs check "$RUNNER_TEMP/users/report.md"
+      # 24 a month: each site gets a new screenshot about twice a year.
+      - name: Retake the oldest screenshots
+        run: |
+          node scripts/users.cjs shots 24
+          cp -R exampleSite/data/users "$RUNNER_TEMP/users/data"
+          cp -R exampleSite/assets/users "$RUNNER_TEMP/users/assets"
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v7
+        with:
+          name: users
+          path: ${{ runner.temp }}/users
+          retention-days: 7
+
+  report:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: users
+          path: ${{ runner.temp }}/users
+      - run: |
+          cp "$RUNNER_TEMP"/users/data/*.json exampleSite/data/users/
+          cp "$RUNNER_TEMP"/users/assets/*.webp exampleSite/assets/users/
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: 📸 Refresh screenshots on the users page
+          title: 📸 Refresh screenshots on the users page
+          body:
+            The oldest screenshots, taken again. Sites that did not load keep
+            the one they had.
+          labels: automated pr
+          branch: users-screenshots
+          add-paths: |
+            exampleSite/data/users
+            exampleSite/assets/users
+      # One issue, updated each month and closed when there is nothing to report.
+      - name: Report
+        run: |
+          title="Users page: sites that need a look"
+          report="$RUNNER_TEMP/users/report.md"
+          number="$(gh issue list --state open --app github-actions --search "in:title \"$title\"" --json number --jq '.[0].number // empty')"
+          if grep -q '^### ' "$report"; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$report"
+            else
+              gh issue create --title "$title" --body-file "$report"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "All sites are fine now."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
