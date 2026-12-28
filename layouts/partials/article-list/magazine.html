@@ -1,0 +1,19 @@
+{{/*
+  A large lead article followed by a grid of cards.
+
+  Input: dict with
+    pages  the articles
+    lead   whether the first article is the lead, so false after the first page
+  */}}
+{{ $pages := .pages }}
+{{ if and .lead $pages }}
+  {{ partial "article-link/lead.html" (index $pages 0) }}
+  {{ $pages = after 1 $pages }}
+{{ end }}
+{{ with $pages }}
+  <section class="article-list mt-10 grid w-full gap-4 sm:grid-cols-2 md:grid-cols-3">
+    {{ range . }}
+      {{ partial "article-link/card.html" . }}
+    {{ end }}
+  </section>
+{{ end }}

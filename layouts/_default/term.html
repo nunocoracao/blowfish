@@ -34,7 +34,10 @@
     {{ $cardViewScreenWidth := site.Params.term.cardViewScreenWidth | default false }}
     {{ $groupByYear := .Params.groupByYear | default (site.Params.term.groupByYear | default false) }}
 
-    {{ if not $cardView }}
+    {{ if .Params.magazineView | default (site.Params.term.magazineView | default false) }}
+      {{ $paginator := .Paginate .Pages.ByDate.Reverse }}
+      {{ partial "article-list/magazine.html" (dict "pages" $paginator.Pages "lead" (eq $paginator.PageNumber 1)) }}
+    {{ else if not $cardView }}
 
       <section class="article-list space-y-10 w-full">
         {{ range (.Paginate (.Pages.GroupByDate "2006")).PageGroups }}

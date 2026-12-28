@@ -23,6 +23,8 @@ Les valeurs par défaut des paramètres front matter sont héritées de la [conf
 | `editURL` | `article.editURL` | Lorsque `showEdit` est actif, l'URL du lien d'édition. |
 | `editAppendPath` | `article.editAppendPath` | Lorsque `showEdit` est actif, si le chemin vers l'article actuel doit être ajouté à l'URL définie dans `editURL`. |
 | `groupByYear` | `list.groupByYear` | Si les articles sont groupés par année sur les pages de liste. |
+| `magazineView` | `list.magazineView` | Affiche un grand article principal suivi d'une grille de cartes. Prioritaire sur `cardView`, sans regroupement par année. |
+| `includeSubsections` | `list.includeSubsections` | Liste les articles de toutes les sections imbriquées, du plus récent au plus ancien, au lieu des sections elles-mêmes. |
 | `menu` | _Non défini_ | Lorsqu'une valeur est fournie, un lien vers cet article apparaîtra dans les menus nommés. Les valeurs valides sont `main` ou `footer`. |
 | `robots` | _Non défini_ | Chaîne indiquant comment les robots doivent traiter cet article. Si défini, il sera affiché dans l'en-tête de la page. Consultez [la documentation Google](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives) pour les valeurs valides. |
 | `sharingLinks` | `article.sharingLinks` | Quels liens de partage afficher à la fin de cet article. Lorsque non fourni ou défini sur `false`, aucun lien ne sera affiché. |
@@ -37,6 +39,9 @@ Les valeurs par défaut des paramètres front matter sont héritées de la [conf
 | `contentWidth` | `article.contentWidth` | Largeur du texte de l'article. Les options valides sont : `prose` (largeur de lecture confortable), `wide`, `full`. |
 | `contentAlign` | `article.contentAlign` | Position du texte de l'article sur les pages sans table des matières. Les options valides sont : `center`, `start`. |
 | `imagePosition` | _Non défini_ | Définit la position de l'image mise en avant en utilisant l'attribut `object-position`. Les valeurs valides sont comme spécifié dans la [documentation MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
+| `imageFit` | `imageFit` | Comment l'image hero remplit son cadre. `cover` recadre l'image, `contain` l'affiche en entier. |
+| `imagePositionFeature` | `imagePositionFeature` | Comme `imagePosition`, pour les vignettes des listes et des cartes. |
+| `imageFitFeature` | `imageFitFeature` | Comme `imageFit`, pour les vignettes des listes et des cartes. |
 | `showBreadcrumbs` | `article.showBreadcrumbs` ou `list.showBreadcrumbs` | Si les fils d'Ariane sont affichés dans l'en-tête de l'article ou de la liste. |
 | `showDate` | `article.showDate` | Si la date de l'article est affichée. La date est définie avec le paramètre `date`. |
 | `showDateUpdated` | `article.showDateUpdated` | Si la date de mise à jour de l'article est affichée. La date est définie avec le paramètre `lastmod`. |
@@ -50,6 +55,7 @@ Les valeurs par défaut des paramètres front matter sont héritées de la [conf
 | `showWordCount` | `article.showWordCount` | Si le nombre de mots de l'article est affiché. |
 | `showComments` | `article.showComments` | Si le [partial commentaires]({{< ref "partials#comments" >}}) est inclus après le pied de page de l'article. |
 | `showSummary` | `list.showSummary` | Si le résumé de l'article doit être affiché sur les pages de liste. |
+| `showDescription` | `list.showDescription` | Affiche la `description` de l'article au lieu du résumé. Les articles sans description affichent le résumé si `showSummary` est activé. |
 | `showViews` | `article.showViews` | Si les vues de l'article doivent être affichées dans les listes et la vue détaillée. Cela nécessite une intégration Firebase. Consultez [cette page]({{< ref "firebase-views" >}}) pour un guide sur l'intégration de Firebase. |
 | `showLikes` | `article.showLikes` | Si les likes de l'article doivent être affichés dans les listes et la vue détaillée. Cela nécessite une intégration Firebase. Consultez [cette page]({{< ref "firebase-views" >}}) pour un guide sur l'intégration de Firebase. |
 | `seriesOpened` | `article.seriesOpened` | Si le module de série sera affiché ouvert par défaut ou non. |

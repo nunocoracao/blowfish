@@ -4,11 +4,13 @@
   {{ if index .Site.Params.homepage "showRecentItems" }}
     {{ $recentArticles = .Site.Params.homepage.showRecentItems }}
   {{ end }}
-  {{ $centered := and (in (slice "profile" "background" "hero" "landing") .Site.Params.homepage.layout) (not .Site.Params.homepage.cardView) (not .Site.Params.homepage.layoutSwitcher) }}
+  {{ $centered := and (in (slice "profile" "background" "hero" "landing") .Site.Params.homepage.layout) (not .Site.Params.homepage.cardView) (not .Site.Params.homepage.magazineView) (not .Site.Params.homepage.layoutSwitcher) }}
   <div class="{{ if $centered }}recent-articles--centered{{ end }}">
-    <h2 class="mt-12 text-2xl font-extrabold mb-6">{{ i18n "shortcode.recent_articles" | emojify }}</h2>
+    <h2 class="{{ if .Site.Params.homepage.showRecentTitle | default true }}mt-12 text-2xl font-extrabold mb-6{{ else }}sr-only{{ end }}">{{ i18n "shortcode.recent_articles" | emojify }}</h2>
 
-    {{ if and .Site.Params.homepage.cardView (not .Site.Params.homepage.cardViewScreenWidth) | default false }}
+    {{ if .Site.Params.homepage.magazineView | default false }}
+      {{ partial "recent-articles/magazine.html" . }}
+    {{ else if and .Site.Params.homepage.cardView (not .Site.Params.homepage.cardViewScreenWidth) | default false }}
       {{ partial "recent-articles/cardview.html" . }}
     {{ else if and .Site.Params.homepage.cardView .Site.Params.homepage.cardViewScreenWidth | default false }}
       {{ partial "recent-articles/cardview-fullwidth.html" . }}

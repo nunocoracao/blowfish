@@ -50,6 +50,9 @@
   {{ with $.Params.imagePosition | default $defaultPosition }}
     {{ $style = printf "object-position: %s;" . }}
   {{ end }}
+  {{ with $.Params.imageFit | default site.Params.imageFit }}
+    {{ $style = printf "%sobject-fit: %s;" $style . }}
+  {{ end }}
   <div class="overflow-hidden rounded-xl h-36 md:h-56 lg:h-72">
     <img
       src="{{ . }}"

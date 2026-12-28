@@ -23,6 +23,8 @@ I valori predefiniti dei parametri del front metter vengono ereditati dalla [con
 | `editURL` | `article.editURL` | Quando "showEdit" è attivo, l'URL per il collegamento di modifica. |
 | `editAppendPath` | `article.editAppendPath` | Quando "showEdit" è attivo, indica se il percorso dell'articolo corrente deve essere aggiunto o meno all'URL impostato in "editURL". |
 | `groupByYear` | `list.groupByYear` | Se gli articoli sono raggruppati o meno per anno nelle pagine di elenco. |
+| `magazineView` | `list.magazineView` | Mostra un grande articolo principale seguito da una griglia di schede. Ha la precedenza su `cardView` e non raggruppa per anno. |
+| `includeSubsections` | `list.includeSubsections` | Elenca gli articoli di tutte le sezioni annidate, dal più recente, al posto delle sezioni stesse. |
 | `menu` | _Not set_ | Quando viene fornito un valore, nei menu denominati verrà visualizzato un collegamento a questo articolo. I valori validi sono "main" o "footer". |
 | `robots` | _Not set_ | Stringa che indica come i robots dovrebbero gestire questo articolo. Se impostato, verrà visualizzato nell'intestazione della pagina. Fare riferimento ai [documenti di Google](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives) per i valori validi. |
 | `sharingLinks` | `article.sharingLinks` | Quali link di condivisione visualizzare alla fine di questo articolo. Se non fornito o impostato su "false", non verrà visualizzato alcun collegamento. |
@@ -36,6 +38,9 @@ I valori predefiniti dei parametri del front metter vengono ereditati dalla [con
 | `contentWidth` | `article.contentWidth` | Larghezza del testo dell'articolo. Le opzioni valide sono: `prose` (larghezza comoda per la lettura), `wide`, `full`. |
 | `contentAlign` | `article.contentAlign` | Posizione del testo dell'articolo nelle pagine senza indice. Le opzioni valide sono: `center`, `start`. |
 | `imagePosition` | _Not set_ | Imposta la posizione dell'immagine in evidenza utilizzando l'attributo `object-position`. I valori validi sono specificati nella [documentazione MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
+| `imageFit` | `imageFit` | Come l'immagine hero riempie il suo spazio. `cover` ritaglia l'immagine, `contain` la mostra intera. |
+| `imagePositionFeature` | `imagePositionFeature` | Come `imagePosition`, per le miniature in elenchi e schede. |
+| `imageFitFeature` | `imageFitFeature` | Come `imageFit`, per le miniature in elenchi e schede. |
 | `showBreadcrumbs` | `article.showBreadcrumbs` or `list.showBreadcrumbs` | Se i breadcrumb vengono visualizzati nell'articolo o nell'intestazione dell'elenco. |
 | `showDate` | `article.showDate` | Se viene visualizzata o meno la data dell'articolo. La data viene impostata utilizzando il parametro "data". |
 | `showDateUpdated` | `article.showDateUpdated` | Se viene visualizzata o meno la data di aggiornamento dell'articolo. La data viene impostata utilizzando il parametro "lastmod". |
@@ -49,6 +54,7 @@ I valori predefiniti dei parametri del front metter vengono ereditati dalla [con
 | `showWordCount` | `article.showWordCount` | Se viene visualizzato o meno il conteggio delle parole dell'articolo. |
 | `showComments` | `article.showComments` | Se il [commenti parziali]({{< ref "partials#comments" >}}) è incluso o meno dopo il piè di pagina dell'articolo. |
 | `showSummary` | `list.showSummary` | Se il riepilogo dell'articolo deve essere visualizzato o meno nelle pagine di elenco. |
+| `showDescription` | `list.showDescription` | Mostra la `description` dell'articolo al posto del riepilogo. Gli articoli senza descrizione mostrano il riepilogo se `showSummary` è attivo. |
 | `showViews` | `article.showViews` | Se le visualizzazioni degli articoli devono essere visualizzate o meno negli elenchi e nella visualizzazione dettagliata. Ciò richiede un'integrazione Firebase. Controlla [questa pagina]({{< ref "firebase-views" >}}) per una guida su come integrare Firebase in Blowfish |
 | `showLikes` | `article.showLikes` | Se l'articolo piace o meno deve essere visualizzato negli elenchi e nella vista dettagliata. Ciò richiede un'integrazione Firebase. Controlla [questa pagina]({{< ref "firebase-views" >}}) per una guida su come integrare Firebase in Blowfish |
 | `seriesOpened` | `article.seriesOpened` | Se il modulo della serie verrà visualizzato aperto per impostazione predefinita o meno. |

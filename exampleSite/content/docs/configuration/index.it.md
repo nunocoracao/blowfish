@@ -186,6 +186,9 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `defaultSocialImage` | _Not set_ | Default image for social media sharing (Open Graph and Twitter). Will be overridden by a local `feature` image if available. |
 | `hotlinkFeatureImage` | `false` | Hotlink external images in article feature images and article cards. Those images will not be processed by Hugo. |
 | `imagePosition` | _Not set_ | Sets the position of the default image using `object-position` attribute. Valid values are as specified in the [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
+| `imageFit` | `cover` | Come l'immagine hero riempie il suo spazio. `cover` ritaglia l'immagine, `contain` la mostra intera. |
+| `imagePositionFeature` | `imagePosition` | Come `imagePosition`, per le miniature in elenchi e schede. |
+| `imageFitFeature` | `cover` | Come `imageFit`, per le miniature in elenchi e schede. |
 | `highlightCurrentMenuArea` | _Not set_ | Marks menu entries in the main menu when selected |
 | `smartTOC` | _Not set_ | Activate smart Table of Contents, items in view will be highlighted. |
 | `smartTOCHideUnfocusedChildren` | _Not set_ | When smart Table of Contents is turned on, this will hide deeper levels of the table when they are not in focus. |
@@ -214,7 +217,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 
 | Name | Default | Description |
 | --- | --- | --- |
-| `homepage.layout` | `"profile"` | The layout of the homepage. Valid values are `page`, `profile`, `hero`, `card`, `background`, `landing`, or `custom`. When set to `custom`, you must provide your own layout by creating a `/layouts/partials/home/custom.html` file. Refer to the [Homepage Layout]({{< ref "homepage-layout" >}}) section for more details. |
+| `homepage.layout` | `"profile"` | The layout of the homepage. Valid values are `page`, `profile`, `hero`, `card`, `background`, `landing`, `editorial`, or `custom`. When set to `custom`, you must provide your own layout by creating a `/layouts/partials/home/custom.html` file. Refer to the [Homepage Layout]({{< ref "homepage-layout" >}}) section for more details. |
 | `homepage.layoutSwitcher` | `false` | Mostra un selettore interattivo che consente di visualizzare in anteprima, direttamente nella pagina, i layout integrati della homepage. Pensato per demo e revisioni di design, poiché renderizza tutti i layout in anteprima. |
 | `homepage.homepageImage` | _Not set_ | Image to be used in `hero` and `card` layouts. Can be set as local image from asset directory or external image url. Refer to the [Homepage Layout]({{< ref "homepage-layout" >}}) section for more details. |
 | `homepage.showRecent` | `false` | Whether or not to display the recent articles list on the homepage. |
@@ -223,6 +226,8 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `homepage.showMoreLinkDest` | `/posts` | The destination of the show more button. |
 | `homepage.cardView` | `false` | Display recent articles as a gallery of cards. |
 | `homepage.cardViewScreenWidth` | `false` | Enhance the width of the recent articles card gallery to take the full width available. |
+| `homepage.magazineView` | `false` | Mostra un grande articolo principale seguito da una griglia di schede. Ha la precedenza su `cardView` e non raggruppa per anno. |
+| `homepage.showRecentTitle` | `true` | Mostra il titolo sopra gli articoli recenti. Se disattivato, gli screen reader lo annunciano comunque. |
 | `homepage.layoutBackgroundBlur` | `false` | Makes the background image in the homepage layout blur with the scroll |
 | `homepage.disableHeroImageFilter` | `false` | Whether to apply an image filter on the homepage background. |
 
@@ -275,6 +280,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `list.layoutBackgroundHeaderSpace` | `true` | Add space between the header and the body. |
 | `list.showTableOfContents` | `false` | Whether or not the table of contents is displayed on list pages. |
 | `list.showSummary` | `false` | Whether or not article summaries are displayed on list pages. If a summary is not provided in the [front matter]({{< ref "front-matter" >}}), one will be auto generated using the `summaryLength` parameter in the [site configuration](#configurazioni-del-sito). |
+| `list.showDescription` | `false` | Mostra la `description` dell'articolo al posto del riepilogo. Gli articoli senza descrizione mostrano il riepilogo se `showSummary` è attivo. |
 | `list.showViews` | `false` | Whether or not list views are displayed. This requires firebase integrations to be enabled, look below. |
 | `list.showLikes` | `false` | Whether or not list likes are displayed. This requires firebase integrations to be enabled, look below. |
 | `list.showCards` | `false` | Whether or not each article is displayed as a card or as simple inline text. |
@@ -282,6 +288,8 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `list.groupByYear` | `true` | Whether or not articles are grouped by year on list pages. |
 | `list.cardView` | `false` | Display lists as a gallery of cards. |
 | `list.cardViewScreenWidth` | `false` | Enhance the width of card galleries in lists to take the full width available. |
+| `list.magazineView` | `false` | Mostra un grande articolo principale seguito da una griglia di schede. Ha la precedenza su `cardView` e non raggruppa per anno. |
+| `list.includeSubsections` | `false` | Elenca gli articoli di tutte le sezioni annidate, dal più recente, al posto delle sezioni stesse. |
 | `list.constrainItemsWidth` | `false` | Limit item width to `prose` to increase readability. Useful when no feature images are available. |
 | `list.showTableOfContents` | `false` | Whether or not the table of contents is displayed on articles. |
 
@@ -303,6 +311,8 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `taxonomy.showLikes` | `false` | Whether or not article likes are displayed. This requires firebase integrations to be enabled, look below. |
 | `taxonomy.showTableOfContents` | `false` | Whether or not the table of contents is displayed on taxonomies. |
 | `taxonomy.cardView` | `false` | Display lists as a gallery of cards. |
+| `taxonomy.showArticles` | `false` | Mostra ogni termine con i suoi tre articoli più recenti. |
+| `taxonomy.orderByCount` | `false` | Ordina i termini per numero di articoli anziché per nome. |
 
 ### Term
 
@@ -317,6 +327,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `term.groupByYear` | `false` | Whether or not articles are grouped by year on term pages. |
 | `term.cardView` | `false` | Display lists as a gallery of cards. |
 | `term.cardViewScreenWidth` | `false` | Enhance the width of card galleries in lists to take the full width available. |
+| `term.magazineView` | `false` | Mostra un grande articolo principale seguito da una griglia di schede. Ha la precedenza su `cardView` e non raggruppa per anno. |
 
 ### Firebase
 

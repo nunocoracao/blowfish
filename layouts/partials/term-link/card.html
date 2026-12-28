@@ -8,6 +8,7 @@
 {{ $featureImageHover := site.Params.list.featureImageHover | default false }}
 {{ if isset .Page.Params "featureImageHover" }}{{ $featureImageHover = .Page.Params.featureImageHover }}{{ end }}
 {{ $featureImagePosition := .Page.Params.imagePositionFeature | default site.Params.imagePositionFeature | default site.Params.imagePosition }}
+{{ $featureImageFit := .Page.Params.imageFitFeature | default site.Params.imageFitFeature }}
 {{ $p := .Page }}
 {{ with partial "functions/feature-image.html" .Page }}
   {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
@@ -48,11 +49,11 @@
           decoding="async"
           fetchpriority="low"
           class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {{ if $featureImageHover }}group-hover:scale-[1.03]{{ end }}"
-          {{ with $featureImagePosition }}style="object-position: {{ . }};"{{ end }} />
+          style="{{ with $featureImagePosition }}object-position: {{ . }};{{ end }}{{ with $featureImageFit }}object-fit: {{ . }};{{ end }}" />
       </figure>
     {{ end }}
     {{ if site.Params.taxonomy.showTermCount | default true }}
-      <span class="absolute bottom-0 right-0 m-2">
+      <span class="absolute bottom-0 end-0 m-2">
         <span class="flex">
           <span
             class="rounded-md border border-primary-400 px-1 py-[1px] text-xl font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">

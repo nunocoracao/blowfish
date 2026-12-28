@@ -186,6 +186,9 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `defaultSocialImage` | _未設定_ | ソーシャルメディア共有（Open Graph と Twitter）用のデフォルト画像。ローカルの `featured` 画像によってオーバーライドされます。 |
 | `hotlinkFeatureImage` | `false` | 記事のアイキャッチ画像や記事カードで外部画像をホットリンクします。これらの画像は Hugo によって処理されません。 |
 | `imagePosition` | _未設定_ | `object-position` 属性を使用してデフォルト画像の位置を設定します。有効な値は [MDN ドキュメント](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it) に記載されています。 |
+| `imageFit` | `cover` | ヒーロー画像の収め方。`cover` は枠に合わせて切り抜き、`contain` は画像全体を表示します。 |
+| `imagePositionFeature` | `imagePosition` | `imagePosition` と同じ設定で、リストやカードのサムネイルに適用されます。 |
+| `imageFitFeature` | `cover` | `imageFit` と同じ設定で、リストやカードのサムネイルに適用されます。 |
 | `highlightCurrentMenuArea` | _未設定_ | メインメニューのメニュー項目が選択されているときにマークを付けます。 |
 | `smartTOC` | _未設定_ | スマート目次をアクティブにします。表示されている項目が強調表示されます。 |
 | `smartTOCHideUnfocusedChildren` | _未設定_ | スマート目次がオンになっている場合、フォーカスされていないときに、テーブルのより深いレベルが非表示になります。 |
@@ -214,7 +217,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 
 | 名前 | デフォルト | 説明 |
 | --- | --- | --- |
-| `homepage.layout` | `"profile"` | ホームページのレイアウトです。有効な値は、`page`、`profile`、`hero`、`card`、`background`、`landing`、`custom` です。`custom` に設定した場合、`/layouts/partials/home/custom.html` ファイルを作成して独自のレイアウトを提供する必要があります。詳細については、[ホームページレイアウト]({{< ref "homepage-layout" >}}) セクションを参照してください。 |
+| `homepage.layout` | `"profile"` | ホームページのレイアウトです。有効な値は、`page`、`profile`、`hero`、`card`、`background`、`landing`、`editorial`、`custom` です。`custom` に設定した場合、`/layouts/partials/home/custom.html` ファイルを作成して独自のレイアウトを提供する必要があります。詳細については、[ホームページレイアウト]({{< ref "homepage-layout" >}}) セクションを参照してください。 |
 | `homepage.layoutSwitcher` | `false` | 組み込みのホームページレイアウトをその場でプレビューできるインタラクティブなスイッチャーを表示します。すべてのプレビューレイアウトをレンダリングするため、デモやデザインレビューでの利用を想定しています。 |
 | `homepage.homepageImage` | _未設定_ | `hero` レイアウトと `card` レイアウトで使用される画像です。アセットディレクトリからのローカル画像または外部画像 URL として設定できます。詳細については、[ホームページレイアウト]({{< ref "homepage-layout" >}}) セクションを参照してください。 |
 | `homepage.showRecent` | `false` | ホームページに最近の記事リストを表示するかどうかです。 |
@@ -223,6 +226,8 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `homepage.showMoreLinkDest` | `/posts` | 「もっと見る」ボタンの移動先です。 |
 | `homepage.cardView` | `false` | 最近の記事をカードのギャラリーとして表示します。 |
 | `homepage.cardViewScreenWidth` | `false` | 最近の記事カードギャラリーの幅を拡張して、利用可能な幅全体を使用します。 |
+| `homepage.magazineView` | `false` | 大きな先頭記事とカードのグリッドを表示します。`cardView` より優先され、年ごとのグループ化は行いません。 |
+| `homepage.showRecentTitle` | `true` | 最近の記事の上に見出しを表示します。オフにしてもスクリーンリーダーには読み上げられます。 |
 | `homepage.layoutBackgroundBlur` | `false` | ホームページレイアウトの背景画像をスクロールに合わせてぼかします。 |
 | `homepage.disableHeroImageFilter` | `false` | ホームページの背景画像にフィルターを適用するかどうか。 |
 
@@ -275,6 +280,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `list.layoutBackgroundHeaderSpace` | `true` | ヘッダーと本文の間にスペースを追加します。 |
 | `list.showTableOfContents` | `false` | リストページに目次を表示するかどうか。 |
 | `list.showSummary` | `false` | リストページに記事の要約を表示するかどうか。[フロントマター]({{< ref "front-matter" >}}) で要約が提供されていない場合、[サイト設定](#サイト設定) の `summaryLength` パラメータを使用して自動的に生成されます。 |
+| `list.showDescription` | `false` | 要約の代わりに記事の `description` を表示します。説明のない記事では、`showSummary` が有効なら要約を表示します。 |
 | `list.showViews` | `false` | リストの閲覧数を表示するかどうか。これを有効にするには、Firebase の統合を有効にする必要があります。以下をご覧ください。 |
 | `list.showLikes` | `false` | リストのいいね数を表示するかどうか。これを有効にするには、Firebase の統合を有効にする必要があります。以下をご覧ください。 |
 | `list.showCards` | `false` | 各記事をカードとして表示するか、シンプルなインラインテキストとして表示するかどうか。 |
@@ -282,6 +288,8 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `list.groupByYear` | `true` | リストページで記事を年別にグループ化するかどうか。 |
 | `list.cardView` | `false` | リストをカードのギャラリーとして表示します。 |
 | `list.cardViewScreenWidth` | `false` | リスト内のカードギャラリーの幅を、利用可能な全幅を使用するように拡張します。 |
+| `list.magazineView` | `false` | 大きな先頭記事とカードのグリッドを表示します。`cardView` より優先され、年ごとのグループ化は行いません。 |
+| `list.includeSubsections` | `false` | セクション自体ではなく、入れ子になったすべてのセクションの記事を新しい順に一覧表示します。 |
 | `list.constrainItemsWidth` | `false` | 読みやすくするために、アイテムの幅を `prose` に制限します。フィーチャー画像が利用できない場合に役立ちます。 |
 | `list.showTableOfContents` | `false` | 記事に目次を表示するかどうか。 |
 
@@ -303,6 +311,8 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `taxonomy.showLikes` | `false` | 記事のいいね数を表示するかどうか。これを有効にするには、Firebase の統合を有効にする必要があります。以下をご覧ください。 |
 | `taxonomy.showTableOfContents` | `false` | タクソノミーに目次を表示するかどうか。 |
 | `taxonomy.cardView` | `false` | リストをカードのギャラリーとして表示します。 |
+| `taxonomy.showArticles` | `false` | 各タームを最新の 3 記事とともに表示します。 |
+| `taxonomy.orderByCount` | `false` | タームを名前順ではなく記事数順に並べます。 |
 
 ### ターム(Term)
 
@@ -317,6 +327,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `term.groupByYear` | `false` | タームページで記事を年別にグループ化するかどうか。 |
 | `term.cardView` | `false` | リストをカードのギャラリーとして表示します。 |
 | `term.cardViewScreenWidth` | `false` | リスト内のカードギャラリーの幅を、利用可能な全幅を使用するように拡張します。 |
+| `term.magazineView` | `false` | 大きな先頭記事とカードのグリッドを表示します。`cardView` より優先され、年ごとのグループ化は行いません。 |
 
 ### Firebase
 

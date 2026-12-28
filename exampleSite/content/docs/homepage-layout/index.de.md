@@ -91,6 +91,23 @@ heroButtons:
 Der Markdown-Inhalt von `_index.md` wird unterhalb des Heros gerendert, sodass Statistiken, Feature-Grids, Schritte und beliebige andere Shortcodes den Rest der Seite gestalten können. Das Landing-Layout passt gut zur websiteweiten Option `backgroundCanvas`, die in der [Konfigurations-Dokumentation]({{< ref "configuration" >}}) beschrieben wird.
 
 
+## Editorial-Layout
+
+Das Editorial-Layout ist ein Titelkopf für Blogs und Publikationen: ein Logo, ein großer Titel, eine kurze Beschreibung und der Autor, direkt darunter Ihre Artikel.
+
+Setzen Sie dazu diese Werte in der Konfigurationsdatei `params.toml`. Alle außer `layout` sind optional.
+
+```toml
+[homepage]
+  layout = "editorial"
+  homepageImage = "img/logo.png" # logo
+  showRecent = true
+  showRecentTitle = false
+  magazineView = true
+```
+
+Der Titel kommt aus `content/_index.md`. Der Text darunter ist `heroLead` aus derselben Datei, sonst deren `description`, sonst die Beschreibung der Website.
+
 ## Benutzerdefiniertes Layout
 
 Wenn die integrierten Homepage-Layouts für Ihre Bedürfnisse nicht ausreichen, haben Sie die Möglichkeit, Ihr eigenes benutzerdefiniertes Layout bereitzustellen. Dies ermöglicht Ihnen die vollständige Kontrolle über den Seiteninhalt und gibt Ihnen im Wesentlichen eine leere Leinwand zum Arbeiten.
@@ -120,3 +137,7 @@ Blowfish wurde so entwickelt, dass es einfach ist, visuelle Unterstützung zu Ih
 ## Card-Galerie
 
 Blowfish unterstützt auch die Anzeige von Standard-Artikellisten als Card-Galerien. Sie können dies sowohl für den Bereich der neuesten Artikel auf der Homepage als auch für Artikellisten auf Ihrer gesamten Website konfigurieren. Für die Homepage können Sie `homepage.cardView` und `homepage.cardViewScreenWidth` verwenden; und für Listen verwenden Sie `list.cardView` und `list.cardViewScreenWidth`. Weitere Details finden Sie in der [Konfigurations-Dokumentation]({{< ref "configuration" >}}), und auf der Homepage gibt es eine Live-Demo.
+
+## Magazin-Listen
+
+Mit `magazineView` erhält der neueste Artikel ein großes Bild und einen großen Titel, die übrigen folgen als Karten. Es gibt die Option für die Startseite (`homepage.magazineView`), Bereiche (`list.magazineView`) und Begriffe (`term.magazineView`). Jeder Bereich kann sie auch im Front Matter aktivieren.

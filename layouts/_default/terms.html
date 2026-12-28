@@ -28,16 +28,26 @@
     </section>
   {{ end }}
 
-  {{ if site.Params.taxonomy.cardView }}
+  {{ $terms := .Data.Terms.Alphabetical }}
+  {{ if .Params.orderByCount | default (site.Params.taxonomy.orderByCount | default false) }}
+    {{ $terms = .Data.Terms.ByCount }}
+  {{ end }}
+  {{ if .Params.showArticles | default (site.Params.taxonomy.showArticles | default false) }}
+    <section class="mt-8 grid w-full gap-4 sm:grid-cols-2 md:grid-cols-3">
+      {{ range $terms }}
+        {{ partial "term-link/detail.html" . }}
+      {{ end }}
+    </section>
+  {{ else if site.Params.taxonomy.cardView }}
     <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-      {{ range .Data.Terms }}
+      {{ range $terms }}
         {{ partial "term-link/card.html" . }}
       {{ end }}
     </section>
   {{ else }}
 
     <section class="mt-8 flex flex-wrap gap-3">
-      {{ range .Data.Terms }}
+      {{ range $terms }}
         {{ partial "term-link/text.html" . }}
       {{ end }}
     </section>

@@ -23,6 +23,8 @@ Los valores predeterminados de los parámetros de front matter se heredan de la 
 | `editURL` | `article.editURL` | Cuando `showEdit` está activo, la URL para el enlace de edición. |
 | `editAppendPath` | `article.editAppendPath` | Cuando `showEdit` está activo, si la ruta al artículo actual debe añadirse a la URL establecida en `editURL`. |
 | `groupByYear` | `list.groupByYear` | Si los artículos se agrupan por año en las páginas de lista. |
+| `magazineView` | `list.magazineView` | Muestra un artículo principal grande seguido de una cuadrícula de tarjetas. Tiene prioridad sobre `cardView` y no agrupa por año. |
+| `includeSubsections` | `list.includeSubsections` | Lista los artículos de todas las secciones anidadas, los más recientes primero, en lugar de las secciones. |
 | `menu` | _No establecido_ | Cuando se proporciona un valor, aparecerá un enlace a este artículo en los menús nombrados. Los valores válidos son `main` o `footer`. |
 | `robots` | _No establecido_ | Cadena que indica cómo los robots deben manejar este artículo. Si se establece, se mostrará en el encabezado de la página. Consulta la [documentación de Google](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives) para valores válidos. |
 | `sharingLinks` | `article.sharingLinks` | Qué enlaces de compartir mostrar al final de este artículo. Cuando no se proporciona o se establece en `false`, no se mostrarán enlaces. |
@@ -37,6 +39,9 @@ Los valores predeterminados de los parámetros de front matter se heredan de la 
 | `contentWidth` | `article.contentWidth` | Ancho del texto del artículo. Las opciones válidas son: `prose` (ancho de lectura cómodo), `wide`, `full`. |
 | `contentAlign` | `article.contentAlign` | Posición del texto del artículo en páginas sin tabla de contenidos. Las opciones válidas son: `center`, `start`. |
 | `imagePosition` | _No establecido_ | Establece la posición de la imagen destacada usando el atributo `object-position`. Los valores válidos son los especificados en la [documentación MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
+| `imageFit` | `imageFit` | Cómo llena su espacio la imagen hero. `cover` recorta la imagen, `contain` la muestra entera. |
+| `imagePositionFeature` | `imagePositionFeature` | Igual que `imagePosition`, para las miniaturas en listas y tarjetas. |
+| `imageFitFeature` | `imageFitFeature` | Igual que `imageFit`, para las miniaturas en listas y tarjetas. |
 | `showBreadcrumbs` | `article.showBreadcrumbs` o `list.showBreadcrumbs` | Si las migas de pan se muestran en el encabezado del artículo o lista. |
 | `showDate` | `article.showDate` | Si se muestra la fecha del artículo. La fecha se establece usando el parámetro `date`. |
 | `showDateUpdated` | `article.showDateUpdated` | Si se muestra la fecha en que se actualizó el artículo. La fecha se establece usando el parámetro `lastmod`. |
@@ -50,6 +55,7 @@ Los valores predeterminados de los parámetros de front matter se heredan de la 
 | `showWordCount` | `article.showWordCount` | Si se muestra el recuento de palabras del artículo. |
 | `showComments` | `article.showComments` | Si el [partial de comentarios]({{< ref "partials#comments" >}}) se incluye después del pie de página del artículo. |
 | `showSummary` | `list.showSummary` | Si el resumen del artículo debe mostrarse en las páginas de lista. |
+| `showDescription` | `list.showDescription` | Muestra la `description` del artículo en lugar del resumen. Los artículos sin descripción muestran el resumen si `showSummary` está activo. |
 | `showViews` | `article.showViews` | Si las vistas del artículo deben mostrarse en listas y vista detallada. Esto requiere una integración con Firebase. Consulta [esta página]({{< ref "firebase-views" >}}) para una guía sobre cómo integrar Firebase. |
 | `showLikes` | `article.showLikes` | Si los likes del artículo deben mostrarse en listas y vista detallada. Esto requiere una integración con Firebase. Consulta [esta página]({{< ref "firebase-views" >}}) para una guía sobre cómo integrar Firebase. |
 | `seriesOpened` | `article.seriesOpened` | Si el módulo de serie se mostrará abierto por defecto o no. |

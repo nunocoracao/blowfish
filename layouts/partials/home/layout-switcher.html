@@ -1,5 +1,5 @@
 {{/* Opt-in preview for Blowfish's built-in homepage layouts. */}}
-{{ $layouts := slice "landing" "background" "hero" "profile" "page" "card" }}
+{{ $layouts := slice "landing" "background" "hero" "profile" "page" "card" "editorial" }}
 <section data-layout-switcher>
   <div>
     {{ range $index, $layout := $layouts }}
@@ -20,7 +20,7 @@
       <div>
         <p class="text-sm font-bold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400">Theme playground</p>
         <h2 class="mt-1 text-2xl font-black tracking-tight text-neutral-900 dark:text-white">Try a homepage layout</h2>
-        <p class="mt-1 max-w-2xl text-sm text-neutral-600 dark:text-neutral-300">Same content, six built-in Blowfish layouts. Pick one to preview it in place.</p>
+        <p class="mt-1 max-w-2xl text-sm text-neutral-600 dark:text-neutral-300">Same content, every built-in Blowfish layout. Pick one to preview it in place.</p>
       </div>
       <a class="text-sm font-bold text-primary-600 underline decoration-primary-300 underline-offset-4 hover:text-primary-500 dark:text-primary-400" href="{{ `docs/homepage-layout/` | relLangURL }}">Layout documentation</a>
     </div>

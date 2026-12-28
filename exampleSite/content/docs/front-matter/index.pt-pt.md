@@ -23,6 +23,8 @@ Os valores predefinidos dos parâmetros de front matter são herdados da [config
 | `editURL` | `article.editURL` | Quando `showEdit` está ativo, o URL para a ligação de edição. |
 | `editAppendPath` | `article.editAppendPath` | Quando `showEdit` está ativo, se o caminho para o artigo atual deve ser anexado ao URL definido em `editURL`. |
 | `groupByYear` | `list.groupByYear` | Se os artigos são agrupados por ano nas páginas de lista. |
+| `magazineView` | `list.magazineView` | Mostra um artigo principal grande seguido de uma grelha de cartões. Tem prioridade sobre `cardView` e não agrupa por ano. |
+| `includeSubsections` | `list.includeSubsections` | Lista os artigos de todas as secções aninhadas, dos mais recentes aos mais antigos, em vez das próprias secções. |
 | `menu` | _Não definido_ | Quando um valor é fornecido, uma ligação para este artigo aparecerá nos menus nomeados. Valores válidos são `main` ou `footer`. |
 | `robots` | _Não definido_ | String que indica como os robôs devem tratar este artigo. Se definido, será apresentado no cabeçalho da página. Consulte a [documentação do Google](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives) para valores válidos. |
 | `sharingLinks` | `article.sharingLinks` | Quais ligações de partilha apresentar no final deste artigo. Quando não fornecido ou definido como `false`, nenhuma ligação será apresentada. |
@@ -37,6 +39,9 @@ Os valores predefinidos dos parâmetros de front matter são herdados da [config
 | `contentWidth` | `article.contentWidth` | Largura do texto do artigo. As opções válidas são: `prose` (largura confortável para leitura), `wide`, `full`. |
 | `contentAlign` | `article.contentAlign` | Posição do texto do artigo em páginas sem índice. As opções válidas são: `center`, `start`. |
 | `imagePosition` | _Não definido_ | Define a posição da imagem de destaque utilizando o atributo `object-position`. Valores válidos são como especificado na [documentação MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
+| `imageFit` | `imageFit` | Como a imagem hero preenche o espaço. `cover` recorta a imagem, `contain` mostra a imagem inteira. |
+| `imagePositionFeature` | `imagePositionFeature` | Igual a `imagePosition`, para miniaturas em listas e cartões. |
+| `imageFitFeature` | `imageFitFeature` | Igual a `imageFit`, para miniaturas em listas e cartões. |
 | `showBreadcrumbs` | `article.showBreadcrumbs` ou `list.showBreadcrumbs` | Se as migalhas de pão são apresentadas no cabeçalho do artigo ou lista. |
 | `showDate` | `article.showDate` | Se a data do artigo é apresentada. A data é definida utilizando o parâmetro `date`. |
 | `showDateUpdated` | `article.showDateUpdated` | Se a data em que o artigo foi atualizado é apresentada. A data é definida utilizando o parâmetro `lastmod`. |
@@ -50,6 +55,7 @@ Os valores predefinidos dos parâmetros de front matter são herdados da [config
 | `showWordCount` | `article.showWordCount` | Se a contagem de palavras do artigo é apresentada. |
 | `showComments` | `article.showComments` | Se o [partial de comentários]({{< ref "partials#comments" >}}) é incluído após o rodapé do artigo. |
 | `showSummary` | `list.showSummary` | Se o resumo do artigo deve ser apresentado nas páginas de lista. |
+| `showDescription` | `list.showDescription` | Mostra a `description` do artigo em vez do resumo. Os artigos sem descrição mostram o resumo quando `showSummary` está ativo. |
 | `showViews` | `article.showViews` | Se as visualizações do artigo devem ser apresentadas em listas e visualização detalhada. Isto requer uma integração com Firebase. Consulte [esta página]({{< ref "firebase-views" >}}) para um guia sobre como integrar o Firebase. |
 | `showLikes` | `article.showLikes` | Se os gostos do artigo devem ser apresentados em listas e visualização detalhada. Isto requer uma integração com Firebase. Consulte [esta página]({{< ref "firebase-views" >}}) para um guia sobre como integrar o Firebase. |
 | `seriesOpened` | `article.seriesOpened` | Se o módulo de série será apresentado aberto por predefinição ou não. |

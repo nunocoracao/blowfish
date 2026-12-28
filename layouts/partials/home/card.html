@@ -35,6 +35,9 @@
         {{ with $.Params.imagePosition | default $defaultPosition }}
           {{ $style = printf "object-position: %s;" . }}
         {{ end }}
+        {{ with $.Params.imageFit | default site.Params.imageFit }}
+          {{ $style = printf "%sobject-fit: %s;" $style . }}
+        {{ end }}
         {{ $image := partial "functions/responsive-image.html" (dict "resource" $homepageImage "widths" (partial "functions/background-widths.html" 1920)) }}
         <img
           class="nozoom aspect-[4/3] w-full rounded-xl border border-neutral-200/80 object-cover shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80"

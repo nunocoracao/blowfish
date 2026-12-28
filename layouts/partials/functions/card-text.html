@@ -1,0 +1,18 @@
+{{- /*
+  The text under an article title in lists and cards, as plain text: the
+  description with showDescription, else the summary with showSummary.
+
+  Input: dict with
+    page         the article
+    showSummary  overrides the page and list settings (optional)
+  */ -}}
+{{- $page := .page -}}
+{{- $showSummary := .showSummary | default $page.Params.showSummary | default (site.Params.list.showSummary | default false) -}}
+{{- $showDescription := $page.Params.showDescription | default (site.Params.list.showDescription | default false) -}}
+{{- $text := "" -}}
+{{- if and $showDescription $page.Description -}}
+  {{- $text = $page.Description | markdownify | plainify -}}
+{{- else if $showSummary -}}
+  {{- $text = $page.Summary | plainify -}}
+{{- end -}}
+{{- return $text -}}

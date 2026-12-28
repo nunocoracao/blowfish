@@ -91,6 +91,23 @@ heroButtons:
 `_index.md` の Markdown 本文はヒーローの下に表示されるため、統計、フィーチャーグリッド、ステップなどのショートコードでページの残りの部分を構築できます。ランディングレイアウトは、[設定ドキュメント]({{< ref "configuration" >}})で説明されているサイト全体の `backgroundCanvas` オプションと相性が良いです。
 
 
+## エディトリアルレイアウト (editorial)
+
+エディトリアルレイアウトは、ブログや出版物向けの題字です。ロゴ、大きなタイトル、短い説明、著者を表示し、そのすぐ下に記事が続きます。
+
+有効にするには、`params.toml` 設定ファイルで次の値を設定します。`layout` 以外はすべて任意です。
+
+```toml
+[homepage]
+  layout = "editorial"
+  homepageImage = "img/logo.png" # logo
+  showRecent = true
+  showRecentTitle = false
+  magazineView = true
+```
+
+タイトルは `content/_index.md` から取得されます。その下のテキストは同じファイルの `heroLead`、なければ `description`、それもなければサイトの説明です。
+
 ## カスタムレイアウト
 
 組み込みのホームページレイアウトがニーズに合わない場合は、独自のカスタムレイアウトを提供するオプションがあります。これにより、ページコンテンツを完全に制御でき、基本的に作業するための白紙の状態が得られます。
@@ -120,3 +137,7 @@ Blowfish は、記事にビジュアルサポートを簡単に追加できる�
 ## カードギャラリー
 
 Blowfish は、記事の標準リストをカードギャラリーとして表示することもサポートしています。これは、ホームページの最新セクションとサイト全体の記事リストの両方で設定できます。ホームページの場合は `homepage.cardView` と `homepage.cardViewScreenWidth` を使用し、リストの場合は `list.cardView` と `list.cardViewScreenWidth` を使用します。詳細については、[設定ドキュメント]({{< ref "configuration" >}})を確認し、ライブデモについてはホームページを確認してください。
+
+## マガジンリスト
+
+`magazineView` を使うと、最新の記事が大きな画像とタイトルで表示され、残りはカードで続きます。ホームページ（`homepage.magazineView`）、セクション（`list.magazineView`）、ターム（`term.magazineView`）で使え、各セクションのフロントマターでも有効にできます。

@@ -98,7 +98,7 @@
       decoding="async"
       fetchpriority="high"
       class="w-full h-full nozoom object-cover"
-      {{ with $.Params.imagePositionFeature }}style="object-position: {{ . }};"{{ end }} />
+      style="{{ with $.Params.imagePositionFeature }}object-position: {{ . }};{{ end }}{{ with $.Params.imageFit | default site.Params.imageFit }}object-fit: {{ . }};{{ end }}" />
   </div>
 {{ end }}
 

@@ -23,6 +23,8 @@ Die Standardwerte der Front-Matter-Parameter werden von der [Basiskonfiguration]
 | `editURL` | `article.editURL` | Wenn `showEdit` aktiv ist, die URL für den Bearbeitungslink. |
 | `editAppendPath` | `article.editAppendPath` | Wenn `showEdit` aktiv ist, ob der Pfad zum aktuellen Artikel an die unter `editURL` gesetzte URL angehängt werden soll. |
 | `groupByYear` | `list.groupByYear` | Ob Artikel auf Listenseiten nach Jahr gruppiert werden. |
+| `magazineView` | `list.magazineView` | Zeigt einen großen Leitartikel, gefolgt von einem Kartenraster. Hat Vorrang vor `cardView`; Jahre werden nicht gruppiert. |
+| `includeSubsections` | `list.includeSubsections` | Listet die Artikel aller verschachtelten Bereiche auf, neueste zuerst, statt der Bereiche selbst. |
 | `menu` | _Nicht gesetzt_ | Wenn ein Wert angegeben wird, erscheint ein Link zu diesem Artikel in den genannten Menüs. Gültige Werte sind `main` oder `footer`. |
 | `robots` | _Nicht gesetzt_ | String, der angibt, wie Robots diesen Artikel behandeln sollen. Wenn gesetzt, wird er im Seitenkopf ausgegeben. Siehe [Googles Dokumentation](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives) für gültige Werte. |
 | `sharingLinks` | `article.sharingLinks` | Welche Teilen-Links am Ende dieses Artikels angezeigt werden. Wenn nicht angegeben oder auf `false` gesetzt, werden keine Links angezeigt. |
@@ -37,6 +39,9 @@ Die Standardwerte der Front-Matter-Parameter werden von der [Basiskonfiguration]
 | `contentWidth` | `article.contentWidth` | Breite des Artikeltexts. Gültige Optionen sind: `prose` (angenehme Lesebreite), `wide`, `full`. |
 | `contentAlign` | `article.contentAlign` | Position des Artikeltexts auf Seiten ohne Inhaltsverzeichnis. Gültige Optionen sind: `center`, `start`. |
 | `imagePosition` | _Nicht gesetzt_ | Setzt die Position des Feature-Bildes mit dem `object-position`-Attribut. Gültige Werte sind wie in der [MDN-Dokumentation](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it) angegeben. |
+| `imageFit` | `imageFit` | Wie das Hero-Bild seinen Rahmen füllt. `cover` beschneidet das Bild, `contain` zeigt das ganze Bild. |
+| `imagePositionFeature` | `imagePositionFeature` | Wie `imagePosition`, für Thumbnails in Listen und Karten. |
+| `imageFitFeature` | `imageFitFeature` | Wie `imageFit`, für Thumbnails in Listen und Karten. |
 | `showBreadcrumbs` | `article.showBreadcrumbs` oder `list.showBreadcrumbs` | Ob Breadcrumbs im Artikel- oder Listen-Header angezeigt werden. |
 | `showDate` | `article.showDate` | Ob das Artikeldatum angezeigt wird. Das Datum wird mit dem Parameter `date` gesetzt. |
 | `showDateUpdated` | `article.showDateUpdated` | Ob das Datum angezeigt wird, an dem der Artikel aktualisiert wurde. Das Datum wird mit dem Parameter `lastmod` gesetzt. |
@@ -50,6 +55,7 @@ Die Standardwerte der Front-Matter-Parameter werden von der [Basiskonfiguration]
 | `showWordCount` | `article.showWordCount` | Ob die Artikel-Wortanzahl angezeigt wird. |
 | `showComments` | `article.showComments` | Ob das [Kommentar-Partial]({{< ref "partials#comments" >}}) nach der Artikelfußzeile eingefügt wird. |
 | `showSummary` | `list.showSummary` | Ob die Artikelzusammenfassung auf Listenseiten angezeigt werden soll. |
+| `showDescription` | `list.showDescription` | Zeigt die `description` des Artikels statt der Zusammenfassung. Artikel ohne Beschreibung zeigen die Zusammenfassung, wenn `showSummary` aktiv ist. |
 | `showViews` | `article.showViews` | Ob Artikelaufrufe in Listen und Detailansicht angezeigt werden sollen. Dies erfordert eine Firebase-Integration. Siehe [diese Seite]({{< ref "firebase-views" >}}) für eine Anleitung zur Firebase-Integration. |
 | `showLikes` | `article.showLikes` | Ob Artikel-Likes in Listen und Detailansicht angezeigt werden sollen. Dies erfordert eine Firebase-Integration. Siehe [diese Seite]({{< ref "firebase-views" >}}) für eine Anleitung zur Firebase-Integration. |
 | `seriesOpened` | `article.seriesOpened` | Ob das Serien-Modul standardmäßig geöffnet angezeigt wird oder nicht. |

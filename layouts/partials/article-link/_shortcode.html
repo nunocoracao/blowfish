@@ -37,6 +37,7 @@
 {{ $featureImageHover := site.Params.list.featureImageHover | default false }}
 {{ if isset $target.Params "featureImageHover" }}{{ $featureImageHover = $target.Params.featureImageHover }}{{ end }}
 {{ $featureImagePosition := $target.Params.imagePositionFeature | default site.Params.imagePositionFeature | default site.Params.imagePosition }}
+{{ $featureImageFit := $target.Params.imageFitFeature | default site.Params.imageFitFeature }}
 {{ if not $target.Params.hideFeatureImage }}
   {{/* frontmatter */}}
   {{ with $page }}
@@ -97,7 +98,7 @@
         decoding="async"
         fetchpriority="low"
         class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {{ if $featureImageHover }}group-hover:scale-[1.03]{{ end }}"
-        {{ with $featureImagePosition }}style="object-position: {{ . }};"{{ end }} />
+        style="{{ with $featureImagePosition }}object-position: {{ . }};{{ end }}{{ with $featureImageFit }}object-fit: {{ . }};{{ end }}" />
     </div>
   {{ end }}
   <div class="{{ $cardContentClasses }}">
@@ -131,13 +132,13 @@
     <div class="text-sm text-neutral-500 dark:text-neutral-400">
       {{ partial "article-meta/basic.html" $target }}
     </div>
-    {{ if $shortcodeShowSummary | default $target.Params.showSummary | default site.Params.list.showSummary | default false }}
+    {{ with partial "functions/card-text.html" (dict "page" $target "showSummary" $shortcodeShowSummary) }}
       {{ $compactSummary := $shortcodeCompactSummary | default $target.Params.compactSummary | default false }}
       <div
         class="article-link__summary prose dark:prose-invert max-w-fit mt-1 {{ if $compactSummary -}}
           line-clamp-3
         {{- end }}">
-        {{ $target.Summary | plainify }}
+        {{ . }}
       </div>
     {{ end }}
   </div>

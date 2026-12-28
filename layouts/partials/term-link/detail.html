@@ -1,0 +1,26 @@
+{{/* A term with its latest articles. */}}
+<div class="rounded-lg border border-neutral-300/80 bg-white/85 p-5 dark:border-neutral-600/80 dark:bg-neutral-900/80">
+  <h2 class="flex items-baseline justify-between gap-3 text-xl font-bold text-neutral-800 dark:text-neutral">
+    <a class="decoration-primary-500 hover:underline hover:underline-offset-2" href="{{ .Page.RelPermalink }}">
+      {{ .Page.Title | emojify }}
+    </a>
+    {{ if site.Params.taxonomy.showTermCount | default true }}
+      <span class="text-sm font-medium text-neutral-500 dark:text-neutral-400">{{ .Count }}</span>
+    {{ end }}
+  </h2>
+  <ul class="mt-3 space-y-2">
+    {{ range first 3 .Pages.ByDate.Reverse }}
+      <li>
+        <a
+          class="text-sm text-neutral-600 line-clamp-2 hover:text-primary-600 dark:text-neutral-300 dark:hover:text-primary-400"
+          {{ with .Params.externalUrl }}
+            href="{{ . }}" target="_blank" rel="external" data-new-tab-note="{{ i18n "article.opens_new_tab" }}"
+          {{ else }}
+            href="{{ .RelPermalink }}"
+          {{ end }}>
+          {{ .Title | emojify }}
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+</div>

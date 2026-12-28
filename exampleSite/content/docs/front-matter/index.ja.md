@@ -23,6 +23,8 @@ series_order: 7
 | `editURL` | `article.editURL` | `showEdit` がアクティブな場合の、編集リンクの URL。 |
 | `editAppendPath` | `article.editAppendPath` | `showEdit` がアクティブな場合、現在の記事へのパスを `editURL` で設定された URL に追加するかどうか。 |
 | `groupByYear` | `list.groupByYear` | リストページで記事を年別にグループ化するかどうか。 |
+| `magazineView` | `list.magazineView` | 大きな先頭記事とカードのグリッドを表示します。`cardView` より優先され、年ごとのグループ化は行いません。 |
+| `includeSubsections` | `list.includeSubsections` | セクション自体ではなく、入れ子になったすべてのセクションの記事を新しい順に一覧表示します。 |
 | `menu` | _未設定_ | 値を指定すると、この記事へのリンクが名前付きメニューに表示されます。有効な値は `main` または `footer` です。 |
 | `robots` | _未設定_ | ロボットがこの記事をどのように処理するかを示す文字列。設定されている場合、ページヘッドに出力されます。有効な値については、[Google のドキュメント](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives)を参照してください。 |
 | `sharingLinks` | `article.sharingLinks` | この記事の最後に表示する共有リンク。指定されていない場合、または `false` に設定されている場合、リンクは表示されません。 |
@@ -37,6 +39,9 @@ series_order: 7
 | `contentWidth` | `article.contentWidth` | 記事本文の幅。有効なオプションは、`prose`（読みやすい幅）、`wide`、`full` です。 |
 | `contentAlign` | `article.contentAlign` | 目次のないページでの記事本文の位置。有効なオプションは、`center`、`start` です。 |
 | `imagePosition` | _未設定_ | `object-position` 属性を使用してフィーチャー画像の位置を設定します。有効な値は [MDN ドキュメント](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it) に記載されています。 |
+| `imageFit` | `imageFit` | ヒーロー画像の収め方。`cover` は枠に合わせて切り抜き、`contain` は画像全体を表示します。 |
+| `imagePositionFeature` | `imagePositionFeature` | `imagePosition` と同じ設定で、リストやカードのサムネイルに適用されます。 |
+| `imageFitFeature` | `imageFitFeature` | `imageFit` と同じ設定で、リストやカードのサムネイルに適用されます。 |
 | `showBreadcrumbs` | `article.showBreadcrumbs` <br/>または `list.showBreadcrumbs` | 記事またはリストヘッダーにパンくずリストを表示するかどうか。 |
 | `showDate` | `article.showDate` | 記事の日付を表示するかどうか。日付は `date` パラメータを使用して設定されます。 |
 | `showDateUpdated` | `article.showDateUpdated` | 記事が更新された日付を表示するかどうか。日付は `lastmod` パラメータを使用して設定されます。 |
@@ -50,6 +55,7 @@ series_order: 7
 | `showWordCount` | `article.showWordCount` | 記事の単語数を表示するかどうか。 |
 | `showComments` | `article.showComments` | 記事のフッターの後に[コメントパーシャル]({{< ref "partials#comments" >}})を含めるかどうか。 |
 | `showSummary` | `list.showSummary` | リストページに記事の要約を表示するかどうか。 |
+| `showDescription` | `list.showDescription` | 要約の代わりに記事の `description` を表示します。説明のない記事では、`showSummary` が有効なら要約を表示します。 |
 | `showViews` | `article.showViews` | リストと詳細ビューに記事の閲覧数を表示するかどうか。これには Firebase の統合が必要です。Firebase を Blowfish に統合する方法については、[このページ]({{< ref "firebase-views" >}})をご覧ください。 |
 | `showLikes` | `article.showLikes` | リストと詳細ビューに記事のいいねを表示するかどうか。これには Firebase の統合が必要です。Firebase を Blowfish に統合する方法については、[このページ]({{< ref "firebase-views" >}})をご覧ください。 |
 | `seriesOpened` | `article.seriesOpened` | シリーズモジュールをデフォルトで開いて表示するかどうか。 |

@@ -190,6 +190,9 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `defaultSocialImage` | 无 | 社交媒体分享（Open Graph 和 Twitter）使用的默认图片，可以通过文章目录中的 `featured` 图片替换。 |
 | `hotlinkFeatureImage` | `false` | 在文章特色图片和文章卡片中外链图片。这些图片不会被 Hugo 处理。 |
 | `imagePosition` | 无 | 使用 `object-position` 属性设置默认图像的位置。有效值如 [MDN 文档](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it) 所示。 |
+| `imageFit` | `cover` | hero 图片填充区域的方式。`cover` 会裁剪图片以填满区域，`contain` 显示完整图片。 |
+| `imagePositionFeature` | `imagePosition` | 与 `imagePosition` 相同，用于列表和卡片中的缩略图。 |
+| `imageFitFeature` | `cover` | 与 `imageFit` 相同，用于列表和卡片中的缩略图。 |
 | `highlightCurrentMenuArea` | 无 | 当菜单被选择时，标记主菜单中的菜单项。 |
 | `smartTOC` | 无 | 开启智能目录，视图中的项目将会被高亮显示。 |
 | `smartTOCHideUnfocusedChildren` | 无 | 当开启智能目录，如果目录级别不再被聚焦时，将会隐藏更深层次的目录。 |
@@ -218,7 +221,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 
 | 名称 | 默认值 | 描述 |
 | --- | --- | --- |
-| `homepage.layout` | `"profile"` | 首页布局参数。合法的参数值有： `page`、`profile`、`hero`、`card`、`background`、`landing` 或 `custom`。当你设置为 `custom` 时，你必须创建 `/layouts/partials/home/custom.html` 文件以定制自己的布局。参考[主页布局]({{< ref "homepage-layout" >}})来获取更多信息。 |
+| `homepage.layout` | `"profile"` | 首页布局参数。合法的参数值有： `page`、`profile`、`hero`、`card`、`background`、`landing`、`editorial` 或 `custom`。当你设置为 `custom` 时，你必须创建 `/layouts/partials/home/custom.html` 文件以定制自己的布局。参考[主页布局]({{< ref "homepage-layout" >}})来获取更多信息。 |
 | `homepage.layoutSwitcher` | `false` | 为内置的主页布局渲染一个可交互的原位预览切换器。由于它会渲染所有预览布局，主要用于演示和设计评审场景。 |
 | `homepage.homepageImage` | 无 | 在 `hero` 和 `card` 布局中使用的图像。图片可以来自于本地的资源目录，也可以是外部图像 URL。参考 [主页布局]({{< ref "homepage-layout" >}}) 来获取更多信息。 |
 | `homepage.showRecent` | `false` | 是否在主页展示最新文章列表。 |
@@ -227,6 +230,8 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `homepage.showMoreLinkDest` | `/posts` | 更多按钮所指向的位置。 |
 | `homepage.cardView` | `false` | 将列表展示为卡片容器。 |
 | `homepage.cardViewScreenWidth` | `false` | 增强列表中卡片的宽度，使其可以占据可用的全部宽度。 |
+| `homepage.magazineView` | `false` | 先显示一篇大幅头条文章，再显示卡片网格。优先于 `cardView`，且不按年份分组。 |
+| `homepage.showRecentTitle` | `true` | 在最近文章上方显示标题。关闭后屏幕阅读器仍会朗读该标题。 |
 | `homepage.layoutBackgroundBlur` | `false` | 向下滚动主页时，是否模糊背景图。 |
 | `homepage.disableHeroImageFilter` | `false` | 主页背景是否套用图片滤镜。 |
 
@@ -279,6 +284,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `list.layoutBackgroundHeaderSpace` | `true` | 在标题和正文之间添加空白区域间隔。 |
 | `list.showTableOfContents` | `false` | 是否展示目录。 |
 | `list.showSummary` | `false` | 是否在列表页显示文章摘要。如果在[扉页参数]({{< ref "front-matter" >}})中没有提供摘要，那么将会使用[站点配置](#网站配置) 中的 `summaryLength` 参数自动生成一个。 |
+| `list.showDescription` | `false` | 显示文章的 `description` 而不是摘要。没有描述的文章在启用 `showSummary` 时显示摘要。 |
 | `list.showViews` | `false` | 是否显示文章阅读量。这需要集成 firebase ，具体可以看下面。 |
 | `list.showLikes` | `false` | 是否显示文章点赞量。这需要集成 firebase ，具体可以看下面。 |
 | `list.showCards` | `false` | 是否将每个文章显示为卡片或简单的内联文本。 |
@@ -286,6 +292,8 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `list.groupByYear` | `true` | 是否根据年做聚合。 |
 | `list.cardView` | `false` | 将列表展示为卡片容器。 |
 | `list.cardViewScreenWidth` | `false` | 增强列表中卡片的宽度，使其可以占据可用的全部宽度。 |
+| `list.magazineView` | `false` | 先显示一篇大幅头条文章，再显示卡片网格。优先于 `cardView`，且不按年份分组。 |
+| `list.includeSubsections` | `false` | 按从新到旧列出所有嵌套栏目中的文章，而不是列出栏目本身。 |
 | `list.constrainItemsWidth` | `false` | 将项目宽度限制为 `prose` 以提高可读性。在没有 feature 图片的时候非常有用。 |
 | `list.showTableOfContents` | `false` | 是否在文章中显示目录表。 |
 
@@ -307,6 +315,8 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `taxonomy.showLikes` | `false` | 是否显示文章点赞量。这需要集成 firebase ，具体可以看下面。 |
 | `taxonomy.showTableOfContents` | `false` | 是否显示目录。 |
 | `taxonomy.cardView` | `false` | 将列表展示为卡片容器。 |
+| `taxonomy.showArticles` | `false` | 显示每个术语及其最新的三篇文章。 |
+| `taxonomy.orderByCount` | `false` | 按文章数量而不是名称对术语排序。 |
 
 ### 术语
 
@@ -321,6 +331,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `term.groupByYear` | `false` | 是否根据年做聚合。 |
 | `term.cardView` | `false` | 将列表展示为卡片容器。 |
 | `term.cardViewScreenWidth` | `false` | 增强列表中卡片的宽度，使其可以占据可用的全部宽度。                                         |
+| `term.magazineView` | `false` | 先显示一篇大幅头条文章，再显示卡片网格。优先于 `cardView`，且不按年份分组。 |
 
 ### Firebase(Firebase 平台)
 

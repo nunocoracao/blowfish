@@ -91,6 +91,23 @@ heroButtons:
 Le corps Markdown de `_index.md` est rendu sous le hero, de sorte que les statistiques, les grilles de fonctionnalités, les étapes et tous les autres shortcodes peuvent construire le reste de la page. La mise en page Landing se marie bien avec l'option `backgroundCanvas` à l'échelle du site décrite dans la [documentation de configuration]({{< ref "configuration" >}}).
 
 
+## Mise en page Éditoriale
+
+La mise en page Éditoriale est un en-tête pour blogs et publications : un logo, un grand titre, une courte description et l'auteur, avec vos articles juste en dessous.
+
+Pour l'activer, définissez ces valeurs dans le fichier de configuration `params.toml`. Toutes sauf `layout` sont optionnelles.
+
+```toml
+[homepage]
+  layout = "editorial"
+  homepageImage = "img/logo.png" # logo
+  showRecent = true
+  showRecentTitle = false
+  magazineView = true
+```
+
+Le titre vient de `content/_index.md`. Le texte en dessous est `heroLead` du même fichier, sinon sa `description`, sinon la description du site.
+
 ## Mise en page personnalisée
 
 Si les mises en page de page d'accueil intégrées ne sont pas suffisantes pour vos besoins, vous avez la possibilité de fournir votre propre mise en page personnalisée. Cela vous permet d'avoir un contrôle total sur le contenu de la page et vous donne essentiellement une page blanche pour travailler.
@@ -120,3 +137,7 @@ Blowfish a été conçu pour qu'il soit facile d'ajouter un support visuel à vo
 ## Galerie de cartes
 
 Blowfish prend également en charge l'affichage des listes d'articles standard sous forme de galeries de cartes. Vous pouvez configurer cela à la fois pour la section récente sur la page d'accueil et pour les listes d'articles sur tout votre site web. Pour la page d'accueil, vous pouvez utiliser `homepage.cardView` et `homepage.cardViewScreenWidth` ; et pour les listes, utilisez `list.cardView` et `list.cardViewScreenWidth`. Consultez la [documentation de configuration]({{< ref "configuration" >}}) pour plus de détails, et la page d'accueil pour une démo en direct.
+
+## Listes magazine
+
+Avec `magazineView`, l'article le plus récent reçoit une grande image et un grand titre, et les autres suivent en cartes. L'option existe pour la page d'accueil (`homepage.magazineView`), les sections (`list.magazineView`) et les termes (`term.magazineView`), et chaque section peut l'activer dans son front matter.

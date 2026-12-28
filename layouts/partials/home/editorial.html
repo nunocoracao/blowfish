@@ -1,0 +1,64 @@
+{{/* A masthead: logo, title, description and author, with the articles right below. */}}
+<article class="border-b border-neutral-200 pt-8 pb-8 dark:border-neutral-700 sm:pt-14 sm:pb-10">
+  <header>
+    {{ with .Site.Params.homepage.homepageImage }}
+      {{ $logo := false }}
+      {{ if or (hasPrefix . "http:") (hasPrefix . "https:") }}
+        {{ with resources.GetRemote . }}{{ $logo = . }}{{ end }}
+      {{ else }}
+        {{ with resources.Get . }}{{ $logo = . }}{{ end }}
+      {{ end }}
+      {{ with $logo }}
+        {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 800) "src" 800) }}
+        <img
+          class="nozoom mb-6 h-20 w-auto max-w-full rounded-lg object-contain sm:h-24"
+          src="{{ $image.src }}"
+          alt=""
+          loading="eager"
+          decoding="async">
+      {{ end }}
+    {{ end }}
+    <h1 class="max-w-4xl text-balance text-5xl font-black leading-[1.05] tracking-tight text-neutral-900 dark:text-white sm:text-7xl">
+      {{ .Title | default .Site.Title | emojify }}
+    </h1>
+    {{ with .Params.heroLead | default .Description | default .Site.Params.description }}
+      <p class="mt-5 max-w-3xl text-xl leading-8 text-neutral-600 dark:text-neutral-300 sm:text-2xl sm:leading-9">
+        {{ . | markdownify }}
+      </p>
+    {{ end }}
+    {{ with .Site.Params.Author }}
+      <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+        {{ with .image }}
+          {{ $avatar := false }}
+          {{ if or (hasPrefix . "http:") (hasPrefix . "https:") }}
+            {{ with resources.GetRemote . }}{{ $avatar = . }}{{ end }}
+          {{ else }}
+            {{ with resources.Get . }}{{ $avatar = . }}{{ end }}
+          {{ end }}
+          {{ with $avatar }}
+            {{ $final := . }}
+            {{ if not (or site.Params.disableImageOptimization (eq .MediaType.SubType "svg")) }}
+              {{ $final = .Fill (print "96x96 Center" (cond (site.Params.enableWebP | default true) " webp" "")) }}
+            {{ end }}
+            <img class="nozoom h-12 w-12 rounded-full" width="48" height="48" alt="" src="{{ $final.RelPermalink }}">
+          {{ end }}
+        {{ end }}
+        <div class="me-2">
+          {{ with .name }}
+            <p class="font-semibold leading-6 text-neutral-800 dark:text-neutral-200">{{ . | markdownify }}</p>
+          {{ end }}
+          {{ with .headline }}
+            <p class="text-sm text-neutral-500 dark:text-neutral-400">{{ . | markdownify }}</p>
+          {{ end }}
+        </div>
+        <div class="text-xl">{{ partialCached "author-links.html" $ }}</div>
+      </div>
+    {{ end }}
+  </header>
+  {{ with .Content }}
+    <section class="prose mt-8 max-w-prose dark:prose-invert">{{ . }}</section>
+  {{ end }}
+</article>
+{{ if and .Site.Params.homepage.showRecent (not (.Site.Params.homepage.showRecentTitle | default true)) }}
+  <div class="h-10"></div>
+{{ end }}

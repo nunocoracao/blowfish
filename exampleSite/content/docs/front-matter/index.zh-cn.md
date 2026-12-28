@@ -23,6 +23,8 @@ front matter 参数中的默认值是从[基础配置]({{< ref "configuration" >
 | `editURL` | `article.editURL` | 当激活 `showEdit` 参数时，此参数用来设置编辑文章的 URL。 |
 | `editAppendPath` | `article.editAppendPath` | 当激活 `showEdit` 参数时，该参数指定是否将当前文章路径添加到 `editURL` 设置的 URL 后面。 |
 | `groupByYear` | `list.groupByYear` | 是否在列表页面按年份对文章进行分组。 |
+| `magazineView` | `list.magazineView` | 先显示一篇大幅头条文章，再显示卡片网格。优先于 `cardView`，且不按年份分组。 |
+| `includeSubsections` | `list.includeSubsections` | 按从新到旧列出所有嵌套栏目中的文章，而不是列出栏目本身。 |
 | `menu` | 无 | 当设置此值，这篇内容的链接将会出现在菜单中。有效值是 `main` 或 `footer`。 |
 | `robots` | 无 | 支持搜索引擎的爬虫如何处理这篇文章。如果设置了此值，它将在页面头部输出。更多内容请参考 [Google 文档](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives)。 |
 | `sharingLinks` | `article.sharingLinks` | 指定文章结尾显示哪些分享链接。如果没有设置或设置为 `false` ，则没有分享链接。 |
@@ -37,6 +39,9 @@ front matter 参数中的默认值是从[基础配置]({{< ref "configuration" >
 | `contentWidth` | `article.contentWidth` | 文章正文的宽度。合法的值有：`prose`（适合阅读的宽度）、`wide`、`full`。 |
 | `contentAlign` | `article.contentAlign` | 没有目录的页面上文章正文的位置。合法的值有：`center`、`start`。 |
 | `imagePosition` | 无 | 使用 `object-position` 属性设置特色图片的位置。有效值如 [MDN 文档](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it) 所示。 |
+| `imageFit` | `imageFit` | hero 图片填充区域的方式。`cover` 会裁剪图片以填满区域，`contain` 显示完整图片。 |
+| `imagePositionFeature` | `imagePositionFeature` | 与 `imagePosition` 相同，用于列表和卡片中的缩略图。 |
+| `imageFitFeature` | `imageFitFeature` | 与 `imageFit` 相同，用于列表和卡片中的缩略图。 |
 | `showBreadcrumbs` | `article.showBreadcrumbs` or `list.showBreadcrumbs` | 是否在文章或列表页面显示面包屑导航。 |
 | `showDate` | `article.showDate` | 是否显示文章的日期。具体日期使用 `date` 参数设置。 |
 | `showDateUpdated` | `article.showDateUpdated` | 是否显示文章的更新日期。具体日期使用 `lastmod` 参数设置。 |
@@ -50,6 +55,7 @@ front matter 参数中的默认值是从[基础配置]({{< ref "configuration" >
 | `showWordCount` | `article.showWordCount` | 是否显示文章字数统计。如果你的语言属于 CJK 语言，需要在 `hugo.toml` 中开启 `hasCJKLanguage` 参数。 |
 | `showComments` | `article.showComments` | 是否在文章页脚显示 [评论部分]({{< ref "partials#comments" >}})。 |
 | `showSummary` | `list.showSummary` | 是否在文章或列表页显示摘要。 |
+| `showDescription` | `list.showDescription` | 显示文章的 `description` 而不是摘要。没有描述的文章在启用 `showSummary` 时显示摘要。 |
 | `showViews` | `article.showViews` | 是否显示文章和列表页面的阅读量。这需要集成 firebase ，具体可以看[这个页面]({{< ref "firebase-views" >}})来了解如何在 Blowfish 中集成firebase。 |
 | `showLikes` | `article.showLikes` | 是否显示文章和列表页面的点赞量。这需要集成 firebase ，具体可以看[这个页面]({{< ref "firebase-views" >}})来了解如何在 Blowfish 中集成firebase。 |
 | `seriesOpened` | `article.seriesOpened` | 是否打开系列模块。 |

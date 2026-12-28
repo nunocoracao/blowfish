@@ -91,6 +91,23 @@ heroButtons:
 `_index.md` 的 Markdown 正文会渲染在 hero 下方，因此可以使用统计数据、特性网格、步骤以及其他任意短代码来构建页面的其余部分。landing 布局与[配置文档]({{< ref "configuration" >}})中介绍的站点级 `backgroundCanvas` 选项搭配使用效果很好。
 
 
+## 编辑布局（editorial）
+
+编辑布局是适合博客和出版物的刊头：徽标、大标题、简短描述和作者，文章紧随其后。
+
+要启用它，请在 `params.toml` 配置文件中设置以下值。除 `layout` 外均为可选。
+
+```toml
+[homepage]
+  layout = "editorial"
+  homepageImage = "img/logo.png" # logo
+  showRecent = true
+  showRecentTitle = false
+  magazineView = true
+```
+
+标题来自 `content/_index.md`。标题下方的文字依次取自同一文件的 `heroLead`、`description`，最后是站点描述。
+
 ## 自定义布局（custom）
 
 如果以上几个布局还没有满足你的需求，你还可以自己创建自定义布局。这样你可以基于一个空白的画布，来完全控制页面上的内容。
@@ -123,3 +140,7 @@ Blowfish 支持将标准的文章列表显示为卡片画廊，你可以在主�
 - 对于主页可以使用 `homepage.cardView` 和 `homepage.cardViewScreenWidth` 参数
 - 对于列表页可以使用 `list.cardView` 和 `list.cardViewScreenWidth` 参数
 请查看 [配置文件]({{< ref "configuration" >}}) 以获取更多信息。
+
+## 杂志列表
+
+使用 `magazineView` 时，最新的文章以大图和大标题显示，其余文章以卡片形式排列。可用于主页（`homepage.magazineView`）、栏目（`list.magazineView`）和术语（`term.magazineView`），各栏目也可以在扉页参数中启用。
