@@ -24,7 +24,8 @@ if (document.documentElement.getAttribute("data-auto-appearance") === "true") {
 
 // Mermaid dark mode support
 var updateMermaidTheme = () => {
-  if (typeof mermaid !== 'undefined') {
+  // A heading with the id "mermaid" is a global of that name too
+  if (typeof mermaid !== 'undefined' && typeof mermaid.run === 'function') {
     const isDark = document.documentElement.classList.contains("dark");
 
     const mermaids = document.querySelectorAll('pre.mermaid');
