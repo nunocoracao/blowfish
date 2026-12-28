@@ -62,7 +62,7 @@ jobs:
         with:
           commit-message: 👥 Add ${{ steps.site.outputs.id }} to the users page
           title: 👥 Add ${{ steps.site.outputs.id }} to the users page
-          body: Closes #${{ github.event.issue.number }}
+          body: "Closes #${{ github.event.issue.number }}"
           labels: automated pr
           branch: add-site-${{ github.event.issue.number }}
           add-paths: |
