@@ -11,11 +11,6 @@
           var active = button.dataset.layoutSwitcherButton === layout;
           button.setAttribute("aria-selected", String(active));
           button.setAttribute("tabindex", active ? "0" : "-1");
-          button.classList.toggle("border-primary-600", active);
-          button.classList.toggle("bg-primary-600", active);
-          button.classList.toggle("text-white", active);
-          button.classList.toggle("dark:border-primary-500", active);
-          button.classList.toggle("dark:bg-primary-500", active);
           if (active && focusTab) button.focus();
         });
         panels.forEach(function (panel) {

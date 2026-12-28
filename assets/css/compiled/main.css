@@ -1870,9 +1870,6 @@
   .border-primary-500 {
     border-color: rgba(var(--color-primary-500), 1);
   }
-  .border-primary-600 {
-    border-color: rgba(var(--color-primary-600), 1);
-  }
   .border-secondary-400 {
     border-color: rgba(var(--color-secondary-400), 1);
   }
@@ -2948,9 +2945,6 @@
     .hover\:text-primary-700:hover {
       color: rgba(var(--color-primary-700), 1);
     }
-    .hover\:text-white:hover {
-      color: #fff;
-    }
     .hover\:underline:hover {
       text-decoration-line: underline;
     }
@@ -3012,6 +3006,15 @@
   }
   .focus-visible\:outline-primary-600:focus-visible {
     outline-color: rgba(var(--color-primary-600), 1);
+  }
+  .aria-selected\:border-primary-600[aria-selected="true"] {
+    border-color: rgba(var(--color-primary-600), 1);
+  }
+  .aria-selected\:bg-primary-600[aria-selected="true"] {
+    background-color: rgba(var(--color-primary-600), 1);
+  }
+  .aria-selected\:text-white[aria-selected="true"] {
+    color: #fff;
   }
   .data-\[popper-reference-hidden\]\:hidden[data-popper-reference-hidden] {
     display: none;
@@ -3320,9 +3323,6 @@
     .dark\:border-primary-300:is(.dark *) {
       border-color: rgba(var(--color-primary-300), 1);
     }
-    .dark\:border-primary-500:is(.dark *) {
-      border-color: rgba(var(--color-primary-500), 1);
-    }
     .dark\:border-primary-600:is(.dark *) {
       border-color: rgba(var(--color-primary-600), 1);
     }
@@ -3464,9 +3464,6 @@
     .dark\:bg-primary-400:is(.dark *) {
       background-color: rgba(var(--color-primary-400), 1);
     }
-    .dark\:bg-primary-500:is(.dark *) {
-      background-color: rgba(var(--color-primary-500), 1);
-    }
     .dark\:bg-primary-800:is(.dark *) {
       background-color: rgba(var(--color-primary-800), 1);
     }
@@ -3590,6 +3587,15 @@
     }
     .dark\:focus\:bg-primary-900:is(.dark *):focus {
       background-color: rgba(var(--color-primary-900), 1);
+    }
+    .dark\:aria-selected\:border-primary-500:is(.dark *)[aria-selected="true"] {
+      border-color: rgba(var(--color-primary-500), 1);
+    }
+    .dark\:aria-selected\:bg-primary-700:is(.dark *)[aria-selected="true"] {
+      background-color: rgba(var(--color-primary-700), 1);
+    }
+    .dark\:aria-selected\:text-white:is(.dark *)[aria-selected="true"] {
+      color: #fff;
     }
   }
   @media print {

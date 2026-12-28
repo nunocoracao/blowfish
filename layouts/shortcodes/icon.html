@@ -2,7 +2,7 @@
 {{- /* https://discourse.gohugo.io/t/55399/5 */ -}}
 {{- $icon := resources.Get (printf "icons/%s.svg" ($.Get 0)) -}}
 {{- if $icon -}}
-  <span class="relative inline-block align-text-bottom icon">
+  <span class="relative inline-block align-text-bottom icon" aria-hidden="true">
     {{- strings.Replace $icon.Content "\n" "" | safeHTML -}}
   </span>
 {{- else -}}

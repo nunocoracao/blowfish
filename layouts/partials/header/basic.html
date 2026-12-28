@@ -10,7 +10,7 @@
               {{ $logo.Content | safeHTML }}
             </span>
           {{ else }}
-            {{ $image := partial "functions/responsive-image.html" (dict "resource" $logo "widths" (slice 400)) }}
+            {{ $image := partial "functions/responsive-image.html" (dict "resource" $logo "widths" (slice 240)) }}
             <img
               src="{{ $image.src }}"
               width="{{ div $logo.Width 2 }}"
