@@ -66,7 +66,7 @@ Os valores predefinidos dos parâmetros de front matter são herdados da [config
 | `summary` | Gerado automaticamente utilizando `summaryLength` (veja [configuração do site]({{< ref "configuration#configuração-do-site" >}})) | Quando `showSummary` está ativado, esta é a string Markdown a ser utilizada como resumo para este artigo. |
 | `xml` | `true` a menos que excluído por `sitemap.excludedKinds` | Se este artigo é incluído no ficheiro `/sitemap.xml` gerado. |
 | `excludeFromSearch` | `false` | Se este artigo deve ser excluído do sitemap e índice de pesquisa. Quando `true`, a página não aparecerá em `sitemap.xml` ou `index.json`. |
-| `layoutBackgroundBlur` | `true` | Faz a imagem de fundo no heroStyle background desfocar com a rolagem |
+| `layoutBackgroundBlur` | `true` | Faz a imagem de fundo no heroStyle background desfocar à medida que se faz scroll |
 | `layoutBackgroundHeaderSpace` | `true` | Adiciona espaço entre o cabeçalho e o corpo. |
-| `externalLinkForceNewTab` | `article.externalLinkForceNewTab` | Links externos no markdown devem abrir em uma nova aba? |
+| `externalLinkForceNewTab` | `article.externalLinkForceNewTab` | Se as ligações externas em Markdown abrem num novo separador. |
 <!-- prettier-ignore-end -->

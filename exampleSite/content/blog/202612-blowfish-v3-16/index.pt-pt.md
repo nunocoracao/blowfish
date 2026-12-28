@@ -78,7 +78,7 @@ Um bloco de código `mermaid` é agora apresentado como diagrama, tal como no Gi
 
 ## Pesquisa para sites grandes
 
-O Fuse.js continua a ser a pesquisa predefinida. Se o seu site for grande, pode agora usar a pesquisa do próprio Hugo na mesma janela: carrega o índice em pequenas partes, em vez de tudo de uma vez. Precisa do Hugo 0.173 ou posterior e ainda é experimental no Hugo. A [documentação de configuração (em inglês)]({{< ref path="docs/configuration#theme-parameters" lang="en" >}}) explica como a ativar.
+O Fuse.js continua a ser a pesquisa predefinida. Se o seu site for grande, pode agora usar a pesquisa do próprio Hugo na mesma janela: carrega o índice em pequenas partes, em vez de tudo de uma vez. Precisa do Hugo 0.173 ou posterior e ainda é experimental no Hugo. A [documentação de configuração]({{< ref "docs/configuration#parâmetros-do-tema" >}}) explica como a ativar.
 
 ## Analítica que espera pelo consentimento
 
@@ -87,8 +87,8 @@ Com `requireConsent = true`, o Blowfish retém a analítica e o Firebase até o 
 ## Documentação para começar
 
 - O [início rápido]({{< ref "docs/quick-start" >}}) leva-o do zero ao primeiro artigo em cinco minutos.
-- As [receitas (em inglês)]({{< ref path="docs/recipes" lang="en" >}}) são configurações completas para copiar: um blogue, documentação, um portefólio, uma página de fotografias e mais.
-- O [guia para mudar de tema (em inglês)]({{< ref path="docs/switching-themes" lang="en" >}}) ajuda a vir do PaperMod, do Congo ou do Stack.
+- As [receitas]({{< ref "docs/recipes" >}}) são configurações completas para copiar: um blogue, documentação, um portefólio, uma página de fotografias e mais.
+- O [guia para mudar de tema]({{< ref "docs/switching-themes" >}}) ajuda a vir do PaperMod, do Congo ou do Stack.
 - A página dos shortcodes era muito longa e agora são cinco. As ligações antigas continuam a funcionar.
 - A [página de utilizadores]({{< ref "users" >}}) pode ser filtrada por tipo de site, e pode adicionar o seu com um formulário curto em vez de um pull request.
 

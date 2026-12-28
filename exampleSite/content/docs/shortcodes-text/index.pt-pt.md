@@ -15,18 +15,20 @@ As admonitions permitem-lhe inserir caixas de chamada atraentes no seu conteúdo
 As admonitions servem um propósito semelhante ao shortcode alert, mas são implementadas através de hooks de renderização do Hugo. A diferença principal é a sintaxe: as admonitions utilizam sintaxe Markdown, tornando-as mais portáveis entre diferentes plataformas, enquanto os shortcodes são específicos do Hugo. A sintaxe assemelha-se aos alertas do GitHub:
 
 ```md
-> [!NOTE]
-> Uma admonition do tipo Note.
+> [!TIP]
+> Uma admonition do tipo Tip.
 
-> [!TIP]+ Título personalizado
+> [!TIP]+ Título personalizado + ícone personalizado
 > Uma admonition recolhível com título personalizado.
+{icon="twitter"}
 ```
 
-> [!NOTE]
-> Uma admonition do tipo Note.
+> [!TIP]
+> Uma admonition do tipo Tip.
 
-> [!TIP]+ Título personalizado
+> [!TIP]+ Título personalizado + ícone personalizado
 > Uma admonition recolhível com título personalizado.
+{icon="twitter"}
 
 O sinal de alerta (`+` ou `-`) é opcional para controlar se a admonition está recolhida ou não. Note que o sinal de alerta só é compatível com o Obsidian.
 
@@ -35,6 +37,9 @@ O sinal de alerta (`+` ou `-`) é opcional para controlar se a admonition está 
 >
 > **Tipos do GitHub:** `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`
 > **Tipos do Obsidian:** `note`, `abstract`, `info`, `todo`, `tip`, `success`, `question`, `warning`, `failure`, `danger`, `bug`, `example`, `quote`
+
+> [!INFO]- Personalizar admonitions
+> Consulte o [guia de personalização de admonitions](https://github.com/nunocoracao/blowfish/blob/main/layouts/_default/_markup/render-blockquote.html).
 
 ## Alert
 

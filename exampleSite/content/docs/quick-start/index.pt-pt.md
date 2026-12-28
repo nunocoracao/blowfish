@@ -5,7 +5,7 @@ draft: false
 description: "Do zero a um site a funcionar em cinco minutos."
 featureimage: "images/v3/quick-start.jpg"
 slug: "quick-start"
-tags: ["installation", "docs"]
+tags: ["instalação", "documentação"]
 ---
 
 Precisa do [Git](https://git-scm.com/) e do [Hugo](https://gohugo.io/installation/) 0.169.0 ou mais recente. Prefere uma configuração guiada? Execute `npx blowfish-tools new mysite` e responda às perguntas.

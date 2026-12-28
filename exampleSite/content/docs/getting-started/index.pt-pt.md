@@ -3,6 +3,7 @@ title: "Primeiros Passos"
 weight: 30
 draft: false
 description: "Todas as variáveis de front matter disponíveis no Blowfish."
+featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["instalação", "documentação"]
 series: ["Documentação"]
@@ -113,7 +114,7 @@ Quando cria uma nova taxonomia, precisará de ajustar as ligações de navegaç�
 
 O Blowfish tem dois menus que podem ser personalizados para se adequar ao conteúdo e layout do seu site. O menu `main` aparece no cabeçalho do site e o menu `footer` aparece na parte inferior da página, logo antes do aviso de direitos de autor.
 
-Ambos os menus são configurados no ficheiro `menus.pt-pt.toml`. De forma semelhante ao ficheiro de configuração de idiomas, se desejar utilizar outro idioma, renomeie este ficheiro e substitua `en` pelo código de idioma que deseja utilizar.
+Ambos os menus são configurados no ficheiro `menus.en.toml`. De forma semelhante ao ficheiro de configuração de idiomas, se desejar utilizar outro idioma, renomeie este ficheiro e substitua `en` pelo código de idioma que deseja utilizar.
 
 ```toml
 # config/_default/menus.toml

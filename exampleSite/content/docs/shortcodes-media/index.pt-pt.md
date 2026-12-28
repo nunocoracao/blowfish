@@ -21,6 +21,8 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "documentação"]
 | `interval` | **Opcional.** Tempo entre os diapositivos, em milissegundos. A predefinição é `2000` (2 s). Use `0` para desativar a reprodução automática. Esta também para quando o leitor escolhe um diapositivo ou prefere menos movimento. |
 <!-- prettier-ignore-end -->
 
+As legendas são associadas pela chave. Para imagens locais, utilize o nome do ficheiro (por exemplo, `01.jpg`). Para imagens remotas, utilize o URL completo.
+
 **Exemplo 1:** Proporção de aspeto 16:9 e lista de imagens detalhada
 
 ```md
@@ -36,6 +38,14 @@ tags: ["shortcodes", "mermaid", "icon", "lead", "documentação"]
 ```
 
 {{< carousel images="gallery/*" aspectRatio="21-9" interval="2500" >}}
+
+**Exemplo 3:** Adicionar legendas
+
+```md
+{{</* carousel images="gallery/*" captions="{01.jpg:Primeira imagem com *formatação*,02.jpg:Segunda imagem com uma [ligação](https://example.com)}" */>}}
+```
+
+{{< carousel images="gallery/*" captions="{01.jpg:Primeira imagem com *formatação*,02.jpg:Segunda imagem com uma [ligação](https://example.com)}" >}}
 
 ## Figure
 
@@ -79,13 +89,15 @@ O Blowfish também suporta conversão automática de imagens incluídas utilizan
 ![Arte abstrata roxa](abstract.jpg "Foto por [Jr Korpa](https://unsplash.com/@jrkorpa) no [Unsplash](https://unsplash.com/)")
 ```
 
-{{< figure src="abstract.jpg" alt="Abstract purple artwork" caption="Foto por [Jr Korpa](https://unsplash.com/@jrkorpa) no [Unsplash](https://unsplash.com/)" >}}
+{{< figure src="abstract.jpg" alt="Arte abstrata roxa" caption="Foto por [Jr Korpa](https://unsplash.com/@jrkorpa) no [Unsplash](https://unsplash.com/)" >}}
 
 ## Gallery
 
 `gallery` permite-lhe apresentar múltiplas imagens de uma vez, de forma responsiva com layouts mais variados e interessantes.
 
 Para adicionar imagens à galeria, utilize tags `img` para cada imagem e adicione `class="grid-wXX"` para que a galeria possa identificar a largura da coluna para cada imagem. As larguras disponíveis por predefinição começam em 10% e vão até 100% em incrementos de 5%. Por exemplo, para definir a largura em 65%, defina a classe como `grid-w65`. Além disso, larguras para 33% e 66% também estão disponíveis para construir galerias de 3 colunas. Também pode aproveitar os indicadores responsivos do Tailwind para ter uma grelha responsiva.
+
+Se precisar de legendas, pode utilizar o shortcode `figure` dentro da galeria. Nesse caso, defina a largura da grelha em cada `figure` com `figureClass` e utilize `caption` para o texto.
 
 Para mostrar uma pasta inteira de imagens, use `images` em vez de etiquetas `img`. As legendas vêm do `title` da imagem nos [recursos da página](https://gohugo.io/content-management/page-resources/#metadata) e o texto alternativo de `params.alt`.
 
@@ -152,9 +164,27 @@ Para mostrar uma pasta inteira de imagens, use `images` em vez de etiquetas `img
   <img alt="" src="gallery/07.jpg" class="grid-w50 md:grid-w33 xl:grid-w25" />
 {{< /gallery >}}
 
+<br/><br/><br/>
+
+**Exemplo 3: Galeria com legendas (com `figure`)**
+
+```md
+{{</* gallery */>}}
+  {{</* figure src="gallery/01.jpg" alt="Imagem 1 da galeria" caption="Primeira legenda" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/02.jpg" alt="Imagem 2 da galeria" caption="Segunda legenda" figureClass="grid-w33" */>}}
+  {{</* figure src="gallery/03.jpg" alt="Imagem 3 da galeria" caption="Terceira legenda" figureClass="grid-w33" */>}}
+{{</* /gallery */>}}
+```
+
+{{< gallery >}}
+  {{< figure src="gallery/01.jpg" alt="Imagem 1 da galeria" caption="Primeira legenda" figureClass="grid-w33" >}}
+  {{< figure src="gallery/02.jpg" alt="Imagem 2 da galeria" caption="Segunda legenda" figureClass="grid-w33" >}}
+  {{< figure src="gallery/03.jpg" alt="Imagem 3 da galeria" caption="Terceira legenda" figureClass="grid-w33" >}}
+{{< /gallery >}}
+
 ## Video
 
-Blowfish inclui um shortcode `video` para incorporar vídeos locais ou externos no conteúdo. O shortcode renderiza um contentor `<figure>` com um player de vídeo responsivo e uma legenda opcional.
+O Blowfish inclui um shortcode `video` para incorporar vídeos locais ou externos no conteúdo. O shortcode renderiza um contentor `<figure>` com um player de vídeo responsivo e uma legenda opcional.
 
 O shortcode `video` aceita os seguintes parâmetros:
 
@@ -164,16 +194,16 @@ O shortcode `video` aceita os seguintes parâmetros:
 | `src` | **Obrigatório.** URL do vídeo ou caminho local. Ordem de pesquisa local: recurso da página → `assets/` → `static/`. |
 | `poster` | Imagem de póster opcional (URL ou caminho local). Se omitida, o shortcode tenta uma imagem com o mesmo nome no bundle da página. |
 | `caption` | Legenda opcional em Markdown apresentada abaixo do vídeo. |
-| `autoplay` | `true`/`false`. Ativa a reprodução automática quando `true`. Padrão: `false`. |
-| `loop` | `true`/`false`. Reproduz em loop quando `true`. Padrão: `false`. |
-| `muted` | `true`/`false`. Silencia quando `true`. Padrão: `false`. |
-| `controls` | `true`/`false`. Mostra os controlos de reprodução padrão do navegador quando `true`. Padrão: `true`. |
-| `playsinline` | `true`/`false`. Reprodução inline em dispositivos móveis quando `true`. Padrão: `true`. |
-| `preload` | `metadata` (carrega informações), `none` (poupa largura de banda) ou `auto` (pré-carrega mais). Padrão: `metadata`. |
+| `autoplay` | `true`/`false`. Ativa a reprodução automática quando `true`. Predefinição: `false`. |
+| `loop` | `true`/`false`. Reproduz em loop quando `true`. Predefinição: `false`. |
+| `muted` | `true`/`false`. Silencia quando `true`. Predefinição: `false`. |
+| `controls` | `true`/`false`. Mostra os controlos de reprodução padrão do navegador quando `true`. Predefinição: `true`. |
+| `playsinline` | `true`/`false`. Reprodução inline em dispositivos móveis quando `true`. Predefinição: `true`. |
+| `preload` | `metadata` (carrega informações), `none` (poupa largura de banda) ou `auto` (pré-carrega mais). Predefinição: `metadata`. |
 | `start` | Tempo de início opcional em segundos. |
 | `end` | Tempo de fim opcional em segundos. |
-| `ratio` | Proporção reservada para o player. Suporta `16/9`, `4/3`, `1/1` ou `W/H` personalizado. Padrão: `16/9`. |
-| `fit` | Como o vídeo se ajusta à proporção: `contain` (sem corte), `cover` (corta para preencher), `fill` (estica). Padrão: `contain`. |
+| `ratio` | Proporção reservada para o player. Suporta `16/9`, `4/3`, `1/1` ou `W/H` personalizado. Predefinição: `16/9`. |
+| `fit` | Como o vídeo se ajusta à proporção: `contain` (sem corte), `cover` (corta para preencher), `fill` (estica). Predefinição: `contain`. |
 <!-- prettier-ignore-end -->
 
 Se o navegador não conseguir reproduzir o vídeo, o player apresentará uma mensagem mínima em inglês com um link de download.
@@ -216,7 +246,7 @@ Um atalho para incorporar vídeos do YouTube utilizando a biblioteca [lite-youtu
 {{</* youtubeLite id="SgXhGb-7QbU" label="Demo do Blowfish-tools" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Demo do Blowfish-tools" >}}
 
 **Exemplo 2:**
 
@@ -236,6 +266,6 @@ Para concatenar múltiplas opções como mostrado abaixo, precisa de adicionar o
 {{</* youtubeLite id="SgXhGb-7QbU" label="Demo do Blowfish-tools" params="start=130&end=10&controls=0" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Demo do Blowfish-tools" params="start=130&end=10&controls=0" >}}
 
 Mais informações podem ser encontradas no [repositório GitHub do youtubeLite](https://github.com/paulirish/lite-youtube-embed/blob/master/readme.md#custom-player-parameters) e na página de [parâmetros do player](https://developers.google.com/youtube/player_parameters#Parameters) do YouTube.
