@@ -86,6 +86,23 @@ shortcode:
 recent:
   show_more: "Meer tonen"
 
+admonition:
+  abstract: "Samenvatting"
+  bug: "Bug"
+  caution: "Voorzichtig"
+  danger: "Gevaar"
+  example: "Voorbeeld"
+  failure: "Mislukt"
+  important: "Belangrijk"
+  info: "Info"
+  note: "Opmerking"
+  question: "Vraag"
+  quote: "Citaat"
+  success: "Gelukt"
+  tip: "Tip"
+  todo: "Actiepunt"
+  warning: "Waarschuwing"
+
 cookie_notice:
   message_with_link: "Deze website gebruikt cookies en vergelijkbare technologieën. Lees ons privacybeleid"
   message: "Deze website gebruikt cookies en vergelijkbare technologieën. Door deze website te gebruiken, ga je hiermee akkoord."
