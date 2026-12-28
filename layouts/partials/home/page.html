@@ -1,7 +1,7 @@
-<article class="max-w-full prose dark:prose-invert">
+<article class="max-w-full pt-8 sm:pt-12 prose dark:prose-invert">
   {{ with .Title }}
     <header>
-      <h1>{{ . | emojify }}</h1>
+      <h1 class="mb-6">{{ . | emojify }}</h1>
     </header>
   {{ end }}
   <section class="w-full">{{ .Content }}</section>

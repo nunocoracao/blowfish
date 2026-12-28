@@ -7,7 +7,7 @@
 <h2 class="mt-20 text-2xl font-extrabold mb-10">{{ $title }}</h2>
 
 {{ if $cardView | default false }}
-  <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+  <section class="article-list w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
     {{ if $where }}
       {{ range ( where .Site.RegularPages $where $value | first $limit ) }}
         {{ if not (eq .RelPermalink $parent) }}
@@ -24,7 +24,7 @@
   </section>
 {{ else }}
 
-  <section class="space-y-10 w-full mt-10 mb-10">
+  <section class="article-list space-y-10 w-full mt-10 mb-10">
     {{ if $where }}
       {{ range ( where .Site.RegularPages $where $value | first $limit ) }}
         {{ if not (eq .RelPermalink $parent) }}

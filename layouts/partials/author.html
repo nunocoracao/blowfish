@@ -16,9 +16,9 @@
         {{ $squareImage = $authorImage.Crop (printf "%dx%d Center" $shortSide $shortSide ) }}
       {{ end }}
       <img
-        class="!mt-0 !mb-0 h-24 w-24 rounded-full me-4"
-        width="96"
-        height="96"
+        class="!mt-0 !mb-0 h-16 w-16 rounded-full me-4"
+        width="64"
+        height="64"
         alt="{{ $.Site.Params.Author.name | default " Author" }}"
         src="{{ $final.RelPermalink }}"
         data-zoom-src="{{ $squareImage.RelPermalink }}">
@@ -32,9 +32,9 @@
         {{ $squareImage = $authorImage.Crop (printf "%dx%d Center" $shortSide $shortSide ) }}
       {{ end }}
       <img
-        class="!mt-0 !mb-0 h-24 w-24 rounded-full me-4"
-        width="96"
-        height="96"
+        class="!mt-0 !mb-0 h-16 w-16 rounded-full me-4"
+        width="64"
+        height="64"
         alt="{{ $.Site.Params.Author.name | default " Author" }}"
         src="{{ $final.RelPermalink }}"
         data-zoom-src="{{ $squareImage.RelPermalink }}">

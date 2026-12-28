@@ -85,6 +85,8 @@ forgejoDefaultServer = "https://codeberg.org"
   disableHeroImageFilter = false # only used when layout equals hero
 
 [article]
+  # contentWidth = "prose" # valid options: prose, wide, full
+  # contentAlign = "center" # valid options: center, start. Only used on pages without a table of contents
   showDate = true
   showViews = false
   showLikes = false

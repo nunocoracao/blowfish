@@ -1,6 +1,6 @@
 <div class="py-12 sm:py-16">
-  <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-    <div class="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
+  <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div class="w-full">
       <article class="max-w-full prose dark:prose-invert">
         {{ with .Title }}
           <header>
@@ -10,7 +10,7 @@
         <section class="w-full">{{ .Content }}</section>
       </article>
     </div>
-    <div class="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
+    <div class="w-full">
       {{ $useDefault := true }}
       {{ $homepageImage := "" }}
       {{ with .Site.Params.defaultBackgroundImage }}
@@ -37,7 +37,7 @@
         {{ end }}
         {{ $image := partial "functions/responsive-image.html" (dict "resource" $homepageImage "widths" (partial "functions/background-widths.html" 1920)) }}
         <img
-          class="nozoom aspect-[4/3] w-full rounded-2xl border border-neutral-200/80 object-cover shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80"
+          class="nozoom aspect-[4/3] w-full rounded-xl border border-neutral-200/80 object-cover shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80"
           src="{{ $image.src }}"
           {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 1024px) 480px, 90vw"{{ end }}
           role="presentation"

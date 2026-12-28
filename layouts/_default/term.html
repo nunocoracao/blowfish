@@ -36,7 +36,7 @@
 
     {{ if not $cardView }}
 
-      <section class="space-y-10 w-full">
+      <section class="article-list space-y-10 w-full">
         {{ range (.Paginate (.Pages.GroupByDate "2006")).PageGroups }}
           {{ if $groupByYear }}
             <h2 class="mt-12 text-2xl font-bold text-neutral-700 first:mt-8 dark:text-neutral-300">
@@ -56,7 +56,7 @@
           <h2 class="mt-12 mb-3 text-2xl font-bold text-neutral-700 first:mt-8 dark:text-neutral-300">
             {{ .Key }}
           </h2>
-          <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <section class="article-list w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
             {{ range .Pages }}
               {{ partial "article-link/card.html" . }}
             {{ end }}
@@ -65,7 +65,7 @@
 
       {{ else }}
 
-        <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+        <section class="article-list w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
           {{ range (.Paginate (.Pages.GroupByDate "2006")).PageGroups }}
             {{ range .Pages }}
               {{ partial "article-link/card.html" . }}
@@ -83,7 +83,7 @@
             <h2 class="mt-12 mb-3 text-2xl font-bold text-neutral-700 first:mt-8 dark:text-neutral-300">
               {{ .Key }}
             </h2>
-            <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+            <section class="article-list w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
               {{ range .Pages }}
                 {{ partial "article-link/card.html" . }}
               {{ end }}
@@ -94,7 +94,7 @@
       {{ else }}
 
         <div class="relative w-screen max-w-[1600px] px-[30px] start-[calc(max(-50vw,-800px)+50%)]">
-          <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+          <section class="article-list w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
             {{ range (.Paginate (.Pages.GroupByDate "2006")).PageGroups }}
               {{ range .Pages }}
                 {{ partial "article-link/card.html" . }}

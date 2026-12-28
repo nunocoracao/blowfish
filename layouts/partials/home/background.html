@@ -52,7 +52,7 @@
               class="from-neutral absolute inset-0 h-[1000px] bg-gradient-to-t to-neutral-100 opacity-60 mix-blend-normal dark:from-neutral-800 dark:to-neutral-800"></div>
           {{ end }}
         </div>
-        <div class="relative z-10 flex flex-col items-center justify-center px-1 py-1 text-center">
+        <div class="relative z-10 flex flex-col items-center justify-center px-1 pt-8 pb-1 text-center">
           {{ with .Site.Params.Author.image }}
             {{ $authorImage := "" }}
             {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
@@ -69,7 +69,7 @@
                 {{ $squareImage = $authorImage.Crop (printf "%dx%d Center" $shortSide $shortSide ) }}
               {{ end }}
               <img
-                class="mb-2 h-36 w-36 rounded-full"
+                class="mb-4 h-36 w-36 rounded-full"
                 width="144"
                 height="144"
                 alt="{{ $.Site.Params.Author.name | default `Author` }}"

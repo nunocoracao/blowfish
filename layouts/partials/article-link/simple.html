@@ -15,7 +15,7 @@
   {{ $cardContentClasses = printf "%s p-4" $cardContentClasses }}
 {{ else }}
   {{ $cardClasses = $cardClasses }}
-  {{ $imgWrapperClasses = printf "%s thumbnail-shadow md:mr-7" $imgWrapperClasses }}
+  {{ $imgWrapperClasses = printf "%s thumbnail-shadow rounded-lg md:me-7" $imgWrapperClasses }}
   {{ $cardContentClasses = printf "%s mt-3 md:mt-0" $cardContentClasses }}
 {{ end }}
 
@@ -92,6 +92,12 @@
         class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {{ if $featureImageHover }}group-hover:scale-[1.03]{{ end }}"
         {{ with $featureImagePosition }}style="object-position: {{ . }};"{{ end }} />
     </div>
+  {{ else }}
+    <div
+      class="thumbnail-placeholder flex-none items-center justify-center bg-neutral-100 text-5xl font-black text-neutral-300 select-none dark:bg-neutral-700/40 dark:text-neutral-600 {{ $imgWrapperClasses }} thumbnail rounded-lg"
+      aria-hidden="true">
+      {{ substr (.Title | plainify) 0 1 | upper }}
+    </div>
   {{ end }}
   <div class="{{ $cardContentClasses }}">
     <header class="items-center text-start text-xl font-semibold">
@@ -128,5 +134,4 @@
       </div>
     {{ end }}
   </div>
-  <div class="px-6 pt-4 pb-2"></div>
 </article>

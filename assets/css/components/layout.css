@@ -1,0 +1,60 @@
+/* Article columns
+   Header, body and footer share one width, so their edges line up. It is set in
+   rem, not ch: the header and the body have different font sizes. */
+.article-layout {
+  --article-width: 41rem;
+}
+
+.article-layout[data-toc="true"] {
+  --article-width: 44rem;
+}
+
+.article-layout[data-width="wide"] {
+  --article-width: 56rem;
+}
+
+.article-layout[data-width="full"],
+.zen-mode-enable .article-layout {
+  --article-width: 100%;
+}
+
+.article-layout > #single_header,
+.article-layout > footer,
+.article-layout .article-body > * {
+  width: 100%;
+  max-width: var(--article-width);
+}
+
+.article-layout[data-align="center"][data-toc="false"] > #single_header,
+.article-layout[data-align="center"][data-toc="false"] > footer,
+.article-layout[data-align="center"][data-toc="false"] .article-body > * {
+  margin-inline: auto;
+}
+
+.article-layout[data-toc="false"] .article-body > .article-related {
+  max-width: 100%;
+}
+
+/* Homepage intros that are centred get their recent articles centred below. */
+.recent-articles--centered {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+/* Articles without an image keep the text column of their neighbours. The tile
+   only shows in lists where another article has an image. */
+.thumbnail-placeholder {
+  display: none;
+}
+
+@media (min-width: 853px) {
+  .article-list:has(img) .article-link--simple > .thumbnail-placeholder {
+    display: flex;
+  }
+}
+
+@media (min-width: 640px) {
+  .article-list:has(img) .article-link--card > .thumbnail-placeholder {
+    display: flex;
+  }
+}

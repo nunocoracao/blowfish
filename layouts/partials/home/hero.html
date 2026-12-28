@@ -4,7 +4,7 @@
   <div class="relative">
     <div class="absolute inset-x-0 bottom-0 h-1/2"></div>
     <div class="mx-auto max-w-7xl p-0">
-      <div class="relative shadow-xl sm:overflow-hidden rounded-2xl">
+      <div class="relative shadow-xl overflow-hidden rounded-xl">
         <div class="absolute inset-0">
           {{ $useDefault := true }}
           {{ $homepageImage := "" }}
@@ -63,7 +63,7 @@
                 {{ $squareImage = $authorImage.Crop (printf "%dx%d Center" $shortSide $shortSide ) }}
               {{ end }}
               <img
-                class="mb-2 h-36 w-36 rounded-full"
+                class="mb-4 h-36 w-36 rounded-full"
                 width="144"
                 height="144"
                 alt="{{ $.Site.Params.Author.name | default `Author` }}"
@@ -101,7 +101,7 @@
                     {{ $label := printf "%s%s" ($name | title) (partial "new-tab-note.html" (not $isEmail)) }}
                     <a
                       class="px-1 hover:text-primary-400
-                      {{ cond $disableHeroImageFilter `text-primary-300` `text-primary-800 dark:text-primary-200` }}
+                      {{ cond $disableHeroImageFilter `text-primary-800 dark:text-primary-200` `text-neutral-200` }}
                       {{ cond $isEmail `email-link` `` }}"
                       href="{{ cond $isEmail "#" ($url | safeURL) }}"
                       {{ if $isEmail }}

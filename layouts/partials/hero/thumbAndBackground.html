@@ -89,7 +89,7 @@
 }}
 
 {{ with $featuredURL }}
-  <div class="overflow-hidden rounded-md h-36 md:h-56 lg:h-72 nozoom">
+  <div class="overflow-hidden rounded-xl h-36 md:h-56 lg:h-72 nozoom">
     <img
       src="{{ . }}"
       {{ with $featuredSrcset }}srcset="{{ . }}" sizes="(min-width: 1280px) 1024px, 90vw"{{ end }}
@@ -129,7 +129,7 @@
   <div
     class="from-neutral absolute inset-0 bg-gradient-to-t to-transparent mix-blend-normal dark:from-neutral-800"></div>
   <div
-    class="from-neutral to-neutral absolute inset-0 bg-gradient-to-t opacity-30 mix-blend-normal dark:from-neutral-800 dark:to-neutral-800 dark:opacity-60"></div>
+    class="from-neutral to-neutral absolute inset-0 bg-gradient-to-t opacity-50 mix-blend-normal dark:from-neutral-800 dark:to-neutral-800 dark:opacity-60"></div>
 </div>
 {{ end }}
 

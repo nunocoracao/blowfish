@@ -50,7 +50,7 @@
   {{ with $.Params.imagePosition | default $defaultPosition }}
     {{ $style = printf "object-position: %s;" . }}
   {{ end }}
-  <div class="overflow-hidden h-36 md:h-56 lg:h-72">
+  <div class="overflow-hidden rounded-xl h-36 md:h-56 lg:h-72">
     <img
       src="{{ . }}"
       {{ with $featuredSrcset }}srcset="{{ . }}" sizes="(min-width: 1280px) 1024px, 90vw"{{ end }}

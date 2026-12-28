@@ -79,6 +79,13 @@
         class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {{ if $featureImageHover }}group-hover:scale-[1.03]{{ end }}"
         {{ with $featureImagePosition }}style="object-position: {{ . }};"{{ end }} />
     </div>
+  {{ else }}
+    <div
+      class="thumbnail-placeholder flex-none items-center justify-center bg-neutral-100 text-5xl font-black text-neutral-300 select-none dark:bg-neutral-700/40 dark:text-neutral-600 thumbnail_card"
+      aria-hidden="true"
+      style="--thumbnail-aspect-ratio: {{ $thumbnailAspectRatio }}">
+      {{ substr (.Title | plainify) 0 1 | upper }}
+    </div>
   {{ end }}
   {{ if and .Draft .Site.Params.article.showDraftLabel }}
     <span class="absolute top-0 right-0 m-2">
@@ -114,5 +121,4 @@
       </div>
     {{ end }}
   </div>
-  <div class="px-6 pt-4 pb-2"></div>
 </article>

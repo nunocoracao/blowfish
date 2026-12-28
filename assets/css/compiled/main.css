@@ -12,7 +12,6 @@
     --spacing: 0.25rem;
     --container-2xs: 18rem;
     --container-md: 28rem;
-    --container-xl: 36rem;
     --container-2xl: 42rem;
     --container-3xl: 48rem;
     --container-4xl: 56rem;
@@ -1201,6 +1200,9 @@
   .mb-3 {
     margin-bottom: calc(var(--spacing) * 3);
   }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
   .mb-5 {
     margin-bottom: calc(var(--spacing) * 5);
   }
@@ -1337,9 +1339,6 @@
   .h-16 {
     height: calc(var(--spacing) * 16);
   }
-  .h-24 {
-    height: calc(var(--spacing) * 24);
-  }
   .h-36 {
     height: calc(var(--spacing) * 36);
   }
@@ -1385,14 +1384,14 @@
   .min-h-0 {
     min-height: 0px;
   }
+  .min-h-28 {
+    min-height: calc(var(--spacing) * 28);
+  }
   .min-h-32 {
     min-height: calc(var(--spacing) * 32);
   }
   .min-h-\[130px\] {
     min-height: 130px;
-  }
-  .min-h-\[148px\] {
-    min-height: 148px;
   }
   .min-h-full {
     min-height: 100%;
@@ -1501,9 +1500,6 @@
   }
   .max-w-prose {
     max-width: 65ch;
-  }
-  .max-w-xl {
-    max-width: var(--container-xl);
   }
   .min-w-0 {
     min-width: 0px;
@@ -1657,9 +1653,6 @@
   .gap-1 {
     gap: var(--spacing);
   }
-  .gap-1\.5 {
-    gap: calc(var(--spacing) * 1.5);
-  }
   .gap-2 {
     gap: calc(var(--spacing) * 2);
   }
@@ -1811,10 +1804,6 @@
   .border-0 {
     border-style: var(--tw-border-style);
     border-width: 0px;
-  }
-  .border-2 {
-    border-style: var(--tw-border-style);
-    border-width: 2px;
   }
   .border-y-\[10px\] {
     border-block-style: var(--tw-border-style);
@@ -2274,8 +2263,8 @@
   .pr-8 {
     padding-right: calc(var(--spacing) * 8);
   }
-  .pb-2 {
-    padding-bottom: calc(var(--spacing) * 2);
+  .pb-1 {
+    padding-bottom: var(--spacing);
   }
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
@@ -2595,9 +2584,6 @@
   }
   .opacity-0 {
     opacity: 0%;
-  }
-  .opacity-30 {
-    opacity: 30%;
   }
   .opacity-50 {
     opacity: 50%;
@@ -3150,14 +3136,14 @@
     .sm\:py-24 {
       padding-block: calc(var(--spacing) * 24);
     }
+    .sm\:pt-12 {
+      padding-top: calc(var(--spacing) * 12);
+    }
     .sm\:pt-20 {
       padding-top: calc(var(--spacing) * 20);
     }
     .sm\:pb-24 {
       padding-bottom: calc(var(--spacing) * 24);
-    }
-    .sm\:text-center {
-      text-align: center;
     }
     .sm\:text-2xl {
       font-size: var(--text-2xl);
@@ -3183,11 +3169,11 @@
     }
   }
   @media (width >= 853px) {
+    .md\:me-7 {
+      margin-inline-end: calc(var(--spacing) * 7);
+    }
     .md\:mt-0 {
       margin-top: 0px;
-    }
-    .md\:mr-7 {
-      margin-right: calc(var(--spacing) * 7);
     }
     .md\:flex {
       display: flex;
@@ -3236,9 +3222,6 @@
     .lg\:order-last {
       order: 9999;
     }
-    .lg\:mx-0 {
-      margin-inline: 0px;
-    }
     .lg\:ms-auto {
       margin-inline-start: auto;
     }
@@ -3253,9 +3236,6 @@
     }
     .lg\:max-w-2xs {
       max-width: var(--container-2xs);
-    }
-    .lg\:max-w-none {
-      max-width: none;
     }
     .lg\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3434,6 +3414,12 @@
     .dark\:bg-neutral-700:is(.dark *) {
       background-color: rgba(var(--color-neutral-700), 1);
     }
+    .dark\:bg-neutral-700\/40:is(.dark *) {
+      background-color: color-mix(in srgb, rgba(rgba(var(--color-neutral-700), 1), 1) 40%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, rgba(var(--color-neutral-700), 1) 40%, transparent);
+      }
+    }
     .dark\:bg-neutral-800:is(.dark *) {
       background-color: rgba(var(--color-neutral-800), 1);
     }
@@ -3453,6 +3439,12 @@
       background-color: color-mix(in srgb, rgba(rgba(var(--color-neutral-800), 1), 1) 60%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
         background-color: color-mix(in oklab, rgba(var(--color-neutral-800), 1) 60%, transparent);
+      }
+    }
+    .dark\:bg-neutral-800\/70:is(.dark *) {
+      background-color: color-mix(in srgb, rgba(rgba(var(--color-neutral-800), 1), 1) 70%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, rgba(var(--color-neutral-800), 1) 70%, transparent);
       }
     }
     .dark\:bg-neutral-800\/85:is(.dark *) {
@@ -3543,6 +3535,9 @@
     .dark\:text-neutral-500:is(.dark *) {
       color: rgba(var(--color-neutral-500), 1);
     }
+    .dark\:text-neutral-600:is(.dark *) {
+      color: rgba(var(--color-neutral-600), 1);
+    }
     .dark\:text-neutral-700:is(.dark *) {
       color: rgba(var(--color-neutral-700), 1);
     }
@@ -3554,6 +3549,9 @@
     }
     .dark\:text-primary-200:is(.dark *) {
       color: rgba(var(--color-primary-200), 1);
+    }
+    .dark\:text-primary-300:is(.dark *) {
+      color: rgba(var(--color-primary-300), 1);
     }
     .dark\:text-primary-400:is(.dark *) {
       color: rgba(var(--color-primary-400), 1);
@@ -4517,6 +4515,45 @@ a[data-new-tab-note]::after {
     color: var(--adm-todo-text);
   }
 }
+.article-layout {
+  --article-width: 41rem;
+}
+.article-layout[data-toc="true"] {
+  --article-width: 44rem;
+}
+.article-layout[data-width="wide"] {
+  --article-width: 56rem;
+}
+.article-layout[data-width="full"], .zen-mode-enable .article-layout {
+  --article-width: 100%;
+}
+.article-layout > #single_header, .article-layout > footer, .article-layout .article-body > * {
+  width: 100%;
+  max-width: var(--article-width);
+}
+.article-layout[data-align="center"][data-toc="false"] > #single_header, .article-layout[data-align="center"][data-toc="false"] > footer, .article-layout[data-align="center"][data-toc="false"] .article-body > * {
+  margin-inline: auto;
+}
+.article-layout[data-toc="false"] .article-body > .article-related {
+  max-width: 100%;
+}
+.recent-articles--centered {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+.thumbnail-placeholder {
+  display: none;
+}
+@media (min-width: 853px) {
+  .article-list:has(img) .article-link--simple > .thumbnail-placeholder {
+    display: flex;
+  }
+}
+@media (min-width: 640px) {
+  .article-list:has(img) .article-link--card > .thumbnail-placeholder {
+    display: flex;
+  }
+}
 html:not(.dark) {
   color-scheme: light;
 }
@@ -4807,7 +4844,7 @@ pre {
   }
 }
 .thumbnail-shadow {
-  box-shadow: 5px 5px 20px 1px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
 }
 @media (width < 853px) {
   .width-patch {

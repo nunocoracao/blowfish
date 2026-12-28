@@ -10,6 +10,7 @@
 @import "./components/gist.css";
 @import "./components/a11y.css";
 @import "./components/admonition.css" layer(components);
+@import "./components/layout.css";
 
 html:not(.dark) {
   color-scheme: light;
@@ -358,7 +359,7 @@ pre {
 }
 
 .thumbnail-shadow {
-  box-shadow: 5px 5px 20px 1px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
 }
 
 /* placeholder for gallery/carousel */
