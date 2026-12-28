@@ -1,4 +1,5 @@
 global:
+  learn_more: "Læs mere"
   language: "DA"
   language_menu: "Sprog"
 
@@ -111,3 +112,9 @@ carousel:
   pause: "Pause"
   play: "Afspil"
   label: "Billedkarrusel"
+
+layout_switcher:
+  eyebrow: "Prøv temaet"
+  title: "Prøv et forsidelayout"
+  intro: "Samme indhold i alle Blowfishs indbyggede layouts. Vælg et for at se det her."
+  docs: "Dokumentation om layouts"

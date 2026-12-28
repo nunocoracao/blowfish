@@ -1,4 +1,5 @@
 global:
+  learn_more: "Läs mer"
   language: "SV"
   language_menu: "Språk"
 
@@ -98,3 +99,9 @@ carousel:
   pause: "Pausa"
   play: "Spela upp"
   label: "Bildkarusell"
+
+layout_switcher:
+  eyebrow: "Testa temat"
+  title: "Prova en layout för startsidan"
+  intro: "Samma innehåll i alla inbyggda Blowfish-layouter. Välj en för att se den här."
+  docs: "Dokumentation om layouter"

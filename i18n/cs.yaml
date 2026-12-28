@@ -1,4 +1,5 @@
 global:
+  learn_more: "Zjistit více"
   language: "CS"
   language_menu: "Jazyk"
 
@@ -104,3 +105,9 @@ carousel:
   pause: "Pozastavit"
   play: "Přehrát"
   label: "Karusel obrázků"
+
+layout_switcher:
+  eyebrow: "Hřiště motivu"
+  title: "Vyzkoušejte rozložení domovské stránky"
+  intro: "Stejný obsah ve všech vestavěných rozloženích Blowfish. Vyberte jedno a prohlédněte si ho přímo zde."
+  docs: "Dokumentace rozložení"

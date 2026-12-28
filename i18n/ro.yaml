@@ -1,4 +1,5 @@
 global:
+  learn_more: "Află mai multe"
   language: "RO"
   language_menu: "Limbă"
 
@@ -98,3 +99,9 @@ carousel:
   pause: "Pauză"
   play: "Redare"
   label: "Carusel de imagini"
+
+layout_switcher:
+  eyebrow: "Zonă de testare a temei"
+  title: "Încearcă un aspect pentru pagina principală"
+  intro: "Același conținut în toate aspectele integrate Blowfish. Alege unul pentru a-l vedea chiar aici."
+  docs: "Documentația aspectelor"

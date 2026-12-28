@@ -1,4 +1,5 @@
 global:
+  learn_more: "Lerni pli"
   language: "EO"
   language_menu: "Lingvo"
 
@@ -108,3 +109,9 @@ carousel:
   pause: "Paŭzigi"
   play: "Ludi"
   label: "Bilda karuselo"
+
+layout_switcher:
+  eyebrow: "Provejo de la etoso"
+  title: "Provu aranĝon de la hejmpaĝo"
+  intro: "La sama enhavo en ĉiu enkonstruita aranĝo de Blowfish. Elektu unu por antaŭvidi ĝin ĉi tie."
+  docs: "Dokumentado pri aranĝoj"

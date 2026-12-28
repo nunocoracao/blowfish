@@ -1,4 +1,5 @@
 global:
+  learn_more: "Mehr erfahren"
   language: "DE"
   language_menu: "Sprache"
 
@@ -128,3 +129,9 @@ carousel:
   pause: "Pause"
   play: "Abspielen"
   label: "Bilderkarussell"
+
+layout_switcher:
+  eyebrow: "Theme ausprobieren"
+  title: "Probiere ein Startseiten-Layout aus"
+  intro: "Derselbe Inhalt in jedem eingebauten Blowfish-Layout. Wähle eines aus, um es direkt hier zu sehen."
+  docs: "Dokumentation der Layouts"

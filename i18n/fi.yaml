@@ -1,4 +1,5 @@
 global:
+  learn_more: "Lue lisää"
   language: "FI"
   language_menu: "Kieli"
 
@@ -98,3 +99,9 @@ carousel:
   pause: "Keskeytä"
   play: "Toista"
   label: "Kuvakaruselli"
+
+layout_switcher:
+  eyebrow: "Teeman kokeilualue"
+  title: "Kokeile etusivun asettelua"
+  intro: "Sama sisältö kaikissa Blowfishin sisäänrakennetuissa asetteluissa. Valitse yksi, niin näet sen tässä."
+  docs: "Asettelujen dokumentaatio"

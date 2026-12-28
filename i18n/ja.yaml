@@ -1,4 +1,5 @@
 global:
+  learn_more: "詳しく見る"
   language: "JA"
   language_menu: "言語"
 
@@ -127,3 +128,9 @@ carousel:
   pause: "一時停止"
   play: "再生"
   label: "画像カルーセル"
+
+layout_switcher:
+  eyebrow: "テーマのお試し"
+  title: "ホームページのレイアウトを試す"
+  intro: "同じコンテンツを Blowfish のすべての組み込みレイアウトで表示できます。選ぶとこの場でプレビューされます。"
+  docs: "レイアウトのドキュメント"

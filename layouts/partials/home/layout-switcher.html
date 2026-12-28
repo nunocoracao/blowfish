@@ -18,13 +18,13 @@
   <div class="mb-8 mt-8 rounded-3xl border border-neutral-200/80 bg-neutral/85 p-5 shadow-lg shadow-neutral-900/5 backdrop-blur-xl dark:border-neutral-700/80 dark:bg-neutral-800/85 sm:p-6">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="text-sm font-bold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400">Theme playground</p>
-        <h2 class="mt-1 text-2xl font-black tracking-tight text-neutral-900 dark:text-white">Try a homepage layout</h2>
-        <p class="mt-1 max-w-2xl text-sm text-neutral-600 dark:text-neutral-300">Same content, every built-in Blowfish layout. Pick one to preview it in place.</p>
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400">{{ i18n "layout_switcher.eyebrow" }}</p>
+        <h2 id="layout-switcher-title" class="mt-1 text-2xl font-black tracking-tight text-neutral-900 dark:text-white">{{ i18n "layout_switcher.title" }}</h2>
+        <p class="mt-1 max-w-2xl text-sm text-neutral-600 dark:text-neutral-300">{{ i18n "layout_switcher.intro" }}</p>
       </div>
-      <a class="text-sm font-bold text-primary-600 underline decoration-primary-300 underline-offset-4 hover:text-primary-500 dark:text-primary-400" href="{{ `docs/homepage-layout/` | relLangURL }}">Layout documentation</a>
+      <a class="text-sm font-bold text-primary-600 underline decoration-primary-300 underline-offset-4 hover:text-primary-500 dark:text-primary-400" href="{{ `docs/homepage-layout/` | relLangURL }}">{{ i18n "layout_switcher.docs" }}</a>
     </div>
-    <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Homepage layouts">
+    <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-labelledby="layout-switcher-title">
       {{ range $index, $layout := $layouts }}
         <button type="button" id="layout-tab-{{ $layout }}" class="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-bold text-neutral-700 shadow-sm transition hover:border-primary-400 hover:text-primary-600 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:text-primary-400 aria-selected:border-primary-600 aria-selected:bg-primary-600 aria-selected:text-white dark:aria-selected:border-primary-500 dark:aria-selected:bg-primary-700 dark:aria-selected:text-white" data-layout-switcher-button="{{ $layout }}" role="tab" aria-selected="{{ cond (eq $index 0) `true` `false` }}" aria-controls="layout-panel-{{ $layout }}" tabindex="{{ cond (eq $index 0) `0` `-1` }}">{{ $layout | title }}</button>
       {{ end }}

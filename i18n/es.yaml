@@ -1,4 +1,5 @@
 global:
+  learn_more: "Más información"
   language: "ES"
   language_menu: "Idioma"
 
@@ -103,3 +104,9 @@ carousel:
   pause: "Pausar"
   play: "Reproducir"
   label: "Carrusel de imágenes"
+
+layout_switcher:
+  eyebrow: "Zona de pruebas del tema"
+  title: "Prueba un diseño de página de inicio"
+  intro: "El mismo contenido en todos los diseños integrados de Blowfish. Elige uno para verlo aquí mismo."
+  docs: "Documentación de los diseños"

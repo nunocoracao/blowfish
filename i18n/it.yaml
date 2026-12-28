@@ -1,4 +1,5 @@
 global:
+  learn_more: "Scopri di più"
   language: "IT"
   language_menu: "Lingua"
 
@@ -115,3 +116,9 @@ carousel:
   pause: "Pausa"
   play: "Riproduci"
   label: "Carosello di immagini"
+
+layout_switcher:
+  eyebrow: "Area di prova del tema"
+  title: "Prova un layout per la homepage"
+  intro: "Lo stesso contenuto in tutti i layout integrati di Blowfish. Scegline uno per vederlo qui."
+  docs: "Documentazione dei layout"

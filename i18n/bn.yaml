@@ -1,4 +1,5 @@
 global:
+  learn_more: "আরও জানুন"
   language: "BN"
   language_menu: "ভাষা"
 
@@ -100,3 +101,9 @@ carousel:
   pause: "বিরতি"
   play: "চালান"
   label: "ছবির স্লাইডশো"
+
+layout_switcher:
+  eyebrow: "থিম প্লেগ্রাউন্ড"
+  title: "হোমপেজের একটি লেআউট ব্যবহার করে দেখুন"
+  intro: "একই কনটেন্ট, Blowfish-এর প্রতিটি বিল্ট-ইন লেআউটে। এখানেই প্রিভিউ দেখতে একটি বেছে নিন।"
+  docs: "লেআউট ডকুমেন্টেশন"

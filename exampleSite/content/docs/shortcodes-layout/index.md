@@ -200,7 +200,7 @@ Build polished, responsive feature sections without repeating presentation marku
 | `icon` | Icon name for a feature. Defaults to `wand-magic-sparkles`. |
 | `title` | Feature title. Markdown is supported. |
 | `url` | Optional destination for the feature link. |
-| `label` | Link label. Defaults to `Learn more`. |
+| `label` | Link label. Defaults to `Learn more` in the language of the site. |
 <!-- prettier-ignore-end -->
 
 **Example:**

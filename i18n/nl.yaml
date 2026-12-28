@@ -1,4 +1,5 @@
 global:
+  learn_more: "Meer informatie"
   language: "NL"
   language_menu: "Taal"
 
@@ -106,3 +107,9 @@ carousel:
   pause: "Pauzeren"
   play: "Afspelen"
   label: "Afbeeldingencarrousel"
+
+layout_switcher:
+  eyebrow: "Thema uitproberen"
+  title: "Probeer een indeling voor de homepage"
+  intro: "Dezelfde inhoud in elke ingebouwde Blowfish-indeling. Kies er een om die hier te bekijken."
+  docs: "Documentatie over indelingen"

@@ -1,4 +1,5 @@
 global:
+  learn_more: "En savoir plus"
   language: "FR"
   language_menu: "Langue"
 
@@ -101,3 +102,9 @@ carousel:
   pause: "Pause"
   play: "Lecture"
   label: "Carrousel d'images"
+
+layout_switcher:
+  eyebrow: "Terrain d'essai du thème"
+  title: "Essayez une mise en page d'accueil"
+  intro: "Le même contenu dans toutes les mises en page intégrées de Blowfish. Choisissez-en une pour la voir ici même."
+  docs: "Documentation des mises en page"

@@ -1,4 +1,5 @@
 global:
+  learn_more: "Learn more"
   language: "EN"
   language_menu: "Language"
 
@@ -127,3 +128,9 @@ carousel:
   pause: "Pause"
   play: "Play"
   label: "Image carousel"
+
+layout_switcher:
+  eyebrow: "Theme playground"
+  title: "Try a homepage layout"
+  intro: "Same content, every built-in Blowfish layout. Pick one to preview it in place."
+  docs: "Layout documentation"

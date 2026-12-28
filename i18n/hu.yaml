@@ -1,4 +1,5 @@
 global:
+  learn_more: "Tudj meg többet"
   language: "HU"
   language_menu: "Nyelv"
 
@@ -98,3 +99,9 @@ carousel:
   pause: "Szünet"
   play: "Lejátszás"
   label: "Képkarusszel"
+
+layout_switcher:
+  eyebrow: "Témajátszótér"
+  title: "Próbálj ki egy kezdőlap-elrendezést"
+  intro: "Ugyanaz a tartalom a Blowfish minden beépített elrendezésében. Válassz egyet, és itt helyben megnézheted."
+  docs: "Az elrendezések dokumentációja"

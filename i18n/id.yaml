@@ -1,4 +1,5 @@
 global:
+  learn_more: "Pelajari lebih lanjut"
   language: "ID"
   language_menu: "Bahasa"
 
@@ -104,3 +105,9 @@ carousel:
   pause: "Jeda"
   play: "Putar"
   label: "Korsel gambar"
+
+layout_switcher:
+  eyebrow: "Area uji coba tema"
+  title: "Coba tata letak beranda"
+  intro: "Konten yang sama dalam setiap tata letak bawaan Blowfish. Pilih salah satu untuk melihat pratinjaunya di sini."
+  docs: "Dokumentasi tata letak"

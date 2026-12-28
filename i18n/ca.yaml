@@ -1,4 +1,5 @@
 global:
+  learn_more: "Més informació"
   language: "CA"
   language_menu: "Idioma"
 
@@ -111,3 +112,9 @@ carousel:
   pause: "Pausa"
   play: "Reprodueix"
   label: "Carrusel d'imatges"
+
+layout_switcher:
+  eyebrow: "Zona de proves del tema"
+  title: "Prova un disseny de pàgina d'inici"
+  intro: "El mateix contingut en tots els dissenys integrats de Blowfish. Tria'n un per veure'l aquí mateix."
+  docs: "Documentació dels dissenys"

@@ -1,4 +1,5 @@
 global:
+  learn_more: "Les mer"
   language: "NB"
   language_menu: "Språk"
 
@@ -120,3 +121,9 @@ carousel:
   pause: "Pause"
   play: "Spill av"
   label: "Bildekarusell"
+
+layout_switcher:
+  eyebrow: "Prøv temaet"
+  title: "Prøv et forsideoppsett"
+  intro: "Samme innhold i alle de innebygde Blowfish-oppsettene. Velg ett for å se det her."
+  docs: "Dokumentasjon om oppsett"

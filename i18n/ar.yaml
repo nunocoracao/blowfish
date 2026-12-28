@@ -1,4 +1,5 @@
 global:
+  learn_more: "اعرف المزيد"
   language: "AR"
   language_menu: "اللغة"
 
@@ -104,3 +105,9 @@ carousel:
   pause: "إيقاف مؤقت"
   play: "تشغيل"
   label: "عرض صور"
+
+layout_switcher:
+  eyebrow: "ساحة تجربة القالب"
+  title: "جرّب تخطيطًا للصفحة الرئيسية"
+  intro: "المحتوى نفسه بكل تخطيطات Blowfish المدمجة. اختر واحدًا لمعاينته هنا."
+  docs: "توثيق التخطيطات"

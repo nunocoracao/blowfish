@@ -1,4 +1,5 @@
 global:
+  learn_more: "了解更多"
   language: "简体中文"
   language_menu: "语言"
 
@@ -127,3 +128,9 @@ carousel:
   pause: "暂停"
   play: "播放"
   label: "图片轮播"
+
+layout_switcher:
+  eyebrow: "主题体验区"
+  title: "试试不同的主页布局"
+  intro: "同样的内容，可用 Blowfish 的所有内置布局展示。选择一个即可在此预览。"
+  docs: "布局文档"

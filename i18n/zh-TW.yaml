@@ -1,4 +1,5 @@
 global:
+  learn_more: "了解更多"
   language: "繁體中文"
   language_menu: "語言"
 
@@ -127,3 +128,9 @@ carousel:
   pause: "暫停"
   play: "播放"
   label: "圖片輪播"
+
+layout_switcher:
+  eyebrow: "主題體驗區"
+  title: "試試不同的首頁版面"
+  intro: "同樣的內容，可用 Blowfish 的所有內建版面呈現。選擇一個即可在此預覽。"
+  docs: "版面文件"

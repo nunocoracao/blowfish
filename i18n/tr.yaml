@@ -1,4 +1,5 @@
 global:
+  learn_more: "Daha fazla bilgi"
   language: "TR"
   language_menu: "Dil"
 
@@ -94,3 +95,9 @@ carousel:
   pause: "Duraklat"
   play: "Oynat"
   label: "Görsel slayt gösterisi"
+
+layout_switcher:
+  eyebrow: "Tema deneme alanı"
+  title: "Bir ana sayfa düzeni deneyin"
+  intro: "Aynı içerik, Blowfish'in tüm yerleşik düzenlerinde. Burada önizlemek için birini seçin."
+  docs: "Düzen belgeleri"

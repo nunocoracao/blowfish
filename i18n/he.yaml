@@ -1,4 +1,5 @@
 global:
+  learn_more: "מידע נוסף"
   language: "HE"
   language_menu: "שפה"
 
@@ -98,3 +99,9 @@ carousel:
   pause: "השהיה"
   play: "הפעלה"
   label: "קרוסלת תמונות"
+
+layout_switcher:
+  eyebrow: "מגרש המשחקים של ערכת הנושא"
+  title: "נסו פריסה לדף הבית"
+  intro: "אותו תוכן בכל הפריסות המובנות של Blowfish. בחרו אחת כדי לראות אותה כאן."
+  docs: "תיעוד הפריסות"
