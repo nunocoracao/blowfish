@@ -58,6 +58,49 @@ Blowfish 的创立开端旨在便于为文章添加视觉效果。如果你熟�
 
 Blowfish 针对多语言网站进行了优化，主题的资源素材目前已经翻译成了多个语言版本。语言配置允许你生成多个版本的内容介绍，为网站的访问者提供他们母语的定制化体验。
 
+Blowfish 主题目前默认支持了以下语言：
+
+| 语言                         | 代码    |
+| ---------------------------- | ------- |
+| 阿拉伯语 | `ar` |
+| 巴斯克语 | `eu` |
+| 保加利亚语 | `bg` |
+| 孟加拉语 | `bn` |
+| 加泰罗尼亚语 | `ca` |
+| 捷克语 | `cs` |
+| 丹麦语 | `da` |
+| 德语 | `de` |
+| 英语 | `en` |
+| 世界语 | `eo` |
+| 西班牙语（西班牙） | `es` |
+| 瑞典语 | `sv` |
+| 芬兰语 | `fi` |
+| 法语 | `fr` |
+| 加利西亚语 | `gl` |
+| 希伯来语 | `he` |
+| 克罗地亚语 | `hr` |
+| 匈牙利语 | `hu` |
+| 印度尼西亚语 | `id` |
+| 意大利语 | `it` |
+| 日语 | `ja` |
+| 韩语 | `ko` |
+| 挪威语（书面语） | `nb` |
+| 荷兰语 | `nl` |
+| 波斯语 | `fa` |
+| 波兰语 | `pl` |
+| 葡萄牙语（巴西） | `pt-br` |
+| 葡萄牙语（葡萄牙） | `pt-pt` |
+| 罗马尼亚语 | `ro` |
+| 俄语 | `ru` |
+| 泰语 | `th` |
+| 土耳其语 | `tr` |
+| 乌克兰语 | `uk` |
+| 越南语 | `vi` |
+| 简体中文（中国） | `zh-cn` |
+| 繁体中文（台湾） | `zh-tw` |
+
+组件和静态资源的默认翻译在 `i18n/[code].yaml` 文件中，当然如果你想自定义，覆盖对应的文件即可。你也可以使用这种方法添加新的语言。如果你想与社区分享新的翻译，请[提交PR](https://github.com/nunocoracao/blowfish/pulls)。
+
 ### 404 页面名言
 
 404 页面会以网站当前语言随机显示一句电影台词。你可以在网站中添加 `data/quotes404.json` 文件来替换内置的台词。每一项都需要包含 `line` 和 `source`；使用 `lang` 指定语言。语言代码可以是完整代码（例如 `pt-PT`），也可以是基础代码（例如 `pt`）。为了向后兼容，没有 `lang` 的台词会被视为英语。
@@ -78,45 +121,6 @@ Blowfish 针对多语言网站进行了优化，主题的资源素材目前已�
 ```
 
 Blowfish 会先尝试精确匹配语言，然后是基础语言，最后是英语。如果都没有，则从所有已配置的台词中选择一句。
-
-Blowfish 主题目前默认支持了以下语言：
-
-| 语言                         | 代码    |
-| ---------------------------- | ------- |
-| Arabic                       | `ar`    |
-| Basque                       | `eu`    |
-| Bulgarian                    | `bg`    |
-| Bengali                      | `bn`    |
-| Catalan                      | `ca`    |
-| Czech                        | `cs`    |
-| German                       | `de`    |
-| English                      | `en`    |
-| Esperanto                    | `eo`    |
-| Spanish (Spain)              | `es`    |
-| Finnish                      | `fi`    |
-| French                       | `fr`    |
-| Galician                     | `gl`    |
-| Hebrew                       | `he`    |
-| Croatian                     | `hr`    |
-| Hungarian                    | `hu`    |
-| Indonesian                   | `id`    |
-| Italian                      | `it`    |
-| Japanese                     | `ja`    |
-| Korean                       | `ko`    |
-| Dutch                        | `nl`    |
-| Persian                      | `fa`    |
-| Polish                       | `pl`    |
-| Portuguese (Brazil)          | `pt-br` |
-| Portuguese (Portugal)        | `pt-pt` |
-| Romanian                     | `ro`    |
-| Russian                      | `ru`    |
-| Thai                         | `th`    |
-| Turkish                      | `tr`    |
-| Vietnamese                   | `vi`    |
-| Simplified Chinese (China)   | `zh-cn` |
-| Traditional Chinese (Taiwan) | `zh-tw` |
-
-组件和静态资源的默认翻译在 `i18n/[code].yaml` 文件中，当然如果你想自定义，覆盖对应的文件即可。你也可以使用这种方法添加新的语言。如果你想与社区分享新的翻译，请[提交PR](https://github.com/nunocoracao/blowfish/pulls)。
 
 ### 配置
 
@@ -207,14 +211,14 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `defaultAppearance` | `"light"` | 默认的主题外观，可以是 `light` 或者 `dark`。 |
 | `autoSwitchAppearance` | `true` | 主题外观是否根据访问者操作系统的偏好自动切换。设置为 `false` 会强制网站始终使用 `defaultAppearance`。 |
 | `enableA11y`                   | `false`      | 是否启用无障碍切换按钮。 |
-| `enableSearch` | `false` | 是否开启网站的搜索功能，设为 `true` 即为启用。注意，搜索功能依赖于[站点设置](#网站配置)中的 `outputs.home` 设置，请确保此值配置正确。 如需改用 Hugo 自带的索引，请在 `hugo.toml` 的 `[search]` 下设置 `enable = true`。它分块加载，适合大型站点，需要 Hugo 0.173 或更高版本，在 Hugo 中仍是实验性功能，并且只搜索当前语言。设置了 `excludeFromSearch` 的页面不会出现在结果中，但其文本仍保留在索引文件里。 |
+| `enableSearch` | `true` | 是否开启网站的搜索功能，设为 `true` 即为启用。注意，搜索功能依赖于[站点设置](#网站配置)中的 `outputs.home` 设置，请确保此值配置正确。 如需改用 Hugo 自带的索引，请在 `hugo.toml` 的 `[search]` 下设置 `enable = true`。它分块加载，适合大型站点，需要 Hugo 0.173 或更高版本，在 Hugo 中仍是实验性功能，并且只搜索当前语言。设置了 `excludeFromSearch` 的页面不会出现在结果中，但其文本仍保留在索引文件里。 |
 | `requireConsent` | `false` | 在读者同意之前不加载分析服务和 Firebase。参见[征求同意]({{< ref "partials#征求同意" >}})。 |
 | `enableCodeCopy` | `false` | 是否可以将`<code>`代码块复制到剪贴板。想要使用代码复制功能，需要将 `highlight.noClasses` 参数设置为 `false`。 阅读 [其他配置文件](#其他配置文件) 以获取更多信息。 |
 | `enableStructuredBreadcrumbs` | `false` | 是否为 SEO 添加 [BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)。如果内容路径与 URL 不一致例如复杂的 [URL 设置](https://gohugo.io/content-management/urls/) 则不要启用。 |
 | `enableStyledScrollbar` | `true` | 是否通过 tailwind-scrollbar 启用自定义滚动条样式。设置为 `false` 则使用浏览器默认的滚动条样式。 |
 | `replyByEmail` | `false` | 是否在文章末尾启用“通过邮件回复”的链接。如果使用，则必须设置 `config/_default/languages.en.toml` 中的 `params.author.email` 参数。 |
-| `forgejoDefaultServer` | 无 | 短代码 `forgejo` 的默认 `server` 参数。 |
-| `giteaDefaultServer` | 无 | 短代码 `gitea` 的默认 `server` 参数。 |
+| `forgejoDefaultServer` | `"https://codeberg.org"` | 短代码 `forgejo` 的默认 `server` 参数。 |
+| `giteaDefaultServer` | `"https://git.fsfe.org"` | 短代码 `gitea` 的默认 `server` 参数。 |
 | `mainSections` | 无 | 指定最近文章中应该展示的模块。 如果没有指定，则使用文章数量最多的板块。 |
 | `showViews` | 无 | 是否显示文章和列表页面的阅读量。这需要集成 firebase ，具体可以看下面。 |
 | `showLikes` | 无 | 是否显示文章和列表页面的点赞量。这需要集成 firebase ，具体可以看下面。 |
@@ -254,7 +258,6 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | --- | --- | --- |
 | `header.layout` | `"basic"` | 定义整个站点的页头的布局，支持的参数有 `basic`、`fixed`、`fixed-fill`、`fixed-fill-blur`、`fixed-gradient` 和 `floating`。 |
 | `header.mobileMenuStyle` | `"fullscreen"` | 定义移动端菜单的展示方式。设置为 `"dropdown"` 可使用锚定在页头下方的紧凑菜单。 |
-| `list.featureImageHover` | `false` | 当访问者将鼠标悬停在文章卡片或相关内容卡片上时，添加轻微的缩放过渡效果。各个页面可以通过扉页参数中的 `featureImageHover` 覆盖此设置。 |
 
 ### 页脚
 
@@ -263,7 +266,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `footer.showMenu` | `true` | 显示/隐藏页面底部菜单，该菜单可以在 `config/_default/menus.en.toml` 文件中的 `[[footer]]` 部分进行配置。 |
 | `footer.showCopyright` | `true` | 是否在底部显示 copyright 版权信息。请注意，如果你想定制，可以在[语言配置](#语言和i18n)中使用 `copyright` 参数。 |
 | `footer.showThemeAttribution` | `true` | 是否在网站底部中显示"powered by" 的主题归属信息。如果禁用此参数，请考虑在你网站的其他位置设置主题归属信息，例如在关于页面。 |
-| `footer.showAppearanceSwitcher` | `false` | 是否在页面底部显示外观切换器。浏览器的本地存储会保存访问者的偏好设置。 |
+| `footer.showAppearanceSwitcher` | `true` | 是否在页面底部显示外观切换器。浏览器的本地存储会保存访问者的偏好设置。 |
 | `footer.showScrollToTop` | `true` | 当设置为 `true` 时，显示返回顶部的箭头按钮。 |
 
 ### 主页
@@ -276,7 +279,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `homepage.showRecent` | `false` | 是否在主页展示最新文章列表。 |
 | `homepage.showRecentItems` | 5 | 如果将 `showRecent` 设置为 `true`，此参数用于显示多少篇文章。如果没有设置或者为0，则默认显示5篇文章。 |
 | `homepage.showMoreLink` | `false` | 是否在文章列表末尾显示“显示更多”链接，该链接会将用户带到一个预定义位置。 |
-| `homepage.showMoreLinkDest` | `/posts` | 更多按钮所指向的位置。 |
+| `homepage.showMoreLinkDest` | `/posts/` | 更多按钮所指向的位置。 |
 | `homepage.cardView` | `false` | 将最近文章展示为卡片画廊。 |
 | `homepage.cardViewScreenWidth` | `false` | 增加最近文章卡片画廊的宽度，使其占据可用的全部宽度。 |
 | `homepage.magazineView` | `false` | 先显示一篇大幅头条文章，再显示卡片网格。优先于 `cardView`，且不按年份分组。 |
@@ -321,7 +324,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `article.showTags` | `true` | 是否显示 `tag` 标签。需要将 `showTaxonomies` 设置为 `true`。 |
 | `article.showCategoriesInSecondaryColor` | `false` | 使用次要颜色显示 `category` 分类徽章，方便读者区分分类和标签。需要将 `showTaxonomies` 设置为 `true`。 |
 | `article.showAuthorsBadges` | `false` | 是否在文章或列表中显示 `authors` 分类。这需要开启多个作者 `multiple authors` 和 `authors` 分类法。 请阅读 [这个网页]({{< ref "multi-author" >}}) 来获取更多内容。 |
-| `article.showWordCount` | `false` | 是否显示文章的字数。 如果你的语言属于 CJK 语言，需要在 `hugo.toml` 中开启 `hasCJKLanguage` 参数。 |
+| `article.showWordCount` | `true` | 是否显示文章的字数。 如果你的语言属于 CJK 语言，需要在 `hugo.toml` 中开启 `hasCJKLanguage` 参数。 |
 | `article.showComments` | `false` | 是否在文章末尾添加 [评论部分]({{< ref "partials#评论" >}})。 |
 | `article.sharingLinks` | _无_ | 在文章末尾显示的分享链接。如果没有提供或设置为 `false`，则不会显示任何分享链接。可用的值包括："bluesky"、"email"、"facebook"、"line"、"linkedin"、"mastodon"、"pinterest"、"reddit"、"telegram"、"twitter"和"whatsapp" |
 | `article.showZenMode` | `false` | 指定是否激活文章阅读的禅模式，即隐藏常规的界面元素。 |
@@ -350,7 +353,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `list.magazineView` | `false` | 先显示一篇大幅头条文章，再显示卡片网格。优先于 `cardView`，且不按年份分组。 |
 | `list.includeSubsections` | `false` | 按从新到旧列出所有嵌套栏目中的文章，而不是列出栏目本身。 |
 | `list.constrainItemsWidth` | `false` | 将项目宽度限制为 `prose` 以提高可读性。在没有 feature 图片的时候非常有用。 |
-| `list.showTableOfContents` | `false` | 是否在文章中显示目录表。 |
+| `list.featureImageHover` | `false` | 当访问者将鼠标悬停在文章卡片或相关内容卡片上时，添加轻微的缩放过渡效果。各个页面可以通过扉页参数中的 `featureImageHover` 覆盖此设置。 |
 
 ### 网站地图
 
@@ -388,7 +391,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `term.showBreadcrumbs` | `false` | 是否在标题栏显示面包屑导航。 |
 | `term.showViews`           | `false` | 是否显示文章阅读量。这需要集成 firebase ，具体可以看下面。                                 |
 | `term.showLikes`           | `false` | 是否显示文章点赞量。这需要集成 firebase ，具体可以看下面。                                 |
-| `term.showTableOfContents` | `false` | 是否显示目录。 |
+| `term.showTableOfContents` | `true` | 是否显示目录。 |
 | `term.groupByYear` | `false` | 是否根据年做聚合。 |
 | `term.cardView` | `false` | 将列表展示为卡片容器。 |
 | `term.cardViewScreenWidth` | `false` | 增强列表中卡片的宽度，使其可以占据可用的全部宽度。                                         |

@@ -36,15 +36,13 @@ Enquanto seguir esta prática simples, poderá sempre atualizar o tema (ou testa
 
 O Hugo tem vários métodos integrados para redimensionar, cortar e otimizar imagens.
 
-Como exemplo - em `layouts/partials/article-link/card.html`, tem o seguinte código:
+Por exemplo, `layouts/partials/article-link/card.html` cria as miniaturas com este código:
 
 ```go
-{{ with .Resize "600x" }}
-<div class="w-full thumbnail_card nozoom" style="background-image:url({{ .RelPermalink }});"></div>
-{{ end }}
+{{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 600 900) "src" 600) }}
 ```
 
-O comportamento predefinido do Hugo aqui é redimensionar a imagem para 600px mantendo a proporção.
+A imagem é redimensionada para 400, 600 e 900 píxeis de largura mantendo a proporção, e o navegador carrega a mais adequada.
 
 Vale notar que as configurações de imagem predefinidas como o [ponto de ancoragem](https://gohugo.io/content-management/image-processing/#anchor) também podem ser definidas na sua [configuração do site](https://gohugo.io/content-management/image-processing/#processing-options) assim como no próprio template.
 
@@ -203,8 +201,8 @@ Para completar totalmente esta solução, pode simplificar todo este processo ad
   "description": "",
   "scripts": {
     "server": "hugo server -b http://localhost -p 8000",
-    "dev": cross-env "NODE_ENV=development ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
-    "build": cross-env "NODE_ENV=production ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit"
+    "dev": "cross-env NODE_ENV=development ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
+    "build": "cross-env NODE_ENV=production ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit"
   },
   // e mais...
 }

@@ -53,7 +53,7 @@ Blowfish には、コンテンツに画像を追加するための `figure` シ�
 
 提供された画像がページリソースである場合、Hugo Pipes を使用して最適化され、さまざまなデバイス解像度に適した画像を提供するために拡大縮小されます。静的アセットまたは外部画像への URL が提供された場合、Hugo による画像処理なしにそのまま含まれます。
 
-`figure` ショートコードは、6つのパラメータを受け付けます。
+`figure` ショートコードは、次のパラメータを受け付けます。
 
 <!-- prettier-ignore-start -->
 | パラメータ | 説明 |
@@ -263,9 +263,9 @@ Blowfish には、ローカルまたは外部の動画を本文に埋め込む�
 以下に示すように複数のオプションを連結するには、それらの間に `&` 文字を追加する必要があります。
 
 ```md
-{{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" */>}}
+{{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=140&controls=0" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=140&controls=0" >}}
 
 詳細については、[youtubeLite GitHub リポジトリ](https://github.com/paulirish/lite-youtube-embed/blob/master/readme.md#custom-player-parameters)および Youtube の[プレーヤーパラメータ](https://developers.google.com/youtube/player_parameters#Parameters)ページを参照してください。

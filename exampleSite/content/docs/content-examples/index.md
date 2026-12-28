@@ -3,7 +3,7 @@ title: "Content Examples"
 featureimage: "images/v3/content-examples.png"
 weight: 110
 draft: false
-description: "All the partials available in Blowfish."
+description: "Practical content examples for your Blowfish site."
 slug: "content-examples"
 tags: ["content", "example"]
 series: ["Documentation"]
@@ -95,7 +95,7 @@ The [samples section]({{< ref "samples" >}}) of this site is an example of a lis
 
 |                  |                                  |
 | ---------------- | -------------------------------- |
-| **List layout:** | `layouts/_default/taxonomy.html` |
+| **List layout:** | `layouts/_default/terms.html` |
 | **Term layout:** | `layouts/_default/term.html`     |
 | **Content:**     | `content/../_index.md`           |
 

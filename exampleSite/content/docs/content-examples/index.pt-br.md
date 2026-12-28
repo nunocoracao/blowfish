@@ -3,7 +3,7 @@ title: "Exemplos de conteúdo"
 featureimage: "images/v3/content-examples.png"
 weight: 110
 draft: false
-description: "Todos os partials disponíveis no Blowfish."
+description: "Exemplos práticos de conteúdo para seu site Blowfish."
 slug: "content-examples"
 tags: ["conteúdo", "exemplo"]
 series: ["Documentação"]
@@ -95,7 +95,7 @@ A [seção de amostras]({{< ref "samples" >}}) deste site é um exemplo de uma p
 
 |                  |                                  |
 | ---------------- | -------------------------------- |
-| **Layout lista:** | `layouts/_default/taxonomy.html` |
+| **Layout lista:** | `layouts/_default/terms.html` |
 | **Layout termo:** | `layouts/_default/term.html`     |
 | **Conteúdo:**     | `content/../_index.md`           |
 

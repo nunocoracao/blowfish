@@ -2,7 +2,7 @@
 title: "Primeros Pasos"
 weight: 30
 draft: false
-description: "Todas las variables de front matter disponibles en Blowfish."
+description: "Configura Blowfish y organiza tu primer contenido."
 featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["instalación", "documentación"]
@@ -158,7 +158,7 @@ Ambos menús son completamente opcionales y pueden comentarse si no se necesitan
 
 ### Menús anidados
 
-El tema también admite menús anidados. Para usarlos, solo necesitas definir una entrada padre en `menu.toml` y sus submenús usando el parámetro `parent` para referenciar al padre. Todas las propiedades se pueden usar para submenús. `pageRef` y `url` también se pueden usar en la entrada padre. Los menús anidados solo están disponibles en el menú principal, no para el pie de página.
+El tema también admite menús anidados. Para usarlos, solo necesitas definir una entrada padre en `menus.toml` y sus submenús usando el parámetro `parent` para referenciar al padre. Todas las propiedades se pueden usar para submenús. `pageRef` y `url` también se pueden usar en la entrada padre. Los menús anidados solo están disponibles en el menú principal, no para el pie de página.
 
 ```toml
 # config/_default/menus.toml

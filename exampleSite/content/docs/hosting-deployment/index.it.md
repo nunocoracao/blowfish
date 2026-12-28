@@ -102,11 +102,11 @@ Poi crea un file `netlify.toml` nella cartella principale del repository del sit
   TZ = "UTC"  # Imposta il fuso orario che preferisci
 
 [context.production.environment]
-  HUGO_VERSION = "0.104.1"
+  HUGO_VERSION = "0.173.1"
   HUGO_ENV = "production"
 
 [context.deploy-preview.environment]
-  HUGO_VERSION = "0.104.1"
+  HUGO_VERSION = "0.173.1"
 ```
 
 Questa configurazione presuppone che tu pubblichi Blowfish come modulo Hugo. Se hai installato il tema in un altro modo, cambia il comando di build in `hugo --gc --minify -b $URL`.

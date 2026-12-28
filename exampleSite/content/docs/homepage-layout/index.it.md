@@ -138,3 +138,7 @@ Blowfish è stato creato in modo che sia facile aggiungere supporto visivo ai tu
 ## Galleria di schede
 
 Blowfish supporta anche la visualizzazione degli elenchi standard di articoli come gallerie di schede. È possibile configurare questo sia per la sezione recente nella homepage che per gli elenchi di articoli nel sito web. Per la homepage si può usare `homepage.cardView` e `homepage.cardViewScreenWidth`; per gli elenchi si può usare `list.cardView` e `list.cardViewScreenWidth`. Per maggiori dettagli, consultare i [docs di configurazione]({{< ref "configuration" >}}) e la homepage per una dimostrazione dal vivo.
+
+## Elenchi in stile rivista
+
+Con `magazineView`, l'articolo più recente ha un'immagine e un titolo grandi, e gli altri seguono come schede. È disponibile per la homepage (`homepage.magazineView`), le sezioni (`list.magazineView`) e i termini (`term.magazineView`), e ogni sezione può attivarlo nel proprio front matter.

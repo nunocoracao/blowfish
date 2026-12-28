@@ -36,15 +36,13 @@ Blowfish 旨在利用所有标准的 Hugo 参数操作。它旨在允许在不�
 
 Hugo 有各种内置的方法来调整大小，裁剪和优化图像。
 
-举个例子，如果在 `layouts/partials/article-link/card.html` 中，您有以下代码：
+例如，`layouts/partials/article-link/card.html` 使用以下代码生成缩略图：
 
 ```go
-{{ with .Resize "600x" }}
-<div class="w-full thumbnail_card nozoom" style="background-image:url({{ .RelPermalink }});"></div>
-{{ end }}
+{{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 600 900) "src" 600) }}
 ```
 
-Hugo 将默认把图像大小调整为 600px 同时保持比例不变。
+图像会按比例缩放为 400、600 和 900 像素宽，浏览器会加载合适的尺寸。
 
 值得注意的是，默认的图像设置比如[锚点](https://gohugo.io/content-management/image-processing/#anchor) 也可以在你的 [站点配置](https://gohugo.io/content-management/image-processing/#processing-options) 中修改，就和修改模板一样。
 
@@ -208,8 +206,8 @@ Tailwind 将自动检查项目中的所有内容和布局，并构建新的 `mai
   "description": "",
   "scripts": {
     "server": "hugo server -b http://localhost -p 8000",
-    "dev": cross-env "NODE_ENV=development ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
-    "build": cross-env "NODE_ENV=production ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit"
+    "dev": "cross-env NODE_ENV=development ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
+    "build": "cross-env NODE_ENV=production ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit"
   },
   // and more...
 }

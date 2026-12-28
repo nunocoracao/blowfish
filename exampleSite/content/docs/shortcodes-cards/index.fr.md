@@ -103,7 +103,7 @@ Toutes les valeurs de la carte sont récupérées au moment de la compilation vi
 | Paramètre       | Description                                                   |
 |-----------------|---------------------------------------------------------------|
 | `repo`          | [String] dépôt GitHub au format `utilisateur/repo`         |
-| `showThumbnail` | **Optionnel** [boolean] affiche une vignette pour le dépôt |
+| `showThumbnail` | **Optionnel** [boolean] affiche une vignette pour le dépôt. Par défaut : `true` |
 <!-- prettier-ignore-end -->
 
 **Exemple 1 :**

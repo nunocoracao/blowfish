@@ -44,7 +44,7 @@ Dann müssen Sie nur noch ein Bild hinzufügen, wie zuvor erklärt. Wenn Sie ein
 
 ## Hero-Bilder
 
-Vorschaubilder werden standardmäßig als Hero-Bilder in jedem Artikel verwendet. Verwenden Sie den globalen Parameter `article.showHero` oder den Front-Matter-Parameter `showHero`, um diese Funktion für die gesamte Website oder für jeden einzelnen Beitrag zu steuern. Wenn Sie den Stil des Hero-Bildes überschreiben möchten, können Sie eine Datei namens `hero.html` in `./layouts/partials/` erstellen, die das ursprüngliche Partial aus dem Theme überschreibt.
+Vorschaubilder können auch als Hero-Bilder in jedem Artikel angezeigt werden. Verwenden Sie den globalen Parameter `article.showHero` oder den Front-Matter-Parameter `showHero`, um diese Funktion für die gesamte Website oder für jeden einzelnen Beitrag zu steuern. Wenn Sie den Stil des Hero-Bildes überschreiben möchten, können Sie eine Datei namens `hero.html` in `./layouts/partials/` erstellen, die das ursprüngliche Partial aus dem Theme überschreibt.
 
 ## Bilder auswählen und zuschneiden
 

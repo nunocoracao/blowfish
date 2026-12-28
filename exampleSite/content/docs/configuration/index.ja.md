@@ -59,6 +59,49 @@ Blowfish は、記事に視覚的なサポートを簡単に追加できるよ�
 
 Blowfish は多言語ウェブサイト向けに最適化されており、テーマアセットはすぐに使えるように複数の言語に翻訳されています。 言語設定を使用すると、コンテンツの複数のバージョンを生成して、訪問者に母国語でカスタマイズされたエクスペリエンスを提供できます。
 
+このテーマは現在、デフォルトで次の言語をサポートしています:
+
+| 言語                       | コード  |
+| -------------------------- | ------- |
+| アラビア語                 | `ar`    |
+| バスク語                   | `eu`    |
+| ブルガリア語               | `bg`    |
+| ベンガル語                 | `bn`    |
+| カタロニア語               | `ca`    |
+| チェコ語                   | `cs`    |
+| デンマーク語 | `da` |
+| ドイツ語                   | `de`    |
+| 英語                       | `en`    |
+| エスペラント語             | `eo`    |
+| スペイン語（スペイン）     | `es`    |
+| スウェーデン語 | `sv` |
+| フィンランド語             | `fi`    |
+| フランス語                 | `fr`    |
+| ガリシア語                 | `gl`    |
+| ヘブライ語                 | `he`    |
+| クロアチア語               | `hr`    |
+| ハンガリー語               | `hu`    |
+| インドネシア語             | `id`    |
+| イタリア語                 | `it`    |
+| 日本語                     | `ja`    |
+| 韓国語                     | `ko`    |
+| ノルウェー語（ブークモール） | `nb` |
+| オランダ語                 | `nl`    |
+| ペルシア語                 | `fa`    |
+| ポーランド語               | `pl`    |
+| ポルトガル語（ブラジル）   | `pt-br` |
+| ポルトガル語（ポルトガル） | `pt-pt` |
+| ルーマニア語               | `ro`    |
+| ロシア語                   | `ru`    |
+| タイ語                     | `th`    |
+| トルコ語                   | `tr`    |
+| ウクライナ語 | `uk` |
+| ベトナム語                 | `vi`    |
+| 中国語（簡体字）           | `zh-cn` |
+| 中国語（繁体字）           | `zh-tw` |
+
+デフォルトの翻訳は、翻訳文字列を含むカスタムファイル `i18n/[言語コード].yaml` を作成することでオーバーライドできます。 この方法を使用して新しい言語を追加することもできます。 新しい翻訳をコミュニティと共有したい場合は、[プルリクエストを開いて](https://github.com/nunocoracao/blowfish/pulls)ください。
+
 ### 404 ページの引用
 
 404 ページには、表示中の言語の映画の名セリフがランダムに表示されます。サイトに `data/quotes404.json` ファイルを追加すると、付属のセリフを置き換えることができます。各項目には `line` と `source` が必要です。`lang` を使うと対象の言語を指定できます。言語コードには、`pt-PT` のような完全なコードと `pt` のような基本コードのどちらも使用できます。`lang` のない項目は、後方互換性のため英語として扱われます。
@@ -79,45 +122,6 @@ Blowfish は多言語ウェブサイト向けに最適化されており、テ�
 ```
 
 Blowfish は、まず完全に一致する言語、次に基本言語、最後に英語の順に探します。いずれも見つからない場合は、設定されているすべてのセリフの中から選びます。
-
-このテーマは現在、デフォルトで次の言語をサポートしています:
-
-| 言語                       | コード  |
-| -------------------------- | ------- |
-| アラビア語                 | `ar`    |
-| バスク語                   | `eu`    |
-| ブルガリア語               | `bg`    |
-| ベンガル語                 | `bn`    |
-| カタロニア語               | `ca`    |
-| チェコ語                   | `cs`    |
-| ドイツ語                   | `de`    |
-| 英語                       | `en`    |
-| エスペラント語             | `eo`    |
-| スペイン語（スペイン）     | `es`    |
-| フィンランド語             | `fi`    |
-| フランス語                 | `fr`    |
-| ガリシア語                 | `gl`    |
-| ヘブライ語                 | `he`    |
-| クロアチア語               | `hr`    |
-| ハンガリー語               | `hu`    |
-| インドネシア語             | `id`    |
-| イタリア語                 | `it`    |
-| 日本語                     | `ja`    |
-| 韓国語                     | `ko`    |
-| オランダ語                 | `nl`    |
-| ペルシア語                 | `fa`    |
-| ポーランド語               | `pl`    |
-| ポルトガル語（ブラジル）   | `pt-br` |
-| ポルトガル語（ポルトガル） | `pt-pt` |
-| ルーマニア語               | `ro`    |
-| ロシア語                   | `ru`    |
-| タイ語                     | `th`    |
-| トルコ語                   | `tr`    |
-| ベトナム語                 | `vi`    |
-| 中国語（簡体字）           | `zh-cn` |
-| 中国語（繁体字）           | `zh-tw` |
-
-デフォルトの翻訳は、翻訳文字列を含むカスタムファイル `i18n/[言語コード].yaml` を作成することでオーバーライドできます。 この方法を使用して新しい言語を追加することもできます。 新しい翻訳をコミュニティと共有したい場合は、[プルリクエストを開いて](https://github.com/nunocoracao/blowfish/pulls)ください。
 
 ### 設定
 
@@ -209,14 +213,14 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `defaultAppearance` | `"light"` | デフォルトのテーマの外観です。`light` または `dark` のいずれかです。 |
 | `autoSwitchAppearance` | `true` | 訪問者のオペレーティングシステムの設定に基づいてテーマの外観を自動的に切り替えるかどうかです。`false` に設定すると、サイトは常に `defaultAppearance` を使用します。 |
 | `enableA11y` | `false` | アクセシビリティ切り替えボタンを有効にするかどうか。 |
-| `enableSearch` | `false` | サイト内検索が有効かどうかです。`true` に設定すると、検索機能が有効になります。検索機能は、[サイト設定](#サイト設定)の `outputs.home` 設定が正しく設定されているかどうかに依存することに注意してください。 代わりに Hugo 独自のインデックスを使うには、`hugo.toml` の `[search]` で `enable = true` を設定します。少しずつ読み込まれるため大規模サイトに向いています。Hugo 0.173 以降が必要で、Hugo ではまだ実験的な機能であり、現在の言語のみを検索します。`excludeFromSearch` のページは結果に表示されませんが、テキストはインデックスファイルに残ります。 |
+| `enableSearch` | `true` | サイト内検索が有効かどうかです。`true` に設定すると、検索機能が有効になります。検索機能は、[サイト設定](#サイト設定)の `outputs.home` 設定が正しく設定されているかどうかに依存することに注意してください。 代わりに Hugo 独自のインデックスを使うには、`hugo.toml` の `[search]` で `enable = true` を設定します。少しずつ読み込まれるため大規模サイトに向いています。Hugo 0.173 以降が必要で、Hugo ではまだ実験的な機能であり、現在の言語のみを検索します。`excludeFromSearch` のページは結果に表示されませんが、テキストはインデックスファイルに残ります。 |
 | `requireConsent` | `false` | 読者が同意するまでアナリティクスと Firebase を保留します。[同意の取得]({{< ref "partials#同意の取得" >}})を参照してください。 |
 | `enableCodeCopy` | `false` | `<code>` ブロックのクリップボードへのコピーボタンを有効にするかどうかです。コードコピーが正しく機能するには、`highlight.noClasses` パラメータを `false` に設定する必要があります。以下の[その他の設定ファイル](#その他の設定ファイル)について読んでください。 |
 | `enableStructuredBreadcrumbs` | `false` | SEO のために [BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) を追加するかどうかです。複雑な [URL 設定](https://gohugo.io/content-management/urls/)など、コンテンツパスが URL と一致しない場合は有効にしないでください。 |
 | `enableStyledScrollbar` | `true` | tailwind-scrollbar によるスタイル付きスクロールバーを有効にするかどうかです。`false` に設定すると、ブラウザのデフォルトのスクロールバーが使用されます。 |
 | `replyByEmail` | `false` | 投稿の後に「メールで返信」リンクを表示するかどうかです。`config/_default/languages.en.toml` の `params.author.email` パラメータを設定する必要があります。 |
-| `forgejoDefaultServer` | _未設定_ | `forgejo` ショートコードの `server` パラメータのデフォルト値です。 |
-| `giteaDefaultServer` | _未設定_ | `gitea` ショートコードの `server` パラメータのデフォルト値です。 |
+| `forgejoDefaultServer` | `"https://codeberg.org"` | `forgejo` ショートコードの `server` パラメータのデフォルト値です。 |
+| `giteaDefaultServer` | `"https://git.fsfe.org"` | `gitea` ショートコードの `server` パラメータのデフォルト値です。 |
 | `mainSections` | _未設定_ | 最近の記事リストに表示するセクションです。指定しない場合は、記事数が最も多いセクションが使用されます。 |
 | `showViews` | _未設定_ | 記事とリストの表示回数を表示するかどうかです。これには Firebase 統合を有効にする必要があります。以下をご覧ください。 |
 | `showLikes` | _未設定_ | 記事とリストのいいねを表示するかどうかです。これには Firebase 統合を有効にする必要があります。以下をご覧ください。 |
@@ -256,7 +260,6 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | --- | --- | --- |
 | `header.layout` | `"basic"` | サイト全体のヘッダーを定義します。サポートされている値は、`basic`、`fixed`、`fixed-fill`、`fixed-fill-blur`、`fixed-gradient`、`floating` です。 |
 | `header.mobileMenuStyle` | `"fullscreen"` | モバイルメニューの表示方法を定義します。ヘッダーの下に固定されたコンパクトなメニューを表示するには `"dropdown"` に設定します。 |
-| `list.featureImageHover` | `false` | 訪問者が記事カードや関連コンテンツカードにホバーしたときに、控えめなズームのトランジションを追加します。個々のページでは、フロントマターの `featureImageHover` でこれをオーバーライドできます。 |
 
 ### フッター(Footer)
 
@@ -265,7 +268,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `footer.showMenu` | `true` | フッターメニューを表示/非表示にします。これは、`config/_default/menus.en.toml` ファイルの `[[footer]]` セクションで設定できます。 |
 | `footer.showCopyright` | `true` | サイトのフッターに著作権文字列を表示するかどうかです。文字列自体は、[言語設定](#言語と-i18n) の `copyright` パラメータを使用してカスタマイズできることに注意してください。 |
 | `footer.showThemeAttribution` | `true` | サイトのフッターに「powered by」というテーマの帰属を表示するかどうかです。このメッセージを無効にする場合は、サイトの他の場所（たとえば、about ページ）でテーマの帰属を検討してください。 |
-| `footer.showAppearanceSwitcher` | `false` | サイトのフッターに外観スイッチャーを表示するかどうかです。 ブラウザのローカルストレージを使用して、訪問者の設定が保持されます。 |
+| `footer.showAppearanceSwitcher` | `true` | サイトのフッターに外観スイッチャーを表示するかどうかです。 ブラウザのローカルストレージを使用して、訪問者の設定が保持されます。 |
 | `footer.showScrollToTop` | `true` | `true` に設定すると、トップへスクロールの矢印が表示されます。 |
 
 ### ホームページ(Homepage)
@@ -278,7 +281,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `homepage.showRecent` | `false` | ホームページに最近の記事リストを表示するかどうかです。 |
 | `homepage.showRecentItems` | 5 | showRecent が true の場合に表示する記事の数です。変数が0に設定されている場合、または定義されていない場合は、システムはデフォルトで5つの記事に設定されます。 |
 | `homepage.showMoreLink` | `false` | ユーザーを事前に定義された場所に移動する「もっと見る」リンクを投稿の最後に表示するかどうかです。 |
-| `homepage.showMoreLinkDest` | `/posts` | 「もっと見る」ボタンの移動先です。 |
+| `homepage.showMoreLinkDest` | `/posts/` | 「もっと見る」ボタンの移動先です。 |
 | `homepage.cardView` | `false` | 最近の記事をカードのギャラリーとして表示します。 |
 | `homepage.cardViewScreenWidth` | `false` | 最近の記事カードギャラリーの幅を拡張して、利用可能な幅全体を使用します。 |
 | `homepage.magazineView` | `false` | 大きな先頭記事とカードのグリッドを表示します。`cardView` より優先され、年ごとのグループ化は行いません。 |
@@ -323,7 +326,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `article.showTags` | `true` | `tag` タクソノミーを表示するかどうかです。`showTaxonomies` が `true` である必要があります。 |
 | `article.showCategoriesInSecondaryColor` | `false` | `category` タクソノミーのバッジをセカンダリカラーで表示し、カテゴリとタグを見分けやすくします。`showTaxonomies` が `true` である必要があります。 |
 | `article.showAuthorsBadges` | `false` | `authors` タクソノミーを記事またはリストのヘッダーに表示するかどうかです。これには、「複数の著者」と `authors` タクソノミーの設定が必要です。この機能の設定方法の詳細については、[このページ]({{< ref "multi-author" >}}) を確認してください。 |
-| `article.showWordCount` | `false` | 記事の単語数を表示するかどうかです。 |
+| `article.showWordCount` | `true` | 記事の単語数を表示するかどうかです。 |
 | `article.showComments` | `false` | 記事のフッターの後に [コメントパーシャル]({{< ref "partials#コメント" >}}) を含めるかどうかです。 |
 | `article.sharingLinks` | _未設定_ | 各記事の最後に表示する共有リンクです。指定されていないか、`false` に設定されている場合、リンクは表示されません。使用可能な値は、"bluesky"、"email"、"facebook"、"line"、"linkedin"、"mastodon"、"pinterest"、"reddit"、"telegram"、"twitter"、"whatsapp"です。 |
 | `article.showZenMode` | `false` | 記事のZenモードリーダー機能を有効にするフラグです。 |
@@ -352,7 +355,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `list.magazineView` | `false` | 大きな先頭記事とカードのグリッドを表示します。`cardView` より優先され、年ごとのグループ化は行いません。 |
 | `list.includeSubsections` | `false` | セクション自体ではなく、入れ子になったすべてのセクションの記事を新しい順に一覧表示します。 |
 | `list.constrainItemsWidth` | `false` | 読みやすくするために、アイテムの幅を `prose` に制限します。フィーチャー画像が利用できない場合に役立ちます。 |
-| `list.showTableOfContents` | `false` | 記事に目次を表示するかどうか。 |
+| `list.featureImageHover` | `false` | 訪問者が記事カードや関連コンテンツカードにホバーしたときに、控えめなズームのトランジションを追加します。個々のページでは、フロントマターの `featureImageHover` でこれをオーバーライドできます。 |
 
 ### サイトマップ(Sitemap)
 
@@ -390,7 +393,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `term.showBreadcrumbs` | `false` | タームのヘッダーにパンくずリストを表示するかどうか。 |
 | `term.showViews`           | `false`    | 記事の閲覧数を表示するかどうか。これを有効にするには、Firebase の統合を有効にする必要があります。以下をご覧ください。   |
 | `term.showLikes`           | `false`    | 記事のいいね数を表示するかどうか。これを有効にするには、Firebase の統合を有効にする必要があります。以下をご覧ください。 |
-| `term.showTableOfContents` | `false` | タームに目次を表示するかどうか。 |
+| `term.showTableOfContents` | `true` | タームに目次を表示するかどうか。 |
 | `term.groupByYear` | `false` | タームページで記事を年別にグループ化するかどうか。 |
 | `term.cardView` | `false` | リストをカードのギャラリーとして表示します。 |
 | `term.cardViewScreenWidth` | `false` | リスト内のカードギャラリーの幅を、利用可能な全幅を使用するように拡張します。 |

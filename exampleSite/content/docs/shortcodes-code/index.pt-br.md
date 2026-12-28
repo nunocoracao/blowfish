@@ -88,7 +88,7 @@ O shortcode `gist` permite que você incorpore um GitHub Gist diretamente no seu
 
 ```md
 {{</* gist "octocat" "6cad326836d38bd3a7ae" */>}}
-````
+```
 
 {{< gist "octocat" "6cad326836d38bd3a7ae" >}}
 

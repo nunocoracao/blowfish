@@ -138,3 +138,7 @@ O Blowfish foi construído para facilitar a adição de suporte visual aos seus 
 ## Galeria de cartões
 
 O Blowfish também suporta exibir as listas padrão de artigos como galerias de cartões. Você pode configurar isso tanto para a seção de recentes na página inicial quanto para listas de artigos em todo o seu site. Para a página inicial, você pode usar `homepage.cardView` e `homepage.cardViewScreenWidth`; e para listas, use `list.cardView` e `list.cardViewScreenWidth`. Consulte a [documentação de configuração]({{< ref "configuration" >}}) para mais detalhes, e a página inicial para uma demonstração ao vivo.
+
+## Listas em estilo revista
+
+Com `magazineView`, o artigo mais recente recebe uma imagem e um título grandes, e os demais seguem como cards. Está disponível para a página inicial (`homepage.magazineView`), as seções (`list.magazineView`) e os termos (`term.magazineView`), e cada seção pode ativá-lo no seu front matter.

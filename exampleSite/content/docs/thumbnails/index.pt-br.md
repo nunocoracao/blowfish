@@ -44,7 +44,7 @@ Então você só precisa adicionar uma imagem como explicado anteriormente. Se v
 
 ## Imagens hero
 
-As miniaturas serão usadas por padrão como imagens hero dentro de cada artigo. Use o parâmetro global `article.showHero` ou o parâmetro front matter `showHero` para controlar este recurso em todo o site ou para cada postagem específica. Se você quiser substituir o estilo da imagem hero, pode criar um arquivo chamado `hero.html` em `./layouts/partials/` que substituirá o partial original do tema.
+As miniaturas também podem ser exibidas como imagens hero dentro de cada artigo. Use o parâmetro global `article.showHero` ou o parâmetro front matter `showHero` para controlar este recurso em todo o site ou para cada postagem específica. Se você quiser substituir o estilo da imagem hero, pode criar um arquivo chamado `hero.html` em `./layouts/partials/` que substituirá o partial original do tema.
 
 ## Escolher e recortar imagens
 

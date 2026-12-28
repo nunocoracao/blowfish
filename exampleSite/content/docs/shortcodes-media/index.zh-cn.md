@@ -53,7 +53,7 @@ Blowfish 包含一个 `figure` 简码，用于将图像添加到内容中。该�
 
 当提供的图像是页面资源时，将使用 Hugo Pipes 对其进行优化并缩放，以提供适合不同设备分辨率的图像。如果提供了静态资产或外部图像的 URL，它将按原样包含在内，而无需 Hugo 进行任何图像处理。
 
-`figure` 简码接受六个参数：
+`figure` 简码接受以下参数：
 
 <!-- prettier-ignore-start -->
 | 参数 | 功能 |
@@ -263,9 +263,9 @@ Blowfish 提供 `video` 简码，用于在内容中嵌入本地或外部视频�
 要像下面这样组合多个选项，需要在它们之间添加 `&` 字符。
 
 ```md
-{{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" */>}}
+{{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=140&controls=0" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=140&controls=0" >}}
 
 更多信息请参阅 [youtubeLite 的 GitHub 仓库](https://github.com/paulirish/lite-youtube-embed/blob/master/readme.md#custom-player-parameters)和 YouTube 的[播放器参数](https://developers.google.com/youtube/player_parameters#Parameters)页面。

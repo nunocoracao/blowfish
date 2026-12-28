@@ -58,6 +58,49 @@ Blowfish was built so it would be easy to add visual support to your articles. I
 
 Blowfish is optimised for full multilingual websites and theme assets are translated into several languages out of the box. The language configuration allows you to generate multiple versions of your content to provide a customised experience to your visitors in their native language.
 
+The theme currently supports the following languages by default:
+
+| Language                     | Code    |
+| ---------------------------- | ------- |
+| Arabic                       | `ar`    |
+| Basque                       | `eu`    |
+| Bulgarian                    | `bg`    |
+| Bengali                      | `bn`    |
+| Catalan                      | `ca`    |
+| Czech                        | `cs`    |
+| Danish | `da` |
+| German                       | `de`    |
+| English                      | `en`    |
+| Esperanto                    | `eo`    |
+| Spanish (Spain)              | `es`    |
+| Swedish | `sv` |
+| Finnish                      | `fi`    |
+| French                       | `fr`    |
+| Galician                     | `gl`    |
+| Hebrew                       | `he`    |
+| Croatian                     | `hr`    |
+| Hungarian                    | `hu`    |
+| Indonesian                   | `id`    |
+| Italian                      | `it`    |
+| Japanese                     | `ja`    |
+| Korean                       | `ko`    |
+| Norwegian Bokmål | `nb` |
+| Dutch                        | `nl`    |
+| Persian                      | `fa`    |
+| Polish                       | `pl`    |
+| Portuguese (Brazil)          | `pt-br` |
+| Portuguese (Portugal)        | `pt-pt` |
+| Romanian                     | `ro`    |
+| Russian                      | `ru`    |
+| Thai                         | `th`    |
+| Turkish                      | `tr`    |
+| Ukrainian | `uk` |
+| Vietnamese                   | `vi`    |
+| Simplified Chinese (China)   | `zh-cn` |
+| Traditional Chinese (Taiwan) | `zh-tw` |
+
+The default translations can be overridden by creating a custom file in `i18n/[code].yaml` that contains the translation strings. You can also use this method to add new languages. If you'd like to share a new translation with the community, please [open a pull request](https://github.com/nunocoracao/blowfish/pulls).
+
 ### 404 page quotes
 
 The 404 page displays a random movie quote in the active site language. You can replace the bundled quotes by adding a `data/quotes404.json` file to your site. Each item needs a `line` and `source`; use `lang` to target a language. Language codes may be full codes such as `pt-PT` or base codes such as `pt`. Quotes without `lang` are treated as English for backwards compatibility.
@@ -78,45 +121,6 @@ The 404 page displays a random movie quote in the active site language. You can 
 ```
 
 Blowfish tries an exact language match, then the base language, then English. If none are available, it selects from any configured quote.
-
-The theme currently supports the following languages by default:
-
-| Language                     | Code    |
-| ---------------------------- | ------- |
-| Arabic                       | `ar`    |
-| Basque                       | `eu`    |
-| Bulgarian                    | `bg`    |
-| Bengali                      | `bn`    |
-| Catalan                      | `ca`    |
-| Czech                        | `cs`    |
-| German                       | `de`    |
-| English                      | `en`    |
-| Esperanto                    | `eo`    |
-| Spanish (Spain)              | `es`    |
-| Finnish                      | `fi`    |
-| French                       | `fr`    |
-| Galician                     | `gl`    |
-| Hebrew                       | `he`    |
-| Croatian                     | `hr`    |
-| Hungarian                    | `hu`    |
-| Indonesian                   | `id`    |
-| Italian                      | `it`    |
-| Japanese                     | `ja`    |
-| Korean                       | `ko`    |
-| Dutch                        | `nl`    |
-| Persian                      | `fa`    |
-| Polish                       | `pl`    |
-| Portuguese (Brazil)          | `pt-br` |
-| Portuguese (Portugal)        | `pt-pt` |
-| Romanian                     | `ro`    |
-| Russian                      | `ru`    |
-| Thai                         | `th`    |
-| Turkish                      | `tr`    |
-| Vietnamese                   | `vi`    |
-| Simplified Chinese (China)   | `zh-cn` |
-| Traditional Chinese (Taiwan) | `zh-tw` |
-
-The default translations can be overridden by creating a custom file in `i18n/[code].yaml` that contains the translation strings. You can also use this method to add new languages. If you'd like to share a new translation with the community, please [open a pull request](https://github.com/nunocoracao/blowfish/pulls).
 
 ### Configuration
 
@@ -207,14 +211,14 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `defaultAppearance` | `"light"` | The default theme appearance, either `light` or `dark`. |
 | `autoSwitchAppearance` | `true` | Whether the theme appearance automatically switches based upon the visitor's operating system preference. Set to `false` to force the site to always use the `defaultAppearance`. |
 | `enableA11y`                   | `false`      | Whether to enable the accessibility toggle button. |
-| `enableSearch` | `false` | Whether site search is enabled. Set to `true` to enable search functionality. Note that the search feature depends on the `outputs.home` setting in the [site configuration](#site-configuration) being set correctly. To search with Hugo's own index instead, which loads in small parts and suits large sites, set `enable = true` under `[search]` in `hugo.toml`. This needs Hugo 0.173 or later, is still experimental in Hugo, and searches the current language only. Pages with `excludeFromSearch` are left out of the results, but their text stays in the index files. |
+| `enableSearch` | `true` | Whether site search is enabled. Set to `true` to enable search functionality. Note that the search feature depends on the `outputs.home` setting in the [site configuration](#site-configuration) being set correctly. To search with Hugo's own index instead, which loads in small parts and suits large sites, set `enable = true` under `[search]` in `hugo.toml`. This needs Hugo 0.173 or later, is still experimental in Hugo, and searches the current language only. Pages with `excludeFromSearch` are left out of the results, but their text stays in the index files. |
 | `requireConsent` | `false` | Hold back analytics and Firebase until the reader agrees. See [Asking for consent]({{< ref "partials#asking-for-consent" >}}). |
 | `enableCodeCopy` | `false` | Whether copy-to-clipboard buttons are enabled for `<code>` blocks. The `highlight.noClasses` parameter must be set to `false` for code copy to function correctly. Read more about [other configuration files](#other-configuration-files) below. |
 | `enableStructuredBreadcrumbs` | `false` | Whether to add [BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) for SEO. Do NOT enable this if your content path does not match the URL, i.e., complex [URL setting](https://gohugo.io/content-management/urls/). |
 | `enableStyledScrollbar` | `true` | Whether to enable styled scrollbar via tailwind-scrollbar. Set to `false` to use the browser's default scrollbar styling. |
 | `replyByEmail` | `false` | Whether the reply-by-email link is enabled after post. The `params.author.email` parameter in `config/_default/languages.en.toml` must be set. |
-| `forgejoDefaultServer` | _Not set_ | The default `server` parameter for the `forgejo` shortcode. |
-| `giteaDefaultServer` | _Not set_ | The default `server` parameter for the `gitea` shortcode. |
+| `forgejoDefaultServer` | `"https://codeberg.org"` | The default `server` parameter for the `forgejo` shortcode. |
+| `giteaDefaultServer` | `"https://git.fsfe.org"` | The default `server` parameter for the `gitea` shortcode. |
 | `mainSections` | _Not set_ | The sections that should be displayed in the recent articles list. If not provided the section with the greatest number of articles is used. |
 | `showViews` | _Not set_ | Whether or not articles and list views are displayed. This requires firebase integrations to be enabled, look below. |
 | `showLikes` | _Not set_ | Whether or not articles and list likes are displayed. This requires firebase integrations to be enabled, look below. |
@@ -254,7 +258,6 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | --- | --- | --- |
 | `header.layout` | `"basic"` | Defines the header for the entire site, supported values are `basic`, `fixed`, `fixed-fill`, `fixed-fill-blur`, `fixed-gradient`, and `floating`. |
 | `header.mobileMenuStyle` | `"fullscreen"` | Defines the mobile menu presentation. Set to `"dropdown"` for a compact menu anchored below the header. |
-| `list.featureImageHover` | `false` | Adds a subtle zoom transition when a visitor hovers a post or related-content card. Individual pages can override this with `featureImageHover` in front matter. |
 
 ### Footer
 
@@ -263,7 +266,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `footer.showMenu` | `true` | Show/hide the footer menu, which can be configured in the `[[footer]]` section of the `config/_default/menus.en.toml` file. |
 | `footer.showCopyright` | `true` | Whether or not to show the copyright string in the site footer. Note that the string itself can be customised using the `copyright` parameter in the [languages configuration](#language-and-i18n). |
 | `footer.showThemeAttribution` | `true` | Whether or not to show the "powered by" theme attribution in the site footer. If you choose to disable this message, please consider attributing the theme somewhere else on your site (for example, on your about page). |
-| `footer.showAppearanceSwitcher` | `false` | Whether or not to show the appearance switcher in the site footer. The browser's local storage is used to persist the visitor's preference. |
+| `footer.showAppearanceSwitcher` | `true` | Whether or not to show the appearance switcher in the site footer. The browser's local storage is used to persist the visitor's preference. |
 | `footer.showScrollToTop` | `true` | When set to `true` the scroll to top arrow is displayed. |
 
 ### Homepage
@@ -276,13 +279,13 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `homepage.showRecent` | `false` | Whether or not to display the recent articles list on the homepage. |
 | `homepage.showRecentItems` | 5 | How many articles to display if showRecent is true. If variable is set to 0 or if it isn't defined the system will default to 5 articles. |
 | `homepage.showMoreLink` | `false` | Whether or not to display a show more link at the end of your posts that takes the user to a predefined place. |
-| `homepage.showMoreLinkDest` | `/posts` | The destination of the show more button. |
+| `homepage.showMoreLinkDest` | `/posts/` | The destination of the show more button. |
 | `homepage.cardView` | `false` | Display recent articles as a gallery of cards. |
 | `homepage.cardViewScreenWidth` | `false` | Enhance the width of the recent articles card gallery to take the full width available. |
 | `homepage.magazineView` | `false` | Show a large lead article followed by a grid of cards. Takes precedence over `cardView`, and years are not grouped. |
 | `homepage.showRecentTitle` | `true` | Show the heading above the recent articles. When off, screen readers still announce it. |
 | `homepage.layoutBackgroundBlur` | `false` | Makes the background image in the homepage layout blur with the scroll |
-| `homepage.disableHeroImageFilter` | `false` | Whether to apply an image filter on the homepage background. |
+| `homepage.disableHeroImageFilter` | `false` | When set to `true`, no image filter is applied to the homepage background. |
 
 ### Article
 
@@ -314,14 +317,14 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `article.showReadingTime` | `true` | Whether or not article reading times are displayed. |
 | `article.showReadingProgress` | `false` | When set to `true` a reading progress bar is displayed at the top of articles. |
 | `article.showTableOfContents` | `false` | Whether or not the table of contents is displayed on articles. |
-| `article.showRelatedContent` | `false` | Display related content for each post. Might required additional configuration to your `hugo.toml`. Please check the theme `hugo.toml` if you want to enable this feature and copy all the relevant _related_ entries. Also check [Hugo's docs](https://gohugo.io/content-management/related/) on related content. |
+| `article.showRelatedContent` | `false` | Display related content for each post. Might require additional configuration to your `hugo.toml`. Please check the theme `hugo.toml` if you want to enable this feature and copy all the relevant _related_ entries. Also check [Hugo's docs](https://gohugo.io/content-management/related/) on related content. |
 | `article.relatedContentLimit` | `3` | Limit of related articles to display if `showRelatedContent` is turned on. |
 | `article.showTaxonomies` | `false` | Whether or not all the taxonomies related to this article are displayed. |
 | `article.showCategories` | `true` | Whether or not the `category` taxonomies are displayed. Requires `showTaxonomies` to be `true`. |
 | `article.showTags` | `true` | Whether or not the `tag` taxonomies are displayed. Requires `showTaxonomies` to be `true`. |
 | `article.showCategoriesInSecondaryColor` | `false` | This will make the `category` taxonomy badges to show in a secondary color, so the user can better distinguish between categories and tags. Requires `showTaxonomies` to be `true`. |
-| `article.showAuthorsBadges` | `false` | Whether the `authors` taxonomies are are displayed in the article or list header. This requires the setup of `multiple authors` and the `authors` taxonomy. Check [this page]({{< ref "multi-author" >}}) for more details on how to configure that feature. |
-| `article.showWordCount` | `false` | Whether or not article word counts are displayed. |
+| `article.showAuthorsBadges` | `false` | Whether the `authors` taxonomies are displayed in the article or list header. This requires the setup of `multiple authors` and the `authors` taxonomy. Check [this page]({{< ref "multi-author" >}}) for more details on how to configure that feature. |
+| `article.showWordCount` | `true` | Whether or not article word counts are displayed. |
 | `article.showComments` | `false` | Whether or not the [comments partial]({{< ref "partials#comments" >}}) is included after the article footer. |
 | `article.sharingLinks` | _Not set_ | Which sharing links to display at the end of each article. When not provided, or set to `false` no links will be displayed.  Available values are: "bluesky", "email", "facebook", "line", "linkedin", "mastodon", "pinterest", "reddit", "telegram", "twitter", and "whatsapp" |
 | `article.showZenMode` | `false` | Flag to activate Zen Mode reading feature for articles. |
@@ -350,7 +353,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `list.magazineView` | `false` | Show a large lead article followed by a grid of cards. Takes precedence over `cardView`, and years are not grouped. |
 | `list.includeSubsections` | `false` | List the articles of all nested sections, newest first, instead of the sections themselves. |
 | `list.constrainItemsWidth` | `false` | Limit item width to `prose` to increase readability. Useful when no feature images are available. |
-| `list.showTableOfContents` | `false` | Whether or not the table of contents is displayed on articles. |
+| `list.featureImageHover` | `false` | Adds a subtle zoom transition when a visitor hovers a post or related-content card. Individual pages can override this with `featureImageHover` in front matter. |
 
 ### Sitemap
 
@@ -388,7 +391,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `term.showBreadcrumbs` | `false` | Whether or not breadcrumbs are displayed in the term header. |
 | `term.showViews` | `false` | Whether or not article views are displayed. This requires firebase integrations to be enabled, look below. |
 | `term.showLikes` | `false` | Whether or not article likes are displayed. This requires firebase integrations to be enabled, look below. |
-| `term.showTableOfContents` | `false` | Whether or not the table of contents is displayed on terms. |
+| `term.showTableOfContents` | `true` | Whether or not the table of contents is displayed on terms. |
 | `term.groupByYear` | `false` | Whether or not articles are grouped by year on term pages. |
 | `term.cardView` | `false` | Display lists as a gallery of cards. |
 | `term.cardViewScreenWidth` | `false` | Enhance the width of card galleries in lists to take the full width available. |

@@ -2,7 +2,7 @@
 title: "始める"
 weight: 30
 draft: false
-description: "Blowfish で利用可能なすべてのフロントマター変数。"
+description: "Blowfish を設定し、最初のコンテンツを整理します。"
 featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["installation", "docs"]
@@ -158,7 +158,7 @@ Blowfish には、サイトのコンテンツとレイアウトに合わせて�
 
 ### ネストされたメニュー
 
-テーマはネストされたメニューもサポートしています。これらを使用するには、`menu.toml` で親エントリを定義し、`parent` パラメータを使用し親を参照してサブメニューを定義するだけです。すべてのプロパティは、サブメニューに使用できます。`pageRef` と `url` は、親エントリでも使用できます。ネストされたメニューは、メインメニューでのみ使用でき、フッターでは使用できません。
+テーマはネストされたメニューもサポートしています。これらを使用するには、`menus.toml` で親エントリを定義し、`parent` パラメータを使用し親を参照してサブメニューを定義するだけです。すべてのプロパティは、サブメニューに使用できます。`pageRef` と `url` は、親エントリでも使用できます。ネストされたメニューは、メインメニューでのみ使用でき、フッターでは使用できません。
 
 ```toml
 # config/_default/menus.ja.toml

@@ -2,7 +2,7 @@
 title: "Erste Schritte"
 weight: 30
 draft: false
-description: "Alle in Blowfish verfügbaren Front-Matter-Variablen."
+description: "Richten Sie Blowfish ein und organisieren Sie Ihre ersten Inhalte."
 featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["installation", "dokumentation"]
@@ -158,7 +158,7 @@ Beide Menüs sind völlig optional und können auskommentiert werden, wenn sie n
 
 ### Verschachtelte Menüs
 
-Das Theme unterstützt auch verschachtelte Menüs. Um sie zu verwenden, müssen Sie nur einen übergeordneten Eintrag in `menu.toml` definieren und seine Untermenüs mit dem Parameter `parent` referenzieren. Alle Eigenschaften können für Untermenüs verwendet werden. `pageRef` und `url` können auch im übergeordneten Eintrag verwendet werden. Verschachtelte Menüs sind nur im Hauptmenü verfügbar, nicht für die Fußzeile.
+Das Theme unterstützt auch verschachtelte Menüs. Um sie zu verwenden, müssen Sie nur einen übergeordneten Eintrag in `menus.toml` definieren und seine Untermenüs mit dem Parameter `parent` referenzieren. Alle Eigenschaften können für Untermenüs verwendet werden. `pageRef` und `url` können auch im übergeordneten Eintrag verwendet werden. Verschachtelte Menüs sind nur im Hauptmenü verfügbar, nicht für die Fußzeile.
 
 ```toml
 # config/_default/menus.toml

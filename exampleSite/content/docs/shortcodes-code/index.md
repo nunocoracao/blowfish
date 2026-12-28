@@ -88,7 +88,7 @@ This shortcode is for importing code from external sources easily without copyin
 
 ```md
 {{</* gist "octocat" "6cad326836d38bd3a7ae" */>}}
-````
+```
 
 {{< gist "octocat" "6cad326836d38bd3a7ae" >}}
 

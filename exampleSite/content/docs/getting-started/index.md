@@ -2,7 +2,7 @@
 title: "Getting Started"
 weight: 30
 draft: false
-description: "All the front matter variables available in Blowfish."
+description: "Set up Blowfish and organise your first content."
 featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["installation", "docs"]
@@ -158,7 +158,7 @@ Both menus are completely optional and can be commented out if not required. Use
 
 ### Nested menus
 
-The theme also supports nested menus. In order to use them you just need to define a parent entry in `menu.toml` and its sub-menus using the `parent` parameter to reference the parent. All properties can be used for sub-menus. `pageRef` and `url` can also be used in the parent entry. Nested menus are only available in the main menu not for the footer.
+The theme also supports nested menus. In order to use them you just need to define a parent entry in `menus.toml` and its sub-menus using the `parent` parameter to reference the parent. All properties can be used for sub-menus. `pageRef` and `url` can also be used in the parent entry. Nested menus are only available in the main menu not for the footer.
 
 ```toml
 # config/_default/menus.toml

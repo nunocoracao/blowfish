@@ -103,7 +103,7 @@ Todos los valores de la tarjeta se obtienen en el momento de la compilación med
 | Parámetro       | Descripción                                                   |
 |-----------------|---------------------------------------------------------------|
 | `repo`          | [String] repositorio de GitHub en formato `usuario/repo`         |
-| `showThumbnail` | **Opcional** [boolean] muestra una miniatura para el repositorio |
+| `showThumbnail` | **Opcional** [boolean] muestra una miniatura para el repositorio. Por defecto: `true` |
 <!-- prettier-ignore-end -->
 
 **Ejemplo 1:**

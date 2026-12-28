@@ -88,7 +88,7 @@ El shortcode `gist` te permite incrustar un GitHub Gist directamente en tu conte
 
 ```md
 {{</* gist "octocat" "6cad326836d38bd3a7ae" */>}}
-````
+```
 
 {{< gist "octocat" "6cad326836d38bd3a7ae" >}}
 

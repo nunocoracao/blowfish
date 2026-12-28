@@ -103,7 +103,7 @@ Alle Kartenwerte werden zur Build-Zeit über Hugos `resources.GetRemote` abgeruf
 | Parameter       | Beschreibung                                                   |
 |-----------------|---------------------------------------------------------------|
 | `repo`          | [String] GitHub-Repo im Format `benutzername/repo`         |
-| `showThumbnail` | **Optional** [boolean] Zeigt ein Thumbnail für das Repository an |
+| `showThumbnail` | **Optional** [boolean] Zeigt ein Thumbnail für das Repository an. Standard: `true` |
 <!-- prettier-ignore-end -->
 
 **Beispiel 1:**

@@ -103,7 +103,7 @@ All card values are fetched at build time via Hugo's `resources.GetRemote`. Gala
 | Parameter       | Description                                                   |
 |-----------------|---------------------------------------------------------------|
 | `repo`          | [String] github repo in the format of `username/repo`         |
-| `showThumbnail` | **Optional** [boolean] display a thumbnail for the repository |
+| `showThumbnail` | **Optional** [boolean] display a thumbnail for the repository. Defaults to `true` |
 <!-- prettier-ignore-end -->
 
 **Example 1:**

@@ -88,7 +88,7 @@ Der `gist`-Shortcode ermöglicht es Ihnen, ein GitHub Gist direkt in Ihren Inhal
 
 ```md
 {{</* gist "octocat" "6cad326836d38bd3a7ae" */>}}
-````
+```
 
 {{< gist "octocat" "6cad326836d38bd3a7ae" >}}
 

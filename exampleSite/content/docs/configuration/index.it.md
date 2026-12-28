@@ -59,6 +59,49 @@ Blowfish è stato creato in modo che sia facile aggiungere supporto visivo ai tu
 
 Blowfish è ottimizzato per siti Web multilingue completi e le risorse tematiche sono tradotte in diverse lingue immediatamente. La configurazione della lingua ti consente di generare più versioni dei tuoi contenuti per fornire un'esperienza personalizzata ai tuoi visitatori nella loro lingua madre.
 
+Il tema attualmente supporta le seguenti lingue per impostazione predefinita:
+
+| Lingua                         | Codice  |
+| ------------------------------ | ------- |
+| Arabo                          | `ar`    |
+| Basco                          | `eu`    |
+| Bulgaro                        | `bg`    |
+| Bengalese                      | `bn`    |
+| Catalano                       | `ca`    |
+| Ceco                           | `cs`    |
+| Danese | `da` |
+| Tedesco                        | `de`    |
+| Inglese                        | `en`    |
+| Esperanto                      | `eo`    |
+| Spagnolo (Spagna)              | `es`    |
+| Svedese | `sv` |
+| Finlandese                     | `fi`    |
+| Francese                       | `fr`    |
+| Galiziano                      | `gl`    |
+| Ebraico                        | `he`    |
+| Croato                         | `hr`    |
+| Ungherese                      | `hu`    |
+| Indonesiano                    | `id`    |
+| Italiano                       | `it`    |
+| Giapponese                     | `ja`    |
+| Coreano                        | `ko`    |
+| Norvegese bokmål | `nb` |
+| Olandese                       | `nl`    |
+| Persiano                       | `fa`    |
+| Polacco                        | `pl`    |
+| Portoghese (Brasile)           | `pt-br` |
+| Portoghese (Portogallo)        | `pt-pt` |
+| Rumeno                         | `ro`    |
+| Russo                          | `ru`    |
+| Thailandese                    | `th`    |
+| Turco                          | `tr`    |
+| Vietnamita                     | `vi`    |
+| Ucraino                        | `uk`    |
+| Cinese semplificato (Cina)     | `zh-cn` |
+| Cinese tradizionale (Taiwan)   | `zh-tw` |
+
+Le traduzioni predefinite possono essere sovrascritte creando un file personalizzato in `i18n/[code].yaml` che contiene le stringhe di traduzione. Puoi anche utilizzare questo metodo per aggiungere nuove lingue. Se desideri condividere una nuova traduzione con la community, [apri una richiesta pull](https://github.com/nunocoracao/blowfish/pulls).
+
 ### Citazioni della pagina 404
 
 La pagina 404 mostra una citazione cinematografica casuale nella lingua attiva del sito. Puoi sostituire le citazioni incluse aggiungendo un file `data/quotes404.json` al tuo sito. Ogni elemento richiede `line` e `source`; usa `lang` per indicare una lingua. I codici possono essere completi, come `pt-PT`, o di base, come `pt`. Le citazioni senza `lang` sono considerate in inglese per retrocompatibilità.
@@ -79,46 +122,6 @@ La pagina 404 mostra una citazione cinematografica casuale nella lingua attiva d
 ```
 
 Blowfish cerca prima una corrispondenza esatta della lingua, poi la lingua di base, poi l'inglese. Se non ne trova nessuna, sceglie tra tutte le citazioni configurate.
-
-Il tema attualmente supporta le seguenti lingue per impostazione predefinita:
-
-| Lingua                         | Codice  |
-| ------------------------------ | ------- |
-| Arabo                          | `ar`    |
-| Basco                          | `eu`    |
-| Bulgaro                        | `bg`    |
-| Bengalese                      | `bn`    |
-| Catalano                       | `ca`    |
-| Ceco                           | `cs`    |
-| Tedesco                        | `de`    |
-| Inglese                        | `en`    |
-| Esperanto                      | `eo`    |
-| Spagnolo (Spagna)              | `es`    |
-| Finlandese                     | `fi`    |
-| Francese                       | `fr`    |
-| Galiziano                      | `gl`    |
-| Ebraico                        | `he`    |
-| Croato                         | `hr`    |
-| Ungherese                      | `hu`    |
-| Indonesiano                    | `id`    |
-| Italiano                       | `it`    |
-| Giapponese                     | `ja`    |
-| Coreano                        | `ko`    |
-| Olandese                       | `nl`    |
-| Persiano                       | `fa`    |
-| Polacco                        | `pl`    |
-| Portoghese (Brasile)           | `pt-br` |
-| Portoghese (Portogallo)        | `pt-pt` |
-| Rumeno                         | `ro`    |
-| Russo                          | `ru`    |
-| Thailandese                    | `th`    |
-| Turco                          | `tr`    |
-| Vietnamita                     | `vi`    |
-| Ucraino                        | `uk`    |
-| Cinese semplificato (Cina)     | `zh-cn` |
-| Cinese tradizionale (Taiwan)   | `zh-tw` |
-
-Le traduzioni predefinite possono essere sovrascritte creando un file personalizzato in `i18n/[code].yaml` che contiene le stringhe di traduzione. Puoi anche utilizzare questo metodo per aggiungere nuove lingue. Se desideri condividere una nuova traduzione con la community, [apri una richiesta pull](https://github.com/nunocoracao/blowfish/pulls).
 
 ### Configurazione
 
@@ -209,14 +212,14 @@ Molti dei valori predefiniti per gli articoli possono essere sovrascritti nel si
 | `defaultAppearance` | `"light"` | L'aspetto predefinito del tema, `light` o `dark`. |
 | `autoSwitchAppearance` | `true` | Se l'aspetto del tema cambia automaticamente in base alle preferenze del sistema operativo del visitatore. Imposta `false` per far usare al sito sempre `defaultAppearance`. |
 | `enableA11y` | `false` | Se attivare il pulsante delle impostazioni di accessibilità. |
-| `enableSearch` | `false` | Se la ricerca nel sito è attiva. Imposta `true` per attivarla. Tieni presente che la ricerca richiede che `outputs.home` sia impostato correttamente nella [configurazione del sito](#configurazioni-del-sito). Per usare invece l'indice di Hugo, che si carica a piccole parti ed è adatto ai siti grandi, imposta `enable = true` sotto `[search]` in `hugo.toml`. Richiede Hugo 0.173 o successivo, in Hugo è ancora sperimentale e cerca solo nella lingua corrente. Le pagine con `excludeFromSearch` non compaiono nei risultati, ma il loro testo resta nei file dell'indice. |
+| `enableSearch` | `true` | Se la ricerca nel sito è attiva. Imposta `true` per attivarla. Tieni presente che la ricerca richiede che `outputs.home` sia impostato correttamente nella [configurazione del sito](#configurazioni-del-sito). Per usare invece l'indice di Hugo, che si carica a piccole parti ed è adatto ai siti grandi, imposta `enable = true` sotto `[search]` in `hugo.toml`. Richiede Hugo 0.173 o successivo, in Hugo è ancora sperimentale e cerca solo nella lingua corrente. Le pagine con `excludeFromSearch` non compaiono nei risultati, ma il loro testo resta nei file dell'indice. |
 | `requireConsent` | `false` | Blocca analytics e Firebase finché il lettore non accetta. Vedi [Chiedere il consenso]({{< ref "partials#chiedere-il-consenso" >}}). |
 | `enableCodeCopy` | `false` | Se mostrare i pulsanti per copiare negli appunti i blocchi `<code>`. Perché la copia del codice funzioni correttamente, il parametro `highlight.noClasses` deve essere impostato su `false`. Per saperne di più, vedi [altri file di configurazione](#altri-file-di-configurazione) più avanti. |
 | `enableStructuredBreadcrumbs` | `false` | Se aggiungere i dati [BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) per la SEO. NON attivarlo se il percorso dei contenuti non corrisponde all'URL, ad esempio con [impostazioni degli URL](https://gohugo.io/content-management/urls/) complesse. |
 | `enableStyledScrollbar` | `true` | Se attivare la barra di scorrimento personalizzata tramite tailwind-scrollbar. Imposta `false` per usare lo stile predefinito del browser. |
 | `replyByEmail` | `false` | Se mostrare il link per rispondere via email dopo l'articolo. Il parametro `params.author.email` in `config/_default/languages.en.toml` deve essere impostato. |
-| `forgejoDefaultServer` | _Not set_ | Il valore predefinito del parametro `server` per lo shortcode `forgejo`. |
-| `giteaDefaultServer` | _Not set_ | Il valore predefinito del parametro `server` per lo shortcode `gitea`. |
+| `forgejoDefaultServer` | `"https://codeberg.org"` | Il valore predefinito del parametro `server` per lo shortcode `forgejo`. |
+| `giteaDefaultServer` | `"https://git.fsfe.org"` | Il valore predefinito del parametro `server` per lo shortcode `gitea`. |
 | `mainSections` | _Not set_ | Le sezioni da mostrare nell'elenco degli articoli recenti. Se non specificate, viene usata la sezione con il maggior numero di articoli. |
 | `showViews` | _Not set_ | Se mostrare o meno le visualizzazioni di articoli ed elenchi. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
 | `showLikes` | _Not set_ | Se mostrare o meno i mi piace di articoli ed elenchi. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
@@ -256,7 +259,6 @@ Molti dei valori predefiniti per gli articoli possono essere sovrascritti nel si
 | --- | --- | --- |
 | `header.layout` | `"basic"` | Definisce l'header dell'intero sito. I valori supportati sono `basic`, `fixed`, `fixed-fill`, `fixed-fill-blur`, `fixed-gradient` e `floating`. |
 | `header.mobileMenuStyle` | `"fullscreen"` | Definisce la presentazione del menu mobile. Impostare `"dropdown"` per un menu compatto ancorato sotto l'header. |
-| `list.featureImageHover` | `false` | Aggiunge una leggera transizione di zoom quando il visitatore passa il mouse su una scheda di articolo o di contenuti correlati. Le singole pagine possono sovrascriverla con `featureImageHover` nel front matter. |
 
 ### Footer
 
@@ -265,7 +267,7 @@ Molti dei valori predefiniti per gli articoli possono essere sovrascritti nel si
 | `footer.showMenu` | `true` | Mostra o nasconde il menu del footer, configurabile nella sezione `[[footer]]` del file `config/_default/menus.en.toml`. |
 | `footer.showCopyright` | `true` | Se mostrare o meno la stringa di copyright nel footer del sito. La stringa si può personalizzare con il parametro `copyright` nella [configurazione delle lingue](#lingua-e-i18n). |
 | `footer.showThemeAttribution` | `true` | Se mostrare o meno l'attribuzione del tema ("powered by") nel footer del sito. Se scegli di disattivare questo messaggio, valuta di citare il tema altrove nel sito (ad esempio nella pagina delle informazioni). |
-| `footer.showAppearanceSwitcher` | `false` | Se mostrare o meno il selettore dell'aspetto nel footer del sito. La preferenza del visitatore viene conservata nel local storage del browser. |
+| `footer.showAppearanceSwitcher` | `true` | Se mostrare o meno il selettore dell'aspetto nel footer del sito. La preferenza del visitatore viene conservata nel local storage del browser. |
 | `footer.showScrollToTop` | `true` | Se impostato su `true`, viene mostrata la freccia per tornare in cima alla pagina. |
 
 ### Homepage
@@ -278,7 +280,7 @@ Molti dei valori predefiniti per gli articoli possono essere sovrascritti nel si
 | `homepage.showRecent` | `false` | Se mostrare o meno l'elenco degli articoli recenti nella homepage. |
 | `homepage.showRecentItems` | 5 | Quanti articoli mostrare se `showRecent` è `true`. Se il valore è 0 o non è definito, vengono mostrati 5 articoli. |
 | `homepage.showMoreLink` | `false` | Se mostrare o meno, alla fine degli articoli, un link "mostra altro" che porta l'utente a una destinazione prestabilita. |
-| `homepage.showMoreLinkDest` | `/posts` | La destinazione del pulsante "mostra altro". |
+| `homepage.showMoreLinkDest` | `/posts/` | La destinazione del pulsante "mostra altro". |
 | `homepage.cardView` | `false` | Mostra gli articoli recenti come una galleria di schede. |
 | `homepage.cardViewScreenWidth` | `false` | Allarga la galleria di schede degli articoli recenti fino a occupare tutta la larghezza disponibile. |
 | `homepage.magazineView` | `false` | Mostra un grande articolo principale seguito da una griglia di schede. Ha la precedenza su `cardView` e non raggruppa per anno. |
@@ -323,7 +325,7 @@ Molti dei valori predefiniti per gli articoli possono essere sovrascritti nel si
 | `article.showTags` | `true` | Se mostrare o meno le tassonomie `tag`. Richiede che `showTaxonomies` sia `true`. |
 | `article.showCategoriesInSecondaryColor` | `false` | Mostra i badge della tassonomia `category` in un colore secondario, così l'utente distingue meglio le categorie dai tag. Richiede che `showTaxonomies` sia `true`. |
 | `article.showAuthorsBadges` | `false` | Se mostrare le tassonomie `authors` nell'intestazione dell'articolo o dell'elenco. Richiede la configurazione di più autori e della tassonomia `authors`. Consulta [questa pagina]({{< ref "multi-author" >}}) per maggiori dettagli su come configurare questa funzione. |
-| `article.showWordCount` | `false` | Se mostrare o meno il conteggio delle parole degli articoli. |
+| `article.showWordCount` | `true` | Se mostrare o meno il conteggio delle parole degli articoli. |
 | `article.showComments` | `false` | Se includere o meno il [partial dei commenti]({{< ref "partials#commenti" >}}) dopo il piè di pagina dell'articolo. |
 | `article.sharingLinks` | _Not set_ | Quali link di condivisione mostrare alla fine di ogni articolo. Se non specificato, o impostato su `false`, non viene mostrato alcun link. I valori disponibili sono: "bluesky", "email", "facebook", "line", "linkedin", "mastodon", "pinterest", "reddit", "telegram", "twitter" e "whatsapp". |
 | `article.showZenMode` | `false` | Flag per attivare la modalità di lettura Zen negli articoli. |
@@ -352,7 +354,7 @@ Molti dei valori predefiniti per gli articoli possono essere sovrascritti nel si
 | `list.magazineView` | `false` | Mostra un grande articolo principale seguito da una griglia di schede. Ha la precedenza su `cardView` e non raggruppa per anno. |
 | `list.includeSubsections` | `false` | Elenca gli articoli di tutte le sezioni annidate, dal più recente, al posto delle sezioni stesse. |
 | `list.constrainItemsWidth` | `false` | Limita la larghezza degli elementi a `prose` per migliorare la leggibilità. Utile quando non sono disponibili immagini in evidenza. |
-| `list.showTableOfContents` | `false` | Se mostrare o meno l'indice nelle pagine di elenco. |
+| `list.featureImageHover` | `false` | Aggiunge una leggera transizione di zoom quando il visitatore passa il mouse su una scheda di articolo o di contenuti correlati. Le singole pagine possono sovrascriverla con `featureImageHover` nel front matter. |
 
 ### Sitemap
 
@@ -390,7 +392,7 @@ Molti dei valori predefiniti per gli articoli possono essere sovrascritti nel si
 | `term.showBreadcrumbs` | `false` | Se mostrare o meno i breadcrumb nell'intestazione del termine. |
 | `term.showViews` | `false` | Se mostrare o meno le visualizzazioni degli articoli. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
 | `term.showLikes` | `false` | Se mostrare o meno i mi piace degli articoli. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
-| `term.showTableOfContents` | `false` | Se mostrare o meno l'indice nelle pagine di termine. |
+| `term.showTableOfContents` | `true` | Se mostrare o meno l'indice nelle pagine di termine. |
 | `term.groupByYear` | `false` | Se raggruppare o meno gli articoli per anno nelle pagine di termine. |
 | `term.cardView` | `false` | Mostra gli elenchi come una galleria di schede. |
 | `term.cardViewScreenWidth` | `false` | Allarga le gallerie di schede negli elenchi fino a occupare tutta la larghezza disponibile. |

@@ -53,7 +53,7 @@ Blowfish includes a `figure` shortcode for adding images to content. The shortco
 
 When a provided image is a page resource, it will be optimised using Hugo Pipes and scaled in order to provide images appropriate to different device resolutions. If a static asset or URL to an external image is provided, it will be included as-is without any image processing by Hugo.
 
-The `figure` shortcode accepts six parameters:
+The `figure` shortcode accepts the following parameters:
 
 <!-- prettier-ignore-start -->
 | Parameter | Description |
@@ -263,9 +263,9 @@ You can use all of Youtube's [player parameters](https://developers.google.com/y
 To concatenate multiple options as shown below, you need to add the `&` character between them.
 
 ```md
-{{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" */>}}
+{{</* youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=140&controls=0" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=10&controls=0" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Blowfish-tools demo" params="start=130&end=140&controls=0" >}}
 
 More informations can be found on the [youtubeLite GitHub repo](https://github.com/paulirish/lite-youtube-embed/blob/master/readme.md#custom-player-parameters) and Youtube's [player parameters](https://developers.google.com/youtube/player_parameters#Parameters) page.

@@ -103,7 +103,7 @@ Todos os valores do cartão são obtidos no momento da compilação através do 
 | Parâmetro       | Descrição                                                   |
 |-----------------|---------------------------------------------------------------|
 | `repo`          | [String] repositório GitHub no formato `utilizador/repo`         |
-| `showThumbnail` | **Opcional** [boolean] apresenta uma miniatura para o repositório |
+| `showThumbnail` | **Opcional** [boolean] apresenta uma miniatura para o repositório. Predefinição: `true` |
 <!-- prettier-ignore-end -->
 
 **Exemplo 1:**

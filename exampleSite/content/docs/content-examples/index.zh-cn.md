@@ -3,7 +3,7 @@ title: "内容示例"
 featureimage: "images/v3/content-examples.png"
 weight: 110
 draft: false
-description: "包含 Blowfish 中所有可用部分的示例。"
+description: "适用于 Blowfish 网站的实用内容示例。"
 slug: "content-examples"
 tags: ["内容", "示例"]
 series: ["部署教程"]
@@ -94,7 +94,7 @@ _在上面的示例中，这里的 `cascade` 参数被用来隐藏该列表页�
 
 |                  |                                  |
 | ---------------- | -------------------------------- |
-| **List layout:** | `layouts/_default/taxonomy.html` |
+| **List layout:** | `layouts/_default/terms.html` |
 | **Term layout:** | `layouts/_default/term.html`     |
 | **Content:**     | `content/../_index.md`           |
 

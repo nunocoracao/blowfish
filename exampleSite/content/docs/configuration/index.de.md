@@ -58,6 +58,49 @@ Blowfish wurde so entwickelt, dass es einfach ist, visuelle Unterstützung zu Ih
 
 Blowfish ist für vollständig mehrsprachige Websites optimiert und Theme-Assets sind standardmäßig in mehrere Sprachen übersetzt. Die Sprachkonfiguration ermöglicht es Ihnen, mehrere Versionen Ihres Inhalts zu generieren, um Ihren Besuchern ein angepasstes Erlebnis in ihrer Muttersprache zu bieten.
 
+Das Theme unterstützt derzeit standardmäßig die folgenden Sprachen:
+
+| Sprache | Code |
+| --- | --- |
+| Arabisch | `ar` |
+| Baskisch | `eu` |
+| Bulgarisch | `bg` |
+| Bengali | `bn` |
+| Katalanisch | `ca` |
+| Tschechisch | `cs` |
+| Dänisch | `da` |
+| Deutsch | `de` |
+| Englisch | `en` |
+| Esperanto | `eo` |
+| Spanisch (Spanien) | `es` |
+| Schwedisch | `sv` |
+| Finnisch | `fi` |
+| Französisch | `fr` |
+| Galizisch | `gl` |
+| Hebräisch | `he` |
+| Kroatisch | `hr` |
+| Ungarisch | `hu` |
+| Indonesisch | `id` |
+| Italienisch | `it` |
+| Japanisch | `ja` |
+| Koreanisch | `ko` |
+| Norwegisch (Bokmål) | `nb` |
+| Niederländisch | `nl` |
+| Persisch | `fa` |
+| Polnisch | `pl` |
+| Portugiesisch (Brasilien) | `pt-br` |
+| Portugiesisch (Portugal) | `pt-pt` |
+| Rumänisch | `ro` |
+| Russisch | `ru` |
+| Thai | `th` |
+| Türkisch | `tr` |
+| Ukrainisch | `uk` |
+| Vietnamesisch | `vi` |
+| Vereinfachtes Chinesisch (China) | `zh-cn` |
+| Traditionelles Chinesisch (Taiwan) | `zh-tw` |
+
+Die Standardübersetzungen können überschrieben werden, indem Sie eine benutzerdefinierte Datei in `i18n/[code].yaml` erstellen, die die Übersetzungsstrings enthält. Sie können diese Methode auch verwenden, um neue Sprachen hinzuzufügen. Wenn Sie eine neue Übersetzung mit der Community teilen möchten, [öffnen Sie bitte einen Pull Request](https://github.com/nunocoracao/blowfish/pulls).
+
 ### Zitate auf der 404-Seite
 
 Die 404-Seite zeigt ein zufälliges Filmzitat in der aktiven Sprache der Website. Sie können die mitgelieferten Zitate ersetzen, indem Sie Ihrer Website eine Datei `data/quotes404.json` hinzufügen. Jeder Eintrag benötigt `line` und `source`; mit `lang` legen Sie die Sprache fest. Sprachcodes können vollständige Codes wie `pt-PT` oder Basiscodes wie `pt` sein. Zitate ohne `lang` werden aus Gründen der Abwärtskompatibilität als Englisch behandelt.
@@ -78,45 +121,6 @@ Die 404-Seite zeigt ein zufälliges Filmzitat in der aktiven Sprache der Website
 ```
 
 Blowfish sucht zuerst nach einer exakten Übereinstimmung der Sprache, dann nach der Basissprache und schließlich nach Englisch. Ist nichts davon verfügbar, wird ein beliebiges konfiguriertes Zitat ausgewählt.
-
-Das Theme unterstützt derzeit standardmäßig die folgenden Sprachen:
-
-| Sprache | Code |
-| --- | --- |
-| Arabisch | `ar` |
-| Baskisch | `eu` |
-| Bulgarisch | `bg` |
-| Bengali | `bn` |
-| Katalanisch | `ca` |
-| Tschechisch | `cs` |
-| Deutsch | `de` |
-| Englisch | `en` |
-| Esperanto | `eo` |
-| Spanisch (Spanien) | `es` |
-| Finnisch | `fi` |
-| Französisch | `fr` |
-| Galizisch | `gl` |
-| Hebräisch | `he` |
-| Kroatisch | `hr` |
-| Ungarisch | `hu` |
-| Indonesisch | `id` |
-| Italienisch | `it` |
-| Japanisch | `ja` |
-| Koreanisch | `ko` |
-| Niederländisch | `nl` |
-| Persisch | `fa` |
-| Polnisch | `pl` |
-| Portugiesisch (Brasilien) | `pt-br` |
-| Portugiesisch (Portugal) | `pt-pt` |
-| Rumänisch | `ro` |
-| Russisch | `ru` |
-| Thai | `th` |
-| Türkisch | `tr` |
-| Vietnamesisch | `vi` |
-| Vereinfachtes Chinesisch (China) | `zh-cn` |
-| Traditionelles Chinesisch (Taiwan) | `zh-tw` |
-
-Die Standardübersetzungen können überschrieben werden, indem Sie eine benutzerdefinierte Datei in `i18n/[code].yaml` erstellen, die die Übersetzungsstrings enthält. Sie können diese Methode auch verwenden, um neue Sprachen hinzuzufügen. Wenn Sie eine neue Übersetzung mit der Community teilen möchten, [öffnen Sie bitte einen Pull Request](https://github.com/nunocoracao/blowfish/pulls).
 
 ### Konfiguration
 
@@ -207,14 +211,14 @@ Viele der Artikel-Standardeinstellungen können auf Artikelebene überschrieben 
 | `defaultAppearance` | `"light"` | Das Standard-Erscheinungsbild des Themes, entweder `light` oder `dark`. |
 | `autoSwitchAppearance` | `true` | Ob das Erscheinungsbild automatisch anhand der Betriebssystemeinstellung des Besuchers wechselt. Setzen Sie den Wert auf `false`, damit die Website immer `defaultAppearance` verwendet. |
 | `enableA11y` | `false` | Ob die Schaltfläche für Barrierefreiheit aktiviert wird. |
-| `enableSearch` | `false` | Ob die Website-Suche aktiviert ist. Setzen Sie den Wert auf `true`, um die Suchfunktion zu aktivieren. Beachten Sie, dass die Suche von der korrekten Einstellung `outputs.home` in der [Website-Konfiguration](#website-konfiguration) abhängt. Um stattdessen mit Hugos eigenem Index zu suchen, der in kleinen Teilen lädt und sich für große Websites eignet, setzen Sie `enable = true` unter `[search]` in `hugo.toml`. Dies benötigt Hugo 0.173 oder neuer, ist in Hugo noch experimentell und durchsucht nur die aktuelle Sprache. Seiten mit `excludeFromSearch` erscheinen nicht in den Ergebnissen, ihr Text bleibt aber in den Indexdateien. |
+| `enableSearch` | `true` | Ob die Website-Suche aktiviert ist. Setzen Sie den Wert auf `true`, um die Suchfunktion zu aktivieren. Beachten Sie, dass die Suche von der korrekten Einstellung `outputs.home` in der [Website-Konfiguration](#website-konfiguration) abhängt. Um stattdessen mit Hugos eigenem Index zu suchen, der in kleinen Teilen lädt und sich für große Websites eignet, setzen Sie `enable = true` unter `[search]` in `hugo.toml`. Dies benötigt Hugo 0.173 oder neuer, ist in Hugo noch experimentell und durchsucht nur die aktuelle Sprache. Seiten mit `excludeFromSearch` erscheinen nicht in den Ergebnissen, ihr Text bleibt aber in den Indexdateien. |
 | `requireConsent` | `false` | Hält Analytics und Firebase zurück, bis der Leser zustimmt. Siehe [Einwilligung einholen]({{< ref "partials#einwilligung-einholen" >}}). |
 | `enableCodeCopy` | `false` | Ob Schaltflächen zum Kopieren in die Zwischenablage für `<code>`-Blöcke aktiviert sind. Der Parameter `highlight.noClasses` muss auf `false` gesetzt sein, damit das Kopieren von Code korrekt funktioniert. Mehr dazu unter [Weitere Konfigurationsdateien](#weitere-konfigurationsdateien) unten. |
 | `enableStructuredBreadcrumbs` | `false` | Ob eine [BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) für SEO hinzugefügt wird. Aktivieren Sie dies NICHT, wenn Ihr Inhaltspfad nicht mit der URL übereinstimmt, also bei komplexen [URL-Einstellungen](https://gohugo.io/content-management/urls/). |
 | `enableStyledScrollbar` | `true` | Ob die gestaltete Scrollleiste über tailwind-scrollbar aktiviert wird. Setzen Sie den Wert auf `false`, um die Standard-Scrollleiste des Browsers zu verwenden. |
 | `replyByEmail` | `false` | Ob nach dem Beitrag der Link zum Antworten per E-Mail aktiviert ist. Der Parameter `params.author.email` in `config/_default/languages.en.toml` muss gesetzt sein. |
-| `forgejoDefaultServer` | _Nicht gesetzt_ | Der Standardwert des Parameters `server` für den Shortcode `forgejo`. |
-| `giteaDefaultServer` | _Nicht gesetzt_ | Der Standardwert des Parameters `server` für den Shortcode `gitea`. |
+| `forgejoDefaultServer` | `"https://codeberg.org"` | Der Standardwert des Parameters `server` für den Shortcode `forgejo`. |
+| `giteaDefaultServer` | `"https://git.fsfe.org"` | Der Standardwert des Parameters `server` für den Shortcode `gitea`. |
 | `mainSections` | _Nicht gesetzt_ | Die Bereiche, die in der Liste der neuesten Artikel angezeigt werden sollen. Wenn nicht angegeben, wird der Bereich mit den meisten Artikeln verwendet. |
 | `showViews` | _Nicht gesetzt_ | Ob Aufrufe von Artikeln und Listen angezeigt werden. Dies erfordert eine aktivierte Firebase-Integration, siehe unten. |
 | `showLikes` | _Nicht gesetzt_ | Ob Likes von Artikeln und Listen angezeigt werden. Dies erfordert eine aktivierte Firebase-Integration, siehe unten. |
@@ -254,7 +258,6 @@ Viele der Artikel-Standardeinstellungen können auf Artikelebene überschrieben 
 | --- | --- | --- |
 | `header.layout` | `"basic"` | Legt den Header für die gesamte Website fest. Unterstützte Werte sind `basic`, `fixed`, `fixed-fill`, `fixed-fill-blur`, `fixed-gradient` und `floating`. |
 | `header.mobileMenuStyle` | `"fullscreen"` | Legt die Darstellung des mobilen Menüs fest. Setzen Sie den Wert auf `"dropdown"` für ein kompaktes Menü direkt unter dem Header. |
-| `list.featureImageHover` | `false` | Fügt einen dezenten Zoom-Übergang hinzu, wenn Besucher den Mauszeiger über eine Beitragskarte oder eine Karte mit verwandten Inhalten bewegen. Einzelne Seiten können dies mit `featureImageHover` im Front Matter überschreiben. |
 
 ### Footer
 
@@ -263,7 +266,7 @@ Viele der Artikel-Standardeinstellungen können auf Artikelebene überschrieben 
 | `footer.showMenu` | `true` | Zeigt das Footer-Menü an oder blendet es aus. Es kann im Abschnitt `[[footer]]` der Datei `config/_default/menus.en.toml` konfiguriert werden. |
 | `footer.showCopyright` | `true` | Ob der Copyright-Hinweis im Footer der Website angezeigt wird. Der Text selbst kann über den Parameter `copyright` in der [Sprachkonfiguration](#sprache-und-i18n) angepasst werden. |
 | `footer.showThemeAttribution` | `true` | Ob der Hinweis „powered by“ auf das Theme im Footer der Website angezeigt wird. Wenn Sie ihn deaktivieren, erwägen Sie bitte, das Theme an anderer Stelle auf Ihrer Website zu nennen (zum Beispiel auf Ihrer Über-mich-Seite). |
-| `footer.showAppearanceSwitcher` | `false` | Ob der Umschalter für das Erscheinungsbild im Footer der Website angezeigt wird. Die Einstellung des Besuchers wird im Local Storage des Browsers gespeichert. |
+| `footer.showAppearanceSwitcher` | `true` | Ob der Umschalter für das Erscheinungsbild im Footer der Website angezeigt wird. Die Einstellung des Besuchers wird im Local Storage des Browsers gespeichert. |
 | `footer.showScrollToTop` | `true` | Wenn auf `true` gesetzt, wird der Pfeil zum Zurückspringen an den Seitenanfang angezeigt. |
 
 ### Homepage
@@ -276,7 +279,7 @@ Viele der Artikel-Standardeinstellungen können auf Artikelebene überschrieben 
 | `homepage.showRecent` | `false` | Ob die Liste der neuesten Artikel auf der Homepage angezeigt wird. |
 | `homepage.showRecentItems` | 5 | Wie viele Artikel angezeigt werden, wenn `showRecent` auf `true` gesetzt ist. Bei 0 oder ohne Angabe werden standardmäßig 5 Artikel angezeigt. |
 | `homepage.showMoreLink` | `false` | Ob am Ende Ihrer Beiträge ein „Mehr anzeigen“-Link erscheint, der zu einem festgelegten Ziel führt. |
-| `homepage.showMoreLinkDest` | `/posts` | Das Ziel der „Mehr anzeigen“-Schaltfläche. |
+| `homepage.showMoreLinkDest` | `/posts/` | Das Ziel der „Mehr anzeigen“-Schaltfläche. |
 | `homepage.cardView` | `false` | Zeigt die neuesten Artikel als Kartengalerie an. |
 | `homepage.cardViewScreenWidth` | `false` | Verbreitert die Kartengalerie der neuesten Artikel auf die gesamte verfügbare Breite. |
 | `homepage.magazineView` | `false` | Zeigt einen großen Leitartikel, gefolgt von einem Kartenraster. Hat Vorrang vor `cardView`; Jahre werden nicht gruppiert. |
@@ -321,7 +324,7 @@ Viele der Artikel-Standardeinstellungen können auf Artikelebene überschrieben 
 | `article.showTags` | `true` | Ob die `tag`-Taxonomien angezeigt werden. `showTaxonomies` muss `true` sein. |
 | `article.showCategoriesInSecondaryColor` | `false` | Zeigt die Badges der `category`-Taxonomie in einer Sekundärfarbe an, damit sich Kategorien und Tags besser unterscheiden lassen. `showTaxonomies` muss `true` sein. |
 | `article.showAuthorsBadges` | `false` | Ob die `authors`-Taxonomien im Artikel- oder Listen-Header angezeigt werden. Dies erfordert die Einrichtung von `multiple authors` und der `authors`-Taxonomie. Siehe [diese Seite]({{< ref "multi-author" >}}) für Details zur Konfiguration. |
-| `article.showWordCount` | `false` | Ob die Wortanzahl von Artikeln angezeigt wird. |
+| `article.showWordCount` | `true` | Ob die Wortanzahl von Artikeln angezeigt wird. |
 | `article.showComments` | `false` | Ob das [Kommentar-Partial]({{< ref "partials#kommentare" >}}) nach der Artikelfußzeile eingefügt wird. |
 | `article.sharingLinks` | _Nicht gesetzt_ | Welche Teilen-Links am Ende jedes Artikels angezeigt werden. Wenn nicht angegeben oder auf `false` gesetzt, werden keine Links angezeigt. Verfügbare Werte sind: "bluesky", "email", "facebook", "line", "linkedin", "mastodon", "pinterest", "reddit", "telegram", "twitter" und "whatsapp". |
 | `article.showZenMode` | `false` | Aktiviert den Zen-Modus zum Lesen von Artikeln. |
@@ -350,7 +353,7 @@ Viele der Artikel-Standardeinstellungen können auf Artikelebene überschrieben 
 | `list.magazineView` | `false` | Zeigt einen großen Leitartikel, gefolgt von einem Kartenraster. Hat Vorrang vor `cardView`; Jahre werden nicht gruppiert. |
 | `list.includeSubsections` | `false` | Listet die Artikel aller verschachtelten Bereiche auf, neueste zuerst, statt der Bereiche selbst. |
 | `list.constrainItemsWidth` | `false` | Begrenzt die Breite der Einträge auf `prose`, um die Lesbarkeit zu verbessern. Nützlich, wenn keine Feature-Bilder vorhanden sind. |
-| `list.showTableOfContents` | `false` | Ob das Inhaltsverzeichnis auf Listenseiten angezeigt wird. |
+| `list.featureImageHover` | `false` | Fügt einen dezenten Zoom-Übergang hinzu, wenn Besucher den Mauszeiger über eine Beitragskarte oder eine Karte mit verwandten Inhalten bewegen. Einzelne Seiten können dies mit `featureImageHover` im Front Matter überschreiben. |
 
 ### Sitemap
 
@@ -388,7 +391,7 @@ Viele der Artikel-Standardeinstellungen können auf Artikelebene überschrieben 
 | `term.showBreadcrumbs` | `false` | Ob Breadcrumbs im Begriffs-Header angezeigt werden. |
 | `term.showViews` | `false` | Ob Artikelaufrufe angezeigt werden. Dies erfordert eine aktivierte Firebase-Integration, siehe unten. |
 | `term.showLikes` | `false` | Ob Artikel-Likes angezeigt werden. Dies erfordert eine aktivierte Firebase-Integration, siehe unten. |
-| `term.showTableOfContents` | `false` | Ob das Inhaltsverzeichnis bei Begriffen angezeigt wird. |
+| `term.showTableOfContents` | `true` | Ob das Inhaltsverzeichnis bei Begriffen angezeigt wird. |
 | `term.groupByYear` | `false` | Ob Artikel auf Begriffsseiten nach Jahr gruppiert werden. |
 | `term.cardView` | `false` | Zeigt Listen als Kartengalerie an. |
 | `term.cardViewScreenWidth` | `false` | Verbreitert Kartengalerien in Listen auf die gesamte verfügbare Breite. |

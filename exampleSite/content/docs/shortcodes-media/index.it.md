@@ -263,9 +263,9 @@ Puoi usare tutti i [parametri del player](https://developers.google.com/youtube/
 Per concatenare più opzioni come mostrato di seguito, devi inserire il carattere `&` tra l'una e l'altra.
 
 ```md
-{{</* youtubeLite id="SgXhGb-7QbU" label="Demo di Blowfish-tools" params="start=130&end=10&controls=0" */>}}
+{{</* youtubeLite id="SgXhGb-7QbU" label="Demo di Blowfish-tools" params="start=130&end=140&controls=0" */>}}
 ```
 
-{{< youtubeLite id="SgXhGb-7QbU" label="Demo di Blowfish-tools" params="start=130&end=10&controls=0" >}}
+{{< youtubeLite id="SgXhGb-7QbU" label="Demo di Blowfish-tools" params="start=130&end=140&controls=0" >}}
 
 Per maggiori informazioni consulta il [repository GitHub di youtubeLite](https://github.com/paulirish/lite-youtube-embed/blob/master/readme.md#custom-player-parameters) e la pagina dei [parametri del player](https://developers.google.com/youtube/player_parameters#Parameters) di YouTube.

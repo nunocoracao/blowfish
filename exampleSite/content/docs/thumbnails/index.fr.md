@@ -44,7 +44,7 @@ Ensuite, il vous suffit d'ajouter une image comme expliqué précédemment. Si v
 
 ## Images héros
 
-Les vignettes seront utilisées par défaut comme images héros dans chaque article. Utilisez le paramètre global `article.showHero` ou le paramètre front matter `showHero` pour contrôler cette fonctionnalité sur l'ensemble du site ou pour chaque publication spécifique. Si vous voulez remplacer le style de l'image héros, vous pouvez créer un fichier appelé `hero.html` dans `./layouts/partials/` qui remplacera le partial original du thème.
+Les vignettes peuvent aussi être affichées comme images héros dans chaque article. Utilisez le paramètre global `article.showHero` ou le paramètre front matter `showHero` pour contrôler cette fonctionnalité sur l'ensemble du site ou pour chaque publication spécifique. Si vous voulez remplacer le style de l'image héros, vous pouvez créer un fichier appelé `hero.html` dans `./layouts/partials/` qui remplacera le partial original du thème.
 
 ## Choisir et recadrer les images
 

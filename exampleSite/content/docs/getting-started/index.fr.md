@@ -2,7 +2,7 @@
 title: "Premiers Pas"
 weight: 30
 draft: false
-description: "Toutes les variables front matter disponibles dans Blowfish."
+description: "Configurez Blowfish et organisez vos premiers contenus."
 featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["installation", "documentation"]
@@ -158,7 +158,7 @@ Les deux menus sont entièrement optionnels et peuvent être commentés s'ils ne
 
 ### Menus imbriqués
 
-Le thème prend également en charge les menus imbriqués. Pour les utiliser, il vous suffit de définir une entrée parent dans `menu.toml` et ses sous-menus en utilisant le paramètre `parent` pour référencer le parent. Toutes les propriétés peuvent être utilisées pour les sous-menus. `pageRef` et `url` peuvent également être utilisés dans l'entrée parent. Les menus imbriqués ne sont disponibles que dans le menu principal, pas pour le pied de page.
+Le thème prend également en charge les menus imbriqués. Pour les utiliser, il vous suffit de définir une entrée parent dans `menus.toml` et ses sous-menus en utilisant le paramètre `parent` pour référencer le parent. Toutes les propriétés peuvent être utilisées pour les sous-menus. `pageRef` et `url` peuvent également être utilisés dans l'entrée parent. Les menus imbriqués ne sont disponibles que dans le menu principal, pas pour le pied de page.
 
 ```toml
 # config/_default/menus.toml

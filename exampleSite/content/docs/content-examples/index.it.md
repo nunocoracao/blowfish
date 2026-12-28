@@ -95,7 +95,7 @@ La [sezione degli esempi]({{< ref "samples" >}}) di questo sito è un esempio di
 
 |                  |                                  |
 | ---------------- | -------------------------------- |
-| **Layout dell'elenco:** | `layouts/_default/taxonomy.html` |
+| **Layout dell'elenco:** | `layouts/_default/terms.html` |
 | **Layout del termine:** | `layouts/_default/term.html`     |
 | **Contenuto:**     | `content/../_index.md`           |
 

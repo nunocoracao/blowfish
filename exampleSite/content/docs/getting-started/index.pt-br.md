@@ -2,7 +2,7 @@
 title: "Primeiros Passos"
 weight: 30
 draft: false
-description: "Todas as variáveis de front matter disponíveis no Blowfish."
+description: "Configure o Blowfish e organize seus primeiros conteúdos."
 featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["instalação", "documentação"]
@@ -158,7 +158,7 @@ Ambos os menus são completamente opcionais e podem ser comentados se não forem
 
 ### Menus aninhados
 
-O tema também suporta menus aninhados. Para usá-los, você só precisa definir uma entrada pai em `menu.toml` e seus submenus usando o parâmetro `parent` para referenciar o pai. Todas as propriedades podem ser usadas para submenus. `pageRef` e `url` também podem ser usados na entrada pai. Menus aninhados estão disponíveis apenas no menu principal, não para o rodapé.
+O tema também suporta menus aninhados. Para usá-los, você só precisa definir uma entrada pai em `menus.toml` e seus submenus usando o parâmetro `parent` para referenciar o pai. Todas as propriedades podem ser usadas para submenus. `pageRef` e `url` também podem ser usados na entrada pai. Menus aninhados estão disponíveis apenas no menu principal, não para o rodapé.
 
 ```toml
 # config/_default/menus.toml

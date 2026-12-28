@@ -160,7 +160,7 @@ Entrambi i menu sono completamente opzionali e possono essere commentati se non 
 
 ### Menu nidificati
 
-Il tema supporta anche i menu nidificati. Per usarli devi solo definire una voce genitore in `menu.toml` e i suoi sottomenu utilizzando il parametro `parent` per fare riferimento al genitore. Tutte le proprietà possono essere utilizzate per i sottomenu. `pageRef` e `url` possono essere utilizzati anche nella voce principale. I menu nidificati sono disponibili solo nel menu principale e non nel footer.
+Il tema supporta anche i menu nidificati. Per usarli devi solo definire una voce genitore in `menus.toml` e i suoi sottomenu utilizzando il parametro `parent` per fare riferimento al genitore. Tutte le proprietà possono essere utilizzate per i sottomenu. `pageRef` e `url` possono essere utilizzati anche nella voce principale. I menu nidificati sono disponibili solo nel menu principale e non nel footer.
 
 ```toml
 # config/_default/menus.toml
