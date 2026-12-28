@@ -1,4 +1,5 @@
 global:
+  learn_more: "Læs mere"
   language: "DA"
   language_menu: "Sprog"
 
@@ -32,6 +33,10 @@ article:
     enable: "Aktiver zen mode"
     disable: "Deaktiver zen mode"
   opens_new_tab: "åbner i en ny fane"
+  views_title: "Visninger"
+  likes_title: "Likes"
+  like: "Synes godt om"
+  remove_like: "Fjern like"
 
 a11y:
   title: "Tilgængelighedsindstillinger"
@@ -100,3 +105,16 @@ cookie_notice:
 
 kofi:
   support_me: "Støt mig"
+
+carousel:
+  previous: "Forrige billede"
+  next: "Næste billede"
+  pause: "Pause"
+  play: "Afspil"
+  label: "Billedkarrusel"
+
+layout_switcher:
+  eyebrow: "Prøv temaet"
+  title: "Prøv et forsidelayout"
+  intro: "Samme indhold i alle Blowfishs indbyggede layouts. Vælg et for at se det her."
+  docs: "Dokumentation om layouts"

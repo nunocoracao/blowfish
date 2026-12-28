@@ -1,0 +1,12 @@
+users:
+  filter: "按类型筛选网站"
+  all: "全部"
+  types:
+    personal_site: "个人网站"
+    blog: "博客"
+    portfolio: "作品集"
+    business: "商业"
+    project: "项目"
+    community: "社区"
+    education: "教育"
+    photography: "摄影"

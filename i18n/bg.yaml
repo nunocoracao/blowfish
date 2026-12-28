@@ -1,4 +1,5 @@
 global:
+  learn_more: "Научете повече"
   language: "BG"
   language_menu: "Език"
 
@@ -29,6 +30,10 @@ article:
   reply_by_email: "Отговори по имейл"
   reply_to: "Отговор на {{ .Title }}"
   opens_new_tab: "отваря се в нов раздел"
+  views_title: "Прегледи"
+  likes_title: "Харесвания"
+  like: "Харесай"
+  remove_like: "Премахни харесването"
 
 a11y:
   title: "Настройки за достъпност"
@@ -93,3 +98,16 @@ cookie_notice:
 
 kofi:
   support_me: "Подкрепете ме"
+
+carousel:
+  previous: "Предишен слайд"
+  next: "Следващ слайд"
+  pause: "Пауза"
+  play: "Пусни"
+  label: "Слайдшоу с изображения"
+
+layout_switcher:
+  eyebrow: "Пробна площадка"
+  title: "Изпробвайте оформление на началната страница"
+  intro: "Същото съдържание във всяко вградено оформление на Blowfish. Изберете едно, за да го видите тук."
+  docs: "Документация за оформленията"

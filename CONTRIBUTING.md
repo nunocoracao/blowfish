@@ -31,6 +31,10 @@ All development occurs on the `main` branch and new PRs should be forked from he
 - If you have a general question, these should be asked using [GitHub Discussions](https://github.com/nunocoracao/blowfish/discussions). Feel free to open a [new discussion](https://github.com/nunocoracao/blowfish/discussions/new) to ask your question using the "Q&A" category.
 - Be sure to check if your question has already been answered by searching [existing Q&A discussions](https://github.com/nunocoracao/blowfish/discussions/categories/q-a).
 
+### Add your site to the users page
+
+Fill in the [Add My Site](https://github.com/nunocoracao/blowfish/issues/new?template=03-add-site.yml) form. Your site is checked and a pull request is opened for you, so there is no file to edit.
+
 ### Breaking changes
 
 - We do not accept breaking changes unless they are strictly required to keep supporting the project (e.g. a dependency deprecating a feature we rely on).
@@ -46,11 +50,13 @@ All development occurs on the `main` branch and new PRs should be forked from he
 
 - Indent using 2 spaces (soft tabs).
 - Put spaces between list items (ie. `[1, 2, 3]`, not `[1,2,3]`), around operators (ie. `1 + 1`, not `1+1`) and inside go templating tags (ie. `{{< alert >}}`, not `{{<alert>}}`).
-- Avoid code reuse in templates by extracting components into partials.
+- Avoid duplicated code in templates by extracting components into partials.
 - Layout code in a logical manner that prioritises readability.
 - Add comments when the intent of the code isn't immediately apparent or to break up large blocks of logic.
 - Use relative paths to assets without including the preceding slash but, when referring to a folder, including a trailing slash (ie. `static/img/`, not `/static/img/` or `/static/img`).
 - Any static text must be referenced using the `i18n` methods and included in the localisation assets.
+- If your templates use new Tailwind classes, run `npm run build` and commit `assets/css/compiled/main.css` too.
+- If you add or change a config option, shortcode or layout, update the docs in `exampleSite/content/docs/` and the agent skill in `.claude/skills/blowfish/SKILL.md` in the same PR.
 - Commit often, preferring incremental changes rather than bundling everything into a single, large commit.
 
 The project includes a Prettier config that helps to format code in line with these guidelines.

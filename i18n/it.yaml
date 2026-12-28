@@ -1,4 +1,5 @@
 global:
+  learn_more: "Scopri di più"
   language: "IT"
   language_menu: "Lingua"
 
@@ -23,6 +24,10 @@ article:
   reply_by_email: "Rispondi via email"
   reply_to: "Risposta a {{ .Title }}"
   opens_new_tab: "si apre in una nuova scheda"
+  views_title: "Visualizzazioni"
+  likes_title: "Mi piace"
+  like: "Mi piace"
+  remove_like: "Rimuovi mi piace"
 
 a11y:
   title: "Impostazioni di accessibilità"
@@ -104,3 +109,16 @@ cookie_notice:
 
 kofi:
   support_me: "Sostienimi"
+
+carousel:
+  previous: "Diapositiva precedente"
+  next: "Diapositiva successiva"
+  pause: "Pausa"
+  play: "Riproduci"
+  label: "Carosello di immagini"
+
+layout_switcher:
+  eyebrow: "Area di prova del tema"
+  title: "Prova un layout per la homepage"
+  intro: "Lo stesso contenuto in tutti i layout integrati di Blowfish. Scegline uno per vederlo qui."
+  docs: "Documentazione dei layout"

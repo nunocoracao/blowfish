@@ -2,7 +2,7 @@
 
 # Blowfish  
 [![Netlify Status](https://api.netlify.com/api/v1/badges/6e5256d4-3148-4d69-879c-310341020fe9/deploy-status)](https://app.netlify.com/sites/snazzy-dango-efb2ec/deploys)
-[![Minimum Hugo Version](https://img.shields.io/static/v1?label=min-HUGO-version&message=0.162.0&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases/tag/v0.162.0)
+[![Minimum Hugo Version](https://img.shields.io/static/v1?label=min-HUGO-version&message=0.169.0&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases/tag/v0.169.0)
 [![GitHub](https://img.shields.io/github/license/nunocoracao/blowfish)](https://github.com/nunocoracao/blowfish/blob/main/LICENSE)
 [![Blowfish](https://img.shields.io/badge/Hugo--Themes-@Blowfish-blue)](https://themes.gohugo.io/themes/blowfish/)
 ![code-size](https://img.shields.io/github/languages/code-size/nunocoracao/blowfish)
@@ -24,6 +24,7 @@ Blowfish dirancang sebagai tema yang kuat dan ringan untuk [Hugo](https://gohugo
 - Beragam skema warna (atau sesuaikan sendiri)  
 - Mode gelap (paksa aktif/nonaktif atau otomatis dengan pengaturan pengguna)  
 - Beragam tata letak halaman utama, termasuk landing page bergaya produk dengan gambar hero, statistik, dan grid fitur  
+- Beranda editorial dan daftar artikel bergaya majalah  
 - Header kaca mengambang dengan pintasan pencarian ⌘K / Ctrl+K  
 - Kanvas latar belakang global dengan bagian hero yang melebur ke dalamnya saat digulir  
 - Bilah kemajuan membaca untuk artikel  
@@ -47,22 +48,35 @@ Blowfish dirancang sebagai tema yang kuat dan ringan untuk [Hugo](https://gohugo
 - Lebih dari 40 shortcode termasuk Galeri, Timeline, Kartu GitHub, Carousel, Statistik, Grid fitur, Langkah, dan tombol CTA
 - Sintaks GitHub Alerts, 15 jenis, dukungan lipat
 - Integrasi Buy Me a Coffee dan Ko-fi
-- Pencarian situs berbasis klien dengan Fuse.js  
+- Pencarian situs berbasis klien dengan Fuse.js atau indeks pencarian bawaan Hugo  
 - Diagram dan visualisasi menggunakan Mermaid  
 - Grafik menggunakan Chart.js  
 - Integrasi TypeIt  
 - Sematan YouTube dengan peningkatan kinerja  
 - Notasi matematika menggunakan KaTeX  
 - Ikon SVG dari FontAwesome 6  
-- Pengubahan ukuran gambar otomatis menggunakan Hugo Pipes  
+- Pengubahan ukuran gambar otomatis dan konversi ke WebP menggunakan Hugo Pipes
 - Anchor heading, daftar isi, salin kode, tombol, lencana, dan lainnya  
 - Dukungan HTML dan emoji dalam artikel 🎉  
 - SEO-friendly dengan tautan berbagi ke media sosial  
-- Dukungan untuk Fathom Analytics dan Google Analytics  
+- Dukungan untuk Fathom, Umami, dan Google Analytics  
 - Dukungan RSS feed, favicon, dan komentar  
 - Kustomisasi tingkat lanjut dengan definisi warna dan gaya Tailwind yang sederhana  
-- Dioptimalkan untuk kinerja dan aksesibilitas dengan skor Lighthouse sempurna  
+- Cepat dan aksesibel: 98 hingga 100 untuk kinerja seluler dan 100 untuk aksesibilitas dalam [pengujian Lighthouse](#kinerja) kami
 - Dokumentasi lengkap dengan pembaruan rutin  
+
+## Kinerja
+
+Blowfish mengubah gambar Anda menjadi WebP dan menyajikan ukuran yang sesuai untuk setiap layar, tanpa pengaturan apa pun. Skor kinerja seluler Lighthouse, waktu hingga elemen terbesar terlihat (LCP), dan ukuran unduhan, 3.15 dibandingkan dengan 3.16:
+
+| Halaman | Skor | LCP | Unduhan |
+| --- | --- | --- | --- |
+| Dokumentasi, beranda | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 190 KB |
+| Dokumentasi, Getting Started | 75 → 98 | 9,8 s → 2,3 s | 1,6 MB → 167 KB |
+| Blog kecil, beranda | 100 → 100 | 1,7 s → 1,7 s | 1,4 MB → 472 KB |
+| Blog kecil, artikel | 99 → 100 | 1,8 s → 1,4 s | 115 KB → 71 KB |
+
+Median dari tiga pengujian lokal dengan analitik dan Firebase diblokir. Skor Anda bergantung pada gambar, hosting, dan skrip pihak ketiga. [Artikel rilis 3.16 (dalam bahasa Inggris)](https://blowfish.page/blog/202612-blowfish-v3-16/) menjelaskan pengujiannya.
 
 ---
 
@@ -93,7 +107,7 @@ Atau cukup salin folder skill ke repositori situs Anda di `.claude/skills/blowfi
 
 ### Instalasi Cepat Menggunakan Blowfish Tools  
 
-> **Catatan:** Pastikan Anda sudah menginstal **Node.js**, **Git**, dan **Hugo**, serta telah membuat proyek Hugo sebelum melanjutkan.  
+> **Catatan:** Pastikan Anda sudah menginstal **Node.js**, **Git**, dan **Hugo**.  
 
 Blowfish Tools adalah alat CLI yang membantu Anda memulai dengan Blowfish. Alat ini akan membuat proyek Hugo baru, menginstal tema, dan mengatur file konfigurasi tema untuk Anda. Silakan [laporkan masalah apa pun yang Anda temukan](https://github.com/nunocoracao/blowfish-tools).  
 

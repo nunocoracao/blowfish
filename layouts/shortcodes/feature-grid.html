@@ -1,11 +1,14 @@
 {{ $columns := .Get "columns" | default "3" }}
-{{ if not (in (slice "1" "2" "3" "4" "5") $columns) }}
-  {{ $columns = "3" }}
-{{ end }}
-{{ $columnClasses := "" }}
-{{ if ne $columns "1" }}
-  {{ $columnClasses = printf "lg:grid-cols-%s grid-balance-%s" $columns $columns }}
-{{ end }}
-<div class="not-prose my-8 grid gap-4 {{ if ne $columns "1" }}sm:grid-cols-2{{ end }} grid-balance {{ $columnClasses }}">
-  {{ .Inner }}
+{{/* Columns follow the space around the grid, not the screen, so it also fits narrow layouts. */}}
+{{ $columnClasses := dict
+  "1" ""
+  "2" "@md:grid-cols-2 grid-fit-2"
+  "3" "@md:grid-cols-2 @xl:grid-cols-3 grid-fit-3"
+  "4" "@md:grid-cols-2 @min-[48rem]:grid-cols-4 grid-fit-4"
+  "5" "@md:grid-cols-2 @min-[52rem]:grid-cols-5 grid-fit-5"
+}}
+<div class="not-prose @container my-8 w-full">
+  <div class="grid gap-4 {{ cond (isset $columnClasses $columns) (index $columnClasses $columns) (index $columnClasses "3") }}">
+    {{ .Inner }}
+  </div>
 </div>

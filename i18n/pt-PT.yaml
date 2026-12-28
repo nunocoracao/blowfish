@@ -1,4 +1,5 @@
 global:
+  learn_more: "Saber mais"
   language: "PT-PT"
   language_menu: "Idioma"
 
@@ -26,6 +27,10 @@ article:
   reply_by_email: "Responder por email"
   reply_to: "Resposta a {{ .Title }}"
   opens_new_tab: "abre num novo separador"
+  views_title: "Visualizações"
+  likes_title: "Gostos"
+  like: "Gosto"
+  remove_like: "Remover gosto"
 
 a11y:
   title: "Definições de acessibilidade"
@@ -90,3 +95,16 @@ cookie_notice:
 
 kofi:
   support_me: "Apoie-me"
+
+carousel:
+  previous: "Diapositivo anterior"
+  next: "Diapositivo seguinte"
+  pause: "Pausar"
+  play: "Reproduzir"
+  label: "Carrossel de imagens"
+
+layout_switcher:
+  eyebrow: "Área de testes do tema"
+  title: "Experimente um layout de página inicial"
+  intro: "O mesmo conteúdo em todos os layouts integrados do Blowfish. Escolha um para o ver aqui mesmo."
+  docs: "Documentação dos layouts"

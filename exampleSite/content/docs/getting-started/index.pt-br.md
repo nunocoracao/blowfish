@@ -1,8 +1,9 @@
 ---
 title: "Primeiros Passos"
-weight: 3
+weight: 30
 draft: false
-description: "Todas as variáveis de front matter disponíveis no Blowfish."
+description: "Configure o Blowfish e organize seus primeiros conteúdos."
+featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["instalação", "documentação"]
 series: ["Documentação"]
@@ -65,7 +66,7 @@ O Blowfish vem com vários esquemas de cores prontos para uso. Você pode experi
 
 Cada esquema de cores no Blowfish é construído sobre uma paleta de três cores que é usada consistentemente em todo o tema. Cada uma dessas cores principais é baseada nas paletas de cores de dez tons incluídas no [Tailwind CSS](https://tailwindcss.com/docs/customizing-colors#color-palette-reference).
 
-Embora esses sejam os esquemas padrão, você também pode criar os seus próprios. Consulte a seção [Personalização Avançada]({{< ref "advanced-customisation#colour-schemes" >}}) para mais detalhes.
+Embora esses sejam os esquemas padrão, você também pode criar os seus próprios. Consulte a seção [Personalização Avançada]({{< ref "advanced-customisation#esquemas-de-cores" >}}) para mais detalhes.
 
 ## Organizando conteúdo
 
@@ -157,7 +158,7 @@ Ambos os menus são completamente opcionais e podem ser comentados se não forem
 
 ### Menus aninhados
 
-O tema também suporta menus aninhados. Para usá-los, você só precisa definir uma entrada pai em `menu.toml` e seus submenus usando o parâmetro `parent` para referenciar o pai. Todas as propriedades podem ser usadas para submenus. `pageRef` e `url` também podem ser usados na entrada pai. Menus aninhados estão disponíveis apenas no menu principal, não para o rodapé.
+O tema também suporta menus aninhados. Para usá-los, você só precisa definir uma entrada pai em `menus.toml` e seus submenus usando o parâmetro `parent` para referenciar o pai. Todas as propriedades podem ser usadas para submenus. `pageRef` e `url` também podem ser usados na entrada pai. Menus aninhados estão disponíveis apenas no menu principal, não para o rodapé.
 
 ```toml
 # config/_default/menus.toml
@@ -211,7 +212,7 @@ O `name` padrão é o `pageRef` em formato de título.
 
 O Blowfish foi construído para facilitar a adição de suporte visual aos seus artigos. Se você está familiarizado com a estrutura de artigos do Hugo, basta colocar um arquivo de imagem (quase todos os formatos são suportados, mas recomendamos `.png` ou `.jpg`) que comece com `feature*` dentro da pasta do seu artigo. E é isso, o Blowfish poderá então usar a imagem tanto como miniatura dentro do seu site quanto para cartões <a target="_blank" href="https://oembed.com/">oEmbed</a> em plataformas sociais.
 
-[Aqui]({{< ref "thumbnails" >}}) também há um guia com mais informações e um [exemplo]({{< ref "thumbnail_sample" >}}) se você quiser ver como pode fazer isso.
+O [guia de miniaturas]({{< ref "thumbnails" >}}) traz mais informações e um [exemplo]({{< ref "thumbnail_sample" >}}) se você quiser ver como pode fazer isso.
 
 Adicionalmente, o Blowfish também suporta imagens hero de fundo em artigos e listas. Para usar uma imagem diferente da destacada, adicione um arquivo de imagem cujo nome comece com `background*`.
 

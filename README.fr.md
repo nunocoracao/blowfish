@@ -1,7 +1,7 @@
 [English](https://github.com/nunocoracao/blowfish/blob/main/README.md) | Français | [Deutsch](https://github.com/nunocoracao/blowfish/blob/main/README.de.md) | [Português (PT)](https://github.com/nunocoracao/blowfish/blob/main/README.pt-pt.md) | [Português (BR)](https://github.com/nunocoracao/blowfish/blob/main/README.pt-br.md) | [Español](https://github.com/nunocoracao/blowfish/blob/main/README.es.md) | [日本語](https://github.com/nunocoracao/blowfish/blob/main/README.ja.md) | [简体中文](https://github.com/nunocoracao/blowfish/blob/main/README.zh-cn.md) | [Indonesian](https://github.com/nunocoracao/blowfish/blob/main/README.id.md) | [Tiếng Việt](https://github.com/nunocoracao/blowfish/blob/main/README.vi.md)
 # Blowfish
 [![Netlify Status](https://api.netlify.com/api/v1/badges/6e5256d4-3148-4d69-879c-310341020fe9/deploy-status)](https://app.netlify.com/sites/snazzy-dango-efb2ec/deploys)
-[![Minimum Hugo Version](https://img.shields.io/static/v1?label=min-HUGO-version&message=0.162.0&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases/tag/v0.162.0)
+[![Minimum Hugo Version](https://img.shields.io/static/v1?label=min-HUGO-version&message=0.169.0&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases/tag/v0.169.0)
 [![GitHub](https://img.shields.io/github/license/nunocoracao/blowfish)](https://github.com/nunocoracao/blowfish/blob/main/LICENSE)
 [![Blowfish](https://img.shields.io/badge/Hugo--Themes-@Blowfish-blue)](https://themes.gohugo.io/themes/blowfish/)
 ![code-size](https://img.shields.io/github/languages/code-size/nunocoracao/blowfish)
@@ -26,6 +26,7 @@ Blowfish est conçu pour être un thème puissant et léger pour [Hugo](https://
 - Plusieurs palettes de couleurs (ou personnalisez entièrement la vôtre)
 - Mode sombre (forcé activé/désactivé ou basculement automatique avec commutateur utilisateur)
 - Plusieurs mises en page pour la page d'accueil, y compris une page d'atterrissage de style produit avec image hero, statistiques et grilles de fonctionnalités
+- Page d'accueil éditoriale et listes d'articles façon magazine
 - En-tête flottant effet verre avec raccourci de recherche ⌘K / Ctrl+K
 - Canevas d'arrière-plan global avec des sections hero qui s'y dissolvent au défilement
 - Barre de progression de lecture pour les articles
@@ -49,22 +50,35 @@ Blowfish est conçu pour être un thème puissant et léger pour [Hugo](https://
 - Plus de 40 shortcodes incluant Gallery, Timeline, GitHub cards, Carousels, Stats, grilles de fonctionnalités, Steps et boutons CTA
 - Syntaxe GitHub Alerts, 15 types, support pliable
 - Intégration Buy Me a Coffee et Ko-fi
-- Recherche côté client alimentée par Fuse.js
+- Recherche côté client alimentée par Fuse.js ou par l'index de recherche intégré à Hugo
 - Diagrammes et visualisations utilisant Mermaid
 - Graphiques utilisant Chart.js
 - Intégration TypeIt
 - Intégrations Youtube avec améliorations de performance
 - Notation mathématique utilisant KaTeX
 - Icônes SVG de FontAwesome 6
-- Redimensionnement automatique des images utilisant Hugo Pipes
+- Redimensionnement automatique des images et conversion en WebP avec Hugo Pipes
 - Ancres de titres, Tables des matières, Copie de code, Boutons, Badges et plus
 - Support HTML et Emoji dans les articles 🎉
 - SEO optimisé avec liens pour partage sur les réseaux sociaux
-- Support de Fathom Analytics et Google Analytics
+- Support de Fathom, Umami et Google Analytics
 - Flux RSS, Favicons et support des commentaires
 - Personnalisation avancée utilisant de simples définitions de couleurs et styles Tailwind
-- Optimisé pour les performances et l'accessibilité avec des scores Lighthouse parfaits
+- Rapide et accessible : de 98 à 100 en performance mobile et 100 en accessibilité dans nos [tests Lighthouse](#performances)
 - Entièrement documenté avec des mises à jour régulières
+
+## Performances
+
+Blowfish convertit vos images en WebP et sert à chaque écran une taille adaptée, sans rien configurer. Score de performance mobile de Lighthouse, temps avant l'affichage du plus grand élément (LCP) et taille du téléchargement, 3.15 comparée à 3.16 :
+
+| Page | Score | LCP | Téléchargement |
+| --- | --- | --- | --- |
+| Documentation, accueil | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 190 KB |
+| Documentation, Premiers pas | 75 → 98 | 9,8 s → 2,3 s | 1,6 MB → 167 KB |
+| Petit blog, accueil | 100 → 100 | 1,7 s → 1,7 s | 1,4 MB → 472 KB |
+| Petit blog, article | 99 → 100 | 1,8 s → 1,4 s | 115 KB → 71 KB |
+
+Médianes de trois passages en local, avec les outils d'analyse et Firebase bloqués. Vos scores dépendent de vos images, de votre hébergement et des scripts tiers. L'[article sur la version 3.16](https://blowfish.page/fr/blog/202612-blowfish-v3-16/) explique le test.
 
 ---
 
@@ -95,7 +109,7 @@ Ou copiez simplement le dossier du skill dans le dépôt de votre site à l'empl
 
 ### Démarrage rapide avec Blowfish Tools
 
-> **Note :** Assurez-vous d'avoir **Node.js**, **Git** et **Hugo** installés, et d'avoir créé un nouveau projet Hugo avant de continuer.
+> **Note :** Assurez-vous d'avoir **Node.js**, **Git** et **Hugo** installés.
 
 Blowfish Tools est un outil CLI qui vous aide à démarrer avec Blowfish. Il créera un nouveau projet Hugo, installera le thème et configurera les fichiers de configuration du thème pour vous. Veuillez [signaler tout problème que vous rencontrez](https://github.com/nunocoracao/blowfish-tools).
 

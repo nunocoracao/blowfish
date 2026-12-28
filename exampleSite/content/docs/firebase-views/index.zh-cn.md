@@ -1,7 +1,7 @@
 ---
 title: "Firebase: 阅读量 & 点赞量"
 featureimage: "images/v3/content-network.png"
-weight: 15
+weight: 150
 draft: false
 description: "了解 Blowfish 如何集成 Firebase，并动态显示阅读量和点赞量。"
 slug: "firebase-views"
@@ -15,7 +15,7 @@ series_order: 15
 1. 访问 <a target="_blank" href="https://firebase.com">Firebase</a> 并创建一个账户
 2. 创建一个新项目
 3. 选择分析位置 
-4. Blowfish 是通过 `params.toml` 配置文件中的 firebase 相关参数，来和 firebase 集成的，更多的细节内容可以参考  <a target="_blank" href="{{< ref "configuration/#theme-parameters" >}}">这个页面</a>。你可以在下面找到集成 firebase 的文件示例，请注意 FirebaseConfig 对象内的参数。
+4. Blowfish 是通过 `params.toml` 配置文件中的 firebase 相关参数，来和 firebase 集成的，更多的细节内容可以参考  <a target="_blank" href="{{< ref "configuration/#主题参数" >}}">这个页面</a>。你可以在下面找到集成 firebase 的文件示例，请注意 FirebaseConfig 对象内的参数。
 
 ```js
 // 从你需要的 SDK 中导入所需的函数

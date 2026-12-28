@@ -1,8 +1,8 @@
-{{ $disableImageOptimization := site.Store.Get "disableImageOptimization" }}
-
 {{ $useDefault := false }}
 {{ $featured := "" }}
 {{ $featuredURL := "" }}
+{{ $featuredSrcset := "" }}
+{{ $featuredAspect := 1.5 }}
 {{ with partial "functions/feature-image.html" . }}
   {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
     {{ if site.Params.hotlinkFeatureImage }}
@@ -41,11 +41,10 @@
 {{/* generate image URL if not hotlink */}}
 {{ if not $featuredURL }}
   {{ with $featured }}
-    {{ $featuredURL = .RelPermalink }}
-    {{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
-      {{ $size := site.Store.Get "backgroundImageWidth" }}
-      {{ $featuredURL = (partial "functions/resize.html" (dict "resource" . "spec" $size)).RelPermalink }}
-    {{ end }}
+    {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (partial "functions/background-widths.html" 1200)) }}
+    {{ $featuredURL = $image.src }}
+    {{ $featuredSrcset = $image.srcset }}
+    {{ with $image.height }}{{ $featuredAspect = div (float $image.width) . }}{{ end }}
   {{ end }}
 {{ end }}
 
@@ -92,6 +91,7 @@
     <img
       id="background-image"
       src="{{ . }}"
+      {{ with $featuredSrcset }}srcset="{{ . }}" sizes="max(100vw, {{ mul 800 $featuredAspect | math.Round }}px)"{{ end }}
       role="presentation"
       loading="eager"
       decoding="async"
@@ -104,7 +104,7 @@
       <div
         class="absolute inset-0 bg-gradient-to-t from-neutral to-neutral-100 opacity-60 mix-blend-normal dark:from-neutral-800 dark:to-neutral-800"></div>
     {{ else }}
-      <div class="absolute inset-0 bg-neutral/60 dark:bg-neutral-800/50"></div>
+      <div class="absolute inset-0 bg-neutral/75 dark:bg-neutral-800/70"></div>
     {{ end }}
   </div>
 

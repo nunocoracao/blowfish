@@ -1,27 +1,56 @@
-{{ $id := delimit (slice "gallery" (partial "functions/uid.html" .)) "-" -}}
 {{ $content := .Inner -}}
 
-{{/* find all img tags */}}
-{{ range findRE `<img\s+[^>]*>` $content -}}
+{{/* images: a pattern that adds every match, so no img tags are needed */}}
+{{ with .Get "images" -}}
+  {{ $columns := int ($.Get "columns" | default 3) -}}
+  {{ $class := index (dict "1" "grid-w100" "2" "grid-w50" "3" "grid-w50 md:grid-w33" "4" "grid-w50 md:grid-w25" "5" "grid-w50 md:grid-w20") (string $columns) | default "grid-w50 md:grid-w33" -}}
+  {{ $tags := slice -}}
+  {{ range $.Page.Resources.Match . -}}
+    {{ if eq .ResourceType "image" -}}
+      {{/* Hugo uses the file name as title when no metadata is set */}}
+      {{ $caption := cond (ne .Title .Name) .Title "" -}}
+      {{ $alt := .Params.alt | default $caption -}}
+      {{ $img := printf `<img src="%s" alt="%s"%s>` .Name ($alt | htmlEscape) (cond (eq $caption "") (printf ` class="%s"` $class) "") -}}
+      {{ with $caption -}}
+        {{ $img = printf `<figure class="%s">%s<figcaption>%s</figcaption></figure>` $class $img (. | $.Page.RenderString) -}}
+      {{ end -}}
+      {{ $tags = $tags | append $img -}}
+    {{ end -}}
+  {{ end -}}
+  {{ if not $tags -}}
+    {{ warnf "[BLOWFISH] gallery: no images match %q in %s" . $.Position -}}
+  {{ end -}}
+  {{ $content = printf "%s\n%s" (delimit $tags "\n") $content -}}
+{{ end -}}
+
+{{/* point every img at its resource, resized and with its dimensions */}}
+{{ range findRE `<img\s+[^>]*>` $content | uniq -}}
   {{ $imgTag := . -}}
-  {{/* extract src attribute */}}
-  {{ with findRESubmatch `src=['"]([^'"]+)['"]` $imgTag -}}
+  {{ with findRESubmatch `\ssrc=['"]([^'"]+)['"]` $imgTag -}}
     {{ $srcAttr := index (index . 0) 0 -}}
     {{ $srcValue := index (index . 0) 1 -}}
-    {{ $srcValueFinal := $srcValue -}}
-
+    {{ $resource := "" -}}
     {{ if or (hasPrefix $srcValue "http://") (hasPrefix $srcValue "https://") -}}
-      {{ with resources.GetRemote $srcValue -}}{{ $srcValueFinal = .RelPermalink -}}{{ end -}}
+      {{ with try (resources.GetRemote $srcValue) -}}{{ with .Value -}}{{ $resource = . -}}{{ end -}}{{ end -}}
     {{ else -}}
-      {{ with $.Page.Resources.GetMatch $srcValue -}}
-        {{ $srcValueFinal = .RelPermalink -}}
-      {{ else -}}
-        {{ with resources.GetMatch $srcValue -}}{{ $srcValueFinal = .RelPermalink -}}{{ end -}}
-      {{ end -}}
+      {{ with or ($.Page.Resources.GetMatch $srcValue) (resources.GetMatch $srcValue) -}}{{ $resource = . -}}{{ end -}}
     {{ end -}}
 
-    {{ $newTag := replace $imgTag $srcAttr (printf `src="%s"` $srcValueFinal) -}}
-    {{ $content = replace $content $imgTag $newTag -}}
+    {{ with $resource -}}
+      {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 800 1200) "src" 800) -}}
+      {{ $attrs := printf ` src="%s"` $image.src -}}
+      {{ if and $image.srcset (not (in $imgTag "srcset=")) -}}
+        {{ $attrs = printf `%s srcset="%s" sizes="%s"` $attrs $image.srcset (partial "inline/gallery-sizes.html" $imgTag) -}}
+      {{ end -}}
+      {{ if and (gt $image.width 0) (not (findRE `\s(width|height)=` $imgTag)) -}}
+        {{ $attrs = printf `%s width="%d" height="%d"` $attrs (int $image.width) (int $image.height) -}}
+        {{ if not (in $imgTag "loading=") -}}{{ $attrs = printf `%s loading="lazy"` $attrs -}}{{ end -}}
+      {{ end -}}
+      {{ if not (in $imgTag "data-zoom-src=") -}}
+        {{ $attrs = printf `%s data-zoom-src="%s"` $attrs .RelPermalink -}}
+      {{ end -}}
+      {{ $content = replace $content $imgTag (replace $imgTag $srcAttr $attrs) -}}
+    {{ end -}}
   {{ end -}}
 {{ end -}}
 
@@ -36,6 +65,27 @@
 {{ end -}}
 
 {{ if not .Parent }}<div class="width-patch"></div>{{ end }}
-<div id="{{- $id -}}" class="gallery">
+<div class="gallery">
   {{ $content | safeHTML -}}
 </div>
+
+{{/* sizes for an img, from the widths in its grid-wXX classes */}}
+{{ define "_partials/inline/gallery-sizes.html" }}
+  {{ $tag := . }}
+  {{ $sizes := slice }}
+  {{ range slice (slice "2xl" 1536) (slice "xl" 1280) (slice "lg" 1024) (slice "md" 853) (slice "sm" 640) }}
+    {{ $min := index . 1 }}
+    {{ with findRESubmatch (printf `[\s"']%s:grid-w(\d+)` (index . 0)) $tag 1 }}
+      {{ $percent := int (index (index . 0) 1) }}
+      {{ $sizes = $sizes | append (printf "(min-width: %dpx) %dpx" $min (int (mul $percent 7.04))) }}
+    {{ end }}
+  {{ end }}
+  {{ $base := 100 }}
+  {{ with findRESubmatch `[\s"']grid-w(\d+)` $tag 1 }}
+    {{ $base = int (index (index . 0) 1) }}
+    {{ if not $sizes }}
+      {{ $sizes = $sizes | append (printf "(min-width: 768px) %dpx" (int (mul $base 7.04))) }}
+    {{ end }}
+  {{ end }}
+  {{ return delimit ($sizes | append (printf "%dvw" (int (mul $base 0.9)))) ", " }}
+{{ end }}

@@ -1,0 +1,33 @@
+name: Update GitHub data
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch contributors and sponsors
+        run: ./update-github-data.sh
+        env:
+          # If the default token may not read sponsors, the script warns and
+          # keeps the current ones. A personal token in SPONSORS_TOKEN fixes it.
+          GH_TOKEN: ${{ secrets.SPONSORS_TOKEN || github.token }}
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: 👥 Refresh contributors and sponsors data
+          title: 👥 Refresh contributors and sponsors data
+          body:
+            The latest contributors and sponsors, from `update-github-data.sh`.
+          labels: automated pr
+          branch: update-github-data
+          add-paths: data

@@ -1,9 +1,9 @@
 ---
 title: "内容示例"
 featureimage: "images/v3/content-examples.png"
-weight: 11
+weight: 110
 draft: false
-description: "包含 Blowfish 中所有可用部分的示例、"
+description: "适用于 Blowfish 网站的实用内容示例。"
 slug: "content-examples"
 tags: ["内容", "示例"]
 series: ["部署教程"]
@@ -94,13 +94,13 @@ _在上面的示例中，这里的 `cascade` 参数被用来隐藏该列表页�
 
 |                  |                                  |
 | ---------------- | -------------------------------- |
-| **List layout:** | `layouts/_default/taxonomy.html` |
+| **List layout:** | `layouts/_default/terms.html` |
 | **Term layout:** | `layouts/_default/term.html`     |
 | **Content:**     | `content/../_index.md`           |
 
-分类页面有两种形式：分类列表和分类术语。列表页面显示给定分类中每个属于的列表，术语页面显示与给定术语相关的页面列表。
+分类页面有两种形式：分类列表和分类术语。列表页面显示给定分类中每个术语的列表，术语页面显示与给定术语相关的页面列表。
 
-术语这个词可能会有些令人困惑，所以这里让我们举个例子，假设将 `animals` 分类。 
+术语这个词可能会有些令人困惑，所以这里让我们举个例子，假设有一个名为 `animals` 的分类。
 
 首先，想要在 Hugo 中使用分类，需要先进行配置。通过创建 `config/_default/taxonomies.toml` 文件并定义分类名称来完成创建。
 
@@ -168,7 +168,7 @@ Hugo 中的页面叶子页面是一个标准的内容页面，它不包含子页
             └── image.jpg
 ```
 
-当页面中包含类似图片的资源，应该使用页面捆绑包，即子目录的方式。页面捆绑包时一个包含 `index.md` 文件的子目录。将资源和页面内容打包在同一个目录中是必要的，因为许多短代码和其他主题逻辑假设资源和页面捆绑在一起，
+当页面中包含类似图片的资源，应该使用页面捆绑包，即子目录的方式。页面捆绑包是一个包含 `index.md` 文件的子目录。将资源和页面内容打包在同一个目录中是必要的，因为许多短代码和其他主题逻辑假设资源和页面捆绑在一起。
 
 **示例：**
 
@@ -268,7 +268,7 @@ Hugo 的其中一个好处就是它让整个站点、单独内容或页面创建
         └── list.html
 ```
 
-`list.html` 文件将会覆盖默认的模板，但只会作用在 `projects` 部分。我们先看看 `_index.md` 文件的内容。
+`list.html` 文件将会覆盖默认的模板，但只会作用在 `projects` 部分。在查看这个文件之前，我们先看看各个项目文件的内容。
 
 ```yaml
 ---
@@ -281,7 +281,7 @@ externalUrl: "https://github.com/nunocoracao/blowfish/"
 ---
 ```
 
-_在这个例子中，我们为每个项目添加了一些参数，然后我们在列表模板中可以使用他们。虽然这个例子没有页面的内容，但这并不组织你添加内容。这是自己的的自定义模板，完全可以随心所欲！_
+_在这个例子中，我们为每个项目添加了一些参数，然后我们在列表模板中可以使用他们。虽然这个例子没有页面的内容，但这并不阻止你添加内容。这是你自己的自定义模板，完全可以随心所欲！_
 
 定义了项目内容后，现在我们可以创建一个列表模板来输出项目中的信息。
 ```go
@@ -311,8 +311,7 @@ _在这个例子中，我们为每个项目添加了一些参数，然后我们�
 ```
 
 尽管这是一个比较简单的例子，但你可以看到这里的 `list.html` 文件遍历了本节中的所有子页面，然后输出了每个页面的 HTML 链接 和图标。每个项目的扉页参数被用来确定显示哪些信息。
-Although this is quite a straightforward example, you can see that it steps through each of the pages in this section (ie. each project), and then outputs HTML links to each project alongside an icon. The metadata in the front matter for each project is used to determine which information is displayed.
 
-请记住，构建网站的时候需要重新编译 Tailwind CSS，一定要确保相关的样式和类可用。这在[高级定制]({{< ref "advanced-customisation" >}})部分有更详细的说明。
+请记住，一定要确保相关的样式和类可用，这可能需要重新编译 Tailwind CSS。这在[高级定制]({{< ref "advanced-customisation" >}})部分有更详细的说明。
 
 当尝试使用自定义模板时，请务必先了解默认的 Blowfish 模板是如何工作的，然后将其作为指南或模板。补充一点，[Hugo 文档](https://gohugo.io/templates/introduction/) 也是学习创建自定义模板的宝贵资源。

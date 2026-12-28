@@ -1,7 +1,7 @@
 ---
 title: "パーシャル"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
 description: "Blowfish で利用可能なすべてのパーシャル。"
 slug: "partials"
@@ -47,6 +47,8 @@ Umami Analytics のサポートを有効にするには、`config/_default/param
 Umami のカスタムドメイン機能を使用していて、ドメインからスクリプトを配信したい場合は、追加で `domain` 設定値を指定することもできます。`domain` 値を指定しない場合、スクリプトは Umami DNS (analytics.umami.is) から直接ロードされます。
 トラッカーを特定のドメインでのみ実行したい場合は、`dataDomains` 設定値を指定できます。`dataDomains` 値を指定しない場合、スクリプトは `domain` と `websiteid` が一致する任意のウェブサイトで実行されます。環境変数 `TRACKER_SCRIPT_NAME` が設定されている場合は、カスタムスクリプト名 `scriptName` を指定できます。設定されていない場合は、コメントアウトするか、デフォルトの `script.js` を使用してください。
 
+ユーザーのブラウザの Do Not Track 設定を尊重したい場合は、`doNotTrack` を `true` に設定する必要があります。Blowfish はデフォルトでは Do Not Track 設定を考慮しません。
+
 Subresource Integrity (SRI) を有効にするには、オプションの `integrity` パラメータに SHA-256、SHA-384、または SHA-512 ハッシュを指定します。Blowfish は自動的に `crossorigin="anonymous"` を追加します。
 
 {{< alert >}}
@@ -64,6 +66,7 @@ Subresource Integrity (SRI) を有効にするには、オプションの `integ
   dataDomains = "yoursite.com,yoursite2.com"
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
+  doNotTrack = false
   # integrity = "sha384-YOUR_HASH"
   # beforeSend = "umamiBeforeSend"
 ```
@@ -102,6 +105,24 @@ Seline Analytics のサポートを有効にするには、`config/_default/para
 
 ウェブサイトで別のアナリティクスプロバイダーを使用したい場合は、アナリティクスパーシャルをオーバーライドして、独自のスクリプトを提供することもできます。プロジェクトに `layouts/partials/extend-head.html` ファイルを作成するだけで、ウェブサイトの `<head>` に自動的に含まれます。
 
+### 同意の取得
+
+`requireConsent` を設定すると、読者が同意するまで上記のアナリティクスと Firebase の読み込みを保留します。Blowfish にバナーは含まれません。お使いのバナーから `window.blowfishConsent` を呼び出してください。
+
+```toml
+# config/_default/params.toml
+requireConsent = true
+```
+
+```js
+window.blowfishConsent.grant();
+window.blowfishConsent.revoke();
+```
+
+選択はブラウザに保存され、次回以降の訪問にも適用されます。`status()` は `"granted"`、`"denied"`、`null` のいずれかを返し、選択のたびに `blowfish:consent` イベントが送られます。`revoke()` の後、すでに実行中のスクリプトは次のページから停止します。
+
+スクリプトには `text/plain` タイプと `data-category="analytics"` が付くため、これらの属性を探すバナーから直接実行することもできます。`extend-head.html` の独自スクリプトも、同じ 2 つの属性を付ければ保留されます。
+
 ## コメント
 
 記事にコメントを追加するために、Blowfish には、各記事ページの下部に含まれるコメントパーシャルのサポートが含まれています。選択したコメントを表示するために必要なコードを含む `layouts/partials/comments.html` を指定するだけです。
@@ -131,7 +152,7 @@ static/
 
 ## アイコン
 
-[アイコンショートコード]({{< ref "shortcodes#アイコン" >}})と同様に、Blowfish の `icon.html` パーシャルを使用して、独自のテンプレートやパーシャルにアイコンを含めることができます。パーシャルは、含めるアイコンの名前である1つのパラメータを受け取ります。
+[アイコンショートコード]({{< ref "shortcodes-text#アイコン" >}})と同様に、Blowfish の `icon.html` パーシャルを使用して、独自のテンプレートやパーシャルにアイコンを含めることができます。パーシャルは、含めるアイコンの名前である1つのパラメータを受け取ります。
 
 **例:**
 
@@ -143,7 +164,7 @@ static/
 
 カスタムアイコンは、プロジェクトの `assets/icons/` ディレクトリに独自のアイコンアセットを提供することで追加できます。その後、`.svg` 拡張子なしで SVG ファイル名を使用して、パーシャルでアイコンを参照できます。
 
-アイコンは、[アイコンショートコード]({{< ref "shortcodes#アイコン" >}})を呼び出すことで、記事のコンテンツでも使用できます。
+アイコンは、[アイコンショートコード]({{< ref "shortcodes-text#アイコン" >}})を呼び出すことで、記事のコンテンツでも使用できます。
 
 ## 拡張機能
 
@@ -151,7 +172,7 @@ Blowfish は、基本機能を拡張できる多数の拡張パーシャルも�
 
 ### 記事リンク
 
-記事リンクの後にコードを追加したい場合は、`layouts/partials/extend-article-link.html` ファイルを作成します。これは、特定の記事のメタデータを強調表示するために使用できる [`badge` ショートコード]({{< ref "shortcodes#バッジ" >}})と組み合わせると特に効果的です。
+記事リンクの後にコードを追加したい場合は、`layouts/partials/extend-article-link.html` ファイルを作成します。これは、特定の記事のメタデータを強調表示するために使用できる [`badge` ショートコード]({{< ref "shortcodes-text#バッジ" >}})と組み合わせると特に効果的です。
 
 ### ヘッダーとフッター
 
@@ -161,8 +182,8 @@ Blowfish は、基本機能を拡張できる多数の拡張パーシャルも�
 
 ### 非キャッシュの head 拡張
 
-`extend-head.html` は[キャッシュされる](https://gohugo.io/functions/partials/includecached/)が、Blowfish ではページ単位の条件に応じてスクリプトやメタデータを動的に含めるための、非キャッシュの head 拡張にも対応している。この機能を使うには、プロジェクト内に `layouts/partials/extend-head-uncached.html` ファイルを作成する。このファイルは HTML の `<head>` タグ内に読み込まれる。
+`extend-head.html` は[キャッシュされ](https://gohugo.io/functions/partials/includecached/)ますが、Blowfish ではページ単位の条件に応じてスクリプトやメタデータを動的に含めるための、非キャッシュの head 拡張にも対応しています。この機能を使うには、プロジェクト内に `layouts/partials/extend-head-uncached.html` ファイルを作成します。このファイルは HTML の `<head>` タグ内に読み込まれます。
 
-これは、ショートコードや front matter のフラグなど、ビルド間でキャッシュされるべきでないページ固有の要素に基づいて、スクリプトやメタデータを動的に含めたい場合に有用。
+これは、ショートコードや front matter のフラグなど、ビルド間でキャッシュされるべきでないページ固有の要素に基づいて、スクリプトやメタデータを動的に含めたい場合に便利です。
 
-たとえば、ショートコードの有無に応じて CDN の JavaScript ファイルを読み込むには、`extend-head-uncached.html` 内で [HasShortcode](https://gohugo.io/methods/page/hasshortcode/#article) メソッドを使う。
+たとえば、ショートコードの有無に応じて CDN の JavaScript ファイルを読み込むには、`extend-head-uncached.html` 内で [HasShortcode](https://gohugo.io/methods/page/hasshortcode/#article) メソッドを使います。

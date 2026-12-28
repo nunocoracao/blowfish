@@ -1,8 +1,8 @@
 ---
-title: "An External Article"
+title: "Un articolo esterno"
 date: 2019-01-24
 externalUrl: "https://n9o.xyz/projects/"
-summary: "The `externalUrl` front matter parameter can link to any URL."
+summary: "Il parametro `externalUrl` del front matter può rimandare a qualsiasi URL."
 showReadingTime: true
 build:
   render: "false"
@@ -10,6 +10,6 @@ build:
 type: 'sample'
 ---
 
-This page uses the `externalUrl` front matter parameter to link to an article outside of this Hugo website.
+Questa pagina usa il parametro `externalUrl` del front matter per rimandare a un articolo che si trova fuori da questo sito Hugo.
 
-It's great for things like linking to posts on Medium or to research papers you may have hosted on third party websites.
+È l'ideale, per esempio, per i link ad articoli su Medium o ad articoli di ricerca che hai pubblicato su altri siti web.

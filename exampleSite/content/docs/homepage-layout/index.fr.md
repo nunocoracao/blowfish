@@ -1,7 +1,7 @@
 ---
 title: "Mise en page de la page d'accueil"
 featureimage: "images/v3/homepage-layout.png"
-weight: 5
+weight: 50
 draft: false
 description: "Configuration de la mise en page de la page d'accueil dans le thème Blowfish."
 slug: "homepage-layout"
@@ -20,7 +20,7 @@ La mise en page par défaut est la mise en page profil, idéale pour les sites w
 
 {{< figure src="img/home-profile.png" class="thumbnailshadow" >}}
 
-Les informations sur l'auteur sont fournies dans le fichier de configuration des langues. Consultez les sections [Premiers Pas]({{< ref "getting-started" >}}) et [Configuration de la langue]({{< ref "configuration##language-and-i18n" >}}) pour les détails des paramètres.
+Les informations sur l'auteur sont fournies dans le fichier de configuration des langues. Consultez les sections [Premiers Pas]({{< ref "getting-started" >}}) et [Configuration de la langue]({{< ref "configuration#langue-et-i18n" >}}) pour les détails des paramètres.
 
 De plus, tout contenu Markdown fourni dans le contenu de la page d'accueil sera placé sous le profil de l'auteur. Cela permet une flexibilité supplémentaire pour afficher une bio ou d'autres contenus personnalisés en utilisant des shortcodes.
 
@@ -58,6 +58,8 @@ La mise en page carte est une extension de la mise en page page. Elle offre le m
 
 Pour activer la mise en page Carte, définissez `homepage.layout = "card"` et `homepage.homepageImage` dans le fichier de configuration `params.toml`.
 
+Avec `heroLead` ou `heroButtons` dans le front matter de `content/_index.md`, ce texte et ces boutons se placent à côté de l'image et votre contenu occupe toute la largeur en dessous. Cela convient aux contenus avec des grilles ou de nombreuses sections. `heroImage` remplace `homepage.homepageImage`. Ces champs sont décrits dans la section [Landing](#mise-en-page-landing).
+
 ## Mise en page Landing
 
 La mise en page Landing est conçue pour les sites de produits, les hubs de documentation et les sites personnels qui ont besoin d'une entrée en matière plus affirmée. Elle s'ouvre sur un hero spacieux et éditorial — accroche, titre fort, paragraphe d'introduction et boutons d'appel à l'action — éventuellement adossé à une image hero pleine largeur qui se fond dans l'arrière-plan global, avec une animation d'entrée échelonnée qui est automatiquement désactivée pour les visiteurs préférant réduire les animations. Tout ce qui se trouve sous le hero est du Markdown standard et des shortcodes Blowfish, de sorte que la page complète reste portable et facile à maintenir.
@@ -86,10 +88,27 @@ heroButtons:
 | ------------ | ----------- |
 | `heroCaption` | Petite accroche en majuscules au-dessus du titre. Par défaut, `params.Author.name`. |
 | `heroLead` | Paragraphe d'introduction affiché sous le titre. Prend en charge le Markdown. |
-| `heroButtons` | Liste de boutons d'appel à l'action (`label`, `url` et `style` optionnel). Utilise le même style que le [shortcode `cta`]({{< ref "shortcodes#cta-button" >}}). |
+| `heroButtons` | Liste de boutons d'appel à l'action (`label`, `url` et `style` optionnel). Utilise le même style que le [shortcode `cta`]({{< ref "shortcodes-layout#cta-button" >}}). |
 
 Le corps Markdown de `_index.md` est rendu sous le hero, de sorte que les statistiques, les grilles de fonctionnalités, les étapes et tous les autres shortcodes peuvent construire le reste de la page. La mise en page Landing se marie bien avec l'option `backgroundCanvas` à l'échelle du site décrite dans la [documentation de configuration]({{< ref "configuration" >}}).
 
+
+## Mise en page Éditoriale
+
+La mise en page Éditoriale est un en-tête pour blogs et publications : un logo, un grand titre, une courte description et l'auteur, avec vos articles juste en dessous.
+
+Pour l'activer, définissez ces valeurs dans le fichier de configuration `params.toml`. Toutes sauf `layout` sont optionnelles.
+
+```toml
+[homepage]
+  layout = "editorial"
+  homepageImage = "img/logo.png" # logo
+  showRecent = true
+  showRecentTitle = false
+  magazineView = true
+```
+
+Le titre vient de `content/_index.md`. Le texte en dessous est `heroLead` du même fichier, sinon sa `description`, sinon la description du site.
 
 ## Mise en page personnalisée
 
@@ -120,3 +139,7 @@ Blowfish a été conçu pour qu'il soit facile d'ajouter un support visuel à vo
 ## Galerie de cartes
 
 Blowfish prend également en charge l'affichage des listes d'articles standard sous forme de galeries de cartes. Vous pouvez configurer cela à la fois pour la section récente sur la page d'accueil et pour les listes d'articles sur tout votre site web. Pour la page d'accueil, vous pouvez utiliser `homepage.cardView` et `homepage.cardViewScreenWidth` ; et pour les listes, utilisez `list.cardView` et `list.cardViewScreenWidth`. Consultez la [documentation de configuration]({{< ref "configuration" >}}) pour plus de détails, et la page d'accueil pour une démo en direct.
+
+## Listes magazine
+
+Avec `magazineView`, l'article le plus récent reçoit une grande image et un grand titre, et les autres suivent en cartes. L'option existe pour la page d'accueil (`homepage.magazineView`), les sections (`list.magazineView`) et les termes (`term.magazineView`), et chaque section peut l'activer dans son front matter.

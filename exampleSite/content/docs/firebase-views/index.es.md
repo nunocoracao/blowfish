@@ -1,7 +1,7 @@
 ---
 title: "Firebase: Vistas & Likes"
 featureimage: "images/v3/content-network.png"
-weight: 15
+weight: 150
 draft: false
 description: "Aprende cómo integrar Firebase y obtener datos dinámicos para vistas y likes."
 slug: "firebase-views"
@@ -15,7 +15,7 @@ Para poder soportar datos dinámicos en tu sitio web, hemos añadido soporte par
 1. Ve al <a target="_blank" href="https://firebase.com">sitio web de Firebase</a> y crea una cuenta gratis
 2. Crea un nuevo proyecto
 3. Selecciona la ubicación de analytics
-4. Configura Firebase en Blowfish obteniendo las variables para tu proyecto y configurándolas en el archivo `params.toml`. Más detalles se pueden encontrar en <a target="_blank" href="{{< ref "configuration/#theme-parameters" >}}">esta página</a>. Puedes encontrar un ejemplo del archivo que Firebase proporcionará abajo, observa los parámetros dentro del objeto FirebaseConfig.
+4. Configura Firebase en Blowfish obteniendo las variables para tu proyecto y configurándolas en el archivo `params.toml`. Más detalles se pueden encontrar en <a target="_blank" href="{{< ref "configuration/#parámetros-del-tema" >}}">esta página</a>. Puedes encontrar un ejemplo del archivo que Firebase proporcionará abajo, observa los parámetros dentro del objeto FirebaseConfig.
 
 ```js
 // Import the functions you need from the SDKs you need

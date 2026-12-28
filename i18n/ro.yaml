@@ -1,4 +1,5 @@
 global:
+  learn_more: "Află mai multe"
   language: "RO"
   language_menu: "Limbă"
 
@@ -23,6 +24,10 @@ article:
   reply_by_email: "Răspunde prin email"
   reply_to: "Răspuns la {{ .Title }}"
   opens_new_tab: "se deschide într-o filă nouă"
+  views_title: "Vizualizări"
+  likes_title: "Aprecieri"
+  like: "Apreciază"
+  remove_like: "Elimină aprecierea"
 
 a11y:
   title: "Setări de accesibilitate"
@@ -87,3 +92,16 @@ cookie_notice:
 
 kofi:
   support_me: "Susține-mă"
+
+carousel:
+  previous: "Diapozitivul anterior"
+  next: "Diapozitivul următor"
+  pause: "Pauză"
+  play: "Redare"
+  label: "Carusel de imagini"
+
+layout_switcher:
+  eyebrow: "Zonă de testare a temei"
+  title: "Încearcă un aspect pentru pagina principală"
+  intro: "Același conținut în toate aspectele integrate Blowfish. Alege unul pentru a-l vedea chiar aici."
+  docs: "Documentația aspectelor"

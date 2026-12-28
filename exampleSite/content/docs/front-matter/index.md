@@ -1,7 +1,7 @@
 ---
 title: "Front Matter"
 featureimage: "images/v3/front-matter.png"
-weight: 7
+weight: 70
 draft: false
 description: "All the front matter variables available in Blowfish."
 slug: "front-matter"
@@ -24,6 +24,8 @@ Front matter parameter default values are inherited from the theme's [base confi
 | `editURL` | `article.editURL` | When `showEdit` is active, the URL for the edit link. |
 | `editAppendPath` | `article.editAppendPath` | When `showEdit` is active, whether or not the path to the current article should be appended to the URL set at `editURL`. |
 | `groupByYear` | `list.groupByYear` | Whether or not articles are grouped by year on list pages. |
+| `magazineView` | `list.magazineView` | Show a large lead article followed by a grid of cards. Takes precedence over `cardView`, and years are not grouped. |
+| `includeSubsections` | `list.includeSubsections` | List the articles of all nested sections, newest first, instead of the sections themselves. |
 | `menu` | _Not set_ | When a value is provided, a link to this article will appear in the named menus. Valid values are `main` or `footer`. |
 | `robots` | _Not set_ | String that indicates how robots should handle this article. If set, it will be output in the page head. Refer to [Google's docs](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives) for valid values. |
 | `sharingLinks` | `article.sharingLinks` | Which sharing links to display at the end of this article. When not provided, or set to `false` no links will be displayed. |
@@ -35,7 +37,12 @@ Front matter parameter default values are inherited from the theme's [base confi
 | `featureimagecaption` | _Not set_ | Caption for feature image. Only displayed in heroStyle `big` |
 | `showHero` | `article.showHero` | Whether the thumbnail image will be shown as a hero image within the article page. |
 | `heroStyle` | `article.heroStyle` | Style to display the hero image, valid options are: `basic`, `big`, `background`, `thumbAndBackground`. |
+| `contentWidth` | `article.contentWidth` | Width of the article text. Valid options are: `prose` (comfortable reading width), `wide`, `full`. |
+| `contentAlign` | `article.contentAlign` | Position of the article text on pages without a table of contents. Valid options are: `center`, `start`. |
 | `imagePosition` | _Not set_ | Sets the position of the feature image using `object-position` attribute. Valid values are as specified in the [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
+| `imageFit` | `imageFit` | How the hero image fills its box. `cover` crops the image to fill it, `contain` shows the whole image. |
+| `imagePositionFeature` | `imagePositionFeature` | Same as `imagePosition`, for thumbnails in lists and cards. |
+| `imageFitFeature` | `imageFitFeature` | Same as `imageFit`, for thumbnails in lists and cards. |
 | `showBreadcrumbs` | `article.showBreadcrumbs` or `list.showBreadcrumbs` | Whether the breadcrumbs are displayed in the article or list header. |
 | `showDate` | `article.showDate` | Whether or not the article date is displayed. The date is set using the `date` parameter. |
 | `showDateUpdated` | `article.showDateUpdated` | Whether or not the date the article was updated is displayed. The date is set using the `lastmod` parameter. |
@@ -50,6 +57,7 @@ Front matter parameter default values are inherited from the theme's [base confi
 | `showWordCount` | `article.showWordCount` | Whether or not the article word count is displayed. |
 | `showComments` | `article.showComments` | Whether or not the [comments partial]({{< ref "partials#comments" >}}) is included after the article footer. |
 | `showSummary` | `list.showSummary` | Whether or not the article summary should be displayed on list pages. |
+| `showDescription` | `list.showDescription` | Show the article `description` instead of the summary. Articles without a description fall back to the summary when `showSummary` is on. |
 | `showViews` | `article.showViews` | Whether or not the article views should be displayed in lists and detailed view. This requires a firebase integration. Check [this page]({{< ref "firebase-views" >}}) for a guide on how to integrate Firebase into Blowfish |
 | `showLikes` | `article.showLikes` | Whether or not the article likes should be displayed in lists and detailed view. This requires a firebase integration. Check [this page]({{< ref "firebase-views" >}}) for a guide on how to integrate Firebase into Blowfish |
 | `seriesOpened` | `article.seriesOpened` | Whether or not the series module will be displayed open by default or not. |

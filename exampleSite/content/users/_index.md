@@ -9,18 +9,10 @@ showAuthor: false
 showReadingTime: false
 showEdit: false
 layoutBackgroundHeaderSpace: false
-cardViewScreenWidth: false
 ---
 
+Real websites that are built with Blowfish. The full list is also available as [JSON](/users/users.json).
 
-
-Real websites that are built with Blowfish. Check the full list in [JSON format](/users/users.json).
-
-
-{{< alert >}}
-
-**Blowfish user?** To add your site to this list, [submit a pull request](https://github.com/nunocoracao/blowfish/blob/main/exampleSite/content/users/users.json).
-
-{{</ alert >}}
-
-</BR>
+{{< button href="https://github.com/nunocoracao/blowfish/issues/new?template=03-add-site.yml" target="_blank" rel="noopener" >}}
+Add your site
+{{< /button >}}

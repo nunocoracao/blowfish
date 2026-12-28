@@ -1,20 +1,20 @@
 ---
 title: "托管和部署"
 featureimage: "images/v3/publishing-system.png"
-weight: 14
+weight: 140
 draft: false
 description: "了解如何部署 Blowfish 网页。"
 slug: "hosting-deployment"
-tags: ["文档", "托管", "部署", "github", "netlify", "渲染器"]
+tags: ["文档", "托管", "部署", "github", "netlify", "render"]
 series: ["部署教程"]
 series_order: 14
 ---
 
 有许多方法可以部署基于 Blowfish 主题的 Hugo 网站。这个主题几乎在任何部署场景中都很灵活。
 
-Blowfish 主题是通过将目录转换成相对 URL 路径来构建的。这让网站可以轻松地将子文件夹部署到类似 GitHub Pages 的托管服务中。只要在 `hugo.toml` 文件中配置了 `baseURL` 参数即可，通常不需要其他特殊的配置就能正常工作。
+Blowfish 主题是全部使用相对 URL 构建的。这让网站可以轻松地部署到子文件夹以及 GitHub Pages 等托管服务中。只要在 `hugo.toml` 文件中配置了 `baseURL` 参数即可，通常不需要其他特殊的配置就能正常工作。
 
-Hugo 官方[托管与部署](https://gohugo.io/hosting-and-deployment/)文档是了解如何部署网站的最佳方案。下面会介绍详细介绍一些方案，希望能帮助你在以下平台顺利部署。
+Hugo 官方[托管与部署](https://gohugo.io/hosting-and-deployment/)文档是了解如何部署网站的最佳方案。下面会详细介绍一些方案，希望能帮助你在以下平台顺利部署。
 
 **选择你喜欢的服务商：**
 
@@ -33,7 +33,7 @@ GitHub 允许你使用 Actions 在 [GitHub Pages](https://docs.github.com/en/pag
 工作流文件需要是 YAML 格式，放置在 GitHub 仓库的 `.github/workflows/` 目录下，并以 `.yml` 后缀命名即可。
 
 {{< alert >}}
-**重要：** 确保你需要部署的分支 `branches` 分支下和 YAML 的部署步骤中 `if` 参数一致，保证部署正确的分支。
+**重要：** 确保 `branches` 下以及部署步骤的 `if` 参数中的分支名称，与项目使用的源分支一致。
 {{< /alert >}}
 
 ```yaml
@@ -75,7 +75,7 @@ jobs:
           publish_dir: ./public
 ```
 
-将配置文件推动到 Github，Github 会自动运行工作流。你需要访问 Github 代码库的 **Settings > Pages** 部分，检查 YAML 配置是否正确。它应该被设置为使用 `gh-pages` 分支。
+将配置文件推送到 Github，Github 会自动运行工作流。第一次运行可能会失败，你需要访问 Github 代码库的 **Settings > Pages** 部分，检查来源是否正确。它应该被设置为使用 `gh-pages` 分支。
 
 {{< screenshot src="github-pages-source.jpg" alt="Screen capture of GitHub Pages source" >}}
 
@@ -102,16 +102,16 @@ jobs:
   TZ = "UTC"  # Set to preferred timezone
 
 [context.production.environment]
-  HUGO_VERSION = "0.104.1"
+  HUGO_VERSION = "0.173.1"
   HUGO_ENV = "production"
 
 [context.deploy-preview.environment]
-  HUGO_VERSION = "0.104.1"
+  HUGO_VERSION = "0.173.1"
 ```
 
 这个配置默认使用的是 Hugo module 的安装方式来加载 Blowfish 主题的。如果你是通过别的方式加载 Blowfish，请将构建命令改为 `hugo --gc --minify -b $URL`。
 
-当你将配置文件推动到你的代码库时，Netlify 会自动触发并部署你的网站。你可以在 Netlify UI 中查看日志，以检查是否报错。
+当你将配置文件推送到你的代码库时，Netlify 会自动触发并部署你的网站。你可以在 Netlify UI 中查看日志，以检查是否报错。
 
 ## Render
 
@@ -136,7 +136,7 @@ Cloudflare 提供的 Rocket Loader™ 可以通过 JavaScript 来加速网页渲
 - 点击 _Speed_ 中的 _Optimization_ 选项
 - 滚动到 _Rocket Loader™_ 并禁用它
 
-即使不需要这个功能，基于 Blowfish 主题的 Hugo 站点本身加载就比较快。
+即使禁用了这个功能，基于 Blowfish 主题的 Hugo 站点本身加载就比较快。
 
 ## 共享主机，VPS 或者 私有服务器
 

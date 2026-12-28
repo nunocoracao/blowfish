@@ -10,7 +10,7 @@ type: 'sample'
 
 Blowfish prend en charge Chart.js via le shortcode `chart`. Enveloppez simplement le markup du graphique dans le shortcode. Blowfish adapte automatiquement les thèmes des graphiques au paramètre `colorScheme` configuré, mais les couleurs peuvent être personnalisées avec la syntaxe normale de Chart.js.
 
-Consultez la documentation du [shortcode chart]({{< ref "docs/shortcodes#chart" >}}) pour plus de détails.
+Consultez la documentation du [shortcode chart]({{< ref "docs/shortcodes-code#chart" >}}) pour plus de détails.
 
 Les exemples ci-dessous sont une petite sélection tirée de la [documentation officielle de Chart.js](https://www.chartjs.org/docs/latest/samples). Vous pouvez également [voir le code source de la page](https://raw.githubusercontent.com/nunocoracao/blowfish/main/exampleSite/content/samples/charts/index.md) sur GitHub.
 

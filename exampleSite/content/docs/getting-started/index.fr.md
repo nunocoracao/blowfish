@@ -1,8 +1,9 @@
 ---
 title: "Premiers Pas"
-weight: 3
+weight: 30
 draft: false
-description: "Toutes les variables front matter disponibles dans Blowfish."
+description: "Configurez Blowfish et organisez vos premiers contenus."
+featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["installation", "documentation"]
 series: ["Documentation"]
@@ -65,7 +66,7 @@ Blowfish est livré avec plusieurs schémas de couleurs prêts à l'emploi. Vous
 
 Chaque schéma de couleurs dans Blowfish est construit sur une palette de trois couleurs utilisée de manière cohérente dans tout le thème. Chacune de ces couleurs principales est basée sur les palettes de couleurs à dix nuances incluses dans [Tailwind CSS](https://tailwindcss.com/docs/customizing-colors#color-palette-reference).
 
-Bien que ce soient les schémas par défaut, vous pouvez également créer les vôtres. Consultez la section [Personnalisation avancée]({{< ref "advanced-customisation#colour-schemes" >}}) pour plus de détails.
+Bien que ce soient les schémas par défaut, vous pouvez également créer les vôtres. Consultez la section [Personnalisation avancée]({{< ref "advanced-customisation#schémas-de-couleurs" >}}) pour plus de détails.
 
 ## Organisation du contenu
 
@@ -113,7 +114,7 @@ Lorsque vous créez une nouvelle taxonomie, vous devrez ajuster les liens de nav
 
 Blowfish dispose de deux menus qui peuvent être personnalisés pour s'adapter au contenu et à la mise en page de votre site. Le menu `main` apparaît dans l'en-tête du site et le menu `footer` apparaît en bas de la page, juste avant la mention de copyright.
 
-Les deux menus sont configurés dans le fichier `menus.fr.toml`. De même que pour le fichier de configuration de langue, si vous souhaitez utiliser une autre langue, renommez ce fichier et remplacez `en` par le code de langue que vous souhaitez utiliser.
+Les deux menus sont configurés dans le fichier `menus.en.toml`. De même que pour le fichier de configuration de langue, si vous souhaitez utiliser une autre langue, renommez ce fichier et remplacez `en` par le code de langue que vous souhaitez utiliser.
 
 ```toml
 # config/_default/menus.toml
@@ -151,13 +152,13 @@ Le paramètre `pageRef` vous permet de référencer facilement les pages de cont
 
 Le paramètre `pre` vous permet de placer une icône du [jeu d'icônes de Blowfish]({{< ref "samples/icons" >}}) sur l'entrée de menu. Ce paramètre peut être utilisé avec le paramètre `name` ou seul. Si vous souhaitez utiliser plusieurs entrées de menu avec seulement des icônes, veuillez définir le paramètre `identifier` sinon Hugo utilisera par défaut le tag de nommage comme id et n'affichera probablement pas toutes les entrées de menu.
 
-Les liens de menu seront triés du poids le plus bas au plus élevé, puis par ordre alphabétique de `name`.
+Les liens de menu seront triés du `weight` le plus bas au plus élevé, puis par ordre alphabétique de `name`.
 
 Les deux menus sont entièrement optionnels et peuvent être commentés s'ils ne sont pas nécessaires. Utilisez le modèle fourni dans le fichier comme guide.
 
 ### Menus imbriqués
 
-Le thème prend également en charge les menus imbriqués. Pour les utiliser, il vous suffit de définir une entrée parent dans `menu.toml` et ses sous-menus en utilisant le paramètre `parent` pour référencer le parent. Toutes les propriétés peuvent être utilisées pour les sous-menus. `pageRef` et `url` peuvent également être utilisés dans l'entrée parent. Les menus imbriqués ne sont disponibles que dans le menu principal, pas pour le pied de page.
+Le thème prend également en charge les menus imbriqués. Pour les utiliser, il vous suffit de définir une entrée parent dans `menus.toml` et ses sous-menus en utilisant le paramètre `parent` pour référencer le parent. Toutes les propriétés peuvent être utilisées pour les sous-menus. `pageRef` et `url` peuvent également être utilisés dans l'entrée parent. Les menus imbriqués ne sont disponibles que dans le menu principal, pas pour le pied de page.
 
 ```toml
 # config/_default/menus.toml
@@ -205,13 +206,13 @@ Cela affichera une deuxième ligne avec des sous-catégories sous le menu d'en-t
   weight = 20
 ```
 
-Le `name` par défaut est le `pageRef` en majuscules.
+Le `name` par défaut est le `pageRef` avec une majuscule à chaque mot.
 
 ## Vignettes et arrière-plans
 
 Blowfish a été conçu pour qu'il soit facile d'ajouter un support visuel à vos articles. Si vous êtes familier avec la structure des articles Hugo, il vous suffit de placer un fichier image (presque tous les formats sont pris en charge mais nous recommandons `.png` ou `.jpg`) qui commence par `feature*` dans votre dossier d'article. Et c'est tout, Blowfish pourra alors utiliser l'image à la fois comme vignette sur votre site et pour les cartes <a target="_blank" href="https://oembed.com/">oEmbed</a> sur les plateformes sociales.
 
-[Voici]({{< ref "thumbnails" >}}) également un guide avec plus d'informations et un [exemple]({{< ref "thumbnail_sample" >}}) si vous voulez voir comment vous pouvez le faire.
+Consultez aussi le [guide des vignettes]({{< ref "thumbnails" >}}) pour plus d'informations et un [exemple]({{< ref "thumbnail_sample" >}}) si vous voulez voir comment vous pouvez le faire.
 
 De plus, Blowfish prend également en charge les images hero d'arrière-plan dans les articles et les listes. Pour utiliser une image différente de celle mise en avant, ajoutez un fichier image dont le nom commence par `background*`.
 

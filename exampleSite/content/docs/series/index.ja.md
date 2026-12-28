@@ -1,7 +1,7 @@
 ---
 title: "シリーズ"
 featureimage: "images/v3/series.png"
-weight: 12
+weight: 120
 draft: false
 description: "記事をシリーズの下にグループ化する方法を学びます。"
 slug: "series"

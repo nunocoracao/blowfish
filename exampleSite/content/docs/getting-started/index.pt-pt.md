@@ -1,8 +1,9 @@
 ---
 title: "Primeiros Passos"
-weight: 3
+weight: 30
 draft: false
-description: "Todas as variáveis de front matter disponíveis no Blowfish."
+description: "Configure o Blowfish e organize os seus primeiros conteúdos."
+featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["instalação", "documentação"]
 series: ["Documentação"]
@@ -65,7 +66,7 @@ O Blowfish vem com vários esquemas de cores prontos a usar. Pode experimentar o
 
 Cada esquema de cores no Blowfish é construído sobre uma paleta de três cores que é utilizada consistentemente em todo o tema. Cada uma destas cores principais é baseada nas paletas de cores de dez tons incluídas no [Tailwind CSS](https://tailwindcss.com/docs/customizing-colors#color-palette-reference).
 
-Embora estes sejam os esquemas predefinidos, também pode criar os seus próprios. Consulte a secção [Personalização Avançada]({{< ref "advanced-customisation#colour-schemes" >}}) para mais detalhes.
+Embora estes sejam os esquemas predefinidos, também pode criar os seus próprios. Consulte a secção [Personalização Avançada]({{< ref "advanced-customisation#esquemas-de-cores" >}}) para mais detalhes.
 
 ## Organização do conteúdo
 
@@ -113,7 +114,7 @@ Quando cria uma nova taxonomia, precisará de ajustar as ligações de navegaç�
 
 O Blowfish tem dois menus que podem ser personalizados para se adequar ao conteúdo e layout do seu site. O menu `main` aparece no cabeçalho do site e o menu `footer` aparece na parte inferior da página, logo antes do aviso de direitos de autor.
 
-Ambos os menus são configurados no ficheiro `menus.pt-pt.toml`. De forma semelhante ao ficheiro de configuração de idiomas, se desejar utilizar outro idioma, renomeie este ficheiro e substitua `en` pelo código de idioma que deseja utilizar.
+Ambos os menus são configurados no ficheiro `menus.en.toml`. De forma semelhante ao ficheiro de configuração de idiomas, se desejar utilizar outro idioma, renomeie este ficheiro e substitua `en` pelo código de idioma que deseja utilizar.
 
 ```toml
 # config/_default/menus.toml
@@ -157,7 +158,7 @@ Ambos os menus são completamente opcionais e podem ser comentados se não forem
 
 ### Menus aninhados
 
-O tema também suporta menus aninhados. Para utilizá-los, só precisa de definir uma entrada pai em `menu.toml` e os seus submenus utilizando o parâmetro `parent` para referenciar o pai. Todas as propriedades podem ser utilizadas para submenus. `pageRef` e `url` também podem ser utilizados na entrada pai. Menus aninhados estão disponíveis apenas no menu principal, não para o rodapé.
+O tema também suporta menus aninhados. Para utilizá-los, só precisa de definir uma entrada pai em `menus.toml` e os seus submenus utilizando o parâmetro `parent` para referenciar o pai. Todas as propriedades podem ser utilizadas para submenus. `pageRef` e `url` também podem ser utilizados na entrada pai. Menus aninhados estão disponíveis apenas no menu principal, não para o rodapé.
 
 ```toml
 # config/_default/menus.toml
@@ -211,7 +212,7 @@ O `name` predefinido é o `pageRef` em formato de título.
 
 O Blowfish foi construído para facilitar a adição de suporte visual aos seus artigos. Se está familiarizado com a estrutura de artigos do Hugo, basta colocar um ficheiro de imagem (quase todos os formatos são suportados, mas recomendamos `.png` ou `.jpg`) que comece com `feature*` dentro da pasta do seu artigo. E é isso, o Blowfish poderá então utilizar a imagem tanto como miniatura dentro do seu site quanto para cartões <a target="_blank" href="https://oembed.com/">oEmbed</a> em plataformas sociais.
 
-[Aqui]({{< ref "thumbnails" >}}) também há um guia com mais informações e um [exemplo]({{< ref "thumbnail_sample" >}}) se quiser ver como pode fazer isso.
+O [guia de miniaturas]({{< ref "thumbnails" >}}) tem mais informações e um [exemplo]({{< ref "thumbnail_sample" >}}) se quiser ver como pode fazer isso.
 
 Adicionalmente, o Blowfish também suporta imagens hero de fundo em artigos e listas. Para utilizar uma imagem diferente da destacada, adicione um ficheiro de imagem cujo nome comece com `background*`.
 

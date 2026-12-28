@@ -1,7 +1,7 @@
 ---
 title: "Partials"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
 description: "Alle verfügbaren Partials in Blowfish."
 slug: "partials"
@@ -49,8 +49,12 @@ Wenn Sie möchten, dass der Tracker nur auf bestimmten Domains ausgeführt wird,
 
 Wenn Sie die Do Not Track Einstellung im Browser berücksichtigen möchten, dann setzen Sie `doNotTrack` auf `true`, Blowfish berücksichtigt die Do Not Track Einstellung standardmäßig nicht.
 
+Um Subresource Integrity (SRI) für das Tracking-Skript von Umami zu aktivieren, setzen Sie den optionalen Parameter `integrity` auf einen gültigen SHA-256-, SHA-384- oder SHA-512-Hash. Blowfish fügt dann automatisch `crossorigin="anonymous"` hinzu.
+
 {{< alert >}}
 **Hinweis:** Wenn Sie Umami Analytics aktivieren, unterstützt Blowfish [Umami Track Event](https://umami.is/docs/track-events) automatisch. Wenn Sie Track Event nicht unterstützen möchten, muss der Parameter `enableTrackEvent` auf `false` gesetzt werden.
+
+**SRI:** Der Host des Skripts muss CORS unterstützen. Wenn sich das Skript beim Anbieter ändert, muss der Integrity-Hash aktualisiert werden. Andernfalls blockieren Browser das Skript und es werden keine Analysedaten mehr erfasst.
 {{< /alert >}}
 
 ```toml
@@ -61,8 +65,9 @@ Wenn Sie die Do Not Track Einstellung im Browser berücksichtigen möchten, dann
   domain = "llama.yoursite.com"
   dataDomains = "yoursite.com,yoursite2.com"
   scriptName = "TRACKER_SCRIPT_NAME"
-  doNotTrack = false
   enableTrackEvent = true
+  doNotTrack = false
+  # integrity = "sha384-YOUR_HASH"
   # beforeSend = "umamiBeforeSend"
 ```
 
@@ -100,13 +105,31 @@ Um die Seline Analytics-Unterstützung zu aktivieren, geben Sie einfach Ihren [S
 
 Wenn Sie einen anderen Analytics-Anbieter auf Ihrer Website verwenden möchten, können Sie auch das Analytics-Partial überschreiben und Ihr eigenes Skript bereitstellen. Erstellen Sie einfach die Datei `layouts/partials/extend-head.html` in Ihrem Projekt und sie wird automatisch in den `<head>` der Website eingefügt.
 
+### Einwilligung einholen
+
+Mit `requireConsent` werden die oben genannten Analytics-Anbieter und Firebase erst nach Zustimmung geladen. Blowfish bringt kein eigenes Banner mit: Rufen Sie `window.blowfishConsent` aus Ihrem Banner auf.
+
+```toml
+# config/_default/params.toml
+requireConsent = true
+```
+
+```js
+window.blowfishConsent.grant();
+window.blowfishConsent.revoke();
+```
+
+Die Wahl wird im Browser gespeichert und gilt für spätere Besuche. `status()` liefert `"granted"`, `"denied"` oder `null`, und jede Wahl löst ein `blowfish:consent`-Ereignis aus. Nach `revoke()` enden bereits laufende Skripte mit der nächsten Seite.
+
+Die Skripte haben den Typ `text/plain` und `data-category="analytics"`. Banner, die nach diesen Attributen suchen, können sie auch direkt starten. Eigene Skripte in `extend-head.html` werden zurückgehalten, wenn Sie ihnen dieselben Attribute geben.
+
 ## Kommentare
 
 Um Kommentare zu Ihren Artikeln hinzuzufügen, enthält Blowfish Unterstützung für ein Kommentar-Partial, das am Ende jeder Artikelseite eingefügt wird. Stellen Sie einfach eine `layouts/partials/comments.html` bereit, die den Code enthält, der zum Anzeigen Ihrer gewählten Kommentare erforderlich ist.
 
 Sie können entweder die integrierte Hugo Disqus-Vorlage verwenden oder Ihren eigenen benutzerdefinierten Code bereitstellen. Weitere Informationen finden Sie in der [Hugo-Dokumentation](https://gohugo.io/content-management/comments/).
 
-Sobald das Partial bereitgestellt wurde, wird die feinere Kontrolle darüber, wo Kommentare angezeigt werden, über den Parameter `showComments` verwaltet. Dieser Wert kann auf Theme-Ebene in der `params.toml` [Konfigurationsdatei]({{< ref "configuration#theme-parameters" >}}) oder pro Artikel durch Einbeziehung in das [Front Matter]({{< ref "front-matter" >}}) festgelegt werden. Der Parameter ist standardmäßig `false`, daher muss er an einem dieser Orte auf `true` gesetzt werden, damit Kommentare angezeigt werden.
+Sobald das Partial bereitgestellt wurde, wird die feinere Kontrolle darüber, wo Kommentare angezeigt werden, über den Parameter `showComments` verwaltet. Dieser Wert kann auf Theme-Ebene in der `params.toml` [Konfigurationsdatei]({{< ref "configuration#theme-parameter" >}}) oder pro Artikel durch Einbeziehung in das [Front Matter]({{< ref "front-matter" >}}) festgelegt werden. Der Parameter ist standardmäßig `false`, daher muss er an einem dieser Orte auf `true` gesetzt werden, damit Kommentare angezeigt werden.
 
 ## Favicons
 
@@ -129,7 +152,7 @@ Alternativ können Sie auch das Standard-Favicon-Verhalten vollständig übersch
 
 ## Icon
 
-Ähnlich wie beim [Icon-Shortcode]({{< ref "shortcodes#icon" >}}) können Sie Icons in Ihren eigenen Templates und Partials einbinden, indem Sie Blowfishs `icon.html`-Partial verwenden. Das Partial nimmt einen Parameter entgegen, der der Name des einzufügenden Icons ist.
+Ähnlich wie beim [Icon-Shortcode]({{< ref "shortcodes-text#icon" >}}) können Sie Icons in Ihren eigenen Templates und Partials einbinden, indem Sie Blowfishs `icon.html`-Partial verwenden. Das Partial nimmt einen Parameter entgegen, der der Name des einzufügenden Icons ist.
 
 **Beispiel:**
 
@@ -141,7 +164,7 @@ Icons werden mit Hugo-Pipelines gefüllt, was sie sehr flexibel macht. Blowfish 
 
 Benutzerdefinierte Icons können hinzugefügt werden, indem Sie Ihre eigenen Icon-Assets im Verzeichnis `assets/icons/` Ihres Projekts bereitstellen. Das Icon kann dann im Partial mit dem SVG-Dateinamen ohne die Erweiterung `.svg` referenziert werden.
 
-Icons können auch im Artikelinhalt verwendet werden, indem Sie den [Icon-Shortcode]({{< ref "shortcodes#icon" >}}) aufrufen.
+Icons können auch im Artikelinhalt verwendet werden, indem Sie den [Icon-Shortcode]({{< ref "shortcodes-text#icon" >}}) aufrufen.
 
 ## Erweiterungen
 
@@ -149,7 +172,7 @@ Blowfish bietet auch eine Reihe von Erweiterungs-Partials, die eine Erweiterung 
 
 ### Artikel-Link
 
-Wenn Sie zusätzlichen Code nach Artikel-Links einfügen möchten, erstellen Sie eine `layouts/partials/extend-article-link.html`-Datei. Dies ist besonders leistungsstark in Kombination mit dem [`badge`]({{< ref "shortcodes#badge" >}})-Shortcode, der verwendet werden kann, um Metadaten für bestimmte Artikel hervorzuheben.
+Wenn Sie zusätzlichen Code nach Artikel-Links einfügen möchten, erstellen Sie eine `layouts/partials/extend-article-link.html`-Datei. Dies ist besonders leistungsstark in Kombination mit dem [`badge`]({{< ref "shortcodes-text#badge" >}})-Shortcode, der verwendet werden kann, um Metadaten für bestimmte Artikel hervorzuheben.
 
 ### Head und Footer
 

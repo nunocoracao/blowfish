@@ -1,8 +1,9 @@
 ---
 title: "始める"
-weight: 3
+weight: 30
 draft: false
-description: "Blowfish で利用可能なすべてのフロントマター変数。"
+description: "Blowfish を設定し、最初のコンテンツを整理します。"
+featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["installation", "docs"]
 series: ["Documentation"]
@@ -59,13 +60,13 @@ links = [
 
 ## カラースキーム
 
-Blowfish には複数のカラースキームが用意されている。以下の組み込みスキームを試すことができます：
+Blowfish には複数のカラースキームが用意されています。以下の組み込みスキームを試すことができます：
 
 {{< theme-switcher >}}
 
-Blowfish の各カラースキームは三色のパレットに基づき、テーマ全体で一貫して使用される。各主色は [Tailwind CSS](https://tailwindcss.com/docs/customizing-colors#color-palette-reference) に含まれる十段階のカラーパレットを基礎として構成される。
+Blowfish の各カラースキームは三色のパレットに基づき、テーマ全体で一貫して使用されます。各主色は [Tailwind CSS](https://tailwindcss.com/docs/customizing-colors#color-palette-reference) に含まれる十段階のカラーパレットを基礎として構成されています。
 
-これらはデフォルトのスキームですが、独自のスキームを作成することもできます。詳細については、[高度なカスタマイズ]({{< ref "advanced-customisation#colour-schemes" >}})セクションを参照してください。
+これらはデフォルトのスキームですが、独自のスキームを作成することもできます。詳細については、[高度なカスタマイズ]({{< ref "advanced-customisation#カラースキーム" >}})セクションを参照してください。
 
 ## コンテンツの整理
 
@@ -105,7 +106,7 @@ Hugo はデフォルトで posts、tags、categories を使用するように設
 topic = "topics"
 ```
 
-これにより、デフォルトの _tags_ と _categories_ が _topic_ に置き換えられます。タクソノミーの命名の詳細については、[Hugo タクソノミードキュメント](https://gohugo.io/content-management/taxonomies/)を参照してください。
+これにより、デフォルトの _tags_ と _categories_ が _topics_ に置き換えられます。タクソノミーの命名の詳細については、[Hugo タクソノミードキュメント](https://gohugo.io/content-management/taxonomies/)を参照してください。
 
 新しいタクソノミーを作成する場合は、ウェブサイトのナビゲーションリンクを調整して、正しいセクションを指すようにする必要があります。これについては以下で説明します。
 
@@ -113,7 +114,7 @@ topic = "topics"
 
 Blowfish には、サイトのコンテンツとレイアウトに合わせてカスタマイズできる2つのメニューがあります。`main` メニューはサイトヘッダーに表示され、`footer` メニューはページの下部、著作権表示のすぐ上に表示されます。
 
-どちらのメニューも `menus.ja.toml` ファイルで設定できます。言語設定ファイルと同様に、別の言語を使用したい場合は、このファイルの名前を変更して、`en` を使用したい言語コードに置き換えます。
+どちらのメニューも `menus.en.toml` ファイルで設定できます。言語設定ファイルと同様に、別の言語を使用したい場合は、このファイルの名前を変更して、`en` を使用したい言語コードに置き換えます。
 
 ```toml
 # config/_default/menus.ja.toml
@@ -157,7 +158,7 @@ Blowfish には、サイトのコンテンツとレイアウトに合わせて�
 
 ### ネストされたメニュー
 
-テーマはネストされたメニューもサポートしています。これらを使用するには、`menu.toml` で親エントリを定義し、`parent` パラメータを使用し親を参照してサブメニューを定義するだけです。すべてのプロパティは、サブメニューに使用できます。`pageRef` と `url` は、親エントリでも使用できます。ネストされたメニューは、メインメニューでのみ使用でき、フッターでは使用できません。
+テーマはネストされたメニューもサポートしています。これらを使用するには、`menus.toml` で親エントリを定義し、`parent` パラメータを使用し親を参照してサブメニューを定義するだけです。すべてのプロパティは、サブメニューに使用できます。`pageRef` と `url` は、親エントリでも使用できます。ネストされたメニューは、メインメニューでのみ使用でき、フッターでは使用できません。
 
 ```toml
 # config/_default/menus.ja.toml
@@ -205,13 +206,13 @@ Blowfish には、サイトのコンテンツとレイアウトに合わせて�
   weight = 20
 ```
 
-デフォルトの `name` は、`pageRef` のタイトルになります。
+デフォルトの `name` は、`pageRef` をタイトルケースにしたものです。
 
 ## サムネイルと背景
 
 Blowfish は、記事に視覚的なサポートを簡単に追加できるように構築されました。Hugo の記事構造に慣れている場合は、記事フォルダ内に `feature*` で始まる画像ファイル (ほとんどすべての形式がサポートされていますが、`.png` または `.jpg` を推奨) を配置するだけです。それだけで、Blowfish はその画像をウェブサイト内のサムネイルとして使用したり、ソーシャルプラットフォーム全体の <a target="_blank" href="https://oembed.com/">oEmbed</a> カードに使用したりできるようになります。
 
-詳細な情報と、設定方法を確認するための[サンプル]({{< ref "thumbnail_sample" >}})を含むガイドも[こちら]({{< ref "thumbnails" >}})にあります。
+詳細な情報と、設定方法を確認するための[サンプル]({{< ref "thumbnail_sample" >}})は[サムネイルガイド]({{< ref "thumbnails" >}})にもあります。
 
 さらに、Blowfish は記事やリストの背景ヒーロー画像もサポートしています。フィーチャー画像とは異なる画像を使用するには、名前が `background*` で始まる画像ファイルを（記事フォルダに）追加します。
 

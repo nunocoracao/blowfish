@@ -39,7 +39,7 @@ Itatur? Quiatae cullecum rem ent aut odis in re eossequodi nonsequ idebis ne sap
 ### 没有参考链接的块引用
 
 > Tiam, ad mint andaepu dandae nostion secatur sequo quae.
-> **Note** that you can use _Markdown syntax_ within a blockquote.
+> **注意**，您可以在块引用中使用 _Markdown 语法_。
 
 ### 有参考链接的块引用
 
@@ -99,58 +99,58 @@ Itatur? Quiatae cullecum rem ent aut odis in re eossequodi nonsequ idebis ne sap
 
 ### 有序列表
 
-1. First item
-2. Second item
-3. Third item
+1. 第一项
+2. 第二项
+3. 第三项
 
 ### 无序列表
 
-- List item
-- Another item
-- And another item
+- 列表项
+- 另一项
+- 再来一项
 
 ### 嵌套列表
 
-- Fruit
-  - Apple
-  - Orange
-  - Banana
-- Dairy
-  - Milk
-  - Cheese
+- 水果
+  - 苹果
+  - 橙子
+  - 香蕉
+- 乳制品
+  - 牛奶
+  - 奶酪
 
 ## 其他元素 — abbr、sub、sup、kbd、mark
 
-<abbr title="Graphics Interchange Format">GIF</abbr> is a bitmap image format.
+<abbr title="Graphics Interchange Format">GIF</abbr> 是一种位图图像格式。
 
 H<sub>2</sub>O
 
 X<sup>n</sup> + Y<sup>n</sup> = Z<sup>n</sup>
 
-Press <kbd>CTRL</kbd>+<kbd>ALT</kbd>+<kbd>Delete</kbd> to end the session.
+按 <kbd>CTRL</kbd>+<kbd>ALT</kbd>+<kbd>Delete</kbd> 结束会话。
 
-Most <mark>salamanders</mark> are nocturnal, and hunt for insects, worms, and other small creatures.
+大多数<mark>蝾螈</mark>在夜间活动，捕食昆虫、蠕虫和其他小型生物。
 
 ## Images
 
-In addition to the [Figure Shortcode]({{< ref "../../docs/shortcodes#figure" >}}), you can define images using the following Markdown syntax:
+除了 [Figure 简码]({{< ref "../../docs/shortcodes-media#figure" >}})之外，还可以使用以下 Markdown 语法插入图片：
 
 ```md
-![Alt text](image.jpg "Image caption")
+![替代文本](image.jpg "图片说明")
 ```
 
-![Alt text](../../docs/shortcodes/abstract.jpg "Image caption")
+![替代文本](../../docs/shortcodes-media/abstract.jpg "图片说明")
 
-You can also leverage Hugos ['Markdown attributes'](https://gohugo.io/content-management/markdown-attributes/) feature to add custom attributes to the created HTML element.
-For example, to set the width of an image to 50%:
+您还可以利用 Hugo 的 [Markdown 属性](https://gohugo.io/content-management/markdown-attributes/)功能，为生成的 HTML 元素添加自定义属性。
+例如，将图片宽度设置为 50%：
 
 ```md
-![Alt text](image.jpg "Image caption")
+![替代文本](image.jpg "图片说明")
 {style="width:50%;"}
 ```
 
-![Alt text](../../docs/shortcodes/abstract.jpg "Half width image caption")
+![替代文本](../../docs/shortcodes-media/abstract.jpg "半宽图片说明")
 {style="width:50%;"}
 
-Note that the 'Markdown attributes' feature requires configuration of the Goldmark renderer.
-See the Hugo [documentation](https://gohugo.io/content-management/markdown-attributes/) for more information.
+请注意，Markdown 属性功能需要配置 Goldmark 渲染器。
+更多信息请参阅 [Hugo 文档](https://gohugo.io/content-management/markdown-attributes/)。

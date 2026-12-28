@@ -1,0 +1,89 @@
+{{- /*
+  A preview card for a page on another site. The title, description and image
+  come from its Open Graph tags when the site is built, so readers load nothing
+  from there.
+  */ -}}
+{{- $url := .Get "url" | default (.Get 0) -}}
+{{- $title := .Get "title" -}}
+{{- $description := .Get "description" -}}
+{{- $imageParam := .Get "image" | default "" -}}
+{{- $host := (urls.Parse $url).Host -}}
+{{- $base := printf "%s://%s" (urls.Parse $url).Scheme $host -}}
+
+{{- $meta := dict -}}
+{{- if not (and $title $description $imageParam) -}}
+  {{- with try (resources.GetRemote $url) -}}
+    {{- with .Err -}}
+      {{- warnf "linkCard shortcode: failed to fetch %q: %s: %s" $url . $.Position -}}
+    {{- else with .Value -}}
+      {{- $html := .Content -}}
+      {{- range findRE `(?is)<meta\s[^>]*>` $html -}}
+        {{- $tag := . -}}
+        {{- with findRESubmatch `(?i)\s(?:property|name)\s*=\s*["']?([^"'\s>]+)` $tag 1 -}}
+          {{- $key := index (index . 0) 1 | lower -}}
+          {{- with findRESubmatch `(?is)\scontent\s*=\s*(?:"([^"]*)"|'([^']*)')` $tag 1 -}}
+            {{- $value := or (index (index . 0) 1) (index (index . 0) 2) | htmlUnescape -}}
+            {{- if and $value (not (index $meta $key)) -}}
+              {{- $meta = merge $meta (dict $key $value) -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- with findRESubmatch `(?is)<title[^>]*>(.*?)</title>` $html 1 -}}
+        {{- $meta = merge $meta (dict "title-tag" (index (index . 0) 1 | htmlUnescape | strings.TrimSpace)) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- warnf "linkCard shortcode: nothing at %q: %s" $url $.Position -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $title = $title | default (index $meta "og:title") | default (index $meta "title-tag") | default $url -}}
+{{- $description = $description | default (index $meta "og:description") | default (index $meta "description") -}}
+
+{{- $image := false -}}
+{{- if ne (string $imageParam) "false" -}}
+  {{- with $imageParam | default (index $meta "og:image") -}}
+    {{- $src := . -}}
+    {{- if hasPrefix $src "//" -}}
+      {{- $src = printf "https:%s" $src -}}
+    {{- else if and (hasPrefix $src "/") (not $imageParam) -}}
+      {{- $src = printf "%s%s" $base $src -}}
+    {{- end -}}
+    {{- $resource := false -}}
+    {{- if or (hasPrefix $src "http:") (hasPrefix $src "https:") -}}
+      {{- with try (resources.GetRemote $src) -}}{{- with .Value -}}{{- $resource = . -}}{{- end -}}{{- end -}}
+    {{- else -}}
+      {{- with or ($.Page.Resources.Get $src) (resources.Get $src) -}}{{- $resource = . -}}{{- end -}}
+    {{- end -}}
+    {{- with $resource -}}
+      {{- if eq .ResourceType "image" -}}
+        {{- $image = partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 320 640) "src" 640) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end }}
+<a
+  class="not-prose group my-6 flex flex-col overflow-hidden rounded-lg border border-neutral-300/80 bg-white/85 transition-colors hover:border-primary-400 dark:border-neutral-600/80 dark:bg-neutral-900/80 sm:flex-row"
+  href="{{ $url }}"
+  target="_blank"
+  rel="external noopener"
+  data-new-tab-note="{{ i18n "article.opens_new_tab" }}">
+  {{- with $image }}
+    <span class="relative block aspect-[1.91] flex-none bg-neutral-100 dark:bg-neutral-800 sm:order-last sm:w-60">
+      <img
+        class="nozoom absolute inset-0 h-full w-full object-cover"
+        src="{{ .src }}"
+        {{ with .srcset }}srcset="{{ . }}" sizes="(min-width: 640px) 240px, 90vw"{{ end }}
+        alt=""
+        loading="lazy"
+        decoding="async">
+    </span>
+  {{- end }}
+  <span class="flex min-w-0 flex-auto flex-col justify-center gap-1 p-4">
+    <span class="font-bold leading-6 text-neutral-800 line-clamp-2 group-hover:text-primary-600 dark:text-neutral dark:group-hover:text-primary-400">{{ $title }}</span>
+    {{- with $description }}
+      <span class="text-sm text-neutral-600 line-clamp-2 dark:text-neutral-300">{{ . }}</span>
+    {{- end }}
+    <span class="mt-1 text-xs text-neutral-500 dark:text-neutral-400">{{ strings.TrimPrefix "www." $host }}</span>
+  </span>
+</a>

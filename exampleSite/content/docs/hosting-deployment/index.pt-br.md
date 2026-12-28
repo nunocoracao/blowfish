@@ -1,7 +1,7 @@
 ---
 title: "Hospedagem e implantação"
 featureimage: "images/v3/publishing-system.png"
-weight: 14
+weight: 140
 draft: false
 description: "Aprenda como implantar um site Blowfish."
 slug: "hosting-deployment"
@@ -102,11 +102,11 @@ Em seguida, na raiz do repositório do seu site, crie um arquivo `netlify.toml`:
   TZ = "UTC"  # Definir para o fuso horário preferido
 
 [context.production.environment]
-  HUGO_VERSION = "0.104.1"
+  HUGO_VERSION = "0.173.1"
   HUGO_ENV = "production"
 
 [context.deploy-preview.environment]
-  HUGO_VERSION = "0.104.1"
+  HUGO_VERSION = "0.173.1"
 ```
 
 Esta configuração assume que você está implantando o Blowfish como um módulo Hugo. Se você instalou o tema usando outro método, altere o comando de build simplesmente para `hugo --gc --minify -b $URL`.

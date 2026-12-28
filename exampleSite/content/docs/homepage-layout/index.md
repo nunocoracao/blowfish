@@ -1,7 +1,7 @@
 ---
 title: "Homepage Layout"
 featureimage: "images/v3/homepage-layout.png"
-weight: 5
+weight: 50
 draft: false
 description: "Configuring the homepage layout in the Blowfish theme."
 slug: "homepage-layout"
@@ -20,7 +20,7 @@ The default layout is the profile layout, which is great for personal websites a
 
 {{< figure src="img/home-profile.png" class="thumbnailshadow" >}}
 
-The author information is provided in the languages configuration file. Refer to the [Getting Started]({{< ref "getting-started" >}}) and [Language Configuration]({{< ref "configuration##language-and-i18n" >}}) sections for parameter details.
+The author information is provided in the languages configuration file. Refer to the [Getting Started]({{< ref "getting-started" >}}) and [Language Configuration]({{< ref "configuration#language-and-i18n" >}}) sections for parameter details.
 
 Additionally, any Markdown content that is provided in the homepage content will be placed below the author profile. This allows extra flexibility for displaying a bio or other custom content using shortcodes.
 
@@ -58,6 +58,8 @@ The card layout is an extension of the page layout. It provides the same level o
 
 To enable the Card layout, set `homepage.layout = "card"` and `homepage.homepageImage` in the `params.toml` configuration file. 
 
+With `heroLead` or `heroButtons` in the front matter of `content/_index.md`, that text and those buttons sit beside the image and your content gets the full width below. This suits content with grids or many sections. `heroImage` replaces `homepage.homepageImage`. These fields are described under [Landing layout](#landing-layout).
+
 ## Landing layout
 
 The Landing layout is designed for product sites, documentation hubs, and personal sites that need a stronger opening statement. It opens with a spacious, editorial hero — eyebrow, statement headline, lead paragraph, and call-to-action buttons — optionally backed by a full-width hero image that dissolves into the global background, with a staggered entrance animation that is disabled automatically for visitors who prefer reduced motion. Everything below the hero is standard Markdown and Blowfish shortcodes, so the full page stays portable and easy to maintain.
@@ -86,10 +88,26 @@ heroButtons:
 | ------------ | ----------- |
 | `heroCaption` | Small uppercase eyebrow above the title. Defaults to `params.Author.name`. |
 | `heroLead` | Lead paragraph rendered under the title. Supports Markdown. |
-| `heroButtons` | List of call-to-action buttons (`label`, `url`, and optional `style`). Uses the same styling as the [`cta` shortcode]({{< ref "shortcodes#cta-button" >}}). |
+| `heroButtons` | List of call-to-action buttons (`label`, `url`, and optional `style`). Uses the same styling as the [`cta` shortcode]({{< ref "shortcodes-layout#cta-button" >}}). |
 
 The Markdown body of `_index.md` renders below the hero, so stats, feature grids, steps, and any other shortcodes can build out the rest of the page. The Landing layout pairs well with the site-wide `backgroundCanvas` option described in the [Configuration docs]({{< ref "configuration" >}}).
 
+## Editorial layout
+
+The Editorial layout is a masthead for blogs and publications: a logo, a large title, a short description and the author, with your articles right below.
+
+To enable it, set these values in the `params.toml` configuration file. All but `layout` are optional.
+
+```toml
+[homepage]
+  layout = "editorial"
+  homepageImage = "img/logo.png" # logo
+  showRecent = true
+  showRecentTitle = false
+  magazineView = true
+```
+
+The title comes from `content/_index.md`. The text below it is `heroLead` from the same file, or else its `description`, or else the description of the site.
 
 ## Custom layout
 
@@ -113,10 +131,14 @@ The articles listed in this section are derived from the `mainSections` setting 
 
 ## Thumbnails
 
-Blowfish was built so it would be easy to add visual support to your articles. If you're familiar with Hugo article structure, you just need to place an image file (almost all formats are supported bue we recommend `.png` or `.jpg`) that starts with `feature*` inside your article folder. And that's it, Blowfish will then able to both use the image as a thumbnail within your website as well as for <a target="_blank" href="https://oembed.com/">oEmbed</a> cards across social platforms. 
+Blowfish was built so it would be easy to add visual support to your articles. If you're familiar with Hugo article structure, you just need to place an image file (almost all formats are supported but we recommend `.png` or `.jpg`) that starts with `feature*` inside your article folder. And that's it, Blowfish will then able to both use the image as a thumbnail within your website as well as for <a target="_blank" href="https://oembed.com/">oEmbed</a> cards across social platforms. 
 
 [Here]({{< ref "thumbnails" >}}) is a guide with more info and a [sample]({{< ref "thumbnail_sample" >}}) if you want to see an example.
 
 ## Card Gallery
 
 Blowfish also supports displaying the standard lists of articles as card galleries. You can config this both for the recent section in the homepage and for lists of articles across your website. For homepage you can use `homepage.cardView` and `homepage.cardViewScreenWidth`; and for lists use `list.cardView` and `list.cardViewScreenWidth`. Check the [Configuration docs]({{< ref "configuration" >}}) for more details, and the homepage for a live demo.
+
+## Magazine lists
+
+With `magazineView`, the newest article gets a large image and title, and the rest follow as cards. It is available for the homepage (`homepage.magazineView`), sections (`list.magazineView`) and terms (`term.magazineView`), and each section can turn it on in its front matter.

@@ -1,0 +1,10 @@
+{{- /*
+  Widths for full-width images, up to params.backgroundImageWidth. The input is
+  the largest width when that param is not set.
+  */ -}}
+{{- $max := int (site.Params.backgroundImageWidth | default .) -}}
+{{- $widths := slice -}}
+{{- range slice 480 800 1200 1600 -}}
+  {{- if lt . $max -}}{{- $widths = $widths | append . -}}{{- end -}}
+{{- end -}}
+{{- return ($widths | append $max) -}}

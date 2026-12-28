@@ -1,7 +1,7 @@
 ---
 title: "ホスティングとデプロイ"
 featureimage: "images/v3/publishing-system.png"
-weight: 14
+weight: 140
 draft: false
 description: "Blowfish サイトのデプロイ方法について説明します。"
 slug: "hosting-deployment"
@@ -102,11 +102,11 @@ jobs:
   TZ = "UTC"  # 希望のタイムゾーンに設定
 
 [context.production.environment]
-  HUGO_VERSION = "0.104.1"
+  HUGO_VERSION = "0.173.1"
   HUGO_ENV = "production"
 
 [context.deploy-preview.environment]
-  HUGO_VERSION = "0.104.1"
+  HUGO_VERSION = "0.173.1"
 ```
 
 この設定では、Blowfish を Hugo モジュールとしてデプロイすることを想定しています。別の方法でテーマをインストールした場合は、ビルドコマンドを単に `hugo --gc --minify -b $URL` に変更します。

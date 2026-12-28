@@ -1,7 +1,7 @@
 ---
 title: "Firebase: Visualizações & Curtidas"
 featureimage: "images/v3/content-network.png"
-weight: 15
+weight: 150
 draft: false
 description: "Aprenda como integrar o Firebase e obter dados dinâmicos para visualizações e curtidas."
 slug: "firebase-views"
@@ -15,7 +15,7 @@ Para poder suportar dados dinâmicos em seu site, adicionamos suporte para integ
 1. Vá para o <a target="_blank" href="https://firebase.com">site do Firebase</a> e crie uma conta gratuitamente
 2. Crie um novo projeto
 3. Selecione a localização do analytics
-4. Configure o Firebase no Blowfish obtendo as variáveis do seu projeto e configurando-as no arquivo `params.toml`. Mais detalhes podem ser encontrados <a target="_blank" href="{{< ref "configuration/#theme-parameters" >}}">nesta página</a>. Você pode encontrar um exemplo do arquivo que o Firebase fornecerá abaixo, observe os parâmetros dentro do objeto FirebaseConfig.
+4. Configure o Firebase no Blowfish obtendo as variáveis do seu projeto e configurando-as no arquivo `params.toml`. Mais detalhes podem ser encontrados <a target="_blank" href="{{< ref "configuration/#parâmetros-do-tema" >}}">nesta página</a>. Você pode encontrar um exemplo do arquivo que o Firebase fornecerá abaixo, observe os parâmetros dentro do objeto FirebaseConfig.
 
 ```js
 // Import the functions you need from the SDKs you need

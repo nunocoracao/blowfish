@@ -1,0 +1,12 @@
+users:
+  filter: "Websites nach Art filtern"
+  all: "Alle"
+  types:
+    personal_site: "Persönliche Website"
+    blog: "Blog"
+    portfolio: "Portfolio"
+    business: "Unternehmen"
+    project: "Projekt"
+    community: "Community"
+    education: "Bildung"
+    photography: "Fotografie"

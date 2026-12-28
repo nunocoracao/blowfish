@@ -1,4 +1,182 @@
 /* Carousel Specific Styles */
+.carousel {
+  position: relative;
+  margin-block: 2em;
+}
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  border-radius: 0.5rem;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-500));
+  outline-offset: 2px;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.carousel-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  aspect-ratio: var(--carousel-ratio);
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.carousel-slide figcaption {
+  padding: 0.5rem 0.25rem 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: rgb(var(--color-neutral-600));
+}
+
+.dark .carousel-slide figcaption {
+  color: rgb(var(--color-neutral-400));
+}
+
+.carousel-slide figcaption a {
+  text-decoration: underline;
+}
+
+/* Covers the image, not the caption. */
+.carousel-controls {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: var(--carousel-ratio);
+  pointer-events: none;
+}
+
+.carousel-controls[hidden] {
+  display: none;
+}
+
+.carousel-controls button {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.carousel-button {
+  position: absolute;
+  top: calc(50% - 1.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: white;
+  background: rgb(0 0 0 / 0.5);
+  border-radius: 9999px;
+  opacity: 0.8;
+  transition: opacity 150ms;
+}
+
+.carousel-button:hover,
+.carousel-button:focus-visible {
+  opacity: 1;
+}
+
+.carousel-prev {
+  inset-inline-start: 0.75rem;
+}
+
+.carousel-next {
+  inset-inline-end: 0.75rem;
+}
+
+.carousel-prev .icon,
+[dir="rtl"] .carousel-next .icon {
+  transform: rotate(90deg);
+}
+
+.carousel-next .icon,
+[dir="rtl"] .carousel-prev .icon {
+  transform: rotate(-90deg);
+}
+
+.carousel-bar {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  max-width: calc(100% - 1.5rem);
+  padding: 0 0.375rem;
+  background: rgb(0 0 0 / 0.5);
+  border-radius: 9999px;
+  transform: translateX(-50%);
+}
+
+.carousel-dot,
+.carousel-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  min-width: 0;
+  height: 1.5rem;
+  color: white;
+}
+
+.carousel-toggle svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.carousel-icon-play,
+.carousel-paused .carousel-icon-pause {
+  display: none;
+}
+
+.carousel-paused .carousel-icon-play {
+  display: block;
+}
+
+.carousel-dot::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  content: "";
+  background: white;
+  border-radius: 9999px;
+  opacity: 0.5;
+  transition: opacity 150ms;
+}
+
+.carousel-dot[aria-current="true"]::before {
+  opacity: 1;
+}
+
+.carousel-controls button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+
+@media print {
+  .carousel-track {
+    flex-wrap: wrap;
+  }
+
+  .carousel-controls {
+    display: none;
+  }
+}
+
 .ratio-16-9 {
   padding-top: 56.25%;
 }

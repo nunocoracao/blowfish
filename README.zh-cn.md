@@ -1,7 +1,7 @@
 [English](https://github.com/nunocoracao/blowfish/blob/main/README.md) | [Français](https://github.com/nunocoracao/blowfish/blob/main/README.fr.md) | [Deutsch](https://github.com/nunocoracao/blowfish/blob/main/README.de.md) | [Português (PT)](https://github.com/nunocoracao/blowfish/blob/main/README.pt-pt.md) | [Português (BR)](https://github.com/nunocoracao/blowfish/blob/main/README.pt-br.md) | [Español](https://github.com/nunocoracao/blowfish/blob/main/README.es.md) | [日本語](https://github.com/nunocoracao/blowfish/blob/main/README.ja.md) | 简体中文 | [Indonesian](https://github.com/nunocoracao/blowfish/blob/main/README.id.md) | [Tiếng Việt](https://github.com/nunocoracao/blowfish/blob/main/README.vi.md)
 # Blowfish
 [![Netlify Status](https://api.netlify.com/api/v1/badges/6e5256d4-3148-4d69-879c-310341020fe9/deploy-status)](https://app.netlify.com/sites/snazzy-dango-efb2ec/deploys)
-[![Minimum Hugo Version](https://img.shields.io/static/v1?label=min-HUGO-version&message=0.162.0&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases/tag/v0.162.0)
+[![Minimum Hugo Version](https://img.shields.io/static/v1?label=min-HUGO-version&message=0.169.0&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases/tag/v0.169.0)
 [![GitHub](https://img.shields.io/github/license/nunocoracao/blowfish)](https://github.com/nunocoracao/blowfish/blob/main/LICENSE)
 [![Blowfish](https://img.shields.io/badge/Hugo--Themes-@Blowfish-blue)](https://themes.gohugo.io/themes/blowfish/)
 ![code-size](https://img.shields.io/github/languages/code-size/nunocoracao/blowfish)
@@ -26,6 +26,7 @@ Blowfish 是一个轻量有力的 Hugo 主题。它使用 Tailwind CSS 构建，
 - 多种配色方案，亦可完全由你定义
 - 夜间模式支持（手动开启/关闭或根据用户设备自动切换）
 - 多种主页布局，包括带有主视觉图、数据统计和功能网格的产品风格着陆页
+- 编辑风格主页和杂志风格的文章列表
 - 悬浮玻璃质感页眉，支持 ⌘K / Ctrl+K 搜索快捷键
 - 全局背景画布，主视觉区域随滚动溶入其中
 - 文章阅读进度条
@@ -47,22 +48,35 @@ Blowfish 是一个轻量有力的 Hugo 主题。它使用 Tailwind CSS 构建，
 - 内置 40 多种简码，包括图库、时间轴、GitHub 卡片、轮播、数据统计、功能网格、步骤和 CTA 按钮
 - 支持 GitHub Alerts 语法、15 种类型和可折叠功能
 - 支持 Buy Me a Coffee 和 Ko-fi
-- 拥有由 Fuse.js 支持的客户端一侧网站搜索功能
+- 拥有由 Fuse.js 或 Hugo 内置搜索索引支持的客户端一侧网站搜索功能
 - 植入了基于 Mermaid 的图表功能
 - 植入了基于 Chart.js 的图表功能
 - 集成逼真的自动打字效果
 - 集成性能优化的 Youtube 卡片简码
 - 集成 KaTeX 的公式
 - 集成 FontAwesome 6 的矢量图标引用
-- 使用 Hugo Pipes 自动调整图像大小
+- 使用 Hugo Pipes 自动调整图像大小并转换为 WebP
 - 拥有标题锚点、目录、代码复制、按钮、分类徽章等功能
 - 文章内部支持 HTML 和 Emoji 🎉
 - 便于搜索引擎优化，文章可一键分享到社交媒体 
-- 支持 Fathom Analytics 和 Google Analytics
+- 支持 Fathom、Umami 和 Google Analytics
 - 支持 RSS 订阅、网站图标和评论功能
 - 可使用简单的 Tailwind 对颜色和样式进行高级定制
-- 优化了性能和可访问性，拥有极高的 Lighthouse 评分
+- 快速且无障碍：在我们的 [Lighthouse 测试](#性能)中，移动端性能为 98 至 100，无障碍为 100
 - 文档齐全，定期更新
+
+## 性能
+
+Blowfish 会将图片转换为 WebP，并为每种屏幕提供合适的尺寸，无需任何设置。以下是 3.15 与 3.16 的 Lighthouse 移动端性能评分、最大元素显示所需时间（LCP）和下载量对比：
+
+| 页面 | 评分 | LCP | 下载量 |
+| --- | --- | --- | --- |
+| 文档首页 | 75 → 98 | 12.9 s → 2.3 s | 2.2 MB → 190 KB |
+| 文档“入门指南” | 75 → 98 | 9.8 s → 2.3 s | 1.6 MB → 167 KB |
+| 小型博客首页 | 100 → 100 | 1.7 s → 1.7 s | 1.4 MB → 472 KB |
+| 小型博客文章 | 99 → 100 | 1.8 s → 1.4 s | 115 KB → 71 KB |
+
+数值为屏蔽统计分析和 Firebase 后，在本地运行三次的中位数。你的评分取决于图片、托管服务和第三方脚本。测试说明请参阅 [3.16 发布文章](https://blowfish.page/zh-cn/blog/202612-blowfish-v3-16/)。
 
 ---
 
@@ -92,7 +106,7 @@ Blowfish 内置了一个[代理技能（agent skill）](https://github.com/nunoc
 
 ### 使用 Blowfish Tools 快速开始
 
-> **注：** 请确保你已安装 **Node.js**、 **Git** 和 **Hugo** ，且已经创建了一个 Hugo 工程。
+> **注：** 请确保你已安装 **Node.js**、 **Git** 和 **Hugo**。
 
 Blowfish Tools 是一个帮助你开始使用 Blowfish 的 CLI 工具。它将为你创建一个新的 Hugo 项目、安装主题并设置主题配置文件。请 [报告你发现的任何问题](https://github.com/nunocoracao/blowfish-tools)。
 
@@ -160,7 +174,7 @@ blowfish-tools new mynewsite
 
 5. 按照[入门指南](https://blowfish.page/zh-cn/docs/getting-started/)来配置你的网站
 
-### Installing theme updates
+### 更新主题
 
 当新的主题版本发布，你可以在你网站的根目录使用 Hugo 命令`hugo mod get -u`来简单地把主题更新到最新版本。
 

@@ -1,7 +1,7 @@
 ---
 title: "Diseño de página de inicio"
 featureimage: "images/v3/homepage-layout.png"
-weight: 5
+weight: 50
 draft: false
 description: "Configuración del diseño de la página de inicio en el tema Blowfish."
 slug: "homepage-layout"
@@ -20,7 +20,7 @@ El diseño predeterminado es el diseño de perfil, que es ideal para sitios web 
 
 {{< figure src="img/home-profile.png" class="thumbnailshadow" >}}
 
-La información del autor se proporciona en el archivo de configuración de idiomas. Consulta las secciones [Primeros Pasos]({{< ref "getting-started" >}}) y [Configuración de idioma]({{< ref "configuration##language-and-i18n" >}}) para detalles de los parámetros.
+La información del autor se proporciona en el archivo de configuración de idiomas. Consulta las secciones [Primeros Pasos]({{< ref "getting-started" >}}) y [Configuración de idioma]({{< ref "configuration#idioma-e-i18n" >}}) para detalles de los parámetros.
 
 Además, cualquier contenido Markdown que se proporcione en el contenido de la página de inicio se colocará debajo del perfil del autor. Esto permite flexibilidad adicional para mostrar una biografía u otro contenido personalizado usando shortcodes.
 
@@ -58,6 +58,8 @@ El diseño de tarjeta es una extensión del diseño de página. Proporciona el m
 
 Para habilitar el diseño Tarjeta, establece `homepage.layout = "card"` y `homepage.homepageImage` en el archivo de configuración `params.toml`.
 
+Con `heroLead` o `heroButtons` en el front matter de `content/_index.md`, ese texto y esos botones aparecen junto a la imagen y tu contenido ocupa todo el ancho debajo. Va bien para contenido con cuadrículas o muchas secciones. `heroImage` sustituye a `homepage.homepageImage`. Estos campos se describen en el [diseño Landing](#diseño-landing).
+
 ## Diseño Landing
 
 El diseño Landing está pensado para sitios de producto, centros de documentación y sitios personales que necesitan una declaración de apertura más contundente. Se abre con un hero espacioso y editorial — eyebrow, titular destacado, párrafo introductorio y botones de llamada a la acción — opcionalmente respaldado por una imagen hero de ancho completo que se funde con el fondo global, con una animación de entrada escalonada que se desactiva automáticamente para los visitantes que prefieren el movimiento reducido. Todo lo que está debajo del hero es Markdown estándar y shortcodes de Blowfish, de modo que la página completa sigue siendo portátil y fácil de mantener.
@@ -86,10 +88,26 @@ heroButtons:
 | ------------ | ----------- |
 | `heroCaption` | Pequeño eyebrow en mayúsculas encima del título. Por defecto usa `params.Author.name`. |
 | `heroLead` | Párrafo introductorio renderizado bajo el título. Admite Markdown. |
-| `heroButtons` | Lista de botones de llamada a la acción (`label`, `url` y `style` opcional). Usa el mismo estilo que el [shortcode `cta`]({{< ref "shortcodes#cta-button" >}}). |
+| `heroButtons` | Lista de botones de llamada a la acción (`label`, `url` y `style` opcional). Usa el mismo estilo que el [shortcode `cta`]({{< ref "shortcodes-layout#cta-button" >}}). |
 
 El cuerpo Markdown de `_index.md` se renderiza debajo del hero, de modo que estadísticas, cuadrículas de características, pasos y cualquier otro shortcode pueden construir el resto de la página. El diseño Landing combina bien con la opción `backgroundCanvas` de todo el sitio descrita en la [documentación de configuración]({{< ref "configuration" >}}).
 
+## Diseño Editorial
+
+El diseño Editorial es una cabecera para blogs y publicaciones: un logotipo, un título grande, una breve descripción y el autor, con tus artículos justo debajo.
+
+Para habilitarlo, establece estos valores en el archivo de configuración `params.toml`. Todos son opcionales, excepto `layout`.
+
+```toml
+[homepage]
+  layout = "editorial"
+  homepageImage = "img/logo.png" # logo
+  showRecent = true
+  showRecentTitle = false
+  magazineView = true
+```
+
+El título viene de `content/_index.md`. El texto de debajo es `heroLead` del mismo archivo, o si no su `description`, o si no la descripción del sitio.
 
 ## Diseño personalizado
 
@@ -120,3 +138,7 @@ Blowfish fue construido para que sea fácil agregar soporte visual a tus artícu
 ## Galería de tarjetas
 
 Blowfish también admite mostrar las listas estándar de artículos como galerías de tarjetas. Puedes configurar esto tanto para la sección de recientes en la página de inicio como para las listas de artículos en todo tu sitio web. Para la página de inicio puedes usar `homepage.cardView` y `homepage.cardViewScreenWidth`; y para las listas usa `list.cardView` y `list.cardViewScreenWidth`. Consulta la [documentación de configuración]({{< ref "configuration" >}}) para más detalles, y la página de inicio para una demostración en vivo.
+
+## Listas estilo revista
+
+Con `magazineView`, el artículo más reciente recibe una imagen y un título grandes, y los demás siguen como tarjetas. Está disponible para la página de inicio (`homepage.magazineView`), las secciones (`list.magazineView`) y los términos (`term.magazineView`), y cada sección puede activarlo en su front matter.

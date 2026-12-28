@@ -1,0 +1,3 @@
+{{ $recentArticles := .Site.Params.homepage.showRecentItems | default 5 }}
+{{ $pages := first $recentArticles (.Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections)).Pages }}
+{{ partial "article-list/magazine.html" (dict "pages" $pages "lead" true) }}

@@ -43,7 +43,7 @@ Download
 Download
 {{< /button >}}
 
-Set `params.release.version` as a fallback, or `params.release.lookup = false` for offline builds. See the [`button` shortcode docs]({{< ref "docs/shortcodes#button" >}}) for every option.
+Set `params.release.version` as a fallback, or `params.release.lookup = false` for offline builds. See the [`button` shortcode docs]({{< ref "docs/shortcodes-layout#button" >}}) for every option.
 
 Thanks to [head1328](https://github.com/head1328) for this feature.
 

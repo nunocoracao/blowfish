@@ -1,7 +1,7 @@
 ---
 date: 2020-08-14
 title: "Configurazione"
-weight: 4
+weight: 40
 draft: false
 description: "Tutte le configurazioni disponibili in Blowfish."
 featureimage: "images/v3/configuration-system.png"
@@ -24,32 +24,32 @@ Lavori con un agente di programmazione IA? Blowfish include una **skill per agen
 La configurazione predefinita del tema è documentata in ogni file in modo da poter regolare liberamente le impostazioni per soddisfare le proprie esigenze.
 
 {{< alert >}}
-As outlined in the [installation instructions]({{< ref "/docs/installation#set-up-theme-configuration-files" >}}), you should adjust your theme configuration by modifying the files in the `config/_default/` folder of your Hugo project and delete the `hugo.toml` file in your project root.
+Come indicato nelle [istruzioni di installazione]({{< ref "/docs/installation#imposta-i-file-di-configurazione-del-tema" >}}), dovresti adattare la configurazione del tema modificando i file nella cartella `config/_default/` del tuo progetto Hugo ed eliminare il file `hugo.toml` nella radice del progetto.
 {{< /alert >}}
 
 ## Configurazioni del sito
 
-Standard Hugo configuration variables are respected throughout the theme, however there are some specific things that should be configured for the best experience.
+Le variabili di configurazione standard di Hugo sono rispettate in tutto il tema, tuttavia ci sono alcune cose specifiche da configurare per ottenere la migliore esperienza.
 
 La configurazione del sito viene gestita tramite il file `config/_default/hugo.toml`. La tabella seguente descrive tutte le impostazioni di cui si avvale Blowfish.
 
-Tieni presente che i nomi delle variabili forniti in questa tabella utilizzano il punto per semplificare la struttura dei dati TOML (ad esempio, "outputs.home" si riferisce a "[outputs] home").
+Tieni presente che i nomi delle variabili forniti in questa tabella utilizzano il punto per semplificare la struttura dei dati TOML (ad esempio, `outputs.home` si riferisce a `[outputs] home`).
 
 <!-- prettier-ignore-start -->
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `theme` | `"blowfish"` | Quando si utilizzano i moduli Hugo, questo valore di configurazione deve essere rimosso. Per tutti gli altri tipi di installazione, questo deve essere impostato su "blowfish" affinché il tema funzioni. |
-| `baseURL` | _Not set_ | The URL to the root of the website. |
-| `defaultContentLanguage` | `"en"` | This value determines the default language of theme components and content. Refer to the [language and i18n](#lingua-e-i18n) section below for supported language codes. |
-| `enableRobotsTXT` | `true` | Se abilitato, verrà creato un file "robots.txt" nella radice del sito che consentirà ai motori di ricerca di eseguire la scansione dell'intero sito. Se preferisci fornire il tuo file `robots.txt` predefinito, impostalo su `false` e ​​posiziona il file nella directory `static`. Per un controllo completo, puoi fornire un [layout personalizzato]({{< ref "content-examples#custom-layouts" >}}) per generare questo file. |
+| `theme` | `"blowfish"` | Quando si utilizzano i moduli Hugo, questo valore di configurazione deve essere rimosso. Per tutti gli altri tipi di installazione, questo deve essere impostato su `blowfish` affinché il tema funzioni. |
+| `baseURL` | _Not set_ | L'URL della radice del sito web. |
+| `defaultContentLanguage` | `"en"` | Questo valore determina la lingua predefinita dei componenti del tema e dei contenuti. Consulta la sezione [lingua e i18n](#lingua-e-i18n) più avanti per i codici delle lingue supportate. |
+| `enableRobotsTXT` | `true` | Se abilitato, verrà creato un file `robots.txt` nella radice del sito che consentirà ai motori di ricerca di eseguire la scansione dell'intero sito. Se preferisci fornire il tuo file `robots.txt` predefinito, impostalo su `false` e posiziona il file nella directory `static`. Per un controllo completo, puoi fornire un [layout personalizzato]({{< ref "content-examples#layout-personalizzati" >}}) per generare questo file. |
 | `pagination.pagerSize` | `10` | Il numero di articoli elencati in ciascuna pagina dell'elenco degli articoli. |
-| `summaryLength` | `0` | Il numero di parole utilizzate per generare il riepilogo dell'articolo quando non ne viene fornita una nella [front matter]({{< ref "front-matter" >}}). Un valore pari a "0" utilizzerà la prima frase. Questo valore non ha effetto quando i riepiloghi sono nascosti. |
+| `summaryLength` | `0` | Il numero di parole utilizzate per generare il riepilogo dell'articolo quando non ne viene fornita una nella [front matter]({{< ref "front-matter" >}}). Un valore pari a `0` utilizzerà la prima frase. Questo valore non ha effetto quando i riepiloghi sono nascosti. |
 | `outputs.home` | `["HTML", "RSS", "JSON"]` | I formati di output generati per il sito. Blowfish richiede HTML, RSS e JSON affinché tutti i componenti del tema funzionino correttamente. |
 | `permalinks` | _Not set_ | Fare riferimento alla [documentazione di Hugo](https://gohugo.io/configuration/permalinks/) per la configurazione del permalink. |
-| `taxonomies` | _Not set_ | Fare riferimento alla sezione [Organizzazione dei contenuti]({{< ref "getting-started#organising-content" >}}) per la configurazione della tassonomia. |
+| `taxonomies` | _Not set_ | Fare riferimento alla sezione [Organizzazione dei contenuti]({{< ref "getting-started#organizzazione-dei-contenuti" >}}) per la configurazione della tassonomia. |
 <!-- prettier-ignore-end -->
 
-## Thumbnails
+## Miniature
 
 Blowfish è stato creato in modo che sia facile aggiungere supporto visivo ai tuoi articoli. Se hai familiarità con la struttura degli articoli di Hugo, devi solo inserire un file immagine (quasi tutti i formati sono supportati ma consigliamo `.png` o `.jpg`) che inizi con `feature*` all'interno della cartella dell'articolo. E questo è tutto, Blowfish sarà quindi in grado di utilizzare l'immagine sia come miniatura all'interno del tuo sito web sia per le schede <a target="_blank" href="https://oembed.com/">oEmbed</a> su piattaforme sociali.
 
@@ -61,46 +61,73 @@ Blowfish è ottimizzato per siti Web multilingue completi e le risorse tematiche
 
 Il tema attualmente supporta le seguenti lingue per impostazione predefinita:
 
-| Language                     | Code    |
-| ---------------------------- | ------- |
-| Arabic                       | `ar`    |
-| Bulgarian                    | `bg`    |
-| Bengali                      | `bn`    |
-| Catalan                      | `ca`    |
-| Czech                        | `cs`    |
-| German                       | `de`    |
-| English                      | `en`    |
-| Esperanto                    | `eo`    |
-| Spanish (Spain)              | `es`    |
-| Finnish                      | `fi`    |
-| French                       | `fr`    |
-| Hebrew                       | `he`    |
-| Croatian                     | `hr`    |
-| Hungarian                    | `hu`    |
-| Indonesian                   | `id`    |
-| Italian                      | `it`    |
-| Japanese                     | `ja`    |
-| Korean                       | `ko`    |
-| Dutch                        | `nl`    |
-| Polish                       | `pl`    |
-| Portuguese (Brazil)          | `pt-br` |
-| Portuguese (Portugal)        | `pt-pt` |
-| Romanian                     | `ro`    |
-| Russian                      | `ru`    |
-| Thai                         | `th`    |
-| Turkish                      | `tr`    |
-| Vietnamese                   | `vi`    |
-| Ukrainian                    | `uk`    |
-| Simplified Chinese (China)   | `zh-cn` |
-| Traditional Chinese (Taiwan) | `zh-tw` |
+| Lingua                         | Codice  |
+| ------------------------------ | ------- |
+| Arabo                          | `ar`    |
+| Basco                          | `eu`    |
+| Bulgaro                        | `bg`    |
+| Bengalese                      | `bn`    |
+| Catalano                       | `ca`    |
+| Ceco                           | `cs`    |
+| Danese | `da` |
+| Tedesco                        | `de`    |
+| Inglese                        | `en`    |
+| Esperanto                      | `eo`    |
+| Spagnolo (Spagna)              | `es`    |
+| Svedese | `sv` |
+| Finlandese                     | `fi`    |
+| Francese                       | `fr`    |
+| Galiziano                      | `gl`    |
+| Ebraico                        | `he`    |
+| Croato                         | `hr`    |
+| Ungherese                      | `hu`    |
+| Indonesiano                    | `id`    |
+| Italiano                       | `it`    |
+| Giapponese                     | `ja`    |
+| Coreano                        | `ko`    |
+| Norvegese bokmål | `nb` |
+| Olandese                       | `nl`    |
+| Persiano                       | `fa`    |
+| Polacco                        | `pl`    |
+| Portoghese (Brasile)           | `pt-br` |
+| Portoghese (Portogallo)        | `pt-pt` |
+| Rumeno                         | `ro`    |
+| Russo                          | `ru`    |
+| Thailandese                    | `th`    |
+| Turco                          | `tr`    |
+| Vietnamita                     | `vi`    |
+| Ucraino                        | `uk`    |
+| Cinese semplificato (Cina)     | `zh-cn` |
+| Cinese tradizionale (Taiwan)   | `zh-tw` |
 
-Le traduzioni predefinite possono essere sovrascritte creando un file personalizzato in "i18n/[code].yaml" che contiene le stringhe di traduzione. Puoi anche utilizzare questo metodo per aggiungere nuove lingue. Se desideri condividere una nuova traduzione con la community, [apri una richiesta pull](https://github.com/nunocoracao/blowfish/pulls).
+Le traduzioni predefinite possono essere sovrascritte creando un file personalizzato in `i18n/[code].yaml` che contiene le stringhe di traduzione. Puoi anche utilizzare questo metodo per aggiungere nuove lingue. Se desideri condividere una nuova traduzione con la community, [apri una richiesta pull](https://github.com/nunocoracao/blowfish/pulls).
+
+### Citazioni della pagina 404
+
+La pagina 404 mostra una citazione cinematografica casuale nella lingua attiva del sito. Puoi sostituire le citazioni incluse aggiungendo un file `data/quotes404.json` al tuo sito. Ogni elemento richiede `line` e `source`; usa `lang` per indicare una lingua. I codici possono essere completi, come `pt-PT`, o di base, come `pt`. Le citazioni senza `lang` sono considerate in inglese per retrocompatibilità.
+
+```json
+[
+  {
+    "lang": "en",
+    "line": "You shall not pass!",
+    "source": "The Fellowship of the Ring (2001)"
+  },
+  {
+    "lang": "pt-PT",
+    "line": "Não passarás!",
+    "source": "The Fellowship of the Ring (2001)"
+  }
+]
+```
+
+Blowfish cerca prima una corrispondenza esatta della lingua, poi la lingua di base, poi l'inglese. Se non ne trova nessuna, sceglie tra tutte le citazioni configurate.
 
 ### Configurazione
 
-Per essere il più flessibili possibile, è necessario creare un file di configurazione lingua per ciascuna lingua sul sito web. Per impostazione predefinita Blowfish include una configurazione della lingua inglese in `config/_default/linguals.en.toml`.
+Per essere il più flessibili possibile, è necessario creare un file di configurazione lingua per ciascuna lingua sul sito web. Per impostazione predefinita Blowfish include una configurazione della lingua inglese in `config/_default/languages.en.toml`.
 
-Il file predefinito può essere utilizzato come modello per creare lingue aggiuntive o rinominato se desideri creare il tuo sito web in una lingua diversa dall'inglese. Basta nominare il file utilizzando il formato "lingue.[language-code].toml".
+Il file predefinito può essere utilizzato come modello per creare lingue aggiuntive o rinominato se desideri creare il tuo sito web in una lingua diversa dall'inglese. Basta nominare il file utilizzando il formato `languages.[language-code].toml`.
 
 {{< alert >}}
 **Nota:** assicurati che il parametro `defaultContentLanguage` nella [configurazione del sito](#configurazioni-del-sito) corrisponda al codice della lingua nel nome del file di configurazione della lingua.  
@@ -109,9 +136,9 @@ Il file predefinito può essere utilizzato come modello per creare lingue aggiun
 #### Globale
 
 <!-- prettier-ignore-start -->
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `locale` | `"en"` | Il codice della lingua Hugo per questo file. Può essere una lingua di livello superiore (ad esempio "en") o una variante secondaria (ad esempio "en-au") e deve corrispondere al codice della lingua nel nome del file. Hugo si aspetta che questo valore sia sempre in minuscolo. Per una corretta conformità HTML, imposta il parametro "isoCode" che fa distinzione tra maiuscole e minuscole. |
+| `locale` | `"en"` | Il codice della lingua Hugo per questo file. Può essere una lingua di livello superiore (ad esempio `en`) o una variante secondaria (ad esempio `en-au`) e deve corrispondere al codice della lingua nel nome del file. Hugo si aspetta che questo valore sia sempre in minuscolo. Per una corretta conformità HTML, imposta il parametro `isoCode` che fa distinzione tra maiuscole e minuscole. |
 | `label` | `"English"` | Il nome della lingua. |
 | `weight` | `1` | Il peso determina l'ordine delle lingue durante la creazione di siti multilingue. |
 | `title` | `"Blowfish"` | Il titolo del sito web. Questo verrà visualizzato nell'intestazione e nel piè di pagina del sito. |
@@ -120,291 +147,348 @@ Il file predefinito può essere utilizzato come modello per creare lingue aggiun
 #### Parametri
 
 <!-- prettier-ignore-start -->
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
 | `params.displayName` | `"EN"` | Il nome utilizzato quando la lingua appare sul sito web. |
 | `params.isoCode` | `"en"` | Il codice della lingua ISO per scopi di metadati HTML. Può essere una lingua di livello superiore (es. `en`) o una sottovariante (es. `en-AU`). |
-| `params.rtl` | `false` | Se si tratta o meno di un linguaggio RTL. Imposta su "true" per ridisporre il contenuto da destra a sinistra. Blowfish supporta pienamente l'uso simultaneo dei linguaggi RTL e LTR e si adatterà dinamicamente ad entrambi. |
+| `params.rtl` | `false` | Se si tratta o meno di una lingua RTL. Imposta su `true` per ridisporre il contenuto da destra a sinistra. Blowfish supporta pienamente l'uso simultaneo delle lingue RTL e LTR e si adatterà dinamicamente ad entrambe. |
 | `params.dateFormat` | `"2 January 2006"` | Come vengono formattate le date in questa lingua. Fare riferimento alla [documentazione di Hugo](https://gohugo.io/functions/time/format/#layout-string) per i formati accettabili. |
-| `params.logo` | _Not set_ | Il percorso relativo al file del logo del sito all'interno della cartella "assets/". Il file del logo deve essere fornito con una risoluzione 2x e supporta qualsiasi dimensione dell'immagine. |
-| `params.secondaryLogo` | _Not set_ | The relative path to the secondary site logo file within the `assets/` folder. The logo file should be provided at 2x resolution and supports any image dimensions. This should have an inverted/contrasting colour scheme to `logo`. If set, this logo will be shown when users toggle from the `defaultAppearance` mode. |
-| `params.description` | _Not set_ | The website description. This will be used in the site metadata. |
-| `params.copyright` | _Not set_ | A Markdown string for the site footer copyright message can include the placeholder { year } to dynamically insert the current year. If none is provided, Blowfish will automatically generate a copyright string using the site `title`. |
+| `params.logo` | _Not set_ | Il percorso relativo al file del logo del sito all'interno della cartella `assets/`. Il file del logo deve essere fornito con una risoluzione 2x e supporta qualsiasi dimensione dell'immagine. |
+| `params.secondaryLogo` | _Not set_ | Il percorso relativo al file del logo secondario del sito all'interno della cartella `assets/`. Il file del logo deve essere fornito con una risoluzione 2x e supporta qualsiasi dimensione dell'immagine. Dovrebbe avere uno schema di colori invertito o in contrasto rispetto a `logo`. Se impostato, questo logo viene mostrato quando gli utenti passano a un aspetto diverso da `defaultAppearance`. |
+| `params.description` | _Not set_ | La descrizione del sito web. Viene utilizzata nei metadati del sito. |
+| `params.copyright` | _Not set_ | Una stringa Markdown per il messaggio di copyright nel piè di pagina del sito. Può includere il segnaposto { year } per inserire dinamicamente l'anno corrente. Se non viene fornita, Blowfish genera automaticamente una stringa di copyright usando il `title` del sito. |
 
 <!-- prettier-ignore-end -->
 
-#### Author
+##### Autore
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `author.name` | _Not set_ | The author's name. This will be displayed in article footers, and on the homepage when the profile layout is used. |
-| `author.image` | _Not set_ | Path to the image file of the author. The image should be a 1:1 aspect ratio. The image can be placed in the site's `assets/` folder or can be external url. |
-| `author.headline` | _Not set_ | A Markdown string containing the author's headline. It will be displayed on the profile homepage under the author's name. |
-| `author.bio` | _Not set_ | A Markdown string containing the author's bio. It will be displayed in article footers. |
-| `author.links` | _Not set_ | The links to display alongside the author's details. The config file contains example links which can simply be uncommented to enable. The order that the links are displayed is determined by the order they appear in the array. Custom links can be added by providing corresponding SVG icon assets in `assets/icons/`. |
+| `params.author.name` | _Not set_ | Il nome dell'autore. Viene mostrato nel piè di pagina degli articoli e nella homepage quando si usa il layout profilo. |
+| `params.author.email` | _Not set_ | L'email dell'autore. Viene usata se è attiva la funzione di risposta via email. |
+| `params.author.image` | _Not set_ | Percorso del file immagine dell'autore. L'immagine dovrebbe avere proporzioni 1:1. Può trovarsi nella cartella `assets/` del sito o essere un URL esterno. |
+| `params.author.imageQuality` | `96` | L'immagine dell'autore viene trattata come immagine di "alta qualità" per ridurre al minimo gli artefatti nella homepage. Valori da 1 a 100. |
+| `params.author.headline` | _Not set_ | Una stringa Markdown con il motto dell'autore. Viene mostrata nella homepage con layout profilo, sotto il nome dell'autore. |
+| `params.author.bio` | _Not set_ | Una stringa Markdown con la biografia dell'autore. Viene mostrata nel piè di pagina degli articoli. |
+| `params.author.links` | _Not set_ | I link da mostrare accanto ai dettagli dell'autore. Il file di configurazione contiene link di esempio che basta decommentare per attivarli. L'ordine in cui i link vengono mostrati è quello in cui compaiono nell'array. Puoi aggiungere link personalizzati fornendo le relative icone SVG in `assets/icons/`. |
 <!-- prettier-ignore-end -->
 
-### Menus
+### Reindirizzamento della lingua lato client
 
-Blowfish also supports language-specific menu configurations. Menu config files follow the same naming format as the languages file. Simply provide the language code in the file name to tell Hugo which language the file relates to.
+Blowfish può, se lo desideri, reindirizzare i visitatori alla pagina tradotta corrispondente interamente nel browser. La funzione è disattivata per impostazione predefinita, non richiede componenti lato server e usa `localStorage` invece dei cookie per ricordare le scelte fatte con il menu a discesa delle lingue.
 
-Menu config files are named with the format `menus.[language-code].toml`. Always ensure that the language code used in the menus configuration matches the languages configuration.
+Quando è attiva, il reindirizzamento in base alla lingua del browser avviene per impostazione predefinita solo nelle homepage. Se nessuna delle lingue del browser del visitatore corrisponde a una traduzione disponibile, Blowfish può reindirizzare a `fallbackLanguage` quando quella traduzione esiste. Se `fallbackLanguage` non è impostato, Blowfish usa la lingua predefinita dei contenuti di Hugo. Una lingua scelta manualmente dal menu a discesa viene memorizzata e ha la precedenza nelle visite successive, quando la pagina corrente ha un URL tradotto corrispondente.
 
-The [Getting Started]({{< ref "getting-started#menus" >}}) section explains more about the structure of this file. You can also refer to the [Hugo menu docs](https://gohugo.io/content-management/menus/) for more configuration examples.
+```toml
+[languageRedirect]
+  enabled = false
+  storageKey = "blowfish_preferred_language"
+  # fallbackLanguage = "en"
+  browserRedirectHomeOnly = true
+  storedLanguageRedirect = true
+```
 
-## Theme parameters
+### Menu
 
-Blowfish provides a large number of configuration parameters that control how the theme functions. The table below outlines every available parameter in the `config/_default/params.toml` file.
+Blowfish supporta anche configurazioni dei menu specifiche per lingua. I file di configurazione dei menu seguono lo stesso formato di denominazione dei file delle lingue. Basta indicare il codice della lingua nel nome del file per dire a Hugo a quale lingua si riferisce.
 
-Many of the article defaults here can be overridden on a per article basis by specifying it in the front matter. Refer to the [Front Matter]({{< ref "front-matter" >}}) section for further details.
+I file di configurazione dei menu hanno nomi nel formato `menus.[language-code].toml`. Assicurati sempre che il codice della lingua usato nella configurazione dei menu corrisponda a quello della configurazione delle lingue.
+
+La sezione [Guida introduttiva]({{< ref "getting-started#menu" >}}) spiega meglio la struttura di questo file. Puoi anche consultare la [documentazione di Hugo sui menu](https://gohugo.io/content-management/menus/) per altri esempi di configurazione.
+
+## Parametri del tema
+
+Blowfish offre un gran numero di parametri di configurazione che controllano il funzionamento del tema. Le tabelle seguenti descrivono tutti i parametri disponibili nel file `config/_default/params.toml`.
+
+Molti dei valori predefiniti per gli articoli possono essere sovrascritti nel singolo articolo specificandoli nel front matter. Consulta la sezione [Front Matter]({{< ref "front-matter" >}}) per maggiori dettagli.
 
 <!-- prettier-ignore-start -->
 
-### Global
+### Globale
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `colorScheme` | `"blowfish"` | The theme colour scheme to use. Valid values are `blowfish` (default), `avocado`, `burufugu`, `fire`, `ocean`, `forest`, `princess`, `neon`, `bloody`, `terminal`, `marvel`, `noir`, `autumn`, `congo`, `slate`, `github`, and `one-light`. Refer to the [Colour Schemes]({{< ref "getting-started#colour-schemes" >}}) section for more details. |
-| `defaultAppearance` | `"light"` | The default theme appearance, either `light` or `dark`. |
-| `autoSwitchAppearance` | `true` | Whether the theme appearance automatically switches based upon the visitor's operating system preference. Set to `false` to force the site to always use the `defaultAppearance`. |
-| `enableA11y`                   | `false`      | Whether to enable the accessibility toggle button. |
-| `enableSearch` | `false` | Whether site search is enabled. Set to `true` to enable search functionality. Note that the search feature depends on the `outputs.home` setting in the [site configuration](#configurazioni-del-sito) being set correctly. |
-| `enableCodeCopy` | `false` | Whether copy-to-clipboard buttons are enabled for `<code>` blocks. The `highlight.noClasses` parameter must be set to `false` for code copy to function correctly. Read more about [other configuration files](#other-configuration-files) below. |
-| `enableStructuredBreadcrumbs` | `false` | Whether to add [BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) for SEO. Do NOT enable this if your content path does not match the URL, i.e., complex [URL setting](https://gohugo.io/content-management/urls/). |
-| `mainSections` | _Not set_ | The sections that should be displayed in the recent articles list. If not provided the section with the greatest number of articles is used. |
-| `showViews` | _Not set_ | Whether or not articles and list views are displayed. This requires firebase integrations to be enabled, look below. |
-| `showLikes` | _Not set_ | Whether or not articles and list likes are displayed. This requires firebase integrations to be enabled, look below. |
-| `robots` | _Not set_ | String that indicates how robots should handle your site. If set, it will be output in the page head. Refer to [Google's docs](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives) for valid values. |
-| `disableImageZoom` | `false` | Disables image zoom feature across all the images in the site. |
-| `disableImageOptimization` | `false` | Disables image resize and optimization features across all the images in the site, except images using markdown syntax (`![](image.jpg)`) |
-| `disableImageOptimizationMD` | `false` | Disables image resize and optimization features only for images using markdown syntax (`![](image.jpg)`). |
-| `disableTextInHeader` | `false` | Disables text in header, useful for logo based headers. |
-| `defaultBackgroundImage` | _Not set_ | Default background image for both `background` homepage layout and `background` hero style |
+| `colorScheme` | `"blowfish"` | Lo schema di colori del tema da utilizzare. I valori validi sono `blowfish` (predefinito), `avocado`, `burufugu`, `fire`, `ocean`, `forest`, `princess`, `neon`, `bloody`, `terminal`, `marvel`, `noir`, `autumn`, `congo`, `slate`, `github` e `one-light`. Consulta la sezione [Schemi di colori]({{< ref "getting-started#schemi-di-colori" >}}) per maggiori dettagli. |
+| `defaultAppearance` | `"light"` | L'aspetto predefinito del tema, `light` o `dark`. |
+| `autoSwitchAppearance` | `true` | Se l'aspetto del tema cambia automaticamente in base alle preferenze del sistema operativo del visitatore. Imposta `false` per far usare al sito sempre `defaultAppearance`. |
+| `enableA11y` | `false` | Se attivare il pulsante delle impostazioni di accessibilità. |
+| `enableSearch` | `true` | Se la ricerca nel sito è attiva. Imposta `true` per attivarla. Tieni presente che la ricerca richiede che `outputs.home` sia impostato correttamente nella [configurazione del sito](#configurazioni-del-sito). Per usare invece l'indice di Hugo, che si carica a piccole parti ed è adatto ai siti grandi, imposta `enable = true` sotto `[search]` in `hugo.toml`. Richiede Hugo 0.173 o successivo, in Hugo è ancora sperimentale e cerca solo nella lingua corrente. Le pagine con `excludeFromSearch` non compaiono nei risultati, ma il loro testo resta nei file dell'indice. |
+| `requireConsent` | `false` | Blocca analytics e Firebase finché il lettore non accetta. Vedi [Chiedere il consenso]({{< ref "partials#chiedere-il-consenso" >}}). |
+| `enableCodeCopy` | `false` | Se mostrare i pulsanti per copiare negli appunti i blocchi `<code>`. Perché la copia del codice funzioni correttamente, il parametro `highlight.noClasses` deve essere impostato su `false`. Per saperne di più, vedi [altri file di configurazione](#altri-file-di-configurazione) più avanti. |
+| `enableStructuredBreadcrumbs` | `false` | Se aggiungere i dati [BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) per la SEO. NON attivarlo se il percorso dei contenuti non corrisponde all'URL, ad esempio con [impostazioni degli URL](https://gohugo.io/content-management/urls/) complesse. |
+| `enableStyledScrollbar` | `true` | Se attivare la barra di scorrimento personalizzata tramite tailwind-scrollbar. Imposta `false` per usare lo stile predefinito del browser. |
+| `replyByEmail` | `false` | Se mostrare il link per rispondere via email dopo l'articolo. Il parametro `params.author.email` in `config/_default/languages.en.toml` deve essere impostato. |
+| `forgejoDefaultServer` | `"https://codeberg.org"` | Il valore predefinito del parametro `server` per lo shortcode `forgejo`. |
+| `giteaDefaultServer` | `"https://git.fsfe.org"` | Il valore predefinito del parametro `server` per lo shortcode `gitea`. |
+| `mainSections` | _Not set_ | Le sezioni da mostrare nell'elenco degli articoli recenti. Se non specificate, viene usata la sezione con il maggior numero di articoli. |
+| `showViews` | _Not set_ | Se mostrare o meno le visualizzazioni di articoli ed elenchi. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
+| `showLikes` | _Not set_ | Se mostrare o meno i mi piace di articoli ed elenchi. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
+| `robots` | _Not set_ | Stringa che indica come i robot devono trattare il sito. Se impostata, viene inserita nell'head della pagina. Consulta la [documentazione di Google](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives) per i valori validi. |
+| `seo.metaDescriptionOrder` | `["summary", "description", "site"]` | Controlla l'ordine di ripiego per la meta description HTML. I valori validi sono `summary`, `description` e `site`. Usa `["description", "summary", "site"]` se vuoi che la `description` del front matter abbia la precedenza su `summary`. |
+| `seo.disableTitleSuffix` | `false` | Rimuove il suffisso con il titolo del sito (` · Site Title`) da `<title>` e `<meta name="title">` nelle pagine diverse dalla homepage, lasciando solo il titolo della pagina. |
+| `disableImageZoom` | `false` | Disattiva lo zoom per tutte le immagini del sito. |
+| `disableImageOptimization` | `false` | Disattiva il ridimensionamento e l'ottimizzazione di tutte le immagini del sito, tranne quelle che usano la sintassi Markdown (`![](image.jpg)`). |
+| `disableImageOptimizationMD` | `false` | Disattiva il ridimensionamento e l'ottimizzazione solo per le immagini che usano la sintassi Markdown (`![](image.jpg)`). |
+| `enableWebP` | `true` | Converte in WebP le immagini JPEG, PNG, TIFF e BMP ridimensionate. Imposta `false` per mantenere il formato originale. |
+| `backgroundImageWidth` | `1200` | Larghezza (in pixel) a cui ridimensionare le immagini di sfondo. |
+| `disableTextInHeader` | `false` | Disattiva il testo nell'header, utile per gli header basati su un logo. |
+| `defaultBackgroundImage` | _Not set_ | Immagine di sfondo predefinita sia per il layout `background` della homepage sia per lo stile hero `background`. |
 | `backgroundCanvas` | `false` | Quando è `true`, mostra `defaultBackgroundImage` come sfondo fisso a tutto schermo dietro ogni pagina. Le pagine il cui hero disegna già un proprio sfondo fisso (ad esempio lo stile hero `background` con un'immagine in evidenza) sopprimono automaticamente il canvas, e gli hero non ricorrono più a `defaultBackgroundImage` come ripiego, dato che il canvas la mostra già. |
-| `defaultFeaturedImage` | _Not set_ | Default background image for all `featured` images across articles, will be overridden by a local `featured` image. |
-| `defaultSocialImage` | _Not set_ | Default image for social media sharing (Open Graph and Twitter). Will be overridden by a local `feature` image if available. |
-| `hotlinkFeatureImage` | `false` | Hotlink external images in article feature images and article cards. Those images will not be processed by Hugo. |
-| `imagePosition` | _Not set_ | Sets the position of the default image using `object-position` attribute. Valid values are as specified in the [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
-| `highlightCurrentMenuArea` | _Not set_ | Marks menu entries in the main menu when selected |
-| `smartTOC` | _Not set_ | Activate smart Table of Contents, items in view will be highlighted. |
-| `smartTOCHideUnfocusedChildren` | _Not set_ | When smart Table of Contents is turned on, this will hide deeper levels of the table when they are not in focus. |
-| `fingerprintAlgorithm` | `"sha512"` | Hash algorithm for CSS/JS file fingerprinting to prevent browser caching issues. Valid values are `sha512` (default), `sha384`, `sha256`. |
+| `defaultFeaturedImage` | _Not set_ | Immagine di sfondo predefinita per tutte le immagini `featured` degli articoli. Viene sostituita da un'immagine `featured` locale. |
+| `defaultSocialImage` | _Not set_ | Immagine predefinita per la condivisione sui social media (Open Graph e Twitter). Viene sostituita da un'immagine `feature` locale. |
+| `hotlinkFeatureImage` | `false` | Collega direttamente le immagini esterne usate come immagini in evidenza e nelle schede degli articoli. Queste immagini non vengono elaborate da Hugo. |
+| `imagePosition` | _Not set_ | Imposta la posizione dell'immagine predefinita utilizzando l'attributo `object-position`. I valori validi sono specificati nella [documentazione MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/object-position#try_it). |
+| `imageFit` | `cover` | Come l'immagine hero riempie il suo spazio. `cover` ritaglia l'immagine, `contain` la mostra intera. |
+| `thumbnailAspectRatio` | `"1.5"` | Proporzioni delle miniature nelle schede, come numero. Ad esempio `"1.0"` per i quadrati o `"1.777"` per il formato 16:9. |
+| `imagePositionFeature` | `imagePosition` | Come `imagePosition`, per le miniature in elenchi e schede. |
+| `imageFitFeature` | `cover` | Come `imageFit`, per le miniature in elenchi e schede. |
+| `highlightCurrentMenuArea` | _Not set_ | Evidenzia le voci del menu principale quando sono selezionate. |
+| `smartTOC` | _Not set_ | Attiva l'indice intelligente: le voci visibili vengono evidenziate. |
+| `smartTOCHideUnfocusedChildren` | _Not set_ | Quando l'indice intelligente è attivo, nasconde i livelli più profondi che non sono in primo piano. |
+| `fingerprintAlgorithm` | `"sha512"` | Algoritmo di hash per il fingerprinting dei file CSS/JS, che evita problemi di cache del browser. I valori validi sono `sha512` (predefinito), `sha384`, `sha256`. |
 | `inlineCSS` | `false` | Scrive il foglio di stile in un elemento `<style>` nell'`<head>` invece di collegarlo, eliminando una richiesta che blocca il rendering. Ogni pagina diventa più grande e il CSS non viene più messo in cache tra le pagine. Una Content Security Policy deve consentire gli stili inline, e i percorsi `url()` relativi in `custom.css` vengono risolti rispetto alla pagina. `appearance.js` resta bloccante di proposito: rinviarlo fa lampeggiare lo schema di colori sbagliato. |
+| `languageRedirect.enabled` | `false` | Attiva i reindirizzamenti di lingua lato client per i siti multilingue. Disattivato per impostazione predefinita per retrocompatibilità. |
+| `languageRedirect.storageKey` | `"blowfish_preferred_language"` | La chiave di `localStorage` usata per memorizzare le scelte manuali dal menu a discesa delle lingue. |
+| `languageRedirect.fallbackLanguage` | La lingua predefinita dei contenuti di Hugo | Lingua verso cui reindirizzare quando nessuna lingua del browser corrisponde e quella lingua ha una traduzione della pagina corrente. |
+| `languageRedirect.browserRedirectHomeOnly` | `true` | Limita i reindirizzamenti in base alla lingua del browser alla homepage della lingua predefinita, per non sorprendere i visitatori che aprono link a pagine interne, compresi i link alla homepage di un'altra lingua. |
+| `languageRedirect.storedLanguageRedirect` | `true` | Consente a una scelta manuale della lingua memorizzata di reindirizzare le pagine tradotte quando esiste una traduzione corrispondente. |
 
 ### Header
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `header.layout` | `"basic"` | Defines the header for the entire site, supported values are `basic`, `fixed`, `fixed-fill`, `fixed-fill-blur`, `fixed-gradient`, and `floating`. |
+| `header.layout` | `"basic"` | Definisce l'header dell'intero sito. I valori supportati sono `basic`, `fixed`, `fixed-fill`, `fixed-fill-blur`, `fixed-gradient` e `floating`. |
 | `header.mobileMenuStyle` | `"fullscreen"` | Definisce la presentazione del menu mobile. Impostare `"dropdown"` per un menu compatto ancorato sotto l'header. |
-| `list.featureImageHover` | `false` | Aggiunge una leggera transizione di zoom quando il visitatore passa il mouse su una scheda di articolo o di contenuti correlati. Le singole pagine possono sovrascriverla con `featureImageHover` nel front matter. |
 
 ### Footer
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `footer.showMenu` | `true` | Show/hide the footer menu, which can be configured in the `[[footer]]` section of the `config/_default/menus.en.toml` file. |
-| `footer.showCopyright` | `true` | Whether or not to show the copyright string in the site footer. Note that the string itself can be customised using the `copyright` parameter in the [languages configuration](#lingua-e-i18n). |
-| `footer.showThemeAttribution` | `true` | Whether or not to show the "powered by" theme attribution in the site footer. If you choose to disable this message, please consider attributing the theme somewhere else on your site (for example, on your about page). |
-| `footer.showAppearanceSwitcher` | `false` | Whether or not to show the appearance switcher in the site footer. The browser's local storage is used to persist the visitor's preference. |
-| `footer.showScrollToTop` | `true` | When set to `true` the scroll to top arrow is displayed. |
+| `footer.showMenu` | `true` | Mostra o nasconde il menu del footer, configurabile nella sezione `[[footer]]` del file `config/_default/menus.en.toml`. |
+| `footer.showCopyright` | `true` | Se mostrare o meno la stringa di copyright nel footer del sito. La stringa si può personalizzare con il parametro `copyright` nella [configurazione delle lingue](#lingua-e-i18n). |
+| `footer.showThemeAttribution` | `true` | Se mostrare o meno l'attribuzione del tema ("powered by") nel footer del sito. Se scegli di disattivare questo messaggio, valuta di citare il tema altrove nel sito (ad esempio nella pagina delle informazioni). |
+| `footer.showAppearanceSwitcher` | `true` | Se mostrare o meno il selettore dell'aspetto nel footer del sito. La preferenza del visitatore viene conservata nel local storage del browser. |
+| `footer.showScrollToTop` | `true` | Se impostato su `true`, viene mostrata la freccia per tornare in cima alla pagina. |
 
 ### Homepage
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `homepage.layout` | `"profile"` | The layout of the homepage. Valid values are `page`, `profile`, `hero`, `card`, `background`, `landing`, or `custom`. When set to `custom`, you must provide your own layout by creating a `/layouts/partials/home/custom.html` file. Refer to the [Homepage Layout]({{< ref "homepage-layout" >}}) section for more details. |
+| `homepage.layout` | `"profile"` | Il layout della homepage. I valori validi sono `page`, `profile`, `hero`, `card`, `background`, `landing`, `editorial` o `custom`. Con `custom` devi fornire il tuo layout creando un file `/layouts/partials/home/custom.html`. Consulta la sezione [Homepage Layout]({{< ref "homepage-layout" >}}) per maggiori dettagli. |
 | `homepage.layoutSwitcher` | `false` | Mostra un selettore interattivo che consente di visualizzare in anteprima, direttamente nella pagina, i layout integrati della homepage. Pensato per demo e revisioni di design, poiché renderizza tutti i layout in anteprima. |
-| `homepage.homepageImage` | _Not set_ | Image to be used in `hero` and `card` layouts. Can be set as local image from asset directory or external image url. Refer to the [Homepage Layout]({{< ref "homepage-layout" >}}) section for more details. |
-| `homepage.showRecent` | `false` | Whether or not to display the recent articles list on the homepage. |
-| `homepage.showRecentItems` | 5 | How many articles to display if showRecent is true. If variable is set to 0 or if it isn't defined the system will default to 5 articles. |
-| `homepage.showMoreLink` | `false` | Whether or not to display a show more link at the end of your posts that takes the user to a predefined place. |
-| `homepage.showMoreLinkDest` | `/posts` | The destination of the show more button. |
-| `homepage.cardView` | `false` | Display recent articles as a gallery of cards. |
-| `homepage.cardViewScreenWidth` | `false` | Enhance the width of the recent articles card gallery to take the full width available. |
-| `homepage.layoutBackgroundBlur` | `false` | Makes the background image in the homepage layout blur with the scroll |
-| `homepage.disableHeroImageFilter` | `false` | Whether to apply an image filter on the homepage background. |
+| `homepage.homepageImage` | _Not set_ | Immagine da usare nei layout `hero` e `card`. Può essere un'immagine locale nella cartella assets o l'URL di un'immagine esterna. Consulta la sezione [Homepage Layout]({{< ref "homepage-layout" >}}) per maggiori dettagli. |
+| `homepage.showRecent` | `false` | Se mostrare o meno l'elenco degli articoli recenti nella homepage. |
+| `homepage.showRecentItems` | 5 | Quanti articoli mostrare se `showRecent` è `true`. Se il valore è 0 o non è definito, vengono mostrati 5 articoli. |
+| `homepage.showMoreLink` | `false` | Se mostrare o meno, alla fine degli articoli, un link "mostra altro" che porta l'utente a una destinazione prestabilita. |
+| `homepage.showMoreLinkDest` | `/posts/` | La destinazione del pulsante "mostra altro". |
+| `homepage.cardView` | `false` | Mostra gli articoli recenti come una galleria di schede. |
+| `homepage.cardViewScreenWidth` | `false` | Allarga la galleria di schede degli articoli recenti fino a occupare tutta la larghezza disponibile. |
+| `homepage.magazineView` | `false` | Mostra un grande articolo principale seguito da una griglia di schede. Ha la precedenza su `cardView` e non raggruppa per anno. |
+| `homepage.showRecentTitle` | `true` | Mostra il titolo sopra gli articoli recenti. Se disattivato, gli screen reader lo annunciano comunque. |
+| `homepage.layoutBackgroundBlur` | `false` | Sfoca l'immagine di sfondo del layout della homepage durante lo scorrimento. |
+| `homepage.disableHeroImageFilter` | `false` | Se disattivare il filtro applicato all'immagine di sfondo della homepage. |
 
-### Article
+### Articolo
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `article.showDate` | `true` | Whether or not article dates are displayed. |
-| `article.showViews` | `false` | Whether or not article views are displayed. This requires firebase integrations to be enabled, look below. |
-| `article.showLikes` | `false` | Whether or not article likes are displayed. This requires firebase integrations to be enabled, look below. |
-| `article.showDateOnlyInArticle` | `false` | Show date within article even if not displayed in article listings/cards. |
-| `article.showDateUpdated` | `false` | Whether or not the dates articles were updated are displayed. |
-| `article.showAuthor` | `true` | Whether or not the author box is displayed in the article footer. |
-| `article.showAuthorBottom` | `false` | Author boxes are displayed at the bottom of each page instead of the top. |
-| `article.showHero` | `false` | Whether the thumbnail image will be shown as a hero image within each article page. |
-| `article.heroStyle` | _Not set_ | Style to display the hero image, valid options are: `basic`, `big`, `background`, `thumbAndBackground`. Effective only if `article.showHero = true`. |
-| `article.layoutBackgroundBlur` | `true` | Makes the background image in the background article heroStyle blur with the scroll |
-| `article.layoutBackgroundHeaderSpace` | `true` | Add space between the header and the body. |
-| `article.showBreadcrumbs` | `false` | Whether or not breadcrumbs are displayed in the article header. |
-| `article.showDraftLabel` | `true` | Whether or not the draft indicator is shown next to articles when site is built with `--buildDrafts`. |
-| `article.showEdit` | `false` | Whether or not the link to edit the article content should be displayed. |
-| `article.editURL` | _Not set_ | When `article.showEdit` is active, the URL for the edit link. |
-| `article.editAppendPath` | `true` | When `article.showEdit` is active, whether or not the path to the current article should be appended to the URL set at `article.editURL`. |
-| `article.seriesOpened` | `false` | Whether or not the series module will be displayed open by default or not. |
-| `article.showHeadingAnchors` | `true` | Whether or not heading anchor links are displayed alongside headings within articles. |
-| `article.showPagination` | `true` | Whether or not the next/previous article links are displayed in the article footer. |
-| `article.invertPagination` | `false` | Whether or not to flip the direction of the next/previous article links. |
-| `article.showReadingTime` | `true` | Whether or not article reading times are displayed. |
-| `article.showTableOfContents` | `false` | Whether or not the table of contents is displayed on articles. |
-| `article.showRelatedContent` | `false` | Display related content for each post. Might required additional configuration to your `hugo.toml`. Please check the theme `hugo.toml` if you want to enable this feature and copy all the relevant _related_ entries. Also check [Hugo's docs](https://gohugo.io/content-management/related/) on related content. |
-| `article.relatedContentLimit` | `3` | Limit of related articles to display if `showRelatedContent` is turned on. |
-| `article.showTaxonomies` | `false` | Whether or not the taxonomies related to this article are displayed. |
-| `article.showAuthorsBadges` | `false` | Whether the `authors` taxonomies are are displayed in the article or list header. This requires the setup of `multiple authors` and the `authors` taxonomy. Check [this page]({{< ref "multi-author" >}}) for more details on how to configure that feature. |
-| `article.showWordCount` | `false` | Whether or not article word counts are displayed. |
-| `article.showComments` | `false` | Whether or not the [comments partial]({{< ref "partials#comments" >}}) is included after the article footer. |
-| `article.sharingLinks` | _Not set_ | Which sharing links to display at the end of each article. When not provided, or set to `false` no links will be displayed. Available values are: "bluesky", "email", "facebook", "line", "linkedin", "mastodon", "pinterest", "reddit", "telegram", "twitter", and "whatsapp" |
-| `article.showZenMode` | `false` | Flag to activate Zen Mode reading feature for articles. |
+| `article.showDate` | `true` | Se mostrare o meno le date degli articoli. |
+| `article.showViews` | `false` | Se mostrare o meno le visualizzazioni degli articoli. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
+| `article.showLikes` | `false` | Se mostrare o meno i mi piace degli articoli. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
+| `article.showDateOnlyInArticle` | `false` | Mostra la data nell'articolo anche se non è visibile negli elenchi o nelle schede degli articoli. |
+| `article.showDateUpdated` | `false` | Se mostrare o meno le date di aggiornamento degli articoli. |
+| `article.showAuthor` | `true` | Se mostrare o meno il riquadro dell'autore nel piè di pagina dell'articolo. |
+| `article.showAuthorBottom` | `false` | I riquadri degli autori vengono mostrati in fondo a ogni pagina invece che in cima. |
+| `article.showHero` | `false` | Se mostrare la miniatura come immagine hero in ogni pagina di articolo. |
+| `article.heroStyle` | _Not set_ | Stile con cui mostrare l'immagine hero. Le opzioni valide sono: `basic`, `big`, `background`, `thumbAndBackground`. Ha effetto solo se `article.showHero = true`. |
+| `article.layoutBackgroundBlur` | `true` | Sfoca l'immagine di sfondo durante lo scorrimento negli articoli con heroStyle di tipo background. Usato solo quando `heroStyle` è `background` o `thumbAndBackground`. |
+| `article.layoutBackgroundBlurStyle` | `fade` | Le opzioni valide sono `fade` (l'immagine hero svanisce durante lo scorrimento) o `classic` (un pannello sfocato resta fisso dietro l'intera pagina). Usato solo quando `heroStyle` è `background` e `layoutBackgroundBlur` è attivo. |
+| `article.layoutBackgroundHeaderSpace` | `true` | Aggiunge spazio tra l'intestazione e il corpo della pagina. Usato solo quando `heroStyle` è `background`. |
+| `article.contentWidth` | `prose` | Larghezza del testo dell'articolo. Le opzioni valide sono: `prose` (larghezza comoda per la lettura), `wide`, `full`. |
+| `article.contentAlign` | `center` | Posizione del testo dell'articolo nelle pagine senza indice. Le opzioni valide sono: `center`, `start`. |
+| `article.showBreadcrumbs` | `false` | Se mostrare o meno i breadcrumb nell'intestazione dell'articolo. |
+| `article.showDraftLabel` | `true` | Se mostrare o meno l'indicatore di bozza accanto agli articoli quando il sito viene generato con `--buildDrafts`. |
+| `article.showEdit` | `false` | Se mostrare o meno il link per modificare il contenuto dell'articolo. |
+| `article.editURL` | _Not set_ | Quando `article.showEdit` è attivo, l'URL del link di modifica. |
+| `article.editAppendPath` | `true` | Quando `article.showEdit` è attivo, indica se aggiungere o meno il percorso dell'articolo corrente all'URL impostato in `article.editURL`. |
+| `article.seriesOpened` | `false` | Se il modulo della serie viene mostrato aperto per impostazione predefinita. |
+| `article.showHeadingAnchors` | `true` | Se mostrare o meno i link di ancoraggio accanto ai titoli all'interno degli articoli. |
+| `article.showPagination` | `true` | Se mostrare o meno i link all'articolo successivo/precedente nel piè di pagina dell'articolo. |
+| `article.invertPagination` | `false` | Se invertire o meno la direzione dei link all'articolo successivo/precedente. |
+| `article.showReadingTime` | `true` | Se mostrare o meno i tempi di lettura degli articoli. |
+| `article.showReadingProgress` | `false` | Se impostato su `true`, in cima agli articoli viene mostrata una barra di avanzamento della lettura. |
+| `article.showTableOfContents` | `false` | Se mostrare o meno l'indice negli articoli. |
+| `article.showRelatedContent` | `false` | Mostra i contenuti correlati per ogni articolo. Potrebbe richiedere una configurazione aggiuntiva nel tuo `hugo.toml`. Se vuoi attivare questa funzione, guarda il file `hugo.toml` del tema e copia tutte le voci _related_ pertinenti. Consulta anche la [documentazione di Hugo](https://gohugo.io/content-management/related/) sui contenuti correlati. |
+| `article.relatedContentLimit` | `3` | Numero massimo di articoli correlati da mostrare se `showRelatedContent` è attivo. |
+| `article.showTaxonomies` | `false` | Se mostrare o meno tutte le tassonomie correlate a questo articolo. |
+| `article.showCategories` | `true` | Se mostrare o meno le tassonomie `category`. Richiede che `showTaxonomies` sia `true`. |
+| `article.showTags` | `true` | Se mostrare o meno le tassonomie `tag`. Richiede che `showTaxonomies` sia `true`. |
+| `article.showCategoriesInSecondaryColor` | `false` | Mostra i badge della tassonomia `category` in un colore secondario, così l'utente distingue meglio le categorie dai tag. Richiede che `showTaxonomies` sia `true`. |
+| `article.showAuthorsBadges` | `false` | Se mostrare le tassonomie `authors` nell'intestazione dell'articolo o dell'elenco. Richiede la configurazione di più autori e della tassonomia `authors`. Consulta [questa pagina]({{< ref "multi-author" >}}) per maggiori dettagli su come configurare questa funzione. |
+| `article.showWordCount` | `true` | Se mostrare o meno il conteggio delle parole degli articoli. |
+| `article.showComments` | `false` | Se includere o meno il [partial dei commenti]({{< ref "partials#commenti" >}}) dopo il piè di pagina dell'articolo. |
+| `article.sharingLinks` | _Not set_ | Quali link di condivisione mostrare alla fine di ogni articolo. Se non specificato, o impostato su `false`, non viene mostrato alcun link. I valori disponibili sono: "bluesky", "email", "facebook", "line", "linkedin", "mastodon", "pinterest", "reddit", "telegram", "twitter" e "whatsapp". |
+| `article.showZenMode` | `false` | Flag per attivare la modalità di lettura Zen negli articoli. |
 | `article.externalLinkForceNewTab` | `true` | Flag per aprire i link esterni nel markdown in una nuova scheda. Quando si aprono in una nuova scheda, riportano una nota "(si apre in una nuova scheda)" leggibile solo dagli screen reader. Questa impostazione riguarda i link nel markdown; i link del tema stesso che si aprono in una nuova scheda, come le card dei repository e il footer, riportano quella nota in ogni caso. |
 
-### List
+### Elenco
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `list.showHero` | `false` | Whether the thumbnail image will be shown as a hero image within each list page. |
-| `list.heroStyle` | _Not set_ | Style to display the hero image, valid options are: `basic`, `big`, `background`, `thumbAndBackground`.  Effective only if `list.showHero = true`. |
-| `list.showBreadcrumbs` | `false` | Whether or not breadcrumbs are displayed in the header on list pages. |
-| `list.layoutBackgroundBlur` | `true` | Makes the background image in the background list heroStyle blur with the scroll |
-| `list.layoutBackgroundHeaderSpace` | `true` | Add space between the header and the body. |
-| `list.showTableOfContents` | `false` | Whether or not the table of contents is displayed on list pages. |
-| `list.showSummary` | `false` | Whether or not article summaries are displayed on list pages. If a summary is not provided in the [front matter]({{< ref "front-matter" >}}), one will be auto generated using the `summaryLength` parameter in the [site configuration](#configurazioni-del-sito). |
-| `list.showViews` | `false` | Whether or not list views are displayed. This requires firebase integrations to be enabled, look below. |
-| `list.showLikes` | `false` | Whether or not list likes are displayed. This requires firebase integrations to be enabled, look below. |
-| `list.showCards` | `false` | Whether or not each article is displayed as a card or as simple inline text. |
-| `list.orderByWeight` | `false` | Whether or not articles are sorted by [weights](https://gohugo.io/methods/page/weight/). |
-| `list.groupByYear` | `true` | Whether or not articles are grouped by year on list pages. |
-| `list.cardView` | `false` | Display lists as a gallery of cards. |
-| `list.cardViewScreenWidth` | `false` | Enhance the width of card galleries in lists to take the full width available. |
-| `list.constrainItemsWidth` | `false` | Limit item width to `prose` to increase readability. Useful when no feature images are available. |
-| `list.showTableOfContents` | `false` | Whether or not the table of contents is displayed on articles. |
+| `list.showHero` | `false` | Se mostrare la miniatura come immagine hero in ogni pagina di elenco. |
+| `list.heroStyle` | _Not set_ | Stile con cui mostrare l'immagine hero. Le opzioni valide sono: `basic`, `big`, `background`, `thumbAndBackground`. Ha effetto solo se `list.showHero = true`. |
+| `list.layoutBackgroundBlur` | `true` | Sfoca l'immagine di sfondo durante lo scorrimento negli elenchi con heroStyle di tipo background. Usato solo quando `heroStyle` è `background` o `thumbAndBackground`. |
+| `list.layoutBackgroundBlurStyle` | `fade` | Le opzioni valide sono `fade` (l'immagine hero svanisce durante lo scorrimento) o `classic` (un pannello sfocato resta fisso dietro l'intera pagina). Usato solo quando `heroStyle` è `background` e `layoutBackgroundBlur` è attivo. |
+| `list.layoutBackgroundHeaderSpace` | `true` | Aggiunge spazio tra l'intestazione e il corpo della pagina. Usato solo quando `heroStyle` è `background`. |
+| `list.showBreadcrumbs` | `false` | Se mostrare o meno i breadcrumb nell'intestazione delle pagine di elenco. |
+| `list.showTableOfContents` | `false` | Se mostrare o meno l'indice nelle pagine di elenco. |
+| `list.showSummary` | `false` | Se mostrare o meno i riepiloghi degli articoli nelle pagine di elenco. Se il riepilogo non è fornito nel [front matter]({{< ref "front-matter" >}}), ne viene generato uno automaticamente usando il parametro `summaryLength` della [configurazione del sito](#configurazioni-del-sito). |
+| `list.showDescription` | `false` | Mostra la `description` dell'articolo al posto del riepilogo. Gli articoli senza descrizione mostrano il riepilogo se `showSummary` è attivo. |
+| `list.showViews` | `false` | Se mostrare o meno le visualizzazioni degli elenchi. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
+| `list.showLikes` | `false` | Se mostrare o meno i mi piace degli elenchi. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
+| `list.showCards` | `false` | Se mostrare ogni articolo come scheda o come semplice testo in linea. |
+| `list.orderByWeight` | `false` | Se ordinare o meno gli articoli per [peso](https://gohugo.io/methods/page/weight/). |
+| `list.groupByYear` | `true` | Se raggruppare o meno gli articoli per anno nelle pagine di elenco. |
+| `list.cardView` | `false` | Mostra gli elenchi come una galleria di schede. |
+| `list.cardViewScreenWidth` | `false` | Allarga le gallerie di schede negli elenchi fino a occupare tutta la larghezza disponibile. |
+| `list.magazineView` | `false` | Mostra un grande articolo principale seguito da una griglia di schede. Ha la precedenza su `cardView` e non raggruppa per anno. |
+| `list.includeSubsections` | `false` | Elenca gli articoli di tutte le sezioni annidate, dal più recente, al posto delle sezioni stesse. |
+| `list.constrainItemsWidth` | `false` | Limita la larghezza degli elementi a `prose` per migliorare la leggibilità. Utile quando non sono disponibili immagini in evidenza. |
+| `list.featureImageHover` | `false` | Aggiunge una leggera transizione di zoom quando il visitatore passa il mouse su una scheda di articolo o di contenuti correlati. Le singole pagine possono sovrascriverla con `featureImageHover` nel front matter. |
 
 ### Sitemap
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `sitemap.excludedKinds` | `["taxonomy", "term"]` | Kinds of content that should be excluded from the generated `/sitemap.xml` file. Refer to the [Hugo docs](https://gohugo.io/methods/page/kind/) for acceptable values. |
+| `sitemap.excludedKinds` | `["taxonomy", "term"]` | Tipi di contenuto da escludere dal file `/sitemap.xml` generato. Consulta la [documentazione di Hugo](https://gohugo.io/methods/page/kind/) per i valori accettati. |
 
-### Taxonomy
+### Tassonomia
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `taxonomy.showTermCount` | `true` | Whether or not the number of articles within a taxonomy term is displayed on the taxonomy listing. |
-| `taxonomy.showHero` | `false` | Whether the thumbnail image will be shown as a hero image within each taxonomy page. |
-| `taxonomy.heroStyle` | _Not set_ | Style to display the hero image, valid options are: `basic`, `big`, `background`, `thumbAndBackground`. Effective only if `article.taxonomy = true`. |
-| `taxonomy.showBreadcrumbs` | `false` | Whether or not breadcrumbs are displayed in the taxonomy header. |
-| `taxonomy.showViews` | `false` | Whether or not article views are displayed. This requires firebase integrations to be enabled, look below. |
-| `taxonomy.showLikes` | `false` | Whether or not article likes are displayed. This requires firebase integrations to be enabled, look below. |
-| `taxonomy.showTableOfContents` | `false` | Whether or not the table of contents is displayed on taxonomies. |
-| `taxonomy.cardView` | `false` | Display lists as a gallery of cards. |
+| `taxonomy.showTermCount` | `true` | Se mostrare o meno, nell'elenco della tassonomia, il numero di articoli di ciascun termine. |
+| `taxonomy.showHero` | `false` | Se mostrare la miniatura come immagine hero in ogni pagina di tassonomia. |
+| `taxonomy.heroStyle` | _Not set_ | Stile con cui mostrare l'immagine hero. Le opzioni valide sono: `basic`, `big`, `background`, `thumbAndBackground`. Ha effetto solo se `taxonomy.showHero = true`. |
+| `taxonomy.layoutBackgroundBlur` | `true` | Sfoca l'immagine di sfondo durante lo scorrimento nelle tassonomie con heroStyle di tipo background. Usato solo quando `heroStyle` è `background` o `thumbAndBackground`. |
+| `taxonomy.layoutBackgroundBlurStyle` | `fade` | Le opzioni valide sono `fade` (l'immagine hero svanisce durante lo scorrimento) o `classic` (un pannello sfocato resta fisso dietro l'intera pagina). Usato solo quando `heroStyle` è `background` e `layoutBackgroundBlur` è attivo. |
+| `taxonomy.layoutBackgroundHeaderSpace` | `true` | Aggiunge spazio tra l'intestazione e il corpo della pagina. Usato solo quando `heroStyle` è `background`. |
+| `taxonomy.showBreadcrumbs` | `false` | Se mostrare o meno i breadcrumb nell'intestazione della tassonomia. |
+| `taxonomy.showViews` | `false` | Se mostrare o meno le visualizzazioni degli articoli. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
+| `taxonomy.showLikes` | `false` | Se mostrare o meno i mi piace degli articoli. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
+| `taxonomy.showTableOfContents` | `false` | Se mostrare o meno l'indice nelle pagine di tassonomia. |
+| `taxonomy.cardView` | `false` | Mostra gli elenchi come una galleria di schede. |
+| `taxonomy.showArticles` | `false` | Mostra ogni termine con i suoi tre articoli più recenti. |
+| `taxonomy.orderByCount` | `false` | Ordina i termini per numero di articoli anziché per nome. |
 
-### Term
+### Termine
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `term.showHero` | `false` | Whether the thumbnail image will be shown as a hero image within each term page. |
-| `term.heroStyle` | _Not set_ | Style to display the hero image, valid options are: `basic`, `big`, `background`, `thumbAndBackground`. Effective only if `term.showHero = true`. |
-| `term.showBreadcrumbs` | `false` | Whether or not breadcrumbs are displayed in the term header. |
-| `term.showViews` | `false` | Whether or not article views are displayed. This requires firebase integrations to be enabled, look below. |
-| `term.showLikes` | `false` | Whether or not article likes are displayed. This requires firebase integrations to be enabled, look below. |
-| `term.showTableOfContents` | `false` | Whether or not the table of contents is displayed on terms. |
-| `term.groupByYear` | `false` | Whether or not articles are grouped by year on term pages. |
-| `term.cardView` | `false` | Display lists as a gallery of cards. |
-| `term.cardViewScreenWidth` | `false` | Enhance the width of card galleries in lists to take the full width available. |
+| `term.showHero` | `false` | Se mostrare la miniatura come immagine hero in ogni pagina di termine. |
+| `term.heroStyle` | _Not set_ | Stile con cui mostrare l'immagine hero. Le opzioni valide sono: `basic`, `big`, `background`, `thumbAndBackground`. Ha effetto solo se `term.showHero = true`. |
+| `term.layoutBackgroundBlur` | `true` | Sfoca l'immagine di sfondo durante lo scorrimento nei termini con heroStyle di tipo background. Usato solo quando `heroStyle` è `background` o `thumbAndBackground`. |
+| `term.layoutBackgroundBlurStyle` | `fade` | Le opzioni valide sono `fade` (l'immagine hero svanisce durante lo scorrimento) o `classic` (un pannello sfocato resta fisso dietro l'intera pagina). Usato solo quando `heroStyle` è `background` e `layoutBackgroundBlur` è attivo. |
+| `term.layoutBackgroundHeaderSpace` | `true` | Aggiunge spazio tra l'intestazione e il corpo della pagina. Usato solo quando `heroStyle` è `background`. |
+| `term.showBreadcrumbs` | `false` | Se mostrare o meno i breadcrumb nell'intestazione del termine. |
+| `term.showViews` | `false` | Se mostrare o meno le visualizzazioni degli articoli. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
+| `term.showLikes` | `false` | Se mostrare o meno i mi piace degli articoli. Ciò richiede che l'integrazione con Firebase sia attiva, vedi sotto. |
+| `term.showTableOfContents` | `true` | Se mostrare o meno l'indice nelle pagine di termine. |
+| `term.groupByYear` | `false` | Se raggruppare o meno gli articoli per anno nelle pagine di termine. |
+| `term.cardView` | `false` | Mostra gli elenchi come una galleria di schede. |
+| `term.cardViewScreenWidth` | `false` | Allarga le gallerie di schede negli elenchi fino a occupare tutta la larghezza disponibile. |
+| `term.magazineView` | `false` | Mostra un grande articolo principale seguito da una griglia di schede. Ha la precedenza su `cardView` e non raggruppa per anno. |
 
 ### Firebase
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `firebase.apiKey` | _Not set_ | Firebase apiKey, required to integrate against Firebase. Check [this page]({{< ref "firebase-views" >}}) for a guide on how to integrate Firebase into Blowfish. |
-| `firebase.authDomain` | _Not set_ | Firebase authDomain, required to integrate against Firebase. Check [this page]({{< ref "firebase-views" >}}) for a guide on how to integrate Firebase into Blowfish. |
-| `firebase.projectId` | _Not set_ | Firebase projectId, required to integrate against Firebase. Check [this page]({{< ref "firebase-views" >}}) for a guide on how to integrate Firebase into Blowfish. |
-| `firebase.storageBucket` | _Not set_ | Firebase storageBucket, required to integrate against Firebase. Check [this page]({{< ref "firebase-views" >}}) for a guide on how to integrate Firebase into Blowfish. |
-| `firebase.messagingSenderId` | _Not set_ | Firebase messagingSenderId, required to integrate against Firebase. Check [this page]({{< ref "firebase-views" >}}) for a guide on how to integrate Firebase into Blowfish. |
-| `firebase.appId` | _Not set_ | Firebase appId, required to integrate against Firebase. Check [this page]({{< ref "firebase-views" >}}) for a guide on how to integrate Firebase into Blowfish. |
-| `firebase.measurementId` | _Not set_ | Firebase measurementId, required to integrate against Firebase. Check [this page]({{< ref "firebase-views" >}}) for a guide on how to integrate Firebase into Blowfish. |
+| `firebase.apiKey` | _Not set_ | apiKey di Firebase, necessario per l'integrazione con Firebase. Consulta [questa pagina]({{< ref "firebase-views" >}}) per una guida su come integrare Firebase in Blowfish. |
+| `firebase.authDomain` | _Not set_ | authDomain di Firebase, necessario per l'integrazione con Firebase. Consulta [questa pagina]({{< ref "firebase-views" >}}) per una guida su come integrare Firebase in Blowfish. |
+| `firebase.projectId` | _Not set_ | projectId di Firebase, necessario per l'integrazione con Firebase. Consulta [questa pagina]({{< ref "firebase-views" >}}) per una guida su come integrare Firebase in Blowfish. |
+| `firebase.storageBucket` | _Not set_ | storageBucket di Firebase, necessario per l'integrazione con Firebase. Consulta [questa pagina]({{< ref "firebase-views" >}}) per una guida su come integrare Firebase in Blowfish. |
+| `firebase.messagingSenderId` | _Not set_ | messagingSenderId di Firebase, necessario per l'integrazione con Firebase. Consulta [questa pagina]({{< ref "firebase-views" >}}) per una guida su come integrare Firebase in Blowfish. |
+| `firebase.appId` | _Not set_ | appId di Firebase, necessario per l'integrazione con Firebase. Consulta [questa pagina]({{< ref "firebase-views" >}}) per una guida su come integrare Firebase in Blowfish. |
+| `firebase.measurementId` | _Not set_ | measurementId di Firebase, necessario per l'integrazione con Firebase. Consulta [questa pagina]({{< ref "firebase-views" >}}) per una guida su come integrare Firebase in Blowfish. |
 
 ### Fathom Analytics
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `fathomAnalytics.site` | _Not set_ | The site code generated by Fathom Analytics for the website. Refer to the [Analytics docs]({{< ref "partials#analytics" >}}) for more details. |
-| `fathomAnalytics.domain` | _Not set_ | If using a custom domain with Fathom Analytics, provide it here to serve `script.js` from the custom domain. |
+| `fathomAnalytics.site` | _Not set_ | Il codice del sito generato da Fathom Analytics. Consulta la [documentazione Analytics]({{< ref "partials#analytics" >}}) per maggiori dettagli. |
+| `fathomAnalytics.domain` | _Not set_ | Se usi un dominio personalizzato con Fathom Analytics, indicalo qui per servire `script.js` da quel dominio. |
 
 ### Umami Analytics
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `umamiAnalytics.websiteid` | _Not set_ | The site code generated by Umami Analytics for the website. Refer to the [Analytics docs]({{< ref "partials#analytics" >}}) for more details. |
-| `umamiAnalytics.domain` | _Not set_ | If using a custom domain with Umami Analytics, provide it here to serve `script.js` from the custom domain. |
-| `umamiAnalytics.dataDomains` | _Not set_ | If you want the tracker to only run on specific domains, provide it for your tracker script. This is a comma delimited list of domain names. Such as "yoursite.com,yoursite2.com". |
-| `umamiAnalytics.scriptName` | script.js | The name of the `script.js` used for anti-ad-blocking is configured by the environment variable `TRACKER_SCRIPT_NAME` |
-| `umamiAnalytics.enableTrackEvent` | true | When set to `true` track event will add automatically. If you do not want to add track event, set it to `false`. |
-| `umamiAnalytics.integrity` | _Not set_ | Optional SRI hash for the Umami tracking script. When configured, the script uses `crossorigin="anonymous"`. The script host must support CORS, and the hash must be updated whenever the script changes. |
+| `umamiAnalytics.websiteid` | _Not set_ | Il codice del sito generato da Umami Analytics. Consulta la [documentazione Analytics]({{< ref "partials#analytics" >}}) per maggiori dettagli. |
+| `umamiAnalytics.domain` | _Not set_ | Se usi un dominio personalizzato con Umami Analytics, indicalo qui per servire `script.js` da quel dominio. |
+| `umamiAnalytics.dataDomains` | _Not set_ | Se vuoi che il tracker funzioni solo su domini specifici, indicali qui. È un elenco di nomi di dominio separati da virgole, ad esempio "yoursite.com,yoursite2.com". |
+| `umamiAnalytics.scriptName` | script.js | Il nome dello `script.js` usato per aggirare gli ad blocker, configurato dalla variabile d'ambiente `TRACKER_SCRIPT_NAME`. |
+| `umamiAnalytics.enableTrackEvent` | true | Se impostato su `true`, il tracciamento degli eventi viene aggiunto automaticamente. Se non lo vuoi, imposta `false`. |
+| `umamiAnalytics.integrity` | _Not set_ | Hash SRI opzionale per lo script di tracciamento di Umami. Se configurato, lo script usa `crossorigin="anonymous"`. L'host dello script deve supportare CORS e l'hash va aggiornato ogni volta che lo script cambia. |
 | `umamiAnalytics.beforeSend` | _Not set_ | Nome di una funzione JavaScript globale che Umami chiama prima di inviare i dati, per modificarli o scartarli. Consulta la [documentazione Analytics]({{< ref "partials#analytics" >}}) per un esempio. |
 
 ### Seline Analytics
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `selineAnalytics.token` | _Not set_ | The token generated by Seline Analytics for the website. Refer to the [Analytics docs]({{< ref "partials#analytics" >}}) for more details. |
-| `selineAnalytics.enableTrackEvent` | true | When set to `true` track event will add automatically. If you do not want to add track event, set it to `false`. |
+| `selineAnalytics.token` | _Not set_ | Il token generato da Seline Analytics per il sito. Consulta la [documentazione Analytics]({{< ref "partials#analytics" >}}) per maggiori dettagli. |
+| `selineAnalytics.enableTrackEvent` | true | Se impostato su `true`, il tracciamento degli eventi viene aggiunto automaticamente. Se non lo vuoi, imposta `false`. |
 
 ### Buy Me a Coffee
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `buymeacoffee.identifier` | _Not set_ | The identifier to the target buymeacoffee account. |
-| `buymeacoffee.globalWidget` | _Not set_ | Activate the global buymeacoffee widget. |
-| `buymeacoffee.globalWidgetMessage` | _Not set_ | Message that will be displayed the first time a new user lands on the site. |
-| `buymeacoffee.globalWidgetColor` | `#FFDD00` | Widget color in hex format. |
-| `buymeacoffee.globalWidgetPosition` | _Not set_ | Position of the widget, i.e. "left" or "right" |
+| `buymeacoffee.identifier` | _Not set_ | L'identificativo dell'account buymeacoffee di destinazione. |
+| `buymeacoffee.globalWidget` | _Not set_ | Attiva il widget globale di buymeacoffee. |
+| `buymeacoffee.globalWidgetMessage` | _Not set_ | Messaggio mostrato la prima volta che un nuovo utente arriva sul sito. |
+| `buymeacoffee.globalWidgetColor` | `#FFDD00` | Colore del widget in formato esadecimale. |
+| `buymeacoffee.globalWidgetPosition` | _Not set_ | Posizione del widget, cioè "left" o "right". |
 
 ### Ko-fi
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `kofi.identifier` | _Not set_ | The identifier to the target kofi account. |
-| `kofi.globalWidget` | _Not set_ | Activate the global kofi widget. |
-| `kofi.globalWidgetText` | `"Sostienimi"` | The text displayed on the floating widget button. |
-| `kofi.globalWidgetBackgroundColor` | `#00B9FE` | Widget background color in hex format. |
-| `kofi.globalWidgetTextColor` | `#FFFFFF` | Widget text color in hex format. |
+| `kofi.identifier` | _Not set_ | L'identificativo dell'account Ko-fi di destinazione. |
+| `kofi.globalWidget` | _Not set_ | Attiva il widget globale di Ko-fi. |
+| `kofi.globalWidgetText` | `"Sostienimi"` | Il testo mostrato sul pulsante mobile del widget. |
+| `kofi.globalWidgetBackgroundColor` | `#00B9FE` | Colore di sfondo del widget in formato esadecimale. |
+| `kofi.globalWidgetTextColor` | `#FFFFFF` | Colore del testo del widget in formato esadecimale. |
 
-### Verifications
+### Verifiche
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `verification.google` | _Not set_ | The site verification string provided by Google to be included in the site metadata. |
-| `verification.bing` | _Not set_ | The site verification string provided by Bing to be included in the site metadata. |
-| `verification.pinterest` | _Not set_ | The site verification string provided by Pinterest to be included in the site metadata. |
-| `verification.yandex` | _Not set_ | The site verification string provided by Yandex to be included in the site metadata. |
+| `verification.google` | _Not set_ | La stringa di verifica del sito fornita da Google da includere nei metadati del sito. |
+| `verification.bing` | _Not set_ | La stringa di verifica del sito fornita da Bing da includere nei metadati del sito. |
+| `verification.pinterest` | _Not set_ | La stringa di verifica del sito fornita da Pinterest da includere nei metadati del sito. |
+| `verification.yandex` | _Not set_ | La stringa di verifica del sito fornita da Yandex da includere nei metadati del sito. |
+| `verification.fediverse` | _Not set_ | L'handle del fediverso da includere nei metadati del sito. Includi il dominio del server nel nome utente, ad esempio `@you@instanceaddress.tld`. |
 <!-- prettier-ignore-end -->
 
 ### RSSNext
 
-| Name | Default | Description |
+| Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `rssnext.feedId` | _Not set_ | The rss `feedId` string provided by [RSSNext/Follow](https://follow.is/) to be included in the `rss.xml`, which can helps to claim rss feed as your own. |
-| `rssnext.userId` | _Not set_ | The rss `userId` string provided by [RSSNext/Follow](https://follow.is/) to be included in the `rss.xml`, which can helps to claim rss feed as your own. |
+| `rssnext.feedId` | _Not set_ | La stringa `feedId` dell'RSS fornita da [RSSNext/Follow](https://follow.is/) da includere in `rss.xml`, utile per rivendicare il feed RSS come tuo. |
+| `rssnext.userId` | _Not set_ | La stringa `userId` dell'RSS fornita da [RSSNext/Follow](https://follow.is/) da includere in `rss.xml`, utile per rivendicare il feed RSS come tuo. |
 
-### Advertisement
+### Pubblicità
 
-| Name                     | Default   | Description |
-| ------------------------ | --------- |-------------|
-| `advertisement.adsense` | _Not set_ | Your Google AdSense Publisher ID (e.g. `ca-pub-1234567890abcdef`). Set this parameter to enable AdSense ads on your site. |
+| Nome | Predefinito | Descrizione |
+| --- | --- | --- |
+| `advertisement.adsense` | _Not set_ | Il tuo ID editore Google AdSense (ad esempio `ca-pub-1234567890abcdef`). Imposta questo parametro per attivare gli annunci AdSense sul sito. |
 
 ### Release
 
 | Nome | Predefinito | Descrizione |
 | --- | --- | --- |
-| `release.lookup` | `true` | Indica se `version="latest"` nello [shortcode `button`]({{< ref "shortcodes#button" >}}) viene risolto in fase di build tramite l'API GitHub o Forgejo/Gitea di `repo` (ultima release, poi tag più recente). Imposta `false` per le build offline. |
+| `release.lookup` | `true` | Indica se `version="latest"` nello [shortcode `button`]({{< ref "shortcodes-layout#button" >}}) viene risolto in fase di build tramite l'API GitHub o Forgejo/Gitea di `repo` (ultima release, poi tag più recente). Imposta `false` per le build offline. |
 | `release.version` | _Not set_ | Versione mostrata da `version="latest"` quando la ricerca non restituisce nulla o è disattivata. |
 
-## Other configuration files
+## Altri file di configurazione
 
-The theme also includes a `markup.toml` configuration file. This file contains some important parameters that ensure that Hugo is correctly configured to generate sites built with Blowfish.
+Il tema include anche un file di configurazione `markup.toml`. Questo file contiene alcuni parametri importanti che assicurano che Hugo sia configurato correttamente per generare siti creati con Blowfish.
 
-Always ensure this file is present in the config directory and that the required values are set. Failure to do so may cause certain features to function incorrectly and could result in unintended behaviour.
+Assicurati sempre che questo file sia presente nella cartella di configurazione e che i valori richiesti siano impostati. In caso contrario, alcune funzioni potrebbero non funzionare correttamente e causare comportamenti imprevisti.

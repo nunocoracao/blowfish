@@ -4,12 +4,15 @@
 
 @import "tailwindcss";
 @source inline("lg:grid-cols-{2,3,4,5}");
+@source inline("md:grid-cols-4 xl:grid-cols-5");
 @import "./components/chroma.css" layer(utilities);
 @import "./components/tabs.css" layer(utilities);
 @import "./components/zen-mode.css";
 @import "./components/gist.css";
 @import "./components/a11y.css";
 @import "./components/admonition.css" layer(components);
+@import "./components/layout.css";
+@import "./components/sidenote.css" layer(components);
 
 html:not(.dark) {
   color-scheme: light;
@@ -336,6 +339,43 @@ pre {
   }
 }
 
+/* The same for grids whose column count follows their container */
+@container (min-width: 28rem) and (max-width: 35.98rem) {
+  .grid-fit-3 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 28rem) and (max-width: 47.98rem) {
+  .grid-fit-4 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 28rem) and (max-width: 51.98rem) {
+  .grid-fit-5 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 28rem) {
+  .grid-fit-2 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 36rem) {
+  .grid-fit-3 > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 48rem) {
+  .grid-fit-4 > :last-child:nth-child(4n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 52rem) {
+  .grid-fit-5 > :last-child:nth-child(5n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
 .thumbnail_card {
   aspect-ratio: var(--thumbnail-aspect-ratio, 1.5);
   height: auto;
@@ -358,7 +398,7 @@ pre {
 }
 
 .thumbnail-shadow {
-  box-shadow: 5px 5px 20px 1px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
 }
 
 /* placeholder for gallery/carousel */

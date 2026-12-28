@@ -1,7 +1,7 @@
 ---
 title: "Firebase: Aufrufe & Likes"
 featureimage: "images/v3/content-network.png"
-weight: 15
+weight: 150
 draft: false
 description: "Erfahren Sie, wie Sie Firebase integrieren und dynamische Daten für Aufrufe und Likes erhalten."
 slug: "firebase-views"
@@ -15,7 +15,7 @@ Um dynamische Daten auf Ihrer Website zu unterstützen, haben wir die Integratio
 1. Gehen Sie zur <a target="_blank" href="https://firebase.com">Firebase-Website</a> und erstellen Sie ein kostenloses Konto
 2. Erstellen Sie ein neues Projekt
 3. Wählen Sie den Analytics-Standort
-4. Richten Sie Firebase in Blowfish ein, indem Sie die Variablen für Ihr Projekt abrufen und sie in der `params.toml`-Datei setzen. Weitere Details finden Sie auf <a target="_blank" href="{{< ref "configuration/#theme-parameters" >}}">dieser Seite</a>. Unten finden Sie ein Beispiel der Datei, die Firebase bereitstellt. Beachten Sie die Parameter innerhalb des FirebaseConfig-Objekts.
+4. Richten Sie Firebase in Blowfish ein, indem Sie die Variablen für Ihr Projekt abrufen und sie in der `params.toml`-Datei setzen. Weitere Details finden Sie auf <a target="_blank" href="{{< ref "configuration/#theme-parameter" >}}">dieser Seite</a>. Unten finden Sie ein Beispiel der Datei, die Firebase bereitstellt. Beachten Sie die Parameter innerhalb des FirebaseConfig-Objekts.
 
 ```js
 // Import the functions you need from the SDKs you need

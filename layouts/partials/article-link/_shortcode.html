@@ -11,7 +11,6 @@
 {{ $shortcodeShowSummary := .showSummary }}
 {{ $shortcodeCompactSummary := .compactSummary }}
 {{ $constrainItemsWidth := site.Params.list.constrainItemsWidth | default false }}
-{{ $disableImageOptimization := site.Store.Get "disableImageOptimization" }}
 
 {{ $cardClasses := "flex flex-col md:flex-row relative" }}
 {{ $imgWrapperClasses := "" }}
@@ -23,7 +22,7 @@
   {{ $cardContentClasses = printf "%s p-4 pt-2" $cardContentClasses }}
 {{ else }}
   {{ $cardClasses = printf "%s" $cardClasses }}
-  {{ $imgWrapperClasses = printf "%s thumbnail-shadow md:mr-7" $imgWrapperClasses }}
+  {{ $imgWrapperClasses = printf "%s thumbnail-shadow rounded-lg md:me-7" $imgWrapperClasses }}
   {{ $cardContentClasses = printf "%s mt-3 md:mt-0" $cardContentClasses }}
 {{ end }}
 
@@ -34,9 +33,11 @@
 {{ $page := $target }}
 {{ $featured := "" }}
 {{ $featuredURL := "" }}
+{{ $featuredSrcset := "" }}
 {{ $featureImageHover := site.Params.list.featureImageHover | default false }}
 {{ if isset $target.Params "featureImageHover" }}{{ $featureImageHover = $target.Params.featureImageHover }}{{ end }}
 {{ $featureImagePosition := $target.Params.imagePositionFeature | default site.Params.imagePositionFeature | default site.Params.imagePosition }}
+{{ $featureImageFit := $target.Params.imageFitFeature | default site.Params.imageFitFeature }}
 {{ if not $target.Params.hideFeatureImage }}
   {{/* frontmatter */}}
   {{ with $page }}
@@ -77,12 +78,9 @@
     {{/* generate image URL if not hotlink */}}
     {{ if not $featuredURL }}
       {{ with $featured }}
-        {{ $featuredURL = .RelPermalink }}
-        {{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
-          {{ with try (.Resize "600x") }}
-            {{ with .Value }}{{ $featuredURL = .RelPermalink }}{{ end }}
-          {{ end }}
-        {{ end }}
+        {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 600 900) "src" 600) }}
+        {{ $featuredURL = $image.src }}
+        {{ $featuredSrcset = $image.srcset }}
       {{ end }}
     {{ end }}
   {{ end }}
@@ -94,12 +92,13 @@
     <div class="flex-none relative overflow-hidden {{ $imgWrapperClasses }} thumbnail">
       <img
         src="{{ . }}"
+        {{ with $featuredSrcset }}srcset="{{ . }}" sizes="(min-width: 853px) 320px, 90vw"{{ end }}
         alt="{{ $target.Title }}"
         loading="lazy"
         decoding="async"
         fetchpriority="low"
         class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {{ if $featureImageHover }}group-hover:scale-[1.03]{{ end }}"
-        {{ with $featureImagePosition }}style="object-position: {{ . }};"{{ end }} />
+        style="{{ with $featureImagePosition }}object-position: {{ . }};{{ end }}{{ with $featureImageFit }}object-fit: {{ . }};{{ end }}" />
     </div>
   {{ end }}
   <div class="{{ $cardContentClasses }}">
@@ -133,13 +132,13 @@
     <div class="text-sm text-neutral-500 dark:text-neutral-400">
       {{ partial "article-meta/basic.html" $target }}
     </div>
-    {{ if $shortcodeShowSummary | default $target.Params.showSummary | default site.Params.list.showSummary | default false }}
+    {{ with partial "functions/card-text.html" (dict "page" $target "showSummary" $shortcodeShowSummary) }}
       {{ $compactSummary := $shortcodeCompactSummary | default $target.Params.compactSummary | default false }}
       <div
         class="article-link__summary prose dark:prose-invert max-w-fit mt-1 {{ if $compactSummary -}}
           line-clamp-3
         {{- end }}">
-        {{ $target.Summary | plainify }}
+        {{ . }}
       </div>
     {{ end }}
   </div>

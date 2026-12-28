@@ -1,7 +1,7 @@
 ---
 title: 进阶自定义
 featureimage: "images/v3/advanced-customisation.png"
-weight: 13
+weight: 130
 draft: false
 description: "了解如何手动构建 Blowfish。"
 slug: "advanced-customisation"
@@ -36,15 +36,13 @@ Blowfish 旨在利用所有标准的 Hugo 参数操作。它旨在允许在不�
 
 Hugo 有各种内置的方法来调整大小，裁剪和优化图像。
 
-举个例子，如果在 `layouts/partials/article-link/card.html` 中，您有以下代码：
+例如，`layouts/partials/article-link/card.html` 使用以下代码生成缩略图：
 
 ```go
-{{ with .Resize "600x" }}
-<div class="w-full thumbnail_card nozoom" style="background-image:url({{ .RelPermalink }});"></div>
-{{ end }}
+{{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 600 900) "src" 600) }}
 ```
 
-Hugo 将默认把图像大小调整为 600px 同时保持比例不变。
+图像会按比例缩放为 400、600 和 900 像素宽，浏览器会加载合适的尺寸。
 
 值得注意的是，默认的图像设置比如[锚点](https://gohugo.io/content-management/image-processing/#anchor) 也可以在你的 [站点配置](https://gohugo.io/content-management/image-processing/#processing-options) 中修改，就和修改模板一样。
 
@@ -52,7 +50,7 @@ Hugo 将默认把图像大小调整为 600px 同时保持比例不变。
 
 ## 配色方案
 
-Blowfish 附带了多种开箱即用的配色方案。想要更改基本配色方案，您可以设置 `colorScheme` 主题参数。请参阅[快速上手#配色方案]({{< ref "getting-started#colour-schemes" >}}) 以了解更多内置方案。
+Blowfish 附带了多种开箱即用的配色方案。想要更改基本配色方案，您可以设置 `colorScheme` 主题参数。请参阅[快速上手#配色方案]({{< ref "getting-started#颜色方案" >}}) 以了解更多内置方案。
 
 除了默认方案之外，您还可以创建自己的方案并根据自己的喜好重新设计整个网站的样式。 通过在 `assets/css/schemes/` 中创建 `<scheme-name>.css` 文件可以创建新的配色方案。创建文件后，只需在主题配置中按名称引用它即可。
 
@@ -113,7 +111,7 @@ html {
 
 我们也提供更改网站的字体大小的示例。 Blowfish 使这一切变得简单，因为它在整个主题中使用源自基本 HTML 语言的缩放字体大小方法。默认情况下，Tailwind 将默认大小设置为 `12pt` ，但您可以将其更改为喜欢的大小。
 
-参考[上面的说明]({{< ref "#overriding-the-stylesheet" >}}) 创建一个 `custom.css` 文件并添加以下 CSS 声明：
+参考[上面的说明]({{< ref "#覆盖样式" >}}) 创建一个 `custom.css` 文件并添加以下 CSS 声明：
 
 ```css
 /* Increase the default font size */
@@ -208,8 +206,8 @@ Tailwind 将自动检查项目中的所有内容和布局，并构建新的 `mai
   "description": "",
   "scripts": {
     "server": "hugo server -b http://localhost -p 8000",
-    "dev": cross-env "NODE_ENV=development ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
-    "build": cross-env "NODE_ENV=production ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit"
+    "dev": "cross-env NODE_ENV=development ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
+    "build": "cross-env NODE_ENV=production ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit"
   },
   // and more...
 }
@@ -217,4 +215,4 @@ Tailwind 将自动检查项目中的所有内容和布局，并构建新的 `mai
 
 现在，当您想要设计站点时，可以调用 `npm run dev` ，编译器将以监视模式运行。当您准备好部署时，运行 `npm run build` ，您将生成一个编译好的 Tailwind CSS。
 
-🙋‍♀️ 如果您需要帮助，请随时在 [GitHub Discusions](https://github.com/nunocoracao/blowfish/discussions) 上提问。
+🙋‍♀️ 如果您需要帮助，请随时在 [GitHub Discussions](https://github.com/nunocoracao/blowfish/discussions) 上提问。

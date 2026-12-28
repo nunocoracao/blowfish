@@ -43,7 +43,7 @@ GitHub 上的发行说明
 下载
 {{< /button >}}
 
-可以设置 `params.release.version` 作为备用值，离线构建时可设置 `params.release.lookup = false`。全部选项请参阅 [`button` 短代码文档]({{< ref "docs/shortcodes#button" >}})。
+可以设置 `params.release.version` 作为备用值，离线构建时可设置 `params.release.lookup = false`。全部选项请参阅 [`button` 短代码文档]({{< ref "docs/shortcodes-layout#按钮" >}})。
 
 感谢 [head1328](https://github.com/head1328) 贡献这一功能。
 
@@ -72,7 +72,7 @@ Umami Analytics 新增 `beforeSend` 选项。它指定一个 Umami 在发送任�
   beforeSend = "umamiBeforeSend"
 ```
 
-需要 Umami 2.18 或更高版本。完整示例见 [Partials 文档]({{< ref "docs/partials#umami-analytics" >}})。
+需要 Umami 2.18 或更高版本。完整示例见 [Partials 文档]({{< ref "docs/partials#umami" >}})。
 
 感谢 [acpuchades](https://github.com/acpuchades) 贡献这一选项以及深色模式打印的修复。
 

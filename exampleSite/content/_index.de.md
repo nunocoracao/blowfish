@@ -1,8 +1,8 @@
 ---
 title: "Baue eine Website, die unverwechselbar deine ist."
 description: "Ein modernes, flexibles Hugo-Theme für Blogs, Dokumentation, Portfolios und mehr."
-lastmod: 2026-08-30
-heroLead: "Blowfish bietet ausdrucksstarke Layouts, durchdachte Voreinstellungen und praktische Bausteine für deine Inhalte — damit du dich auf das konzentrieren kannst, was du sagen möchtest."
+lastmod: 2026-12-28
+heroLead: "Blowfish bietet schnelle Seiten, ausdrucksstarke Layouts, durchdachte Voreinstellungen und praktische Bausteine für deine Inhalte — damit du dich auf das konzentrieren kannst, was du sagen möchtest."
 heroButtons:
   - label: "Loslegen"
     url: "/de/docs/installation/"
@@ -16,13 +16,14 @@ heroButtons:
 heroImage: "images/v3/welcome.png"
 ---
 
-{{< stats >}}
-{{< stat value="5" label="Homepage-Layouts" >}}Wähle die Struktur, die zu deiner Website passt.{{< /stat >}}
+{{< stats columns="4" >}}
+{{< stat value="98" label="Lighthouse-Leistung" >}}Mittlerer mobiler Wert dieser Seite in unseren lokalen Tests, zuvor 75. Der Grund: automatische WebP-Bilder. <a class="underline" href="/de/blog/202612-blowfish-v3-16/">Zahlen ansehen</a>{{< /stat >}}
+{{< stat value="7" label="Homepage-Layouts" >}}Wähle die Struktur, die zu deiner Website passt.{{< /stat >}}
 {{< stat value="40+" label="Shortcodes" >}}Gestalte ausdrucksstarke Inhalte, ohne eigene Templates zu pflegen.{{< /stat >}}
 {{< stat value="100%" label="Deine Inhalte" >}}Portables Markdown, vertraute Hugo-Konfiguration, kein Lock-in.{{< /stat >}}
 {{< /stats >}}
 
-{{< feature-grid >}}
+{{< feature-grid columns="4" >}}
 {{< feature icon="list-check" title="Mach es zu deinem" url="/de/docs/configuration/" >}}
 Ein stimmiges System aus Layouts, Farben, Typografie und Inhaltssteuerung.
 {{< /feature >}}
@@ -38,7 +39,7 @@ Blowfish enthält einen Agent-Skill, der Claude Code und anderen Coding-Agents b
 {{< /feature-grid >}}
 
 {{< alert >}}
-**Blowfish v3.12 ist verfügbar.** Starte eine neue Website mit `npx blowfish-tools new <site>` oder [aktualisiere eine bestehende Website]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}}).
+**Neu hier?** Der [Schnellstart]({{< ref "docs/quick-start" >}}) dauert fünf Minuten. Starte eine neue Website mit `npx blowfish-tools new <site>` oder [aktualisiere eine bestehende Website]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}}). Neuigkeiten stehen in den [Release Notes](https://github.com/nunocoracao/blowfish/releases/latest).
 
 **Du arbeitest mit einem Coding-Agent?** Führe in Claude Code `/plugin marketplace add nunocoracao/blowfish` und anschließend `/plugin install blowfish@blowfish` aus. Bei einem anderen Agent, der Projekt-Skills liest, kopiere den [`blowfish`-Skill-Ordner](https://github.com/nunocoracao/blowfish/tree/main/.claude/skills/blowfish) in deine Website nach `.claude/skills/blowfish/`.
 {{< /alert >}}

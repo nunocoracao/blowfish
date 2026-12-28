@@ -1,0 +1,44 @@
+{{/* The large first article of a magazine list. */}}
+{{ $page := . }}
+{{ $feature := partial "functions/feature-resource.html" . }}
+{{ $url := $feature.url }}
+{{ $srcset := "" }}
+{{ with $feature.resource }}
+  {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 480 800 1200) "src" 800) }}
+  {{ $url = $image.src }}
+  {{ $srcset = $image.srcset }}
+{{ end }}
+{{ $position := .Params.imagePositionFeature | default site.Params.imagePositionFeature | default site.Params.imagePosition }}
+{{ $fit := .Params.imageFitFeature | default site.Params.imageFitFeature }}
+<article class="article-link--lead group relative grid items-center gap-6 {{ if $url }}md:grid-cols-5 md:gap-10{{ end }}">
+  {{ with $url }}
+    <div class="relative aspect-[3/2] overflow-hidden rounded-xl md:col-span-3">
+      <img
+        src="{{ . }}"
+        {{ with $srcset }}srcset="{{ . }}" sizes="(min-width: 1280px) 600px, (min-width: 853px) 55vw, 90vw"{{ end }}
+        alt=""
+        decoding="async"
+        class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] motion-reduce:transition-none"
+        style="{{ with $position }}object-position: {{ . }};{{ end }}{{ with $fit }}object-fit: {{ . }};{{ end }}">
+    </div>
+  {{ end }}
+  <div class="md:col-span-2">
+    <a
+      {{ with .Params.externalUrl }}
+        href="{{ . }}" target="_blank" rel="external" data-new-tab-note="{{ i18n "article.opens_new_tab" }}"
+      {{ else }}
+        href="{{ .RelPermalink }}"
+      {{ end }}
+      class="not-prose before:absolute before:inset-0 decoration-primary-500 decoration-2 hover:underline hover:underline-offset-4">
+      <h2 class="text-balance text-3xl font-extrabold leading-tight tracking-tight text-neutral-900 dark:text-neutral lg:text-4xl">
+        {{ .Title | emojify }}
+      </h2>
+    </a>
+    <div class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+      {{ partial "article-meta/basic.html" . }}
+    </div>
+    {{ with partial "functions/card-text.html" (dict "page" .) | default (.Description | markdownify | plainify) }}
+      <p class="mt-3 text-lg leading-7 text-neutral-700 line-clamp-4 dark:text-neutral-300">{{ . }}</p>
+    {{ end }}
+  </div>
+</article>

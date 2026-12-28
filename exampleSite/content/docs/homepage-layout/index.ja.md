@@ -1,7 +1,7 @@
 ---
 title: "トップページのレイアウト"
 featureimage: "images/v3/homepage-layout.png"
-weight: 5
+weight: 50
 draft: false
 description: "Blowfish のトップページのレイアウト設定"
 slug: "homepage-layout"
@@ -58,6 +58,8 @@ Blowfish は柔軟なトップページのレイアウトを提供しており�
 
 カードレイアウトを有効にするには、`params.toml` 設定ファイルで `homepage.layout = "card"` と `homepage.homepageImage` を設定します。
 
+`content/_index.md` のフロントマターに `heroLead` または `heroButtons` を書くと、そのテキストとボタンが画像の横に並び、コンテンツはその下に全幅で表示されます。グリッドや多くのセクションを含むコンテンツに適しています。`heroImage` は `homepage.homepageImage` の代わりに使われます。各項目は[ランディングレイアウト](#ランディングレイアウト-landing)で説明しています。
+
 ## ランディングレイアウト (landing)
 
 ランディングレイアウトは、プロダクトサイト、ドキュメントハブ、そしてより強い第一印象を必要とする個人サイトのために設計されています。ページの冒頭には、ゆったりとしたエディトリアルなヒーロー（アイブロウ、ステートメントとなる見出し、リード文、コールトゥアクションボタン）が表示され、オプションでサイト全体の背景に溶け込む全幅のヒーロー画像を背面に配置でき、要素が順に現れるエントランスアニメーションが付いています。このアニメーションは、動きを減らす設定（reduced motion）を有効にしている訪問者に対しては自動的に無効になります。ヒーローより下はすべて標準の Markdown と Blowfish のショートコードなので、ページ全体の移植性と保守性が保たれます。
@@ -86,10 +88,27 @@ heroButtons:
 | ------------ | ----------- |
 | `heroCaption` | タイトルの上に表示される小さな大文字のアイブロウです。デフォルトは `params.Author.name` です。 |
 | `heroLead` | タイトルの下に表示されるリード文です。Markdown をサポートします。 |
-| `heroButtons` | コールトゥアクションボタンのリストです（`label`、`url`、およびオプションの `style`）。[`cta` ショートコード]({{< ref "shortcodes#cta-button" >}})と同じスタイルを使用します。 |
+| `heroButtons` | コールトゥアクションボタンのリストです（`label`、`url`、およびオプションの `style`）。[`cta` ショートコード]({{< ref "shortcodes-layout#cta-ボタン" >}})と同じスタイルを使用します。 |
 
 `_index.md` の Markdown 本文はヒーローの下に表示されるため、統計、フィーチャーグリッド、ステップなどのショートコードでページの残りの部分を構築できます。ランディングレイアウトは、[設定ドキュメント]({{< ref "configuration" >}})で説明されているサイト全体の `backgroundCanvas` オプションと相性が良いです。
 
+
+## エディトリアルレイアウト (editorial)
+
+エディトリアルレイアウトは、ブログや出版物向けの題字です。ロゴ、大きなタイトル、短い説明、著者を表示し、そのすぐ下に記事が続きます。
+
+有効にするには、`params.toml` 設定ファイルで次の値を設定します。`layout` 以外はすべて任意です。
+
+```toml
+[homepage]
+  layout = "editorial"
+  homepageImage = "img/logo.png" # logo
+  showRecent = true
+  showRecentTitle = false
+  magazineView = true
+```
+
+タイトルは `content/_index.md` から取得されます。その下のテキストは同じファイルの `heroLead`、なければ `description`、それもなければサイトの説明です。
 
 ## カスタムレイアウト
 
@@ -115,8 +134,12 @@ heroButtons:
 
 Blowfish は、記事にビジュアルサポートを簡単に追加できるように構築されています。Hugo の記事構造に慣れている場合は、記事フォルダ内に `feature*` で始まる画像ファイル (ほとんどすべての形式がサポートされていますが、`.png` または `.jpg` を推奨) を配置するだけです。それだけで、Blowfish はその画像をサイト内のサムネイルとして使用したり、ソーシャルプラットフォーム全体の <a target="_blank" href="https://oembed.com/">oEmbed</a> カードに使用したりできるようになります。
 
-詳細情報と例を確認したい場合は、[こちら]({{< ref "thumbnails" >}})にガイドがあります。
+詳細情報は[こちらのガイド]({{< ref "thumbnails" >}})にあります。例を見たい場合は[サンプル]({{< ref "thumbnail_sample" >}})をご覧ください。
 
 ## カードギャラリー
 
 Blowfish は、記事の標準リストをカードギャラリーとして表示することもサポートしています。これは、トップページの最新セクションとサイト全体の記事リストの両方で設定できます。トップページの場合は `homepage.cardView` と `homepage.cardViewScreenWidth` を使用し、リストの場合は `list.cardView` と `list.cardViewScreenWidth` を使用します。詳細については、[設定ドキュメント]({{< ref "configuration" >}})を確認し、ライブデモについてはトップページを確認してください。
+
+## マガジンリスト
+
+`magazineView` を使うと、最新の記事が大きな画像とタイトルで表示され、残りはカードで続きます。トップページ（`homepage.magazineView`）、セクション（`list.magazineView`）、ターム（`term.magazineView`）で使え、各セクションのフロントマターでも有効にできます。

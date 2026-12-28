@@ -2,7 +2,7 @@
 
 # Blowfish
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/6e5256d4-3148-4d69-879c-310341020fe9/deploy-status)](https://app.netlify.com/sites/snazzy-dango-efb2ec/deploys) [![Minimum Hugo Version](https://img.shields.io/static/v1?label=min-HUGO-version&message=0.162.0&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases/tag/v0.162.0) [![GitHub](https://img.shields.io/github/license/nunocoracao/blowfish)](https://github.com/nunocoracao/blowfish/blob/main/LICENSE) [![Blowfish](https://img.shields.io/badge/Hugo--Themes-@Blowfish-blue)](https://themes.gohugo.io/themes/blowfish/) [![code-size](https://img.shields.io/github/languages/code-size/nunocoracao/blowfish)](https://img.shields.io/github/languages/code-size/nunocoracao/blowfish)
+[![Netlify Status](https://api.netlify.com/api/v1/badges/6e5256d4-3148-4d69-879c-310341020fe9/deploy-status)](https://app.netlify.com/sites/snazzy-dango-efb2ec/deploys) [![Minimum Hugo Version](https://img.shields.io/static/v1?label=min-HUGO-version&message=0.169.0&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases/tag/v0.169.0) [![GitHub](https://img.shields.io/github/license/nunocoracao/blowfish)](https://github.com/nunocoracao/blowfish/blob/main/LICENSE) [![Blowfish](https://img.shields.io/badge/Hugo--Themes-@Blowfish-blue)](https://themes.gohugo.io/themes/blowfish/) [![code-size](https://img.shields.io/github/languages/code-size/nunocoracao/blowfish)](https://img.shields.io/github/languages/code-size/nunocoracao/blowfish)
 
 Blowfish là một theme mạnh mẽ và nhẹ cho [Hugo](https://gohugo.io). Theme được xây dựng bằng Tailwind CSS với thiết kế gọn gàng, tối giản, ưu tiên nội dung của bạn.
 
@@ -21,6 +21,7 @@ Blowfish là một theme mạnh mẽ và nhẹ cho [Hugo](https://gohugo.io). Th
 - Nhiều bảng màu (hoặc tự tùy biến hoàn toàn)
 - Chế độ tối (bật/tắt cố định hoặc tự động chuyển đổi kèm nút chuyển cho người dùng)
 - Nhiều bố cục trang chủ, gồm cả trang đích kiểu sản phẩm với ảnh hero, số liệu thống kê và lưới tính năng
+- Trang chủ kiểu biên tập và danh sách bài viết kiểu tạp chí
 - Header kính nổi với phím tắt tìm kiếm ⌘K / Ctrl+K
 - Canvas nền toàn cục, các hero mờ dần hòa vào nền khi cuộn trang
 - Thanh tiến độ đọc cho bài viết
@@ -44,22 +45,35 @@ Blowfish là một theme mạnh mẽ và nhẹ cho [Hugo](https://gohugo.io). Th
 - Hơn 40 shortcode, gồm Gallery, Timeline, thẻ GitHub, Carousel, Stats, lưới tính năng, Steps và nút CTA
 - Cú pháp GitHub Alerts, 15 loại, hỗ trợ thu gọn
 - Tích hợp Buymeacoffee
-- Tìm kiếm phía client trên toàn site, chạy bằng Fuse.js
+- Tìm kiếm phía client trên toàn site, chạy bằng Fuse.js hoặc chỉ mục tìm kiếm có sẵn của Hugo
 - Sơ đồ và trực quan hóa bằng Mermaid
 - Biểu đồ bằng Chart.js
 - Tích hợp TypeIt
 - Nhúng YouTube với cải thiện hiệu năng
 - Ký hiệu toán học bằng KaTeX
 - Biểu tượng SVG từ FontAwesome 6
-- Tự động đổi kích thước ảnh bằng Hugo Pipes
+- Tự động đổi kích thước ảnh và chuyển sang WebP bằng Hugo Pipes
 - Neo tiêu đề, mục lục, nút sao chép mã, nút bấm, huy hiệu và nhiều hơn nữa
 - Hỗ trợ HTML và Emoji trong bài viết 🎉
 - Thân thiện với SEO, có liên kết chia sẻ lên mạng xã hội
-- Hỗ trợ Fathom Analytics và Google Analytics
+- Hỗ trợ Fathom, Umami và Google Analytics
 - RSS feed, favicon và hỗ trợ bình luận
 - Tùy biến nâng cao bằng các định nghĩa màu và style Tailwind đơn giản
-- Tối ưu hiệu năng và khả năng truy cập, đạt điểm Lighthouse tuyệt đối
+- Nhanh và dễ tiếp cận: 98 đến 100 về hiệu năng di động và 100 về khả năng truy cập trong [các bài kiểm tra Lighthouse](#hiệu-năng) của chúng tôi
 - Tài liệu đầy đủ, cập nhật thường xuyên
+
+## Hiệu năng
+
+Blowfish chuyển ảnh của bạn sang WebP và gửi kích thước phù hợp cho từng màn hình mà không cần cấu hình. So sánh 3.15 với 3.16 về điểm hiệu năng di động Lighthouse, thời gian đến khi phần tử lớn nhất hiển thị (LCP) và dung lượng tải:
+
+| Trang | Điểm | LCP | Dung lượng tải |
+| --- | --- | --- | --- |
+| Tài liệu, trang chủ | 75 → 98 | 12,9 s → 2,3 s | 2,2 MB → 190 KB |
+| Tài liệu, Getting Started | 75 → 98 | 9,8 s → 2,3 s | 1,6 MB → 167 KB |
+| Blog nhỏ, trang chủ | 100 → 100 | 1,7 s → 1,7 s | 1,4 MB → 472 KB |
+| Blog nhỏ, bài viết | 99 → 100 | 1,8 s → 1,4 s | 115 KB → 71 KB |
+
+Giá trị trung vị của ba lần chạy trên máy cục bộ, đã chặn công cụ phân tích và Firebase. Điểm của bạn phụ thuộc vào hình ảnh, dịch vụ lưu trữ và script của bên thứ ba. [Bài viết về bản 3.16 (tiếng Anh)](https://blowfish.page/blog/202612-blowfish-v3-16/) giải thích cách kiểm tra.
 
 ---
 
@@ -90,7 +104,7 @@ Hoặc đơn giản là sao chép thư mục skill vào repository site của b�
 
 ### Bắt đầu nhanh với Blowfish Tools
 
-> **Lưu ý:** Hãy bảo đảm bạn đã cài **Node.js**, **Git** và **Hugo**, và đã tạo một dự án Hugo mới trước khi tiếp tục.
+> **Lưu ý:** Hãy bảo đảm bạn đã cài **Node.js**, **Git** và **Hugo**.
 
 Blowfish Tools là một CLI giúp bạn bắt đầu với Blowfish. Nó sẽ tạo dự án Hugo mới, cài theme và thiết lập các tệp cấu hình theme cho bạn. Vui lòng [báo cáo mọi vấn đề bạn gặp](https://github.com/nunocoracao/blowfish-tools).
 

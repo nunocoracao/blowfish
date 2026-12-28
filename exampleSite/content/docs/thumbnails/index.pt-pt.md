@@ -1,7 +1,7 @@
 ---
 title: "Miniaturas"
 featureimage: "images/v3/thumbnails.png"
-weight: 10
+weight: 100
 draft: false
 description: "Ative miniaturas para os seus artigos."
 slug: "thumbnails"
@@ -44,4 +44,24 @@ Depois só precisa de adicionar uma imagem como explicado anteriormente. Se quis
 
 ## Imagens hero
 
-As miniaturas serão utilizadas por predefinição como imagens hero dentro de cada artigo. Utilize o parâmetro global `article.showHero` ou o parâmetro front matter `showHero` para controlar esta funcionalidade em todo o site ou para cada publicação específica. Se quiser substituir o estilo da imagem hero, pode criar um ficheiro chamado `hero.html` em `./layouts/partials/` que substituirá o partial original do tema.
+As miniaturas também podem ser apresentadas como imagens hero dentro de cada artigo. Utilize o parâmetro global `article.showHero` ou o parâmetro front matter `showHero` para controlar esta funcionalidade em todo o site ou para cada publicação específica. Se quiser substituir o estilo da imagem hero, pode criar um ficheiro chamado `hero.html` em `./layouts/partials/` que substituirá o partial original do tema.
+
+## Escolher e recortar imagens
+
+As imagens hero e as miniaturas preenchem um espaço cuja forma muda com o ecrã, pelo que as margens são muitas vezes cortadas. Mantenha o motivo perto do centro e use uma imagem horizontal com pelo menos 1200 píxeis de largura.
+
+| Onde | Forma |
+| --- | --- |
+| Cartões e listas | Cerca de 3:2, recortada |
+| Hero `basic` | Larga e baixa, recortada |
+| Hero `big` | A forma da imagem, até uma altura máxima |
+| Hero `background` e `thumbAndBackground` | Toda a largura atrás do título, a mais recortada |
+
+Se for cortada a parte errada, defina qual deve ficar visível ou mostre a imagem inteira:
+
+```yaml
+imagePosition: "50% 20%"
+imageFit: "contain"
+imagePositionFeature: "left"
+imageFitFeature: "contain"
+```

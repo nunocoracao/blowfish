@@ -1,0 +1,33 @@
+{{- /*
+  Finds the feature image of a page: front matter, then page resources, then
+  the site default. Returns a dict with "resource", or "url" for a hotlink.
+  */ -}}
+{{- $page := . -}}
+{{- $resource := false -}}
+{{- $url := "" -}}
+{{- if not $page.Params.hideFeatureImage -}}
+  {{- with partial "functions/feature-image.html" $page -}}
+    {{- if or (hasPrefix . "http:") (hasPrefix . "https:") -}}
+      {{- if site.Params.hotlinkFeatureImage -}}
+        {{- $url = . -}}
+      {{- else -}}
+        {{- with resources.GetRemote . -}}{{- $resource = . -}}{{- end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- with or ($page.Resources.Get .) (resources.Get .) -}}{{- $resource = . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not (or $resource $url) -}}
+    {{- $images := $page.Resources.ByType "image" -}}
+    {{- range slice "*feature*" "*cover*" "*thumbnail*" -}}
+      {{- if not $resource -}}{{- with $images.GetMatch . -}}{{- $resource = . -}}{{- end -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not (or $resource $url) -}}
+    {{- with site.Store.Get "defaultFeaturedImage" -}}
+      {{- with .url -}}{{- $url = . -}}{{- end -}}
+      {{- if not $url -}}{{- with .obj -}}{{- $resource = . -}}{{- end -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict "resource" $resource "url" $url -}}

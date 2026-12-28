@@ -133,13 +133,13 @@ A maioria das <mark>salamandras</mark> são noturnas e caçam insetos, vermes e 
 
 ## Imagens
 
-Para além do [Shortcode Figure]({{< ref "../../docs/shortcodes#figure" >}}), pode definir imagens utilizando a seguinte sintaxe Markdown:
+Para além do [Shortcode Figure]({{< ref "../../docs/shortcodes-media#figure" >}}), pode definir imagens utilizando a seguinte sintaxe Markdown:
 
 ```md
 ![Texto alternativo](image.jpg "Legenda da imagem")
 ```
 
-![Texto alternativo](../../docs/shortcodes/abstract.jpg "Legenda da imagem")
+![Texto alternativo](../../docs/shortcodes-media/abstract.jpg "Legenda da imagem")
 
 Também pode utilizar os ['atributos Markdown'](https://gohugo.io/content-management/markdown-attributes/) do Hugo para adicionar atributos personalizados ao elemento HTML criado.
 Por exemplo, para definir a largura de uma imagem para 50%:
@@ -149,7 +149,7 @@ Por exemplo, para definir a largura de uma imagem para 50%:
 {style="width:50%;"}
 ```
 
-![Texto alternativo](../../docs/shortcodes/abstract.jpg "Legenda imagem metade da largura")
+![Texto alternativo](../../docs/shortcodes-media/abstract.jpg "Legenda imagem metade da largura")
 {style="width:50%;"}
 
 Note que a funcionalidade de 'atributos Markdown' requer configuração do renderizador Goldmark.

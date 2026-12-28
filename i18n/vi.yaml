@@ -1,4 +1,5 @@
 global:
+  learn_more: "Tìm hiểu thêm"
   language: "VI"
   language_menu: "Ngôn ngữ"
 
@@ -32,6 +33,10 @@ article:
     enable: "Bật zen mode"
     disable: "Tắt zen mode"
   opens_new_tab: "mở trong tab mới"
+  views_title: "Lượt xem"
+  likes_title: "Lượt thích"
+  like: "Thích"
+  remove_like: "Bỏ thích"
 
 a11y:
   title: "Cài đặt khả năng truy cập"
@@ -96,3 +101,16 @@ cookie_notice:
 
 kofi:
   support_me: "Ủng hộ tôi"
+
+carousel:
+  previous: "Trang chiếu trước"
+  next: "Trang chiếu tiếp theo"
+  pause: "Tạm dừng"
+  play: "Phát"
+  label: "Băng chuyền hình ảnh"
+
+layout_switcher:
+  eyebrow: "Khu vực dùng thử giao diện"
+  title: "Thử một bố cục trang chủ"
+  intro: "Cùng một nội dung trong mọi bố cục có sẵn của Blowfish. Chọn một bố cục để xem trước ngay tại đây."
+  docs: "Tài liệu về bố cục"

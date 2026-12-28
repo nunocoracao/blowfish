@@ -1,7 +1,7 @@
 ---
 title: "サムネイル"
 featureimage: "images/v3/thumbnails.png"
-weight: 10
+weight: 100
 draft: false
 description: "記事にサムネイル画像を設定する。"
 slug: "thumbnails"
@@ -44,4 +44,24 @@ content
 
 ## ヒーロー画像
 
-サムネイル画像は、デフォルトで各記事のヒーロー画像としても使用されます。サイト全体、または特定の記事ごとにこの機能を設定するには、`config/_default/params.toml` 内の `article.showHero`、または各記事のフロントマターパラメータ `showHero` を使用します。ヒーロー画像のスタイルを変更したい場合は、`./layouts/partials/` に `hero.html` というファイルを作成することで、テーマの元のパーシャルを上書きできます。
+サムネイル画像は、各記事のヒーロー画像としても表示できます。サイト全体、または特定の記事ごとにこの機能を設定するには、`config/_default/params.toml` 内の `article.showHero`、または各記事のフロントマターパラメータ `showHero` を使用します。ヒーロー画像のスタイルを変更したい場合は、`./layouts/partials/` に `hero.html` というファイルを作成することで、テーマの元のパーシャルを上書きできます。
+
+## 画像の選び方と切り抜き
+
+ヒーロー画像とサムネイルは、画面によって形が変わる枠を埋めるため、端が切り取られることがよくあります。被写体は中央付近に置き、幅 1200 ピクセル以上の横長の画像を使ってください。
+
+| 場所 | 形 |
+| --- | --- |
+| カードとリスト | 約 3:2、切り抜きあり |
+| ヒーロー `basic` | 横長で低い、切り抜きあり |
+| ヒーロー `big` | 画像の形のまま、最大の高さまで |
+| ヒーロー `background` と `thumbAndBackground` | タイトルの背後で幅いっぱい、最も大きく切り抜き |
+
+必要な部分が切れてしまう場合は、表示する位置を指定するか、画像全体を表示します。
+
+```yaml
+imagePosition: "50% 20%"
+imageFit: "contain"
+imagePositionFeature: "left"
+imageFitFeature: "contain"
+```

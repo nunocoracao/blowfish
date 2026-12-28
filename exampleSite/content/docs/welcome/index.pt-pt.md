@@ -1,7 +1,7 @@
 ---
 title: "Bem-vindo ao Blowfish"
 featureimage: "images/v3/welcome.png"
-weight: 1
+weight: 10
 draft: false
 description: "Crie um site Hugo rápido e expressivo com layouts flexíveis, ferramentas de conteúdo rico e um fluxo de trabalho preparado para agentes."
 lastmod: 2026-08-30
@@ -20,7 +20,7 @@ Crie um novo site com `npx blowfish-tools new <site>` e siga o [guia de instala�
 
 ## Crie o site que imagina
 
-O Blowfish oferece uma base sólida sem determinar o resultado. Escolha layouts de página inicial de perfil, landing, hero, cartões ou fundo. Defina cores, tipografia, navegação, modo escuro e apresentação de artigos na configuração do site. Use front matter quando uma página precisar de ser diferente.
+O Blowfish oferece uma base sólida sem determinar o resultado. Escolha entre os layouts de página inicial de perfil, landing, hero, cartão, fundo e outros. Defina cores, tipografia, navegação, modo escuro e apresentação de artigos na configuração do site. Use front matter quando uma página precisar de ser diferente.
 
 O seu conteúdo continua a ser Hugo portátil: Markdown, page bundles, taxonomias, menus e ficheiros de configuração no repositório. Não há editor proprietário nem dependência de plataforma.
 
@@ -32,7 +32,7 @@ O Blowfish também trata do que está à volta do conteúdo: imagens de destaque
 
 ## Para cada leitor
 
-Crie sites multilingues com conteúdo traduzido, menus por idioma e traduções de interface incluídas. O Blowfish suporta idiomas RTL e LTR no mesmo projeto, além de alternância de aparência, navegação responsiva e pesquisa acessível por teclado.
+Crie sites multilingues com conteúdo traduzido, menus por idioma e traduções de interface incluídas. O Blowfish suporta idiomas RTL e LTR no mesmo projeto, além de alternância de aparência, navegação responsiva e pesquisa acessível por teclado. As ligações com ícone do próprio tema, como as das redes sociais, de partilha e do menu, avisam os utilizadores de leitores de ecrã quando abrem um novo separador, tanto na etiqueta como na dica.
 
 Por baixo do capô, o Blowfish usa recursos atuais do Hugo e Tailwind CSS 4, mantendo o modelo de conteúdo e configuração claro e sob o seu controlo.
 

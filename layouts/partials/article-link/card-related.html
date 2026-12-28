@@ -1,17 +1,18 @@
 {{/* Used by
   1. layouts/partials/related.html (related articles in single page)
 */}}
-{{ $disableImageOptimization := site.Store.Get "disableImageOptimization" }}
 
 {{ $page := .Page }}
 {{ $featured := "" }}
 {{ $featuredURL := "" }}
+{{ $featuredSrcset := "" }}
 {{ $thumbnailAspectRatio := site.Params.thumbnailAspectRatio | default "1.5" }}
 {{ $thumbnailAspectRatio = replaceRE "[^0-9.]" "" $thumbnailAspectRatio }}
 {{ if eq $thumbnailAspectRatio "" }}{{ $thumbnailAspectRatio = "1.5" }}{{ end }}
 {{ $featureImageHover := site.Params.list.featureImageHover | default false }}
 {{ if isset .Params "featureImageHover" }}{{ $featureImageHover = .Params.featureImageHover }}{{ end }}
 {{ $featureImagePosition := .Params.imagePositionFeature | default site.Params.imagePositionFeature | default site.Params.imagePosition }}
+{{ $featureImageFit := .Params.imageFitFeature | default site.Params.imageFitFeature }}
 {{/* frontmatter */}}
 {{ with $page }}
   {{ $p := . }}
@@ -51,12 +52,9 @@
   {{/* generate image URL if not hotlink */}}
   {{ if not $featuredURL }}
     {{ with $featured }}
-      {{ $featuredURL = .RelPermalink }}
-      {{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
-        {{ with try (.Resize "600x") }}
-          {{ with .Value }}{{ $featuredURL = .RelPermalink }}{{ end }}
-        {{ end }}
-      {{ end }}
+      {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 600 900) "src" 600) }}
+      {{ $featuredURL = $image.src }}
+      {{ $featuredSrcset = $image.srcset }}
     {{ end }}
   {{ end }}
 {{ end }}
@@ -70,16 +68,17 @@
       style="--thumbnail-aspect-ratio: {{ $thumbnailAspectRatio }}">
       <img
         src="{{ . }}"
+        {{ with $featuredSrcset }}srcset="{{ . }}" sizes="(min-width: 853px) 360px, (min-width: 640px) 45vw, 90vw"{{ end }}
         alt="{{ $page.Title }}"
         loading="lazy"
         decoding="async"
         fetchpriority="low"
         class="nozoom not-prose absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {{ if $featureImageHover }}group-hover:scale-[1.03]{{ end }}"
-        {{ with $featureImagePosition }}style="object-position: {{ . }};"{{ end }} />
+        style="{{ with $featureImagePosition }}object-position: {{ . }};{{ end }}{{ with $featureImageFit }}object-fit: {{ . }};{{ end }}" />
     </div>
   {{ end }}
   {{ if and .Draft .Site.Params.article.showDraftLabel }}
-    <span class="absolute top-0 right-0 m-2">
+    <span class="absolute top-0 end-0 m-2">
       {{ partial "badge.html" (i18n "article.draft" | emojify) }}
     </span>
   {{ end }}
@@ -106,11 +105,10 @@
     <div class="text-sm text-neutral-500 dark:text-neutral-400">
       {{ partial "article-meta/basic.html" . }}
     </div>
-    {{ if .Params.showSummary | default (.Site.Params.list.showSummary | default false) }}
+    {{ with partial "functions/card-text.html" (dict "page" .) }}
       <div class="article-link__summary prose dark:prose-invert mt-1 line-clamp-5">
-        {{ .Summary | plainify }}
+        {{ . }}
       </div>
     {{ end }}
   </div>
-  <div class="px-6 pt-4 pb-2"></div>
 </article>

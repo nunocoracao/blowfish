@@ -1,7 +1,7 @@
 ---
 title: "Partials"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
 description: "All the partials available in Blowfish."
 slug: "partials"
@@ -105,6 +105,24 @@ To enable Seline Analytics support, simply provide your [Seline token](https://s
 
 If you wish to use a different analytics provider on your website you can also override the analytics partial and provide your own script. Simply create the file `layouts/partials/extend-head.html` in your project and it will automatically include it in the `<head>` of the website.
 
+### Asking for consent
+
+Set `requireConsent` to hold back the analytics providers above and Firebase until the reader agrees. Blowfish has no banner of its own: call `window.blowfishConsent` from the one you use.
+
+```toml
+# config/_default/params.toml
+requireConsent = true
+```
+
+```js
+window.blowfishConsent.grant();
+window.blowfishConsent.revoke();
+```
+
+The choice is stored in the browser and applies to later visits. `status()` returns `"granted"`, `"denied"` or `null`, and every choice sends a `blowfish:consent` event. After `revoke()`, scripts that are already running stop with the next page.
+
+The scripts have the type `text/plain` and `data-category="analytics"`, so banners that look for these attributes can also run them directly. Your own scripts in `extend-head.html` are held back if you give them the same two attributes.
+
 ## Comments
 
 To add comments to your articles, Blowfish includes support for a comments partial that is included at the base of each article page. Simply provide a `layouts/partials/comments.html` which contains the code required to display your chosen comments.
@@ -134,7 +152,7 @@ Alternatively, you can also completely override the default favicon behaviour an
 
 ## Icon
 
-Similar to the [icon shortcode]({{< ref "shortcodes#icon" >}}), you can include icons in your own templates and partials by using Blowfish's `icon.html` partial. The partial takes one parameter which is the name of the icon to be included.
+Similar to the [icon shortcode]({{< ref "shortcodes-text#icon" >}}), you can include icons in your own templates and partials by using Blowfish's `icon.html` partial. The partial takes one parameter which is the name of the icon to be included.
 
 **Example:**
 
@@ -146,7 +164,7 @@ Icons are populated using Hugo pipelines which makes them very flexible. Blowfis
 
 Custom icons can be added by providing your own icon assets in the `assets/icons/` directory of your project. The icon can then be referenced in the partial by using the SVG filename without the `.svg` extension.
 
-Icons can also be used in article content by calling the [icon shortcode]({{< ref "shortcodes#icon" >}}).
+Icons can also be used in article content by calling the [icon shortcode]({{< ref "shortcodes-text#icon" >}}).
 
 ## Extensions
 
@@ -154,7 +172,7 @@ Blowfish also provides for a number of extension partials that allow for expandi
 
 ### Article link
 
-If you wish to insert additional code after article links, create a `layouts/partials/extend-article-link.html` file. This is especially powerful when combined with the [`badge`]({{< ref "shortcodes#badge" >}}) shortcode which can be used to highlight metadata for certain articles.
+If you wish to insert additional code after article links, create a `layouts/partials/extend-article-link.html` file. This is especially powerful when combined with the [`badge`]({{< ref "shortcodes-text#badge" >}}) shortcode which can be used to highlight metadata for certain articles.
 
 ### Head and Footer
 

@@ -1,4 +1,5 @@
 global:
+  learn_more: "מידע נוסף"
   language: "HE"
   language_menu: "שפה"
 
@@ -23,6 +24,10 @@ article:
   reply_by_email: "השב בדוא\"ל"
   reply_to: "תגובה ל-{{ .Title }}"
   opens_new_tab: "נפתח בלשונית חדשה"
+  views_title: "צפיות"
+  likes_title: "לייקים"
+  like: "לייק"
+  remove_like: "הסרת לייק"
 
 a11y:
   title: "הגדרות נגישות"
@@ -87,3 +92,16 @@ cookie_notice:
 
 kofi:
   support_me: "תמכו בי"
+
+carousel:
+  previous: "השקופית הקודמת"
+  next: "השקופית הבאה"
+  pause: "השהיה"
+  play: "הפעלה"
+  label: "קרוסלת תמונות"
+
+layout_switcher:
+  eyebrow: "מגרש המשחקים של ערכת הנושא"
+  title: "נסו פריסה לדף הבית"
+  intro: "אותו תוכן בכל הפריסות המובנות של Blowfish. בחרו אחת כדי לראות אותה כאן."
+  docs: "תיעוד הפריסות"

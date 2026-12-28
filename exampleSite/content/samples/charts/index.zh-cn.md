@@ -10,7 +10,7 @@ type: 'sample'
 
 Blowfish 使用 `chart` 简码来调用 Chart.js。Blowfish 会自动为图表设置主题以匹配配置的 `colorScheme` 参数，但是可以使用 Chart.js 语法来自定义图表颜色。
 
-有关更多详细信息，请参阅 [图表简码]({{< ref "docs/shortcodes#chart" >}}) 文档。
+有关更多详细信息，请参阅 [图表简码]({{< ref "docs/shortcodes-code#图表" >}}) 文档。
 
 下面的示例是从 [Chart.js 官方文档](https://www.chartjs.org/docs/latest/samples) 中选取的一小部分。您还可以在 GitHub 上[查看页面源代码](https://raw.githubusercontent.com/nunocoracao/blowfish/main/exampleSite/content/samples/charts/index.md) 查看书写方式。
 

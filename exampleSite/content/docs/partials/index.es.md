@@ -1,7 +1,7 @@
 ---
 title: "Partials"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
 description: "Todos los partials disponibles en Blowfish."
 slug: "partials"
@@ -47,8 +47,14 @@ Para habilitar el soporte de Umami Analytics, simplemente proporciona tu [códig
 Si también utilizas la función de dominio personalizado de Umami y deseas servir su script desde tu dominio, también puedes proporcionar adicionalmente el valor de configuración `domain`. Si no proporcionas un valor `domain`, el script se cargará directamente desde el DNS de Umami (analytics.umami.is).
 Si quieres que el rastreador solo se ejecute en dominios específicos, puedes proporcionar el valor de configuración `dataDomains`. Si no proporcionas un valor `dataDomains`, el script se ejecutará en cualquier sitio web donde coincidan `domain` y `websiteid`. Si la variable de entorno `TRACKER_SCRIPT_NAME` está configurada, puedes especificar un nombre de script personalizado `scriptName`. Si no está configurada, coméntala o usa el valor predeterminado `script.js`.
 
+Si quieres respetar el ajuste Do Not Track del navegador de los usuarios, tienes que establecer `doNotTrack` en `true`. Blowfish no respeta el ajuste Do Not Track por defecto.
+
+Para habilitar Subresource Integrity (SRI) en el script de seguimiento de Umami, define el parámetro opcional `integrity` con un hash SHA-256, SHA-384 o SHA-512 válido. Blowfish añadirá automáticamente `crossorigin="anonymous"` cuando este parámetro esté configurado.
+
 {{< alert >}}
 **Nota:** Si habilitas Umami Analytics, Blowfish soportará [Umami Track Event](https://umami.is/docs/track-events) automáticamente. Si no deseas soportar Track Event, el parámetro `enableTrackEvent` debe establecerse en `false`.
+
+**SRI:** El servidor del script debe admitir CORS. Si el script original cambia, hay que actualizar el hash de integridad; de lo contrario, los navegadores bloquearán el script y el seguimiento dejará de funcionar.
 {{< /alert >}}
 
 ```toml
@@ -60,6 +66,8 @@ Si quieres que el rastreador solo se ejecute en dominios específicos, puedes pr
   dataDomains = "yoursite.com,yoursite2.com"
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
+  doNotTrack = false
+  # integrity = "sha384-YOUR_HASH"
   # beforeSend = "umamiBeforeSend"
 ```
 
@@ -97,13 +105,31 @@ Para habilitar el soporte de Seline Analytics, simplemente proporciona tu [token
 
 Si deseas usar un proveedor de analytics diferente en tu sitio web, también puedes sobrescribir el partial de analytics y proporcionar tu propio script. Simplemente crea el archivo `layouts/partials/extend-head.html` en tu proyecto y se incluirá automáticamente en el `<head>` del sitio web.
 
+### Pedir consentimiento
+
+Activa `requireConsent` para retener los proveedores de analytics anteriores y Firebase hasta que el lector acepte. Blowfish no incluye un banner propio: llama a `window.blowfishConsent` desde el que uses.
+
+```toml
+# config/_default/params.toml
+requireConsent = true
+```
+
+```js
+window.blowfishConsent.grant();
+window.blowfishConsent.revoke();
+```
+
+La elección se guarda en el navegador y vale para visitas posteriores. `status()` devuelve `"granted"`, `"denied"` o `null`, y cada elección envía un evento `blowfish:consent`. Tras `revoke()`, los scripts que ya están en marcha paran en la página siguiente.
+
+Los scripts tienen el tipo `text/plain` y `data-category="analytics"`, así que los banners que buscan esos atributos también pueden ejecutarlos. Tus propios scripts en `extend-head.html` se retienen si les pones los mismos atributos.
+
 ## Comentarios
 
 Para añadir comentarios a tus artículos, Blowfish incluye soporte para un partial de comentarios que se incluye en la base de cada página de artículo. Simplemente proporciona un `layouts/partials/comments.html` que contenga el código requerido para mostrar tus comentarios elegidos.
 
 Puedes usar ya sea la plantilla Disqus integrada de Hugo o proporcionar tu propio código personalizado. Consulta la [documentación de Hugo](https://gohugo.io/content-management/comments/) para más información.
 
-Una vez que se ha proporcionado el partial, el control más fino sobre dónde se muestran los comentarios se gestiona usando el parámetro `showComments`. Este valor puede establecerse a nivel de tema en el [archivo de configuración]({{< ref "configuration#theme-parameters" >}}) `params.toml`, o por artículo incluyéndolo en el [front matter]({{< ref "front-matter" >}}). El parámetro es `false` por defecto, por lo que debe establecerse en `true` en una de estas ubicaciones para que se muestren los comentarios.
+Una vez que se ha proporcionado el partial, el control más fino sobre dónde se muestran los comentarios se gestiona usando el parámetro `showComments`. Este valor puede establecerse a nivel de tema en el [archivo de configuración]({{< ref "configuration#parámetros-del-tema" >}}) `params.toml`, o por artículo incluyéndolo en el [front matter]({{< ref "front-matter" >}}). El parámetro es `false` por defecto, por lo que debe establecerse en `true` en una de estas ubicaciones para que se muestren los comentarios.
 
 ## Favicons
 
@@ -126,7 +152,7 @@ Alternativamente, también puedes sobrescribir completamente el comportamiento p
 
 ## Icon
 
-Similar al [shortcode icon]({{< ref "shortcodes#icon" >}}), puedes incluir iconos en tus propios templates y partials usando el partial `icon.html` de Blowfish. El partial toma un parámetro que es el nombre del icono a incluir.
+Similar al [shortcode icon]({{< ref "shortcodes-text#icon" >}}), puedes incluir iconos en tus propios templates y partials usando el partial `icon.html` de Blowfish. El partial toma un parámetro que es el nombre del icono a incluir.
 
 **Ejemplo:**
 
@@ -138,7 +164,7 @@ Los iconos se rellenan usando pipelines de Hugo, lo que los hace muy flexibles. 
 
 Se pueden añadir iconos personalizados proporcionando tus propios recursos de iconos en el directorio `assets/icons/` de tu proyecto. El icono puede luego referenciarse en el partial usando el nombre del archivo SVG sin la extensión `.svg`.
 
-Los iconos también pueden usarse en el contenido de artículos llamando al [shortcode icon]({{< ref "shortcodes#icon" >}}).
+Los iconos también pueden usarse en el contenido de artículos llamando al [shortcode icon]({{< ref "shortcodes-text#icon" >}}).
 
 ## Extensiones
 
@@ -146,7 +172,7 @@ Blowfish también proporciona varios partials de extensión que permiten ampliar
 
 ### Enlace de artículo
 
-Si deseas insertar código adicional después de los enlaces de artículos, crea un archivo `layouts/partials/extend-article-link.html`. Esto es especialmente poderoso cuando se combina con el shortcode [`badge`]({{< ref "shortcodes#badge" >}}) que puede usarse para resaltar metadatos de ciertos artículos.
+Si deseas insertar código adicional después de los enlaces de artículos, crea un archivo `layouts/partials/extend-article-link.html`. Esto es especialmente poderoso cuando se combina con el shortcode [`badge`]({{< ref "shortcodes-text#badge" >}}) que puede usarse para resaltar metadatos de ciertos artículos.
 
 ### Head y Footer
 

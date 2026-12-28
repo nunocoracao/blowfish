@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <meta name="theme-color">
+  {{/* The icon licence asks for credit in the pages that use the icons. A meta tag survives minification. */}}
+  <meta name="icon-attribution" content="Icons from Font Awesome Free (https://fontawesome.com), licence CC BY 4.0 (https://fontawesome.com/license/free)">
 
   {{/* Title */}}
   {{ if .IsHome }}
@@ -79,17 +81,26 @@
   {{ end }}
 
   {{/* Social */}}
-  {{ template "_internal/opengraph.html" . }}
-  {{ template "_internal/twitter_cards.html" . }}
+  {{ $featureSocialImage := partial "functions/social-image.html" . }}
+  {{ if $featureSocialImage }}
+    {{ $social := printf "%s%s" (partial "opengraph.html" .) (partial "twitter_cards.html" .) }}
+    {{ replaceRE `<meta (property="og:image"|name="twitter:(image|card)")[^>]*>\s*` "" $social | safeHTML }}
+    <meta property="og:image" content="{{ $featureSocialImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ $featureSocialImage }}">
+  {{ else }}
+    {{ template "_internal/opengraph.html" . }}
+    {{ template "_internal/twitter_cards.html" . }}
+  {{ end }}
   {{/* Use defaultSocialImage if feature image does not exist */}}
   {{ $featureImage := "" }}
   {{ $pageImages := .Resources.ByType "image" }}
-  {{ range slice "*featured*" "*cover*" "*thumbnail*" }}
+  {{ range slice "*feature*" "*cover*" "*thumbnail*" }}
     {{ if not $featureImage }}
       {{ $featureImage = $pageImages.GetMatch . }}
     {{ end }}
   {{ end }}
-  {{ if not $featureImage }}
+  {{ if not (or $featureImage $featureSocialImage) }}
     {{ with .Site.Params.defaultSocialImage }}
       {{ $socialImage := "" }}
       {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
@@ -193,9 +204,12 @@
     {{ $jsResources = $jsResources | append (resources.Get "js/scroll-to-top.js") }}
   {{ end }}
   {{ if .Site.Params.enableSearch | default false }}
-    {{ $fuseRaw := resources.Get "lib/fuse/fuse.min.cjs" }}
-    {{ $fuse := resources.FromString "lib/fuse/fuse.min.js" (replace $fuseRaw.Content "module.exports=" "window.Fuse=") }}
-    {{ $jsResources = $jsResources | append $fuse | append (resources.Get "js/search.js") }}
+    {{ if not (partial "functions/search-client.html" .) }}
+      {{ $fuseRaw := resources.Get "lib/fuse/fuse.min.cjs" }}
+      {{ $fuse := resources.FromString "lib/fuse/fuse.min.js" (replace $fuseRaw.Content "module.exports=" "window.Fuse=") }}
+      {{ $jsResources = $jsResources | append $fuse }}
+    {{ end }}
+    {{ $jsResources = $jsResources | append (resources.Get "js/search.js") }}
   {{ end }}
   {{ if .Site.Params.enableCodeCopy | default false }}
     {{ $jsResources = $jsResources | append (resources.Get "js/code.js") }}
@@ -219,6 +233,15 @@
       data-copied="{{ i18n "code.copied" }}"></script>
   {{ end }}
 
+  {{ if .Site.Params.requireConsent | default false }}
+    {{ $jsConsent := resources.Get "js/consent.js" | resources.Minify | resources.Fingerprint $alg }}
+    <script
+      defer
+      type="text/javascript"
+      src="{{ $jsConsent.RelPermalink }}"
+      integrity="{{ $jsConsent.Data.Integrity }}"></script>
+  {{ end }}
+
   {{/* Conditional loaded resources */}}
   {{ partial "vendor.html" . }}
 
@@ -237,7 +260,7 @@
 
   {{/* Analytics */}}
   {{ if hugo.IsProduction }}
-    {{ partial "analytics/main.html" . }}
+    {{ partial "functions/require-consent.html" (partial "analytics/main.html" .) }}
   {{ end }}
 
   {{/* Extend head - eg. for custom analytics scripts, etc. */}}

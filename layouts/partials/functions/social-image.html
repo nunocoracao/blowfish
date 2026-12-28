@@ -1,0 +1,24 @@
+{{- /*
+  The image for link previews when the front matter names a feature image: a
+  1200px wide JPEG, since social networks skip SVG and large files. Returns ""
+  when Hugo's own Open Graph template already finds the right image.
+  */ -}}
+{{- $url := "" -}}
+{{- if and (partial "functions/feature-image.html" .) (not .Params.images) -}}
+  {{- $feature := partial "functions/feature-resource.html" . -}}
+  {{- $url = $feature.url -}}
+  {{- with $feature.resource -}}
+    {{- if and (eq .MediaType.MainType "image") (ne .MediaType.SubType "svg") -}}
+      {{- $image := . -}}
+      {{- if and (not site.Params.disableImageOptimization) (in (slice "jpeg" "png" "webp") .MediaType.SubType) -}}
+        {{- if gt .Width 1200 -}}
+          {{- $image = .Resize "1200x jpg q85" -}}
+        {{- else if ne .MediaType.SubType "jpeg" -}}
+          {{- $image = .Resize (printf "%dx jpg q85" .Width) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $url = $image.Permalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

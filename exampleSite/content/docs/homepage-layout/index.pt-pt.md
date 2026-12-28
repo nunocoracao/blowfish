@@ -1,7 +1,7 @@
 ---
 title: "Layout da Página Inicial"
 featureimage: "images/v3/homepage-layout.png"
-weight: 5
+weight: 50
 draft: false
 description: "Configuração do layout da página inicial no tema Blowfish."
 slug: "homepage-layout"
@@ -20,7 +20,7 @@ O layout predefinido é o layout de perfil, que é ótimo para sites pessoais e 
 
 {{< figure src="img/home-profile.png" class="thumbnailshadow" >}}
 
-As informações do autor são fornecidas no ficheiro de configuração de idiomas. Consulte as secções [Primeiros Passos]({{< ref "getting-started" >}}) e [Configuração de Idioma]({{< ref "configuration##language-and-i18n" >}}) para detalhes dos parâmetros.
+As informações do autor são fornecidas no ficheiro de configuração de idiomas. Consulte as secções [Primeiros Passos]({{< ref "getting-started" >}}) e [Configuração de Idioma]({{< ref "configuration#idioma-e-i18n" >}}) para detalhes dos parâmetros.
 
 Além disso, qualquer conteúdo Markdown fornecido no conteúdo da página inicial será colocado abaixo do perfil do autor. Isto permite flexibilidade extra para apresentar uma biografia ou outro conteúdo personalizado utilizando shortcodes.
 
@@ -58,6 +58,8 @@ O layout de cartão é uma extensão do layout de página. Fornece o mesmo níve
 
 Para ativar o layout Cartão, defina `homepage.layout = "card"` e `homepage.homepageImage` no ficheiro de configuração `params.toml`.
 
+Com `heroLead` ou `heroButtons` no front matter de `content/_index.md`, esse texto e esses botões ficam ao lado da imagem e o seu conteúdo ocupa toda a largura abaixo. Adequa-se a conteúdo com grelhas ou muitas secções. `heroImage` substitui `homepage.homepageImage`. Estes campos estão descritos no [layout Landing](#layout-landing).
+
 ## Layout Landing
 
 O layout Landing foi pensado para sites de produto, hubs de documentação e sites pessoais que precisam de uma abertura mais marcante. Abre com um hero espaçoso e editorial — legenda (eyebrow), título de destaque, parágrafo introdutório e botões de call-to-action — opcionalmente apoiado por uma imagem hero de largura total que se dissolve no fundo global, com uma animação de entrada faseada que é automaticamente desativada para os visitantes que preferem movimento reduzido. Tudo o que está abaixo do hero é Markdown padrão e shortcodes do Blowfish, pelo que a página completa se mantém portátil e fácil de manter.
@@ -86,10 +88,26 @@ heroButtons:
 | ------------ | ----------- |
 | `heroCaption` | Pequena legenda (eyebrow) em maiúsculas acima do título. A predefinição é `params.Author.name`. |
 | `heroLead` | Parágrafo introdutório apresentado sob o título. Suporta Markdown. |
-| `heroButtons` | Lista de botões de call-to-action (`label`, `url` e `style` opcional). Utiliza o mesmo estilo do [shortcode `cta`]({{< ref "shortcodes#cta-button" >}}). |
+| `heroButtons` | Lista de botões de call-to-action (`label`, `url` e `style` opcional). Utiliza o mesmo estilo do [shortcode `cta`]({{< ref "shortcodes-layout#cta-button" >}}). |
 
 O corpo Markdown de `_index.md` é apresentado abaixo do hero, pelo que estatísticas, grelhas de funcionalidades, passos e quaisquer outros shortcodes podem construir o resto da página. O layout Landing combina bem com a opção `backgroundCanvas` aplicada a todo o site, descrita na [documentação de configuração]({{< ref "configuration" >}}).
 
+## Layout Editorial
+
+O layout Editorial é um cabeçalho para blogues e publicações: um logótipo, um título grande, uma descrição curta e o autor, com os seus artigos logo abaixo.
+
+Para o ativar, defina estes valores no ficheiro de configuração `params.toml`. Todos são opcionais, exceto `layout`.
+
+```toml
+[homepage]
+  layout = "editorial"
+  homepageImage = "img/logo.png" # logo
+  showRecent = true
+  showRecentTitle = false
+  magazineView = true
+```
+
+O título vem de `content/_index.md`. O texto abaixo é o `heroLead` do mesmo ficheiro, ou então a sua `description`, ou então a descrição do site.
 
 ## Layout personalizado
 
@@ -120,3 +138,7 @@ O Blowfish foi construído para facilitar a adição de suporte visual aos seus 
 ## Galeria de cartões
 
 O Blowfish também suporta apresentar as listas padrão de artigos como galerias de cartões. Pode configurar isto tanto para a secção de recentes na página inicial quanto para listas de artigos em todo o seu site. Para a página inicial, pode utilizar `homepage.cardView` e `homepage.cardViewScreenWidth`; e para listas, utilize `list.cardView` e `list.cardViewScreenWidth`. Consulte a [documentação de configuração]({{< ref "configuration" >}}) para mais detalhes, e a página inicial para uma demonstração ao vivo.
+
+## Listas em estilo revista
+
+Com `magazineView`, o artigo mais recente recebe uma imagem e um título grandes, e os restantes seguem como cartões. Está disponível para a página inicial (`homepage.magazineView`), as secções (`list.magazineView`) e os termos (`term.magazineView`), e cada secção pode ativá-lo no seu front matter.

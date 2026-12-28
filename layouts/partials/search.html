@@ -4,6 +4,7 @@
   aria-modal="true"
   aria-label="{{ i18n "search.input_placeholder" }}"
   class="invisible fixed inset-0 flex h-screen w-screen cursor-default flex-col bg-neutral-500/50 p-4 backdrop-blur-sm dark:bg-neutral-900/50 sm:p-6 md:p-[10vh] lg:p-[12vh] z-500"
+  {{ with partial "functions/search-client.html" . }}data-client="{{ . }}"{{ end }}
   data-url="{{ "" | relLangURL }}">
   <div
     id="search-modal"

@@ -1,4 +1,5 @@
-<article class="relative isolate overflow-hidden">
+{{/* No isolate here: the fixed image must stay behind the site header. */}}
+<article class="relative overflow-hidden">
   {{ $heroImage := .Params.heroImage | default site.Params.homepage.homepageImage }}
   {{ $heroImg := "" }}
   {{ with $heroImage }}
@@ -12,9 +13,13 @@
     <div
       id="landing-hero-background"
       class="hero-canvas-fade nozoom fixed inset-x-0 top-0 -z-10 h-[640px]">
+      {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (partial "functions/background-widths.html" 1920)) }}
+      {{ $aspect := 1.5 }}
+      {{ with $image.height }}{{ $aspect = div (float $image.width) . }}{{ end }}
       <img
         class="absolute inset-0 h-full w-full object-cover"
-        src="{{ .RelPermalink }}"
+        src="{{ $image.src }}"
+        {{ with $image.srcset }}srcset="{{ . }}" sizes="max(100vw, {{ mul 640 $aspect | math.Round }}px)"{{ end }}
         role="presentation"
         loading="eager"
         decoding="async"
@@ -33,12 +38,12 @@
   <section class="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
     <div class="mx-auto max-w-4xl text-center">
       {{ with .Params.heroCaption | default .Site.Params.Author.name }}
-        <p class="landing-rise mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-primary-600 dark:text-primary-400">
+        <p class="landing-rise mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-primary-600 dark:text-primary-300">
           {{ . | markdownify }}
         </p>
       {{ end }}
       {{ with .Title }}
-        <h1 class="landing-rise landing-rise-1 text-balance text-5xl font-black leading-[1.05] tracking-tighter text-neutral-900 dark:text-white sm:text-7xl">
+        <h1 class="landing-rise landing-rise-1 text-balance text-5xl font-black leading-[1.05] tracking-tight text-neutral-900 dark:text-white sm:text-7xl">
           {{ . | emojify }}
         </h1>
       {{ end }}
@@ -54,7 +59,7 @@
           {{ end }}
         </div>
       {{ end }}
-      <section class="landing-rise landing-rise-4 prose prose-lg mx-auto mt-10 max-w-3xl text-left dark:prose-invert sm:text-center">
+      <section class="landing-rise landing-rise-4 prose prose-lg mx-auto mt-10 max-w-none text-center dark:prose-invert [&>ol]:mx-auto [&>ol]:max-w-3xl [&>p]:mx-auto [&>p]:max-w-3xl [&>ul]:mx-auto [&>ul]:max-w-3xl">
         {{ .Content }}
       </section>
     </div>

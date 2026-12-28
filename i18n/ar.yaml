@@ -1,4 +1,5 @@
 global:
+  learn_more: "اعرف المزيد"
   language: "AR"
   language_menu: "اللغة"
 
@@ -29,6 +30,10 @@ article:
   reply_by_email: "الرد عبر البريد الإلكتروني"
   reply_to: "رد على {{ .Title }}"
   opens_new_tab: "يفتح في لسان جديد"
+  views_title: "المشاهدات"
+  likes_title: "الإعجابات"
+  like: "أعجبني"
+  remove_like: "إزالة الإعجاب"
 
 a11y:
   title: "إعدادات إمكانية الوصول"
@@ -93,3 +98,16 @@ cookie_notice:
 
 kofi:
   support_me: "ادعمني"
+
+carousel:
+  previous: "الشريحة السابقة"
+  next: "الشريحة التالية"
+  pause: "إيقاف مؤقت"
+  play: "تشغيل"
+  label: "عرض صور"
+
+layout_switcher:
+  eyebrow: "ساحة تجربة القالب"
+  title: "جرّب تخطيطًا للصفحة الرئيسية"
+  intro: "المحتوى نفسه بكل تخطيطات Blowfish المدمجة. اختر واحدًا لمعاينته هنا."
+  docs: "توثيق التخطيطات"

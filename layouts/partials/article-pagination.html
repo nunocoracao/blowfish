@@ -18,7 +18,7 @@
                 <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;{{ $prev.Title | emojify }}
               </span>
             </a>
-            {{ if .Params.showDate | default (.Site.Params.article.showDate | default true) }}
+            {{ if and (.Params.showDate | default (.Site.Params.article.showDate | default true)) (not $prev.Date.IsZero) }}
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
                 {{ partial "meta/date.html" $prev.Date }}
               </span>
@@ -34,7 +34,7 @@
                 {{ $next.Title | emojify }}&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
-            {{ if .Params.showDate | default (.Site.Params.article.showDate | default true) }}
+            {{ if and (.Params.showDate | default (.Site.Params.article.showDate | default true)) (not $next.Date.IsZero) }}
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
                 {{ partial "meta/date.html" $next.Date }}
               </span>

@@ -9,7 +9,7 @@ type: 'sample'
 
 Mermaid-Diagramme werden in Blowfish mit dem `mermaid`-Shortcode unterstützt. Umschließen Sie einfach das Diagramm-Markup mit dem Shortcode. Blowfish passt Mermaid-Diagramme automatisch an den konfigurierten `colorScheme`-Parameter an.
 
-Weitere Details finden Sie in der [Mermaid-Shortcode]({{< ref "docs/shortcodes#mermaid" >}})-Dokumentation.
+Weitere Details finden Sie in der [Mermaid-Shortcode]({{< ref "docs/shortcodes-code#mermaid" >}})-Dokumentation.
 
 Die folgenden Beispiele sind eine kleine Auswahl aus der [offiziellen Mermaid-Dokumentation](https://mermaid-js.github.io/mermaid/). Sie können auch [den Seitenquelltext](https://raw.githubusercontent.com/nunocoracao/blowfish/main/exampleSite/content/samples/diagrams-flowcharts/index.md) auf GitHub einsehen.
 

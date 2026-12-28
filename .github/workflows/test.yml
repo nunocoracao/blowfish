@@ -25,3 +25,30 @@ jobs:
         run:
           hugo --minify --themesDir ../.. --baseURL
           https://nunocoracao.github.io/blowfish/
+
+  # A site with nothing but the theme and a few pages, on the oldest supported
+  # Hugo and the newest one. Any warning fails the build.
+  minimal:
+    name: Build Minimal Site (${{ matrix.hugo }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        hugo: [min, latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check the documented minimum Hugo version
+        id: version
+        run: |
+          min="$(./scripts/check-min-hugo.sh)"
+          echo "min=$min" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3.3.0
+        with:
+          hugo-version: ${{ matrix.hugo == 'min' && steps.version.outputs.min || 'latest' }}
+
+      - name: Build
+        run: ./scripts/build-minimal-site.sh

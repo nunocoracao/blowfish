@@ -1,0 +1,12 @@
+users:
+  filter: "種類でサイトを絞り込む"
+  all: "すべて"
+  types:
+    personal_site: "個人サイト"
+    blog: "ブログ"
+    portfolio: "ポートフォリオ"
+    business: "ビジネス"
+    project: "プロジェクト"
+    community: "コミュニティ"
+    education: "教育"
+    photography: "写真"

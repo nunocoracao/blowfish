@@ -1,7 +1,7 @@
 ---
 title: "Alojamiento y despliegue"
 featureimage: "images/v3/publishing-system.png"
-weight: 14
+weight: 140
 draft: false
 description: "Aprende cómo desplegar un sitio Blowfish."
 slug: "hosting-deployment"
@@ -102,11 +102,11 @@ Luego en la raíz del repositorio de tu sitio, crea un archivo `netlify.toml`:
   TZ = "UTC"  # Establecer a la zona horaria preferida
 
 [context.production.environment]
-  HUGO_VERSION = "0.104.1"
+  HUGO_VERSION = "0.173.1"
   HUGO_ENV = "production"
 
 [context.deploy-preview.environment]
-  HUGO_VERSION = "0.104.1"
+  HUGO_VERSION = "0.173.1"
 ```
 
 Esta configuración asume que estás desplegando Blowfish como un módulo de Hugo. Si has instalado el tema usando otro método, cambia el comando de construcción simplemente a `hugo --gc --minify -b $URL`.

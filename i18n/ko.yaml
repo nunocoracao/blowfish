@@ -1,4 +1,5 @@
 global:
+  learn_more: "자세히 알아보기"
   language: "KO"
   language_menu: "언어"
 
@@ -29,6 +30,10 @@ article:
   reply_by_email: "이메일로 답장"
   reply_to: "{{ .Title }}에 대한 답장"
   opens_new_tab: "새 탭에서 열림"
+  views_title: "조회수"
+  likes_title: "좋아요 수"
+  like: "좋아요"
+  remove_like: "좋아요 취소"
 
 a11y:
   title: "접근성 설정"
@@ -93,3 +98,16 @@ cookie_notice:
 
 kofi:
   support_me: "후원하기"
+
+carousel:
+  previous: "이전 슬라이드"
+  next: "다음 슬라이드"
+  pause: "일시정지"
+  play: "재생"
+  label: "이미지 캐러셀"
+
+layout_switcher:
+  eyebrow: "테마 체험"
+  title: "홈페이지 레이아웃을 사용해 보세요"
+  intro: "같은 콘텐츠를 Blowfish의 모든 기본 레이아웃으로 볼 수 있습니다. 하나를 선택하면 바로 여기에서 미리 볼 수 있습니다."
+  docs: "레이아웃 문서"

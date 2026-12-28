@@ -1,4 +1,5 @@
 global:
+  learn_more: "เรียนรู้เพิ่มเติม"
   language: "TH"
   language_menu: "ภาษา"
 
@@ -32,6 +33,10 @@ article:
     enable: "เปิดโหมดเซน"
     disable: "ปิดโหมดเซน"
   opens_new_tab: "เปิดในแท็บใหม่"
+  views_title: "การเข้าชม"
+  likes_title: "ถูกใจ"
+  like: "ถูกใจ"
+  remove_like: "เลิกถูกใจ"
 
 a11y:
   title: "การตั้งค่าการเข้าถึง"
@@ -98,3 +103,16 @@ cookie_notice:
 
 kofi:
   support_me: "สนับสนุน"
+
+carousel:
+  previous: "สไลด์ก่อนหน้า"
+  next: "สไลด์ถัดไป"
+  pause: "หยุดชั่วคราว"
+  play: "เล่น"
+  label: "ภาพสไลด์"
+
+layout_switcher:
+  eyebrow: "พื้นที่ทดลองธีม"
+  title: "ลองเลย์เอาต์หน้าแรก"
+  intro: "เนื้อหาเดียวกันในทุกเลย์เอาต์ที่มีมาใน Blowfish เลือกหนึ่งแบบเพื่อดูตัวอย่างได้ที่นี่"
+  docs: "เอกสารเกี่ยวกับเลย์เอาต์"

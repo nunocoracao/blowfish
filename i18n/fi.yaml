@@ -1,4 +1,5 @@
 global:
+  learn_more: "Lue lisää"
   language: "FI"
   language_menu: "Kieli"
 
@@ -23,6 +24,10 @@ article:
   reply_by_email: "Vastaa sähköpostitse"
   reply_to: "Vastaus: {{ .Title }}"
   opens_new_tab: "avautuu uuteen välilehteen"
+  views_title: "Katselukerrat"
+  likes_title: "Tykkäykset"
+  like: "Tykkää"
+  remove_like: "Poista tykkäys"
 
 a11y:
   title: "Esteettömyysasetukset"
@@ -87,3 +92,16 @@ cookie_notice:
 
 kofi:
   support_me: "Tue minua"
+
+carousel:
+  previous: "Edellinen kuva"
+  next: "Seuraava kuva"
+  pause: "Keskeytä"
+  play: "Toista"
+  label: "Kuvakaruselli"
+
+layout_switcher:
+  eyebrow: "Teeman kokeilualue"
+  title: "Kokeile etusivun asettelua"
+  intro: "Sama sisältö kaikissa Blowfishin sisäänrakennetuissa asetteluissa. Valitse yksi, niin näet sen tässä."
+  docs: "Asettelujen dokumentaatio"

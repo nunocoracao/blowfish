@@ -1,9 +1,9 @@
 ---
 title: "コンテンツの例"
 featureimage: "images/v3/content-examples.png"
-weight: 11
+weight: 110
 draft: false
-description: "Blowfish で利用可能なすべてのパーシャル。"
+description: "Blowfish サイトのための実用的なコンテンツ例。"
 slug: "content-examples"
 tags: ["content", "example"]
 series: ["Documentation"]
@@ -95,7 +95,7 @@ _この例では、特別な `cascade` パラメータを使用して、この�
 
 |                  |                                  |
 | ---------------- | -------------------------------- |
-| **リストレイアウト:** | `layouts/_default/taxonomy.html` |
+| **リストレイアウト:** | `layouts/_default/terms.html` |
 | **タームレイアウト:** | `layouts/_default/term.html`     |
 | **コンテンツ:**     | `content/../_index.md`           |
 

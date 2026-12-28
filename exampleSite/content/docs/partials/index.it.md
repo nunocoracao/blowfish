@@ -1,22 +1,22 @@
 ---
 title: "Partials"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
-description: "All the partials available in Blowfish."
+description: "Tutti i partial disponibili in Blowfish."
 slug: "partials"
 tags: ["partials", "analytics", "privacy", "comments", "favicons", "icon", "docs"]
-series: ["Documentation"]
+series: ["Documentazione"]
 series_order: 9
 ---
 
 ## Analytics
 
-Blowfish provides built-in support for Fathom Analytics and Google Analytics. Fathom is a paid alternative to Google Analytics that respects user privacy.
+Blowfish offre il supporto integrato per Fathom Analytics, Google Analytics e Umami Analytics. Fathom è un'alternativa a pagamento a Google Analytics che rispetta la privacy degli utenti.
 
 ### Fathom Analytics
 
-To enable Fathom Analytics support, simply provide your Fathom site code in the `config/_default/params.toml` file. If you also use the custom domain feature of Fathom and would like to serve their script from your domain, you can also additionally provide the `domain` configuration value. If you don't provide a `domain` value, the script will load directly from Fathom DNS.
+Per abilitare il supporto a Fathom Analytics, inserisci il codice del tuo sito Fathom nel file `config/_default/params.toml`. Se usi anche la funzionalità di dominio personalizzato di Fathom e vuoi servire lo script dal tuo dominio, puoi indicare in aggiunta il valore di configurazione `domain`. Se non indichi un valore per `domain`, lo script viene caricato direttamente dal DNS di Fathom.
 
 ```toml
 # config/_default/params.toml
@@ -28,9 +28,9 @@ To enable Fathom Analytics support, simply provide your Fathom site code in the 
 
 ### Google Analytics
 
-Google Analytics support is provided through the internal Hugo partial. Simply provide the `googleAnalytics` key in the `config/_default/hugo.toml` file and the script will be added automatically.
+Il supporto a Google Analytics è fornito dal partial interno di Hugo. Inserisci la chiave `googleAnalytics` nel file `config/_default/hugo.toml` e lo script verrà aggiunto automaticamente.
 
-Both version 3 (analytics.js) and version 4 (gtag.js) are supported, based on the configuration value provided:
+Sono supportate sia la versione 3 (analytics.js) sia la versione 4 (gtag.js), in base al valore di configurazione indicato:
 
 ```toml
 # config/_default/hugo.toml
@@ -43,16 +43,18 @@ googleAnalytics = "G-MEASUREMENT_ID"
 
 ### Umami Analytics
 
-To enable Umami Analytics support, simply provide your [Umami tracking code](https://umami.is/docs/collect-data) in the `config/_default/params.toml` file.
-If you also use the custom domain feature of Umami and would like to serve their script from your domain, you can also additionally provide the `domain` configuration value. If you don't provide a `domain` value, the script will load directly from Umami DNS (analytics.umami.is).
-If you want the tracker to only run on specific domains, you can provide the `dataDomains` configuration value. If you don't provide a `dataDomains` value, the script will run on any website where the `domain` and`websiteid` match. If the environment variable `TRACKER_SCRIPT_NAME` is configured, you can specify a custom script name `scriptName`. If it is not configured, either comment it out or use the default `script.js`.
+Per abilitare il supporto a Umami Analytics, inserisci il tuo [codice di tracciamento Umami](https://umami.is/docs/collect-data) nel file `config/_default/params.toml`.
+Se usi anche la funzionalità di dominio personalizzato di Umami e vuoi servire lo script dal tuo dominio, puoi indicare in aggiunta il valore di configurazione `domain`. Se non indichi un valore per `domain`, lo script viene caricato direttamente dal DNS di Umami (analytics.umami.is).
+Se vuoi che il tracker funzioni solo su domini specifici, puoi indicare il valore di configurazione `dataDomains`. Se non lo indichi, lo script funziona su qualsiasi sito in cui `domain` e `websiteid` corrispondono. Se la variabile d'ambiente `TRACKER_SCRIPT_NAME` è configurata, puoi specificare un nome di script personalizzato con `scriptName`. Se non è configurata, commenta la riga oppure usa il valore predefinito `script.js`.
 
-To enable optional Subresource Integrity (SRI), set the `integrity` parameter to a valid SHA-256, SHA-384, or SHA-512 hash. Blowfish automatically adds `crossorigin="anonymous"` when an integrity hash is provided.
+Se vuoi rispettare l'impostazione Do Not Track del browser degli utenti, devi impostare `doNotTrack` su `true`. Per impostazione predefinita Blowfish non rispetta l'impostazione Do Not Track.
+
+Per abilitare Subresource Integrity (SRI) per lo script di tracciamento di Umami, imposta il parametro opzionale `integrity` su un hash SHA-256, SHA-384 o SHA-512 valido. Quando questo parametro è configurato, Blowfish aggiunge automaticamente `crossorigin="anonymous"`.
 
 {{< alert >}}
-**Note:** If you enable Umami Analytics, Blowfish will support [Umami Track Event](https://umami.is/docs/track-events) automatically. If you do not want to support Track Event, the param `enableTrackEvent` must set to `false`.
+**Nota:** se abiliti Umami Analytics, Blowfish supporta automaticamente [Umami Track Event](https://umami.is/docs/track-events). Se non vuoi il supporto a Track Event, il parametro `enableTrackEvent` deve essere impostato su `false`.
 
-**SRI:** The script host must support CORS. If the upstream script changes, the integrity hash must be updated; otherwise, browsers will block the script and analytics tracking will stop.
+**SRI:** l'host dello script deve supportare CORS. Se lo script originale cambia, l'hash di integrità va aggiornato; altrimenti i browser bloccheranno lo script e il tracciamento si interromperà.
 {{< /alert >}}
 
 ```toml
@@ -64,6 +66,7 @@ To enable optional Subresource Integrity (SRI), set the `integrity` parameter to
   dataDomains = "yoursite.com,yoursite2.com"
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
+  doNotTrack = false
   # integrity = "sha384-YOUR_HASH"
   # beforeSend = "umamiBeforeSend"
 ```
@@ -84,10 +87,10 @@ Ad esempio, per escludere le query string dagli URL registrati:
 
 ### Seline Analytics
 
-To enable Seline Analytics support, simply provide your [Seline token](https://seline.so/docs/install-seline) in the `config/_default/params.toml` file.
+Per abilitare il supporto a Seline Analytics, inserisci il tuo [token Seline](https://seline.so/docs/install-seline) nel file `config/_default/params.toml`.
 
 {{< alert >}}
-**Note:** If you enable Seline Analytics, Blowfish will support [Seline Track Event](https://seline.so/docs/custom-events) automatically. If you do not want to support Track Event, the param `enableTrackEvent` must set to `false`.
+**Nota:** se abiliti Seline Analytics, Blowfish supporta automaticamente [Seline Track Event](https://seline.so/docs/custom-events). Se non vuoi il supporto a Track Event, il parametro `enableTrackEvent` deve essere impostato su `false`.
 {{< /alert >}}
 
 ```toml
@@ -98,23 +101,41 @@ To enable Seline Analytics support, simply provide your [Seline token](https://s
   enableTrackEvent = true
 ```
 
-### Custom analytics providers
+### Provider di analytics personalizzati
 
-If you wish to use a different analytics provider on your website you can also override the analytics partial and provide your own script. Simply create the file `layouts/partials/extend-head.html` in your project and it will automatically include it in the `<head>` of the website.
+Se vuoi usare un altro provider di analytics sul tuo sito, puoi anche sovrascrivere il partial di analytics e fornire il tuo script. Crea il file `layouts/partials/extend-head.html` nel progetto e verrà incluso automaticamente nell'`<head>` del sito.
 
-## Comments
+### Chiedere il consenso
 
-To add comments to your articles, Blowfish includes support for a comments partial that is included at the base of each article page. Simply provide a `layouts/partials/comments.html` which contains the code required to display your chosen comments.
+Imposta `requireConsent` per bloccare i provider di analytics qui sopra e Firebase finché il lettore non accetta. Blowfish non include un banner: chiama `window.blowfishConsent` da quello che usi.
 
-You can use either the built-in Hugo Disqus template, or provide your own custom code. Refer to the [Hugo docs](https://gohugo.io/content-management/comments/) for further information.
+```toml
+# config/_default/params.toml
+requireConsent = true
+```
 
-Once the partial has been provided, finer control over where comments are displayed is then managed using the `showComments` parameter. This value can be set at the theme level in the `params.toml` [config file]({{< ref "configuration#theme-parameters" >}}), or on a per-article basis by including it in the [front matter]({{< ref "front-matter" >}}). The parameter defaults to `false` so it must be set to `true` in one of these locations in order for comments to be displayed.
+```js
+window.blowfishConsent.grant();
+window.blowfishConsent.revoke();
+```
 
-## Favicons
+La scelta viene salvata nel browser e vale per le visite successive. `status()` restituisce `"granted"`, `"denied"` o `null`, e ogni scelta invia un evento `blowfish:consent`. Dopo `revoke()`, gli script già avviati si fermano alla pagina successiva.
 
-Blowfish provides a default set of blank favicons to get started but you can provide your own assets to override them. The easiest way to obtain new favicon assets is to generate them using a third-party provider like [favicon.io](https://favicon.io).
+Gli script hanno il tipo `text/plain` e `data-category="analytics"`, quindi i banner che cercano questi attributi possono anche avviarli direttamente. I tuoi script in `extend-head.html` vengono bloccati se hanno gli stessi attributi.
 
-Icon assets should be placed directly in the `static/` folder of your website and named as per the listing below. If you use [favicon.io](https://favicon.io), these will be the filenames that are automatically generated for you, but you can provide your own assets if you wish.
+## Commenti
+
+Per aggiungere commenti agli articoli, Blowfish supporta un partial dei commenti che viene incluso in fondo a ogni pagina di articolo. Basta fornire un file `layouts/partials/comments.html` con il codice necessario per mostrare i commenti che hai scelto.
+
+Puoi usare il template Disqus integrato in Hugo oppure fornire il tuo codice personalizzato. Consulta la [documentazione di Hugo](https://gohugo.io/content-management/comments/) per ulteriori informazioni.
+
+Una volta fornito il partial, puoi controllare con maggiore precisione dove vengono mostrati i commenti con il parametro `showComments`. Questo valore può essere impostato a livello di tema nel [file di configurazione]({{< ref "configuration#parametri-del-tema" >}}) `params.toml`, oppure per singolo articolo includendolo nel [front matter]({{< ref "front-matter" >}}). Il valore predefinito è `false`, quindi va impostato su `true` in uno di questi due punti perché i commenti vengano mostrati.
+
+## Favicon
+
+Blowfish fornisce un set predefinito di favicon vuote per iniziare, ma puoi sostituirle con i tuoi file. Il modo più semplice per ottenere nuove favicon è generarle con un servizio di terze parti come [favicon.io](https://favicon.io).
+
+I file delle icone vanno inseriti direttamente nella cartella `static/` del sito e nominati come nell'elenco seguente. Se usi [favicon.io](https://favicon.io), questi sono i nomi dei file generati automaticamente, ma se preferisci puoi fornire i tuoi file.
 
 ```shell
 static/
@@ -127,42 +148,42 @@ static/
 └─ site.webmanifest
 ```
 
-Alternatively, you can also completely override the default favicon behaviour and provide your own favicon HTML tags and assets. Simply provide a `layouts/partials/favicons.html` file in your project and this will be injected into the site `<head>` in place of the default assets.
+In alternativa, puoi anche sovrascrivere completamente il comportamento predefinito delle favicon e fornire i tuoi tag HTML e file. Basta creare un file `layouts/partials/favicons.html` nel progetto, che verrà inserito nell'`<head>` del sito al posto dei file predefiniti.
 
 ## Icon
 
-Similar to the [icon shortcode]({{< ref "shortcodes#icon" >}}), you can include icons in your own templates and partials by using Blowfish's `icon.html` partial. The partial takes one parameter which is the name of the icon to be included.
+In modo simile allo [shortcode icon]({{< ref "shortcodes-text#icon" >}}), puoi includere icone nei tuoi template e partial usando il partial `icon.html` di Blowfish. Il partial accetta un parametro, cioè il nome dell'icona da includere.
 
-**Example:**
+**Esempio:**
 
 ```go
   {{ partial "icon.html" "github" }}
 ```
 
-Icons are populated using Hugo pipelines which makes them very flexible. Blowfish includes a number of built-in icons for social, links and other purposes. Check the [icon samples]({{< ref "samples/icons" >}}) page for a full list of supported icons.
+Le icone vengono inserite tramite le pipeline di Hugo, il che le rende molto flessibili. Blowfish include diverse icone integrate per social, link e altri scopi. Consulta la pagina degli [esempi di icone]({{< ref "samples/icons" >}}) per l'elenco completo delle icone supportate.
 
-Custom icons can be added by providing your own icon assets in the `assets/icons/` directory of your project. The icon can then be referenced in the partial by using the SVG filename without the `.svg` extension.
+Puoi aggiungere icone personalizzate inserendo i tuoi file nella directory `assets/icons/` del progetto. L'icona può poi essere richiamata nel partial usando il nome del file SVG senza l'estensione `.svg`.
 
-Icons can also be used in article content by calling the [icon shortcode]({{< ref "shortcodes#icon" >}}).
+Le icone possono essere usate anche nel contenuto degli articoli richiamando lo [shortcode icon]({{< ref "shortcodes-text#icon" >}}).
 
-## Extensions
+## Estensioni
 
-Blowfish also provides for a number of extension partials that allow for expanding upon base functionality.
+Blowfish mette a disposizione anche diversi partial di estensione che permettono di ampliare le funzionalità di base.
 
-### Article link
+### Link agli articoli
 
-If you wish to insert additional code after article links, create a `layouts/partials/extend-article-link.html` file. This is especially powerful when combined with the [`badge`]({{< ref "shortcodes#badge" >}}) shortcode which can be used to highlight metadata for certain articles.
+Se vuoi inserire codice aggiuntivo dopo i link agli articoli, crea un file `layouts/partials/extend-article-link.html`. È particolarmente utile in combinazione con lo shortcode [`badge`]({{< ref "shortcodes-text#badge" >}}), che può evidenziare i metadati di determinati articoli.
 
-### Head and Footer
+### Head e footer
 
-The theme allows for inserting additional code directly into the `<head>` and `<footer>` sections of the template. These can be useful for providing scripts or other logic that isn't part of the theme.
+Il tema permette di inserire codice aggiuntivo direttamente nelle sezioni `<head>` e `<footer>` del template. Può essere utile per aggiungere script o altra logica che non fa parte del tema.
 
-Simply create either `layouts/partials/extend-head.html` or `layouts/partials/extend-footer.html` and these will automatically be included in your website build. Both partials are injected as the last items in `<head>` and `<footer>` so they can be used to override theme defaults.
+Crea `layouts/partials/extend-head.html` oppure `layouts/partials/extend-footer.html` e verranno inclusi automaticamente nella build del sito. Entrambi i partial vengono inseriti come ultimi elementi di `<head>` e `<footer>`, quindi possono essere usati per sovrascrivere le impostazioni predefinite del tema.
 
-### Uncached Head Extension
+### Estensione dell'head senza cache
 
-The `extend-head.html` is [cached](https://gohugo.io/functions/partials/includecached/), and Blowfish also supports an uncached head extension for **conditionally** including scripts or metadata based on page-level properties. To use this feature, create a `layouts/partials/extend-head-uncached.html` file in your project. This file will be included in `<head>` HTML tag.
+Il file `extend-head.html` viene [memorizzato nella cache](https://gohugo.io/functions/partials/includecached/), ma Blowfish supporta anche un'estensione dell'head senza cache per includere script o metadati in modo **condizionale**, in base alle proprietà della pagina. Per usare questa funzionalità, crea un file `layouts/partials/extend-head-uncached.html` nel progetto. Questo file verrà incluso nel tag HTML `<head>`.
 
-This is useful when you need to include dynamic elements—such as scripts or metadata—based on properties like shortcodes, front matter flags, or other page-specific data that should not be cached across builds.
+È utile quando devi includere elementi dinamici, come script o metadati, in base a proprietà quali shortcode, flag nel front matter o altri dati specifici della pagina che non devono essere memorizzati nella cache tra una build e l'altra.
 
-For example, to dynamically load a CDN JavaScript file base on the appearance of a shortcode, you can use the [HasShortcode](https://gohugo.io/methods/page/hasshortcode/#article) method within `extend-head-uncached.html`.
+Ad esempio, per caricare dinamicamente un file JavaScript da una CDN in base alla presenza di uno shortcode, puoi usare il metodo [HasShortcode](https://gohugo.io/methods/page/hasshortcode/#article) in `extend-head-uncached.html`.

@@ -1,8 +1,7 @@
-{{ $disableImageOptimization := site.Store.Get "disableImageOptimization" }}
-
 {{ $useDefault := false }}
 {{ $featured := "" }}
 {{ $featuredURL := "" }}
+{{ $featuredSrcset := "" }}
 {{ with partial "functions/feature-image.html" . }}
   {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
     {{ if site.Params.hotlinkFeatureImage }}
@@ -39,11 +38,9 @@
 {{/* generate image URL if not hotlink */}}
 {{ if not $featuredURL }}
   {{ with $featured }}
-    {{ $featuredURL = .RelPermalink }}
-    {{ if not (or $disableImageOptimization (eq .MediaType.SubType "svg")) }}
-      {{ $size := site.Store.Get "backgroundImageWidth" }}
-      {{ $featuredURL = (partial "functions/resize.html" (dict "resource" . "spec" $size)).RelPermalink }}
-    {{ end }}
+    {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (partial "functions/background-widths.html" 1200)) }}
+    {{ $featuredURL = $image.src }}
+    {{ $featuredSrcset = $image.srcset }}
   {{ end }}
 {{ end }}
 
@@ -64,11 +61,12 @@
   <figure>
     <img
       src="{{ . }}"
+      {{ with $featuredSrcset }}srcset="{{ . }}" sizes="(min-width: 1280px) 1024px, 90vw"{{ end }}
       alt="{{ $alt }}"
       loading="eager"
       decoding="async"
       fetchpriority="high"
-      class="w-full rounded-lg single_hero_round nozoom"
+      class="w-full rounded-xl single_hero_round nozoom"
       {{ if $style }}style="{{ $style | safeCSS }}"{{ end }} />
     {{ if $caption }}
       <figcaption class="text-sm text-neutral-700 dark:text-neutral-400 hover:underline text-center">

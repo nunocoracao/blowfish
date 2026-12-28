@@ -1,7 +1,7 @@
 ---
 title: "系列"
 featureimage: "images/v3/series.png"
-weight: 12
+weight: 120
 draft: false
 description: "了解如何将文章分组到系列中。"
 slug: "series"
@@ -26,7 +26,7 @@ Blowfish 提供了将一组文章分组到“系列”下的功能。将文章�
 
 ## 标记文章
 
-然后你只需要添加 `series` 和 `series_order` 参数。 `series` 参数将是您要将文章放入的系列名称。 `series_order` 定义了文章在该系列中的顺序。在下面的示例中，文章是 `Documentation` 系列中的第 `11` 篇文章。
+然后你只需要添加 `series` 和 `series_order` 参数。 `series` 参数将是您要将文章放入的系列的 ID 和名称（虽然该变量是数组，但我们建议每篇文章只属于一个系列）。 `series_order` 定义了文章在该系列中的顺序。在下面的示例中，文章是 `Documentation` 系列中的第 `11` 篇文章。
 
 ```md
 series: ["Documentation"]

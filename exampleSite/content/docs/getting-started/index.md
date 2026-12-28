@@ -1,8 +1,8 @@
 ---
 title: "Getting Started"
-weight: 3
+weight: 30
 draft: false
-description: "All the front matter variables available in Blowfish."
+description: "Set up Blowfish and organise your first content."
 featureimage: "images/v3/publishing.png"
 slug: "getting-started"
 tags: ["installation", "docs"]
@@ -158,7 +158,7 @@ Both menus are completely optional and can be commented out if not required. Use
 
 ### Nested menus
 
-The theme also supports nested menus. In order to use them you just need to define a parent entry in `menu.toml` and its sub-menus using the `parent` parameter to reference the parent. All properties can be used for sub-menus. `pageRef` and `url` can also be used in the parent entry. Nested menus are only available in the main menu not for the footer.
+The theme also supports nested menus. In order to use them you just need to define a parent entry in `menus.toml` and its sub-menus using the `parent` parameter to reference the parent. All properties can be used for sub-menus. `pageRef` and `url` can also be used in the parent entry. Nested menus are only available in the main menu not for the footer.
 
 ```toml
 # config/_default/menus.toml
@@ -212,7 +212,7 @@ The default `name` is the `pageRef` title cased.
 
 Blowfish was built so it would be easy to add visual support to your articles. If you're familiar with Hugo article structure, you just need to place an image file (almost all formats are supported but we recommend `.png` or `.jpg`) that starts with `feature*` inside your article folder. And that's it, Blowfish will then be able to both use the image as a thumbnail within your website as well as for <a target="_blank" href="https://oembed.com/">oEmbed</a> cards across social platforms.
 
-[Here]({{< ref "thumbnails" >}}) is also a guide with more info and a [sample]({{< ref "thumbnail_sample" >}}) if you want to see how you can do it.
+The [thumbnails guide]({{< ref "thumbnails" >}}) has more information, and a [sample]({{< ref "thumbnail_sample" >}}) shows how it is done.
 
 Additionally, Blowfish also supports background hero images in articles and lists. In order to use a different image than the featured one, add an image file in which the name starts with `background*`.
 

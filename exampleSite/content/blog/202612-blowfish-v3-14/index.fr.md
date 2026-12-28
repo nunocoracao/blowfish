@@ -43,7 +43,7 @@ Télécharger
 Télécharger
 {{< /button >}}
 
-Définissez `params.release.version` comme valeur de repli, ou `params.release.lookup = false` pour les compilations hors ligne. Toutes les options sont décrites dans la [documentation du shortcode `button`]({{< ref "docs/shortcodes#button" >}}).
+Définissez `params.release.version` comme valeur de repli, ou `params.release.lookup = false` pour les compilations hors ligne. Toutes les options sont décrites dans la [documentation du shortcode `button`]({{< ref "docs/shortcodes-layout#button" >}}).
 
 Merci à [head1328](https://github.com/head1328) pour cette fonctionnalité.
 

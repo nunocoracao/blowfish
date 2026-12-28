@@ -1,7 +1,7 @@
 ---
 title: "Bienvenue sur Blowfish"
 featureimage: "images/v3/welcome.png"
-weight: 1
+weight: 10
 draft: false
 description: "Créez un site Hugo rapide et expressif avec des layouts flexibles, des outils de contenu riche et un flux de travail prêt pour les agents."
 lastmod: 2026-08-30
@@ -32,7 +32,7 @@ Blowfish s'occupe aussi de l'environnement du contenu : images et miniatures res
 
 ## Pour chaque lecteur
 
-Créez des sites multilingues avec du contenu traduit, des menus par langue et des traductions d'interface intégrées. Blowfish prend en charge les langues RTL et LTR dans le même projet, avec sélecteur d'apparence, navigation responsive et recherche au clavier.
+Créez des sites multilingues avec du contenu traduit, des menus par langue et des traductions d'interface intégrées. Blowfish prend en charge les langues RTL et LTR dans le même projet, avec sélecteur d'apparence, navigation responsive et recherche au clavier. Les liens du thème sous forme d'icônes, comme les liens sociaux, de partage et de menu, indiquent aux utilisateurs de lecteurs d'écran qu'ils ouvrent un nouvel onglet, dans leur libellé comme dans leur infobulle.
 
 Sous le capot, Blowfish utilise les capacités actuelles de Hugo et Tailwind CSS 4, tout en conservant un modèle de contenu et de configuration simple à comprendre et à maîtriser.
 

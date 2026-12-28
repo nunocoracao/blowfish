@@ -1,7 +1,7 @@
 [English](https://github.com/nunocoracao/blowfish/blob/main/README.md) | [Français](https://github.com/nunocoracao/blowfish/blob/main/README.fr.md) | [Deutsch](https://github.com/nunocoracao/blowfish/blob/main/README.de.md) | [Português (PT)](https://github.com/nunocoracao/blowfish/blob/main/README.pt-pt.md) | [Português (BR)](https://github.com/nunocoracao/blowfish/blob/main/README.pt-br.md) | [Español](https://github.com/nunocoracao/blowfish/blob/main/README.es.md) | 日本語 | [简体中文](https://github.com/nunocoracao/blowfish/blob/main/README.zh-cn.md) | [Indonesian](https://github.com/nunocoracao/blowfish/blob/main/README.id.md) | [Tiếng Việt](https://github.com/nunocoracao/blowfish/blob/main/README.vi.md)
 # Blowfish
 [![Netlify Status](https://api.netlify.com/api/v1/badges/6e5256d4-3148-4d69-879c-310341020fe9/deploy-status)](https://app.netlify.com/sites/snazzy-dango-efb2ec/deploys)
-[![Minimum Hugo Version](https://img.shields.io/static/v1?label=min-HUGO-version&message=0.162.0&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases/tag/v0.162.0)
+[![Minimum Hugo Version](https://img.shields.io/static/v1?label=min-HUGO-version&message=0.169.0&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases/tag/v0.169.0)
 [![GitHub](https://img.shields.io/github/license/nunocoracao/blowfish)](https://github.com/nunocoracao/blowfish/blob/main/LICENSE)
 [![Blowfish](https://img.shields.io/badge/Hugo--Themes-@Blowfish-blue)](https://themes.gohugo.io/themes/blowfish/)
 ![code-size](https://img.shields.io/github/languages/code-size/nunocoracao/blowfish)
@@ -26,6 +26,7 @@ Blowfishは[Hugo](https://gohugo.io)のために設計された強力で軽量�
 - 複数の配色 (または、自分で完全にカスタマイズ可能)
 - ダークモード (強制オン/オフ か 自動選択・ユーザー切り替え)
 - ヒーロー画像・統計・機能グリッドを備えたプロダクト風ランディングページを含む、複数のトップページレイアウト
+- エディトリアル型のトップページと雑誌風の記事一覧
 - ⌘K / Ctrl+K 検索ショートカット付きのフローティング グラスヘッダー
 - スクロールに合わせてヒーローが溶け込むグローバル背景キャンバス
 - 記事の読了プログレスバー
@@ -49,22 +50,35 @@ Blowfishは[Hugo](https://gohugo.io)のために設計された強力で軽量�
 - ギャラリー、タイムライン、GitHub カード、カルーセル、統計、機能グリッド、ステップ、CTA ボタンなど、40 種類以上のショートコード
 - GitHub Alerts 構文、15 種類、折りたたみ対応
 - Buy Me a Coffee と Ko-fi 連携
-- Fuse.js を利用したクライアントサイドのサイト内検索
+- Fuse.js または Hugo 内蔵の検索インデックスを利用したクライアントサイドのサイト内検索
 - Mermaid を使用したダイアグラムや視覚化
 - Chart.js を使用したグラフ表示
 - TypeIt 連携
 - パフォーマンスを改善した YouTube 埋め込み
 - KaTeX を使用した数式表現
 - FontAwesome 6 の SVG アイコン
-- Hugo Pipes を使用した画像の自動リサイズ
+- Hugo Pipes を使用した画像の自動リサイズと WebP 変換
 - アンカーリンク、目次、コードコピー、ボタン、バッジなど
 - 記事内での HTML と絵文字のサポート 🎉
 - ソーシャルメディアへの共有リンクを備えた SEO フレンドリーな設計
-- Fathom Analytics と Google Analytics のサポート
+- Fathom、Umami、Google Analytics のサポート
 - RSS フィード、ファビコン、コメント機能のサポート
 - Tailwind の色定義とスタイルを使った高度なカスタマイズ
-- Lighthouse で満点評価を獲得したパフォーマンスとアクセシビリティの最適化
+- 高速でアクセシブル: [Lighthouse のテスト](#パフォーマンス)でモバイルのパフォーマンス 98 から 100、アクセシビリティ 100
 - 充実したドキュメントと定期的なアップデート
+
+## パフォーマンス
+
+Blowfish は画像を WebP に変換し、設定なしで画面ごとに適したサイズを配信します。Lighthouse のモバイルパフォーマンススコア、最も大きな要素が表示されるまでの時間 (LCP)、ダウンロード量を 3.15 と 3.16 で比較しました。
+
+| ページ | スコア | LCP | ダウンロード量 |
+| --- | --- | --- | --- |
+| ドキュメントのホーム | 75 → 98 | 12.9 s → 2.3 s | 2.2 MB → 190 KB |
+| ドキュメント「始める」 | 75 → 98 | 9.8 s → 2.3 s | 1.6 MB → 167 KB |
+| 小さなブログのホーム | 100 → 100 | 1.7 s → 1.7 s | 1.4 MB → 472 KB |
+| 小さなブログの記事 | 99 → 100 | 1.8 s → 1.4 s | 115 KB → 71 KB |
+
+アクセス解析と Firebase をブロックし、ローカルで 3 回実行した中央値です。実際のスコアは画像、ホスティング、外部スクリプトによって変わります。テストの詳細は [3.16 のリリース記事](https://blowfish.page/ja/blog/202612-blowfish-v3-16/)をご覧ください。
 
 ---
 
@@ -95,7 +109,7 @@ Blowfish には、AI コーディングエージェント (Claude Code など) �
 
 ### Blowfish Tools を使ったクイックスタート
 
-> **注意:**  **Node.js**、**Git**、**Hugo** がインストールされていること、そして先に進む前に新しい Hugo プロジェクトが作成されていることを確認してください。
+> **注意:**  **Node.js**、**Git**、**Hugo** がインストールされていることを確認してください。
 
 Blowfish Tools は、Blowfish を使い始めるのに役立つ CLI ツールです。このツールは、新しい Hugo プロジェクトを作成し、テーマをインストールし、テーマ設定ファイルをセットアップします。[問題を見つけたら報告してください](https://github.com/nunocoracao/blowfish-tools)。
 

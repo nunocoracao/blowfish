@@ -1,16 +1,38 @@
+{{/* With a lead or buttons in the front matter, those sit beside the image and the content gets the full width below. */}}
+{{ $intro := or .Params.heroLead .Params.heroButtons }}
 <div class="py-12 sm:py-16">
-  <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-    <div class="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
-      <article class="max-w-full prose dark:prose-invert">
-        {{ with .Title }}
-          <header>
-            <h1>{{ . | emojify }}</h1>
-          </header>
-        {{ end }}
-        <section class="w-full">{{ .Content }}</section>
-      </article>
+  <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div class="w-full">
+      {{ if $intro }}
+        <header>
+          {{ with .Title }}
+            <h1 class="text-balance text-4xl font-black leading-[1.1] tracking-tight text-neutral-900 dark:text-white sm:text-5xl">
+              {{ . | emojify }}
+            </h1>
+          {{ end }}
+          {{ with .Params.heroLead }}
+            <p class="mt-5 text-lg leading-8 text-neutral-600 dark:text-neutral-300">{{ . | markdownify }}</p>
+          {{ end }}
+          {{ with .Params.heroButtons }}
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              {{ range . }}
+                {{ partial "cta-button.html" (dict "url" .url "label" .label "style" .style "github" .github) }}
+              {{ end }}
+            </div>
+          {{ end }}
+        </header>
+      {{ else }}
+        <article class="max-w-full prose dark:prose-invert">
+          {{ with .Title }}
+            <header>
+              <h1>{{ . | emojify }}</h1>
+            </header>
+          {{ end }}
+          <section class="w-full">{{ .Content }}</section>
+        </article>
+      {{ end }}
     </div>
-    <div class="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
+    <div class="w-full">
       {{ $useDefault := true }}
       {{ $homepageImage := "" }}
       {{ with .Site.Params.defaultBackgroundImage }}
@@ -20,7 +42,7 @@
           {{ $homepageImage = resources.Get . }}
         {{ end }}
       {{ end }}
-      {{ with .Site.Params.homepage.homepageImage }}
+      {{ with .Params.heroImage | default .Site.Params.homepage.homepageImage }}
         {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
           {{ $homepageImage = resources.GetRemote . }}
           {{ $useDefault = false }}
@@ -35,12 +57,20 @@
         {{ with $.Params.imagePosition | default $defaultPosition }}
           {{ $style = printf "object-position: %s;" . }}
         {{ end }}
+        {{ with $.Params.imageFit | default site.Params.imageFit }}
+          {{ $style = printf "%sobject-fit: %s;" $style . }}
+        {{ end }}
+        {{ $image := partial "functions/responsive-image.html" (dict "resource" $homepageImage "widths" (partial "functions/background-widths.html" 1920)) }}
         <img
-          class="nozoom aspect-[4/3] w-full rounded-2xl border border-neutral-200/80 object-cover shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80"
-          src="{{ $homepageImage.RelPermalink }}"
+          class="nozoom aspect-[4/3] w-full rounded-xl border border-neutral-200/80 object-cover shadow-lg shadow-neutral-900/5 dark:border-neutral-700/80"
+          src="{{ $image.src }}"
+          {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 1024px) 480px, 90vw"{{ end }}
           role="presentation"
           {{ if $style }}style="{{ $style | safeCSS }}"{{ end }}>
       {{ end }}
     </div>
   </div>
+  {{ if and $intro .Content }}
+    <article class="prose mt-12 max-w-none dark:prose-invert">{{ .Content }}</article>
+  {{ end }}
 </div>

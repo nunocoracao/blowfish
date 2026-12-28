@@ -1,69 +1,67 @@
 ---
-title: "Advanced Customisation"
+title: "Personalizzazione avanzata"
 featureimage: "images/v3/advanced-customisation.png"
-weight: 13
+weight: 130
 draft: false
-description: "Learn how to build Blowfish manually."
+description: "Scopri come compilare Blowfish manualmente."
 slug: "advanced-customisation"
 tags: ["advanced", "css", "docs"]
-series: ["Documentation"]
+series: ["Documentazione"]
 series_order: 13
 ---
 
-There are many ways you can make advanced changes to Blowfish. Read below to learn more about what can be customised and the best way of achieving your desired result.
+Ci sono molti modi per apportare modifiche avanzate a Blowfish. Continua a leggere per scoprire che cosa puoi personalizzare e qual è il modo migliore per ottenere il risultato che vuoi.
 
-If you need further advice, post your questions on [GitHub Discussions](https://github.com/nunocoracao/blowfish/discussions).
+Se ti servono altri consigli, pubblica le tue domande nelle [GitHub Discussions](https://github.com/nunocoracao/blowfish/discussions).
 
-## Hugo project structure
+## Struttura di un progetto Hugo
 
-Before leaping into it, first a quick note about [Hugo project structure](https://gohugo.io/getting-started/directory-structure/) and best practices for managing your content and theme customisations.
+Prima di iniziare, una breve nota sulla [struttura di un progetto Hugo](https://gohugo.io/getting-started/directory-structure/) e sulle buone pratiche per gestire i contenuti e le personalizzazioni del tema.
 
 {{< alert >}}
-**In summary:** Never directly edit the theme files. Only make customisations in your Hugo project's sub-directories, not in the themes directory itself.
+**In sintesi:** non modificare mai direttamente i file del tema. Fai le personalizzazioni solo nelle sottocartelle del tuo progetto Hugo, non nella cartella themes.
 {{< /alert >}}
 
-Blowfish is built to take advantage of all the standard Hugo practices. It is designed to allow all aspects of the theme to be customised and overridden without changing any of the core theme files. This allows for a seamless upgrade experience while giving you total control over the look and feel of your website.
+Blowfish è pensato per sfruttare tutte le pratiche standard di Hugo. Ogni aspetto del tema può essere personalizzato e sovrascritto senza cambiare i file principali. In questo modo gli aggiornamenti sono semplici e hai il pieno controllo sull'aspetto del tuo sito web.
 
-In order to achieve this, you should never manually adjust any of the theme files directly. Whether you install using Hugo modules, as a git submodule or manually include the theme in your `themes/` directory, you should always leave these files intact.
+Per ottenere questo risultato, non dovresti mai modificare a mano i file del tema. Che tu lo installi con i moduli Hugo, come sottomodulo git o copiandolo a mano nella cartella `themes/`, lascia sempre intatti questi file.
 
-The correct way to adjust any theme behaviour is by overriding files using Hugo's powerful [file lookup order](https://gohugo.io/templates/lookup-order/). In summary, the lookup order ensures any files you include in your project directory will automatically take precedence over any theme files.
+Il modo corretto per cambiare un comportamento del tema è sovrascrivere i file usando il potente [ordine di ricerca dei file](https://gohugo.io/templates/lookup-order/) di Hugo. In sintesi, quest'ordine fa sì che i file nella cartella del tuo progetto abbiano automaticamente la precedenza su quelli del tema.
 
-For example, if you wanted to override the main article template in Blowfish, you can simply create your own `layouts/_default/single.html` file and place it in the root of your project. This file will then override the `single.html` from the theme without ever changing the theme itself. This works for any theme files - HTML templates, partials, shortcodes, config files, data, assets, etc.
+Per esempio, se vuoi sovrascrivere il template principale degli articoli di Blowfish, ti basta creare un tuo file `layouts/_default/single.html` nella cartella principale del progetto. Questo file sostituirà il `single.html` del tema senza modificare il tema stesso. Funziona con qualsiasi file del tema: template HTML, partial, shortcode, file di configurazione, dati, asset e così via.
 
-As long as you follow this simple practice, you will always be able to update the theme (or test different theme versions) without worrying that you will lose any of your custom changes.
+Se segui questa semplice pratica, potrai sempre aggiornare il tema (o provarne versioni diverse) senza il timore di perdere le tue modifiche.
 
-## Change image optimization settings
+## Modificare le impostazioni di ottimizzazione delle immagini
 
-Hugo has various builtin methods to resize, crop and optimize images.
+Hugo ha diversi metodi integrati per ridimensionare, ritagliare e ottimizzare le immagini.
 
-As an example - in `layouts/partials/article-link/card.html`, you have the following code:
+Per esempio, `layouts/partials/article-link/card.html` crea le miniature con questo codice:
 
 ```go
-{{ with .Resize "600x" }}
-<div class="w-full thumbnail_card nozoom" style="background-image:url({{ .RelPermalink }});"></div>
-{{ end }}
+{{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 600 900) "src" 600) }}
 ```
 
-The default behavior of Hugo here is to resize the image to 600px keeping the ratio.
+L'immagine viene ridimensionata a 400, 600 e 900 pixel di larghezza mantenendo le proporzioni, e il browser carica quella adatta.
 
-It is worth noting here that default image configurations such as [anchor point](https://gohugo.io/content-management/image-processing/#anchor) can also be set in your [site configuration](https://gohugo.io/content-management/image-processing/#processing-options) as well as in the template itself.
+Le configurazioni predefinite delle immagini, come il [punto di ancoraggio](https://gohugo.io/content-management/image-processing/#anchor), si possono impostare anche nella [configurazione del sito](https://gohugo.io/content-management/image-processing/#processing-options), oltre che nel template.
 
-See the [Hugo docs on image processing](https://gohugo.io/content-management/image-processing/#image-processing-methods) for more info.
+Per saperne di più, consulta la [documentazione di Hugo sull'elaborazione delle immagini](https://gohugo.io/content-management/image-processing/#image-processing-methods).
 
-## Colour schemes
+## Schemi di colori
 
-Blowfish ships with a number of colour schemes out of the box. To change the basic colour scheme, you can set the `colorScheme` theme parameter. Refer to the [Getting Started]({{< ref "getting-started#colour-schemes" >}}) section to learn more about the built-in schemes.
+Blowfish include diversi schemi di colori pronti all'uso. Per cambiare lo schema di base, imposta il parametro `colorScheme` del tema. Consulta la sezione [Per iniziare]({{< ref "getting-started#schemi-di-colori" >}}) per saperne di più sugli schemi inclusi.
 
-In addition to the default schemes, you can also create your own and re-style the entire website to your liking. Schemes are created by by placing a `<scheme-name>.css` file in the `assets/css/schemes/` folder. Once the file is created, simply refer to it by name in the theme configuration.
+Oltre agli schemi predefiniti, puoi anche crearne di tuoi e cambiare lo stile dell'intero sito come preferisci. Per creare uno schema, metti un file `<scheme-name>.css` nella cartella `assets/css/schemes/`. Una volta creato il file, basta indicarne il nome nella configurazione del tema.
 
 {{< alert "github">}}
-**Note:** generating these files manually can be hard, I've built a `nodejs` terminal tool to help with that, [Fugu](https://github.com/nunocoracao/fugu). In a nutshell, you pass the main three `hex` values of your color palette and the program will output a css file that can be imported directly into Blowfish.
+**Nota:** generare questi file a mano può essere difficile. Ho creato uno strumento da terminale in `nodejs` che aiuta a farlo, [Fugu](https://github.com/nunocoracao/fugu). In breve, gli passi i tre valori `hex` principali della tua palette e il programma genera un file css da importare direttamente in Blowfish.
 {{< /alert >}}
 
 
-Blowfish defines a three-colour palette that is used throughout the theme. The three colours are defined as `neutral`, `primary` and `secondary` variants, each containing ten shades of colour.
+Blowfish definisce una palette di tre colori usata in tutto il tema. I tre colori sono definiti come varianti `neutral`, `primary` e `secondary`, ognuna con dieci tonalità.
 
-Due to the way Tailwind CSS 3.0 calculates colour values with opacity, the colours specified in the scheme need to [conform to a particular format](https://github.com/adamwathan/tailwind-css-variable-text-opacity-demo) by providing the red, green and blue colour values.
+Per il modo in cui Tailwind CSS 3.0 calcola i colori con opacità, i colori dello schema devono [rispettare un formato particolare](https://github.com/adamwathan/tailwind-css-variable-text-opacity-demo), cioè indicare i valori di rosso, verde e blu.
 
 ```css
 :root {
@@ -71,19 +69,19 @@ Due to the way Tailwind CSS 3.0 calculates colour values with opacity, the colou
 }
 ```
 
-This example defines a CSS variable for the `primary-500` colour with a red value of `139`, green value of `92` and blue value of `246`.
+Questo esempio definisce una variabile CSS per il colore `primary-500` con un valore di rosso di `139`, di verde di `92` e di blu di `246`.
 
-Use one of the existing theme stylesheets as a template. You are free to define your own colours, but for some inspiration, check out the official [Tailwind colour palette reference](https://tailwindcss.com/docs/customizing-colors#color-palette-reference).
+Usa uno dei fogli di stile esistenti del tema come modello. Puoi definire liberamente i tuoi colori, ma se cerchi ispirazione dai un'occhiata al [riferimento ufficiale della palette di Tailwind](https://tailwindcss.com/docs/customizing-colors#color-palette-reference).
 
-## Overriding the stylesheet
+## Sovrascrivere il foglio di stile
 
-Sometimes you need to add a custom style to style your own HTML elements. Blowfish provides for this scenario by allowing you to override the default styles in your own CSS stylesheet. Simply create a `custom.css` file in your project's `assets/css/` folder.
+A volte serve uno stile personalizzato per i tuoi elementi HTML. Blowfish lo prevede e ti permette di sovrascrivere gli stili predefiniti con un tuo foglio di stile CSS. Basta creare un file `custom.css` nella cartella `assets/css/` del progetto.
 
-The `custom.css` file will be minified by Hugo and loaded automatically after all the other theme styles which means anything in your custom file will take precedence over the defaults.
+Il file `custom.css` viene minificato da Hugo e caricato automaticamente dopo tutti gli altri stili del tema, quindi tutto ciò che contiene ha la precedenza sui valori predefiniti.
 
-### Using additional fonts
+### Usare altri font
 
-Blowfish allows you to easily change the font for your site. After creating a `custom.css` file in your project's `assets/css/` folder, place you font file inside a `fonts` folder within the `static` root folder.
+Con Blowfish è facile cambiare il font del sito. Dopo aver creato un file `custom.css` nella cartella `assets/css/` del progetto, metti il file del font in una cartella `fonts` dentro la cartella principale `static`.
 
 ```shell
 .
@@ -97,7 +95,7 @@ Blowfish allows you to easily change the font for your site. After creating a `c
 
 ```
 
-This makes the font available to the website. Now, the font can just import it in your `custom.css` and replaced wherever you see fit. The example below shows what replacing the font for the entire `html` would look like.
+Il font è ora disponibile per il sito web. Puoi importarlo in `custom.css` e usarlo dove preferisci. L'esempio seguente mostra come sostituire il font per tutto l'elemento `html`.
 
 ```css
 @font-face {
@@ -110,24 +108,24 @@ html {
 }
 ```
 
-### Adjusting the font size
+### Regolare la dimensione del testo
 
-Changing the font size of your website is one example of overriding the default stylesheet. Blowfish makes this simple as it uses scaled font sizes throughout the theme which are derived from the base HTML font size. By default, Tailwind sets the default size to `12pt`, but it can be changed to whatever value you prefer.
+Cambiare la dimensione del testo del sito è un esempio di come sovrascrivere il foglio di stile predefinito. Con Blowfish è semplice, perché tutte le dimensioni del testo nel tema sono proporzionali a quella di base dell'HTML. Tailwind imposta come valore predefinito `12pt`, ma puoi cambiarlo con quello che preferisci.
 
-Create a `custom.css` file using the [instructions above]({{< ref "#overriding-the-stylesheet" >}}) and add the following CSS declaration:
+Crea un file `custom.css` seguendo le [istruzioni qui sopra]({{< ref "#sovrascrivere-il-foglio-di-stile" >}}) e aggiungi la dichiarazione CSS seguente:
 
 ```css
-/* Increase the default font size */
+/* Aumenta la dimensione predefinita del testo */
 html {
   font-size: 13pt;
 }
 ```
 
-Simply by changing this one value, all the font sizes on your website will be adjusted to match this new size. Therefore, to increase the overall font sizes used, make the value greater than `12pt`. Similarly, to decrease the font sizes, make the value less than `12pt`.
+Cambiando solo questo valore, tutte le dimensioni del testo del sito si adattano di conseguenza. Per ingrandire il testo, usa quindi un valore maggiore di `12pt`. Per rimpicciolirlo, usa un valore minore di `12pt`.
 
-### Changing Syntax Highlighting Theme
+### Cambiare il tema dell'evidenziazione della sintassi
 
-To change the syntax highlighting theme, create `assets/css/custom.css` and add the following:
+Per cambiare il tema dell'evidenziazione della sintassi, crea `assets/css/custom.css` e aggiungi quanto segue:
 
 ```css
 .chroma,
@@ -140,7 +138,7 @@ To change the syntax highlighting theme, create `assets/css/custom.css` and add 
 }
 ```
 
-This clears the default Chroma styles. The next step is to incorporate Chroma styles into your CSS file using the `hugo gen chromastyles` command:
+Questo azzera gli stili predefiniti di Chroma. Il passo successivo è aggiungere gli stili di Chroma al tuo file CSS con il comando `hugo gen chromastyles`:
 
 ```sh
 # Mac/Linux
@@ -148,102 +146,51 @@ This clears the default Chroma styles. The next step is to incorporate Chroma st
 (echo 'html.dark {'; hugo gen chromastyles --style=evergarden; echo '}') >> assets/css/custom.css
 
 # Windows PowerShell
-# This command cannot run in CMD; it must run in PowerShell
+# Questo comando non funziona in CMD: va eseguito in PowerShell
 @("html:not(.dark) {"; (hugo gen chromastyles --style=emacs); "}") | Add-Content -Path "assets/css/custom.css"
 @("html.dark {"; (hugo gen chromastyles --style=evergarden); "}") | Add-Content -Path "assets/css/custom.css"
 ```
 
-See all available styles in [Hugo's documentation](https://gohugo.io/quick-reference/syntax-highlighting-styles/#styles).
+Trovi tutti gli stili disponibili nella [documentazione di Hugo](https://gohugo.io/quick-reference/syntax-highlighting-styles/#styles).
 
-## Building the theme CSS from source
+## Compilare il CSS del tema dai sorgenti
 
-If you'd like to make a major change, you can take advantage of Tailwind CSS's JIT compiler and rebuild the entire theme CSS from scratch. This is useful if you want to adjust the Tailwind configuration or add extra Tailwind classes to the main stylesheet.
+Per una modifica importante, puoi ricompilare da zero tutto il CSS del tema. È utile se vuoi cambiare la configurazione di Tailwind o aggiungere altre classi Tailwind al foglio di stile principale.
 
-{{< alert >}}
-**Note:** Building the theme manually is intended for advanced users.
-{{< /alert >}}
+> [!INFO]
+> La compilazione manuale del tema è pensata per utenti esperti.
 
-Let's step through how building the Tailwind CSS works.
+### Come funziona
 
-### Tailwind configuration
+Tailwind [analizza i file del progetto](https://tailwindcss.com/docs/detecting-classes-in-source-files#which-files-are-scanned) come semplice testo per trovare ciò che somiglia a una classe, poi genera il CSS solo per le utility che riconosce e che compaiono davvero in quei file.
 
-In order to generate a CSS file that only contains the Tailwind classes that are actually being used the JIT compiler needs to scan through all the HTML templates and Markdown content files to check which styles are present in the markup. The compiler does this by looking at the `tailwind.config.js` file which is included in the root of the theme directory:
+I passaggi seguenti spiegano come installare Tailwind e configurarlo in modo che l'analisi comprenda i file sorgente del tema. Tutti i comandi valgono per chi ha installato il tema come [sottomodulo Git]({{< ref "installation" >}}). Chi usa i moduli Hugo deve prima copiare i sorgenti del tema nella cartella `_vendor` con `hugo mod vendor` e adattare i percorsi nei comandi.
 
-```js
-// themes/blowfish/tailwind.config.js
+### Installare le dipendenze
 
-module.exports = {
-  content: [
-    "./layouts/**/*.html",
-    "./content/**/*.{html,md}",
-    "./themes/blowfish/layouts/**/*.html",
-    "./themes/blowfish/content/**/*.{html,md}",
-  ],
-
-  // and more...
-};
-```
-
-This default configuration has been included with these content paths so that you can easily generate your own CSS file without needing to modify it, provided you follow a particular project structure. Namely, **you have to include Blowfish in your project as a subdirectory at `themes/blowfish/`**. This means you cannot easily use Hugo Modules to install the theme and you must go down either the git submodule (recommended) or manual install routes. The [Installation docs]({{< ref "installation" >}}) explain how to install the theme using either of these methods.
-
-### Project structure
-
-In order to take advantage of the default configuration, your project should look something like this...
-
-```shell
-.
-├── assets
-│   └── css
-│       └── compiled
-│           └── main.css  # this is the file we will generate
-├── config  # site config
-│   └── _default
-├── content  # site content
-│   ├── _index.md
-│   ├── projects
-│   │   └── _index.md
-│   └── blog
-│       └── _index.md
-├── layouts  # custom layouts for your site
-│   ├── partials
-│   │   └── extend-article-link/simple.html
-│   ├── projects
-│   │   └── list.html
-│   └── shortcodes
-│       └── disclaimer.html
-└── themes
-    └── blowfish  # git submodule or manual theme install
-```
-
-This example structure adds a new `projects` content type with its own custom layout along with a custom shortcode and extended partial. Provided the project follows this structure, all that's required is to recompile the `main.css` file.
-
-### Install dependencies
-
-In order for this to work you'll need to change into the `themes/blowfish/` directory and install the project dependencies. You'll need [npm](https://docs.npmjs.com/cli/v7/configuring-npm/install) on your local machine for this step.
+Per far funzionare tutto, devi spostarti nella cartella `themes/blowfish/` e installare le dipendenze del progetto. Per questo passaggio ti serve [npm](https://docs.npmjs.com/cli/v7/configuring-npm/install) sul tuo computer.
 
 ```shell
 cd themes/blowfish
 npm install
 ```
 
-### Run the Tailwind compiler
+### Eseguire il compilatore di Tailwind
 
-With the dependencies installed all that's left is to use [Tailwind CLI](https://tailwindcss.com/docs/installation/tailwind-cli) to invoke the JIT compiler. Navigate back to the root of your Hugo project and issue the following command:
+Una volta installate le dipendenze, non resta che usare la [CLI di Tailwind](https://tailwindcss.com/docs/installation/tailwind-cli) per avviare il compilatore JIT. Torna nella cartella principale del tuo progetto Hugo ed esegui questo comando:
 
 ```shell
 cd ../..
 node ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit
 ```
 
-It's a bit of an ugly command due to the paths involved but essentially you're calling Tailwind CLI and passing it the location of the Tailwind config file (the one we looked at above), where to find the theme's `main.css` file and then where you want the compiled CSS file to be placed (it's going into the `assets/css/compiled/` folder of your Hugo project).
+Il comando è un po' brutto per via dei percorsi, ma in sostanza chiami la CLI di Tailwind e le indichi dove si trovano il suo file di configurazione e il file `main.css` del tema, e poi dove mettere il CSS compilato. Per il modo in cui Hugo gestisce la gerarchia dei file, il CSS compilato nel tuo progetto sostituirà automaticamente quello incluso nel tema.
 
-The config file will automatically inspect all the content and layouts in your project as well as all those in the theme and build a new CSS file that contains all the CSS required for your website. Due to the way Hugo handles file hierarchy, this file in your project will now automatically override the one that comes with the theme.
+Ogni volta che modifichi i layout e ti servono nuovi stili Tailwind CSS, riesegui il comando per generare il nuovo file CSS. Puoi anche aggiungere `-w` alla fine del comando per eseguire il compilatore JIT in modalità watch.
 
-Each time you make a change to your layouts and need new Tailwind CSS styles, you can simply re-run the command and generate the new CSS file. You can also add `-w` to the end of the command to run the JIT compiler in watch mode.
+### Creare uno script di build
 
-### Make a build script
-
-To fully complete this solution, you can simplify this whole process by adding aliases for these commands, or do what I do and add a `package.json` to the root of your project which contains the necessary scripts...
+Per completare il tutto, puoi semplificare il processo creando degli alias per questi comandi oppure fare come me e aggiungere alla cartella principale del progetto un `package.json` con gli script necessari...
 
 ```js
 // package.json
@@ -254,13 +201,13 @@ To fully complete this solution, you can simplify this whole process by adding a
   "description": "",
   "scripts": {
     "server": "hugo server -b http://localhost -p 8000",
-    "dev": cross-env "NODE_ENV=development ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
-    "build": cross-env "NODE_ENV=production ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit"
+    "dev": "cross-env NODE_ENV=development ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
+    "build": "cross-env NODE_ENV=production ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit"
   },
-  // and more...
+  // e altro...
 }
 ```
 
-Now when you want to work on designing your site, you can invoke `npm run dev` and the compiler will run in watch mode. When you're ready to deploy, run `npm run build` and you'll get a clean Tailwind CSS build.
+Ora, quando vuoi lavorare al design del sito, esegui `npm run dev` e il compilatore partirà in modalità watch. Quando sei pronto a pubblicare, esegui `npm run build` e otterrai una build pulita di Tailwind CSS.
 
-🙋‍♀️ If you need help, feel free to ask a question on [GitHub Discussions](https://github.com/nunocoracao/blowfish/discussions).
+🙋‍♀️ Se ti serve aiuto, fai pure una domanda nelle [GitHub Discussions](https://github.com/nunocoracao/blowfish/discussions).

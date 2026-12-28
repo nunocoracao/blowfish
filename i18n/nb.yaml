@@ -1,4 +1,5 @@
 global:
+  learn_more: "Les mer"
   language: "NB"
   language_menu: "Språk"
 
@@ -31,6 +32,10 @@ article:
     enable: "Skru på zen modus"
     disable: "Skru av zen modus"
   opens_new_tab: "åpnes i en ny fane"
+  views_title: "Visninger"
+  likes_title: "Likerklikk"
+  like: "Lik"
+  remove_like: "Fjern likerklikk"
 
 a11y:
   title: "Innstillinger for tilgjengelighet"
@@ -109,3 +114,16 @@ admonition:
 
 kofi:
   support_me: "Støtt meg"
+
+carousel:
+  previous: "Forrige bilde"
+  next: "Neste bilde"
+  pause: "Pause"
+  play: "Spill av"
+  label: "Bildekarusell"
+
+layout_switcher:
+  eyebrow: "Prøv temaet"
+  title: "Prøv et forsideoppsett"
+  intro: "Samme innhold i alle de innebygde Blowfish-oppsettene. Velg ett for å se det her."
+  docs: "Dokumentasjon om oppsett"

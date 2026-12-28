@@ -1,0 +1,68 @@
+{{- /*
+  Returns the attributes for a responsive image: src, srcset, width and height.
+
+  Images are scaled to the given widths, never up, and converted to WebP unless
+  params.enableWebP is false. SVGs, animated GIFs, resources Hugo cannot decode,
+  and every image when params.disableImageOptimization is set are returned as
+  they are, without a srcset.
+
+  Input: dict with
+    resource  the image resource
+    widths    widths in pixels, ascending; src gets the largest that fits "src"
+    src       width for the src attribute (default: the largest width)
+    optimize  overrides params.disableImageOptimization
+  */ -}}
+{{- $resource := .resource -}}
+{{- $widths := .widths -}}
+{{- $srcWidth := .src | default (index $widths (sub (len $widths) 1)) -}}
+{{- $out := dict "src" $resource.RelPermalink "srcset" "" "width" 0 "height" 0 -}}
+{{- $optimize := not (site.Params.disableImageOptimization | default false) -}}
+{{- if isset . "optimize" -}}{{- $optimize = .optimize -}}{{- end -}}
+{{- $raster := in (slice "jpeg" "png" "gif" "webp" "avif" "tiff" "bmp") $resource.MediaType.SubType -}}
+{{- if and $raster (eq $resource.MediaType.SubType "gif") -}}
+  {{- with try $resource.FrameCount -}}
+    {{- if or .Err (gt .Value 1) -}}{{- $optimize = false -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $raster -}}
+  {{- with try $resource.Width -}}
+    {{- with .Value -}}
+      {{- $out = merge $out (dict "width" $resource.Width "height" $resource.Height) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if and $raster $optimize (gt $out.width 0) -}}
+  {{- $format := "" -}}
+  {{- if and (site.Params.enableWebP | default true) (in (slice "jpeg" "png" "gif" "tiff" "bmp") $resource.MediaType.SubType) -}}
+    {{- $format = " webp" -}}
+  {{- end -}}
+  {{- $sizes := slice -}}
+  {{- range $widths -}}
+    {{- $w := math.Min . $out.width | int -}}
+    {{- if not (in $sizes $w) -}}{{- $sizes = $sizes | append $w -}}{{- end -}}
+  {{- end -}}
+  {{- $candidates := slice -}}
+  {{- $src := "" -}}
+  {{- range $sizes -}}
+    {{- $w := . -}}
+    {{- $url := "" -}}
+    {{- if and (not $format) (eq $w $out.width) -}}
+      {{- $url = $resource.RelPermalink -}}
+    {{- else -}}
+      {{- with try ($resource.Resize (printf "%dx%s" $w $format)) -}}
+        {{- with .Value -}}{{- $url = .RelPermalink -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $url -}}
+      {{- $candidates = $candidates | append (printf "%s %dw" . $w) -}}
+      {{- if or (not $src) (le $w $srcWidth) -}}{{- $src = . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $src -}}{{- $out = merge $out (dict "src" .) -}}{{- end -}}
+  {{- if gt (len $candidates) 1 -}}
+    {{- $out = merge $out (dict "srcset" (delimit $candidates ", ")) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

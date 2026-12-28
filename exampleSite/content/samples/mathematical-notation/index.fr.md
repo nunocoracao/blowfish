@@ -12,7 +12,7 @@ KaTeX peut être utilisé pour rendre la notation mathématique dans les article
 
 {{< katex >}}
 
-Blowfish n'inclura les assets KaTeX dans votre projet que si vous utilisez la notation mathématique. Pour que cela fonctionne, incluez simplement le [shortcode `katex`]({{< ref "docs/shortcodes#katex" >}}) dans l'article. Exemple ci-dessous :
+Blowfish n'inclura les assets KaTeX dans votre projet que si vous utilisez la notation mathématique. Pour que cela fonctionne, incluez simplement le [shortcode `katex`]({{< ref "docs/shortcodes-code#katex" >}}) dans l'article. Exemple ci-dessous :
 
 ```md
 {{</* katex */>}}

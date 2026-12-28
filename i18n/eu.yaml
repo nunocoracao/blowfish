@@ -1,4 +1,5 @@
 global:
+  learn_more: "Informazio gehiago"
   language: "EU"
   language_menu: "Hizkuntza"
 
@@ -32,6 +33,10 @@ article:
     enable: "Gaitu zen modua"
     disable: "Desgaitu zen modua"
   opens_new_tab: "fitxa berri batean irekitzen da"
+  views_title: "Ikustaldiak"
+  likes_title: "Atsegiteak"
+  like: "Atsegin dut"
+  remove_like: "Kendu atsegitea"
 
 a11y:
   title: "Irisgarritasun ezarpenak"
@@ -85,3 +90,16 @@ recent:
 
 kofi:
   support_me: "Lagundu nazazu"
+
+carousel:
+  previous: "Aurreko diapositiba"
+  next: "Hurrengo diapositiba"
+  pause: "Pausatu"
+  play: "Erreproduzitu"
+  label: "Irudien karrusela"
+
+layout_switcher:
+  eyebrow: "Gaiaren probalekua"
+  title: "Probatu hasierako orriaren diseinu bat"
+  intro: "Eduki bera Blowfish-en diseinu integratu guztietan. Aukeratu bat hemen bertan ikusteko."
+  docs: "Diseinuen dokumentazioa"

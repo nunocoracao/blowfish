@@ -1,6 +1,7 @@
 ---
 title: "Installazione"
-weight: 2
+featureimage: "images/v3/installation.png"
+weight: 20
 draft: false
 description: "Come installare il tema Blowfish."
 slug: "installation"
@@ -11,7 +12,7 @@ series_order: 2
 
 Segui semplicemente la procedura standard [Avvio Rapido](https://gohugo.io/getting-started/quick-start/) di Hugo per iniziare subito.
 
-Sono riportate le istruzioni dettagliate per l'installazione. Sono disponibili anche le istruzioni per [aggiornare il tema](#installazione-degli-aggiornamenti).
+Di seguito trovi le istruzioni dettagliate per l'installazione. Sono disponibili anche le istruzioni per [aggiornare il tema](#installazione-degli-aggiornamenti).
 
 ## Skill per agenti
 
@@ -30,22 +31,22 @@ In alternativa, copia la cartella della skill nel repository del tuo sito in `.c
 
 ## Installazione
 
-Queste istruzioni ti consentiranno di iniziare a utilizzare Hugo e Blowfish partendo da uno stato completamente vuoto. La maggior parte delle dipendenze menzionate in questa guida possono essere installate utilizzando il gestore pacchetti corretti per la tua piattaforma.
+Queste istruzioni ti consentiranno di iniziare a utilizzare Hugo e Blowfish partendo da uno stato completamente vuoto. La maggior parte delle dipendenze menzionate in questa guida possono essere installate utilizzando il gestore di pacchetti che preferisci per la tua piattaforma.
 
 ### Installare Hugo
 
-Se non hai mai utilizzato Hugo prima, dovrai [installarlo nella tua local machine] (https://gohugo.io/getting-started/installing).
+Se non hai mai utilizzato Hugo prima, dovrai [installarlo sul tuo computer](https://gohugo.io/getting-started/installing).
 Puoi verificare se hai già installato Hugo utilizzando il comando `hugo version`.
 
 {{< alert >}}
-Assicurati di usare la **versione 0.162.0 di Hugo** o successiva, poiché il tema sfrutta alcune delle ultime caratteristiche di Hugo.
+Assicurati di usare la **versione 0.169.0 di Hugo** o successiva, poiché il tema sfrutta alcune delle ultime caratteristiche di Hugo.
 {{< /alert >}}
 
-Puoi trovare le istruzioni dettagliate sull'installazione per la propria piattaforma in [Documenti Hugo](https://gohugo.io/getting-started/installing).
+Puoi trovare le istruzioni dettagliate sull'installazione per la tua piattaforma nella [documentazione di Hugo](https://gohugo.io/getting-started/installing).
 
 ### Strumenti Blowfish
 
-Abbiamo appena lanciato un nuovo strumento CLI per aiutarti a iniziare con Blowfish. Questo ti permette di creare un nuovo progetto Hugo, di installare il tema e di impostare i file di configurazione del tema per te. È ancora in fase beta, quindi per favore [segnala qualsiasi problema che riscontri] (https://github.com/nunocoracao/blowfish-tools).
+Abbiamo appena lanciato un nuovo strumento CLI per aiutarti a iniziare con Blowfish. Questo ti permette di creare un nuovo progetto Hugo, di installare il tema e di impostare i file di configurazione del tema per te. È ancora in fase beta, quindi per favore [segnala qualsiasi problema che riscontri](https://github.com/nunocoracao/blowfish-tools).
 
 Installa globalmente lo strumento CLI usando npm (o altri gestori di pacchetti):
 ```shell
@@ -71,7 +72,7 @@ Ecco un rapido video che ti mostra quanto sia veloce iniziare a utilizzare Blowf
 
 ### Installazione senza CLI
 
-#### Crea un novo sito
+#### Crea un nuovo sito
 
 Esegui il comando `hugo new site mywebsite` per creare un nuovo sito di Hugo in una cartella chiamata `mywebsite`.
 
@@ -81,7 +82,7 @@ La cartella del progetto può essere chiamata come si vuole, ma le istruzioni ch
 
 Esistono diversi modi per installare il tema Blowfish nel proprio sito web Hugo. Dal più facile al più difficile da installare e mantenere, sono:
 
-- [Git submodule](#installazione-usando-git) (recommended)
+- [Git submodule](#installazione-usando-git) (consigliato)
 - [Hugo module](#installazione-usando-hugo)
 - [Copia manuale dei file](#installazione-manuale)
 
@@ -89,9 +90,9 @@ Se non sei sicuro, scegli il metodo Git submodule.
 
 #### Installazione usando Git
 
-Questo è il metodo piu facile e veloce per mantere il tema aggiornato. Oltre **Hugo** e **Go**, dovrai assicurarti di avere **Git** installato nel tuo local machine.
+Questo è il metodo più facile e veloce per mantenere il tema aggiornato. Oltre a **Hugo** e **Go**, dovrai assicurarti di avere **Git** installato sul tuo computer.
 
-cambia la directory del tuo sito web Hugo (che hai creato sopra), inizializza un nuovo repository `git` e aggiungi Blowfish come sottomodulo.
+Spostati nella directory del tuo sito web Hugo (che hai creato sopra), inizializza un nuovo repository `git` e aggiungi Blowfish come sottomodulo.
 
 ```bash
 cd mywebsite
@@ -99,7 +100,7 @@ git init
 git submodule add -b main https://github.com/nunocoracao/blowfish.git themes/blowfish
 ```
 
-poi continua a [impostare i file di configurazione del tema](#imposta-i-file-di-configurazione-del-tema).
+Poi continua a [impostare i file di configurazione del tema](#imposta-i-file-di-configurazione-del-tema).
 
 #### Installazione usando Hugo
 
@@ -115,10 +116,10 @@ Per questo metodo utilizzerai Hugo per gestire i tuoi temi. Hugo utilizza **Go**
 
    ```shell
    # Se gestisci il tuo progetto su GitHub
-   Hugo mod init github.com/<nomeutente>/<nome-repo>
+   hugo mod init github.com/<nomeutente>/<nome-repo>
 
    # Se gestisci il tuo progetto localmente
-   Hugo mod init my-project
+   hugo mod init my-project
    ```
 
 3. Aggiungi il tema alla tua configurazione creando un nuovo file `config/_default/module.toml` e aggiungendo quanto segue:
@@ -137,8 +138,7 @@ Per questo metodo utilizzerai Hugo per gestire i tuoi temi. Hugo utilizza **Go**
 
    {{< button href="https://github.com/nunocoracao/blowfish/releases/latest" target="_blank" >}}Scarica da Github{{< /button >}}
 
- "blowfish" e "themes/" 
-2. Estrai l'archivio, rinomina la cartella in `blowfish`  spostala nella directory `themes/` all'interno della cartella principale del tuo progetto Hugo.
+2. Estrai l'archivio, rinomina la cartella in `blowfish` e spostala nella directory `themes/` all'interno della cartella principale del tuo progetto Hugo.
 3. Continua con [impostare i file di configurazione del tema](#imposta-i-file-di-configurazione-del-tema).
 
 #### Imposta i file di configurazione del tema
@@ -151,10 +151,10 @@ Nella cartella principale del tuo sito web, elimina il file `hugo.toml` generato
 
 A seconda di come hai installato il tema, troverai i file di configurazione del tema in posti diversi:
 
-- **Hugo modules:** Nella directory della cache di Hugo o [scarica una copia](https://github.com/nunocoracao/blowfish/releases/latest/download/config-default.zip tree/main/config/_default) da GitHub
+- **Hugo modules:** Nella directory della cache di Hugo o [scarica una copia](https://github.com/nunocoracao/blowfish/releases/latest/download/config-default.zip) da GitHub
 - **Git submodule o installazione manuale:** `themes/blowfish/config/_default`
 
-Una volta che hai copiato i file, la tua cartella delle configurazioni dovrebbe essere cosi:
+Una volta che hai copiato i file, la tua cartella delle configurazioni dovrebbe essere così:
 
 ```shell
 config/_default/
@@ -194,7 +194,7 @@ I sottomoduli Git possono essere aggiornati utilizzando il comando `git`. Esegui
 git submodule update --remote --merge
 ```
 
-Una volta aggiornato il sottomodulo, riavvia il tuo sito e verifica che tutto funzioni come previsto.
+Una volta aggiornato il sottomodulo, ricompila il tuo sito e verifica che tutto funzioni come previsto.
 
 ### Aggiornamento utilizzando Hugo
 
@@ -206,23 +206,23 @@ hugo mod get -u
 
 Hugo aggiornerà automaticamente tutti i moduli richiesti per il tuo progetto. Lo fa controllando i file `module.toml` e `go.mod`. In caso di problemi con l'aggiornamento, assicurati che questi file siano ancora configurati correttamente.
 
-Quindi riavvia semplicemente il tuo sito e verifica che tutto funzioni come previsto.
+Quindi ricompila semplicemente il tuo sito e verifica che tutto funzioni come previsto.
 
 ### Aggiornamenti manuali
 
 L'aggiornamento manuale di Blowfish richiede il download dell'ultima copia del tema e la sostituzione della vecchia versione nel progetto.
 
 {{< alert >}}
-Tieni presente che ogni personalizzazione locale apportata ai file del tema andranno perse durante questo processo.
+Tieni presente che tutte le personalizzazioni locali apportate ai file del tema andranno perse durante questo processo.
 {{< /alert >}}
 
 1. Scarica l'ultima versione del codice sorgente del tema.
 
    {{< button href="https://github.com/nunocoracao/blowfish/releases/latest" target="_blank" >}}Scarica da Github{{< /button >}}
 
-2. Estrai l'archivio, rinomina la cartella in "blowfish" e spostala nella directory "themes/" all'interno della cartella principale del tuo progetto Hugo. Dovrai sovrascrivere la directory esistente per sostituire tutti i file del tema.
+2. Estrai l'archivio, rinomina la cartella in `blowfish` e spostala nella directory `themes/` all'interno della cartella principale del tuo progetto Hugo. Dovrai sovrascrivere la directory esistente per sostituire tutti i file del tema.
 
-3. Riavvia il tuo sito e verifica che tutto funzioni come previsto.
+3. Ricompila il tuo sito e verifica che tutto funzioni come previsto.
 ---
 
 ## Aggiornare da v2 a v3

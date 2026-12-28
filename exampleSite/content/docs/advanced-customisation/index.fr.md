@@ -1,7 +1,7 @@
 ---
 title: "Personnalisation avancée"
 featureimage: "images/v3/advanced-customisation.png"
-weight: 13
+weight: 130
 draft: false
 description: "Apprenez à construire Blowfish manuellement."
 slug: "advanced-customisation"
@@ -36,15 +36,13 @@ Tant que vous suivez cette pratique simple, vous pourrez toujours mettre à jour
 
 Hugo dispose de diverses méthodes intégrées pour redimensionner, recadrer et optimiser les images.
 
-À titre d'exemple - dans `layouts/partials/article-link/card.html`, vous avez le code suivant :
+Par exemple, `layouts/partials/article-link/card.html` crée les vignettes avec ce code :
 
 ```go
-{{ with .Resize "600x" }}
-<div class="w-full thumbnail_card nozoom" style="background-image:url({{ .RelPermalink }});"></div>
-{{ end }}
+{{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 600 900) "src" 600) }}
 ```
 
-Le comportement par défaut de Hugo ici est de redimensionner l'image à 600px en conservant le ratio.
+L'image est redimensionnée à 400, 600 et 900 pixels de large en conservant le ratio, et le navigateur charge celle qui convient.
 
 Il est à noter que les configurations d'image par défaut telles que le [point d'ancrage](https://gohugo.io/content-management/image-processing/#anchor) peuvent également être définies dans votre [configuration de site](https://gohugo.io/content-management/image-processing/#processing-options) ainsi que dans le template lui-même.
 
@@ -52,7 +50,7 @@ Voir les [docs Hugo sur le traitement d'image](https://gohugo.io/content-managem
 
 ## Schémas de couleurs
 
-Blowfish est livré avec plusieurs schémas de couleurs prêts à l'emploi. Pour changer le schéma de couleurs de base, vous pouvez définir le paramètre de thème `colorScheme`. Référez-vous à la section [Premiers pas]({{< ref "getting-started#colour-schemes" >}}) pour en savoir plus sur les schémas intégrés.
+Blowfish est livré avec plusieurs schémas de couleurs prêts à l'emploi. Pour changer le schéma de couleurs de base, vous pouvez définir le paramètre de thème `colorScheme`. Référez-vous à la section [Premiers pas]({{< ref "getting-started#schémas-de-couleurs" >}}) pour en savoir plus sur les schémas intégrés.
 
 En plus des schémas par défaut, vous pouvez également créer les vôtres et restyler l'ensemble du site web selon vos goûts. Les schémas sont créés en plaçant un fichier `<nom-du-schema>.css` dans le dossier `assets/css/schemes/`. Une fois le fichier créé, référencez-le simplement par son nom dans la configuration du thème.
 
@@ -114,7 +112,7 @@ html {
 
 Changer la taille de police de votre site web est un exemple de remplacement de la feuille de style par défaut. Blowfish rend cela simple car il utilise des tailles de police mises à l'échelle tout au long du thème qui sont dérivées de la taille de police HTML de base. Par défaut, Tailwind définit la taille par défaut à `12pt`, mais elle peut être changée selon votre préférence.
 
-Créez un fichier `custom.css` en utilisant les [instructions ci-dessus]({{< ref "#overriding-the-stylesheet" >}}) et ajoutez la déclaration CSS suivante :
+Créez un fichier `custom.css` en utilisant les [instructions ci-dessus]({{< ref "#remplacer-la-feuille-de-style" >}}) et ajoutez la déclaration CSS suivante :
 
 ```css
 /* Augmenter la taille de police par défaut */
@@ -157,65 +155,16 @@ Voir tous les styles disponibles dans la [documentation de Hugo](https://gohugo.
 
 ## Construire le CSS du thème depuis la source
 
-Si vous souhaitez faire une modification majeure, vous pouvez tirer parti du compilateur JIT de Tailwind CSS et reconstruire tout le CSS du thème à partir de zéro. C'est utile si vous voulez ajuster la configuration Tailwind ou ajouter des classes Tailwind supplémentaires à la feuille de style principale.
+Si vous souhaitez faire une modification majeure, vous pouvez reconstruire tout le CSS du thème à partir de zéro. C'est utile si vous voulez ajuster la configuration Tailwind ou ajouter des classes Tailwind supplémentaires à la feuille de style principale.
 
-{{< alert >}}
-**Note :** Construire le thème manuellement est destiné aux utilisateurs avancés.
-{{< /alert >}}
+> [!INFO]
+> Construire le thème manuellement est destiné aux utilisateurs avancés.
 
-Voyons comment fonctionne la construction du Tailwind CSS.
+### Fonctionnement
 
-### Configuration Tailwind
+Tailwind [analyse les fichiers de votre projet](https://tailwindcss.com/docs/detecting-classes-in-source-files#which-files-are-scanned) comme du texte brut pour y trouver des noms de classes, puis génère du CSS uniquement pour les utilitaires qu'il reconnaît et qui apparaissent réellement dans ces fichiers.
 
-Pour générer un fichier CSS qui contient uniquement les classes Tailwind qui sont réellement utilisées, le compilateur JIT doit scanner tous les templates HTML et fichiers de contenu Markdown pour vérifier quels styles sont présents dans le markup. Le compilateur fait cela en regardant le fichier `tailwind.config.js` qui est inclus à la racine du répertoire du thème :
-
-```js
-// themes/blowfish/tailwind.config.js
-
-module.exports = {
-  content: [
-    "./layouts/**/*.html",
-    "./content/**/*.{html,md}",
-    "./themes/blowfish/layouts/**/*.html",
-    "./themes/blowfish/content/**/*.{html,md}",
-  ],
-
-  // et plus...
-};
-```
-
-Cette configuration par défaut a été incluse avec ces chemins de contenu afin que vous puissiez facilement générer votre propre fichier CSS sans avoir besoin de la modifier, à condition de suivre une structure de projet particulière. À savoir, **vous devez inclure Blowfish dans votre projet comme un sous-répertoire à `themes/blowfish/`**. Cela signifie que vous ne pouvez pas facilement utiliser les modules Hugo pour installer le thème et vous devez opter pour l'installation par sous-module git (recommandé) ou l'installation manuelle. Les [docs d'installation]({{< ref "installation" >}}) expliquent comment installer le thème en utilisant l'une de ces méthodes.
-
-### Structure du projet
-
-Pour tirer parti de la configuration par défaut, votre projet devrait ressembler à quelque chose comme ceci...
-
-```shell
-.
-├── assets
-│   └── css
-│       └── compiled
-│           └── main.css  # c'est le fichier que nous allons générer
-├── config  # config du site
-│   └── _default
-├── content  # contenu du site
-│   ├── _index.md
-│   ├── projects
-│   │   └── _index.md
-│   └── blog
-│       └── _index.md
-├── layouts  # layouts personnalisés pour votre site
-│   ├── partials
-│   │   └── extend-article-link/simple.html
-│   ├── projects
-│   │   └── list.html
-│   └── shortcodes
-│       └── disclaimer.html
-└── themes
-    └── blowfish  # sous-module git ou installation manuelle du thème
-```
-
-Cette structure d'exemple ajoute un nouveau type de contenu `projects` avec son propre layout personnalisé ainsi qu'un shortcode personnalisé et un partial étendu. Pourvu que le projet suive cette structure, tout ce qui est requis est de recompiler le fichier `main.css`.
+Les étapes suivantes expliquent comment installer Tailwind et le configurer pour que les fichiers source du thème soient bien inclus dans cette analyse. Toutes les commandes sont données pour une installation du thème comme [sous-module Git]({{< ref "installation" >}}). Avec les modules Hugo, vous devez d'abord copier les sources du thème dans le répertoire `_vendor` avec `hugo mod vendor`, puis adapter les chemins des commandes.
 
 ### Installer les dépendances
 
@@ -235,9 +184,7 @@ cd ../..
 node ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit
 ```
 
-C'est une commande un peu laide à cause des chemins impliqués mais essentiellement vous appelez Tailwind CLI et lui passez l'emplacement du fichier de config Tailwind (celui que nous avons regardé ci-dessus), où trouver le fichier `main.css` du thème et ensuite où vous voulez que le fichier CSS compilé soit placé (il va dans le dossier `assets/css/compiled/` de votre projet Hugo).
-
-Le fichier de config scannera automatiquement tout le contenu et les layouts de votre projet ainsi que tous ceux du thème et construira un nouveau fichier CSS qui contient tout le CSS requis pour votre site web. En raison de la façon dont Hugo gère la hiérarchie des fichiers, ce fichier dans votre projet remplacera maintenant automatiquement celui qui vient avec le thème.
+C'est une commande un peu laide à cause des chemins impliqués mais essentiellement vous appelez Tailwind CLI et lui passez l'emplacement du fichier de config Tailwind, où trouver le fichier `main.css` du thème et ensuite où vous voulez que le fichier CSS compilé soit placé. En raison de la façon dont Hugo gère la hiérarchie des fichiers, le fichier CSS compilé de votre projet remplacera maintenant automatiquement celui qui vient avec le thème.
 
 Chaque fois que vous faites un changement dans vos layouts et avez besoin de nouveaux styles Tailwind CSS, vous pouvez simplement relancer la commande et générer le nouveau fichier CSS. Vous pouvez aussi ajouter `-w` à la fin de la commande pour exécuter le compilateur JIT en mode watch.
 
@@ -254,8 +201,8 @@ Pour compléter entièrement cette solution, vous pouvez simplifier tout ce proc
   "description": "",
   "scripts": {
     "server": "hugo server -b http://localhost -p 8000",
-    "dev": cross-env "NODE_ENV=development ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
-    "build": cross-env "NODE_ENV=production ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit"
+    "dev": "cross-env NODE_ENV=development ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
+    "build": "cross-env NODE_ENV=production ./themes/blowfish/node_modules/@tailwindcss/cli/dist/index.mjs -c ./themes/blowfish/tailwind.config.js -i ./themes/blowfish/assets/css/main.css -o ./assets/css/compiled/main.css --jit"
   },
   // et plus...
 }

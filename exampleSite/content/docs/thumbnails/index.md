@@ -1,7 +1,7 @@
 ---
 title: "Thumbnails"
 featureimage: "images/v3/thumbnails.png"
-weight: 10
+weight: 100
 draft: false
 description: "Turn on thumbnails for your articles."
 slug: "thumbnails"
@@ -44,4 +44,24 @@ Then you just need to add an image like explained earlier. If you want to see a 
 
 ## Hero Images
 
-Thumbnails will be used by default as hero images within each article. Use the global `article.showHero` or the front-matter parameter `showHero` to control this feature across the entire site or for each specific post. If you want to override the style of the hero image, you can create a file called `hero.html` in `./layouts/partials/` that will override the original partial from the theme.
+Thumbnails can also be shown as hero images within each article. Use the global `article.showHero` or the front-matter parameter `showHero` to control this feature across the entire site or for each specific post. If you want to override the style of the hero image, you can create a file called `hero.html` in `./layouts/partials/` that will override the original partial from the theme.
+
+## Choosing and cropping images
+
+Hero images and thumbnails fill a box whose shape changes with the screen, so the edges of a picture are often cropped. Keep the subject near the middle, and use a landscape image at least 1200 pixels wide.
+
+| Where | Shape |
+| --- | --- |
+| Cards and lists | About 3:2, cropped |
+| Hero `basic` | Wide and low, cropped |
+| Hero `big` | The shape of the image, up to a maximum height |
+| Hero `background` and `thumbAndBackground` | Fills the width behind the title, cropped the most |
+
+If the wrong part is cut off, set which part stays visible, or show the whole image:
+
+```yaml
+imagePosition: "50% 20%"
+imageFit: "contain"
+imagePositionFeature: "left"
+imageFitFeature: "contain"
+```

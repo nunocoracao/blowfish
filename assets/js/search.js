@@ -1,4 +1,6 @@
 var fuse;
+var client;
+var queryCount = 0;
 var showButton = document.getElementById("search-button");
 var showButtonMobile = document.getElementById("search-button-mobile");
 var hideButton = document.getElementById("close-search-button");
@@ -150,6 +152,7 @@ function hideSearch() {
     wrapper.style.visibility = "hidden";
     input.value = "";
     output.innerHTML = "";
+    queryCount++;
     updateStatus("", 0);
     if (
       previouslyFocused &&
@@ -192,6 +195,21 @@ function fetchJSON(path, callback) {
 }
 
 function buildIndex() {
+  // Hugo's own search index, when the site has one
+  if (wrapper.dataset.client) {
+    indexed = true;
+    import(wrapper.dataset.client)
+      .then(function (module) {
+        client = module.createSearch();
+        executeQuery(input.value);
+      })
+      .catch(function (error) {
+        indexed = false;
+        console.error("Search could not load:", error);
+      });
+    return;
+  }
+
   var baseURL = wrapper.getAttribute("data-url");
   baseURL = baseURL.replace(/\/?$/, "/");
   fetchJSON(baseURL + "index.json", function (data) {
@@ -215,12 +233,52 @@ function buildIndex() {
     }*/
     fuse = new Fuse(data, options);
     indexed = true;
+    executeQuery(input.value);
   });
+}
+
+function escapeHTML(text) {
+  var div = document.createElement("div");
+  div.textContent = text || "";
+  return div.innerHTML.replace(/"/g, "&quot;");
+}
+
+// Give a result of Hugo's search the shape of an entry in index.json.
+function fromHugo(result) {
+  var meta = result.meta || {};
+  return {
+    item: {
+      title: escapeHTML(result.title),
+      section: escapeHTML(meta.section),
+      date: escapeHTML(meta.date),
+      summary: escapeHTML(result.snippet),
+      permalink: encodeURI(decodeURI(result.url)),
+      externalUrl: meta.externalUrl ? escapeHTML(meta.externalUrl) : "",
+    },
+  };
 }
 
 function executeQuery(term) {
   if (!indexed) {
     buildIndex();
+  }
+  if (client) {
+    // Answers come back later, so drop those for a term that has changed since.
+    var count = ++queryCount;
+    if (term.trim() === "") {
+      showResults(term, []);
+      return;
+    }
+    client.search(term, { limit: 50 }).then(function (answer) {
+      if (count !== queryCount || !searchVisible) {
+        return;
+      }
+      var found = answer.results.filter(function (result) {
+        return !(result.meta && result.meta.exclude);
+      });
+      showResults(term, found.map(fromHugo));
+    });
+    return;
   }
   if (!fuse) {
     return;
@@ -228,7 +286,10 @@ function executeQuery(term) {
   // Fuse answers an empty term with the whole index, so treat a blank field as no
   // query. Opening with "/" or Ctrl K ends on a keyup in the field that just took
   // focus, and deleting the last character is a keyup too.
-  let results = term.trim() === "" ? [] : fuse.search(term);
+  showResults(term, term.trim() === "" ? [] : fuse.search(term));
+}
+
+function showResults(term, results) {
   let resultsHTML = "";
 
   if (results.length > 0) {
@@ -236,7 +297,7 @@ function executeQuery(term) {
       var html = value.item.summary;
       var div = document.createElement("div");
       div.innerHTML = html;
-      value.item.summary = div.textContent || div.innerText || "";
+      value.item.summary = escapeHTML(div.textContent || div.innerText || "");
       var title = value.item.externalUrl
         ? value.item.title +
           '<span class="text-xs ml-2 align-center cursor-default text-neutral-400 dark:text-neutral-500">' +

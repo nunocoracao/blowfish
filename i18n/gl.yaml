@@ -1,4 +1,5 @@
 global:
+  learn_more: "Máis información"
   language: "GL"
   language_menu: "Idioma"
 
@@ -32,6 +33,10 @@ article:
     enable: "Activar modo zen"
     disable: "Desactivar modo zen"
   opens_new_tab: "ábrese nunha nova lapela"
+  views_title: "Visualizacións"
+  likes_title: "Gústame"
+  like: "Gústame"
+  remove_like: "Quitar gústame"
 
 a11y:
   title: "Axustes de accesibilidade"
@@ -99,3 +104,16 @@ cookie_notice:
 
 kofi:
   support_me: "Apóiame"
+
+carousel:
+  previous: "Diapositiva anterior"
+  next: "Diapositiva seguinte"
+  pause: "Pausar"
+  play: "Reproducir"
+  label: "Carrusel de imaxes"
+
+layout_switcher:
+  eyebrow: "Zona de probas do tema"
+  title: "Proba un deseño de páxina de inicio"
+  intro: "O mesmo contido en todos os deseños integrados de Blowfish. Escolle un para velo aquí mesmo."
+  docs: "Documentación dos deseños"

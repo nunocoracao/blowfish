@@ -1,4 +1,7 @@
 {{ $columns := .Get "columns" | default "3" }}
-<div class="not-prose my-10 grid gap-4 sm:grid-cols-2 grid-balance {{ if eq $columns "4" }}lg:grid-cols-4 grid-balance-4{{ else }}lg:grid-cols-3 grid-balance-3{{ end }}">
-  {{ .Inner }}
+{{/* Columns follow the space around the grid, not the screen, so it also fits narrow layouts. */}}
+<div class="not-prose @container my-10 w-full">
+  <div class="grid gap-4 @md:grid-cols-2 {{ if eq $columns "4" }}@min-[48rem]:grid-cols-4 grid-fit-4{{ else }}@xl:grid-cols-3 grid-fit-3{{ end }}">
+    {{ .Inner }}
+  </div>
 </div>

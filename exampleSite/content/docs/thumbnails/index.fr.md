@@ -1,7 +1,7 @@
 ---
 title: "Vignettes"
 featureimage: "images/v3/thumbnails.png"
-weight: 10
+weight: 100
 draft: false
 description: "Activez les vignettes pour vos articles."
 slug: "thumbnails"
@@ -44,4 +44,24 @@ Ensuite, il vous suffit d'ajouter une image comme expliqué précédemment. Si v
 
 ## Images héros
 
-Les vignettes seront utilisées par défaut comme images héros dans chaque article. Utilisez le paramètre global `article.showHero` ou le paramètre front matter `showHero` pour contrôler cette fonctionnalité sur l'ensemble du site ou pour chaque publication spécifique. Si vous voulez remplacer le style de l'image héros, vous pouvez créer un fichier appelé `hero.html` dans `./layouts/partials/` qui remplacera le partial original du thème.
+Les vignettes peuvent aussi être affichées comme images héros dans chaque article. Utilisez le paramètre global `article.showHero` ou le paramètre front matter `showHero` pour contrôler cette fonctionnalité sur l'ensemble du site ou pour chaque publication spécifique. Si vous voulez remplacer le style de l'image héros, vous pouvez créer un fichier appelé `hero.html` dans `./layouts/partials/` qui remplacera le partial original du thème.
+
+## Choisir et recadrer les images
+
+Les images hero et les vignettes remplissent un cadre dont la forme change avec l'écran : les bords sont donc souvent coupés. Gardez le sujet près du centre et utilisez une image en paysage d'au moins 1200 pixels de large.
+
+| Où | Forme |
+| --- | --- |
+| Cartes et listes | Environ 3:2, recadrée |
+| Hero `basic` | Large et basse, recadrée |
+| Hero `big` | La forme de l'image, jusqu'à une hauteur maximale |
+| Hero `background` et `thumbAndBackground` | Toute la largeur derrière le titre, la plus recadrée |
+
+Si la mauvaise partie est coupée, indiquez celle qui doit rester visible ou affichez l'image entière :
+
+```yaml
+imagePosition: "50% 20%"
+imageFit: "contain"
+imagePositionFeature: "left"
+imageFitFeature: "contain"
+```

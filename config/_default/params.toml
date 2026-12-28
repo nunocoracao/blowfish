@@ -16,12 +16,14 @@ enableStructuredBreadcrumbs = false
 # enableStyledScrollbar = true # disable to use native scrollbar style (defaults to true)
 
 replyByEmail = false
+# requireConsent = false # hold back analytics and Firebase until window.blowfishConsent.grant() is called
 
 # mainSections = ["section1", "section2"]
 # robots = ""
 
 disableImageOptimization = false
 disableImageOptimizationMD = false
+# enableWebP = true # convert resized images to WebP. Set to false to keep their original format
 disableTextInHeader = false
 # backgroundImageWidth = 1200
 
@@ -33,6 +35,9 @@ hotlinkFeatureImage = false
 # Thumbnail aspect ratio as a number (e.g., "1.5", "1.0", "1.777")
 # thumbnailAspectRatio = "1.5"
 # imagePosition = "50% 50%"
+# imageFit = "cover" # valid options: cover, contain. How hero images fill their box
+# imagePositionFeature = "50% 50%" # same as imagePosition, for thumbnails
+# imageFitFeature = "cover" # same as imageFit, for thumbnails
 
 # highlightCurrentMenuArea = true
 # smartTOC = true
@@ -71,7 +76,7 @@ forgejoDefaultServer = "https://codeberg.org"
   showScrollToTop = true
 
 [homepage]
-  layout = "profile" # valid options: page, profile, hero, card, background, landing, custom
+  layout = "profile" # valid options: page, profile, hero, card, background, landing, editorial, custom
   # layoutSwitcher = false # opt-in interactive preview of the built-in layouts
   #homepageImage = "IMAGE.jpg" # used in: hero, and card
   showRecent = false
@@ -80,10 +85,14 @@ forgejoDefaultServer = "https://codeberg.org"
   showMoreLinkDest = "/posts/"
   cardView = false
   cardViewScreenWidth = false
+  # magazineView = false # a large lead article followed by cards
+  # showRecentTitle = true
   layoutBackgroundBlur = false # only used when layout equals background
   disableHeroImageFilter = false # only used when layout equals hero
 
 [article]
+  # contentWidth = "prose" # valid options: prose, wide, full
+  # contentAlign = "center" # valid options: center, start. Only used on pages without a table of contents
   showDate = true
   showViews = false
   showLikes = false
@@ -129,6 +138,7 @@ forgejoDefaultServer = "https://codeberg.org"
   layoutBackgroundHeaderSpace = true # only used when heroStyle equals background
   showBreadcrumbs = false
   showSummary = false
+  # showDescription = false # show the description instead of the summary, when there is one
   showViews = false
   showLikes = false
   showTableOfContents = false
@@ -137,6 +147,8 @@ forgejoDefaultServer = "https://codeberg.org"
   groupByYear = true
   cardView = false
   cardViewScreenWidth = false
+  # magazineView = false # a large lead article followed by cards
+  # includeSubsections = false # list the articles of nested sections instead of the sections
   constrainItemsWidth = false
 
 [sitemap]
@@ -154,6 +166,8 @@ forgejoDefaultServer = "https://codeberg.org"
   showLikes = false
   showTableOfContents = false
   cardView = false
+  # showArticles = false # show the latest articles of each term
+  # orderByCount = false # most used terms first
 
 [term]
   showHero = false
@@ -168,6 +182,7 @@ forgejoDefaultServer = "https://codeberg.org"
   groupByYear = false
   cardView = false
   cardViewScreenWidth = false
+  # magazineView = false # a large lead article followed by cards
 
 [firebase]
   # apiKey = "XXXXXX"

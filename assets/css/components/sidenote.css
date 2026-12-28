@@ -1,0 +1,88 @@
+/* Sidenote shortcode */
+.sidenote-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  margin-inline: 0.15rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgb(var(--color-primary-700));
+  vertical-align: 0.1em;
+  cursor: pointer;
+  background: rgb(var(--color-primary-100));
+  border-radius: 9999px;
+}
+
+.sidenote-button::before {
+  content: attr(data-label);
+}
+
+.sidenote-paren {
+  display: none;
+}
+
+.sidenote-button:hover {
+  color: rgb(var(--color-neutral));
+  background: rgb(var(--color-primary-600));
+}
+
+.dark .sidenote-button {
+  color: rgb(var(--color-primary-200));
+  background: rgb(var(--color-primary-800));
+}
+
+/* At the bottom of the screen, or below its button where the browser can. */
+.sidenote-text {
+  position: fixed;
+  inset: auto 1rem 1rem;
+  width: auto;
+  max-width: 24rem;
+  padding: 0.875rem 1rem;
+  margin: 0 auto;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgb(var(--color-neutral-700));
+  background: rgb(var(--color-neutral));
+  border: 1px solid rgb(var(--color-neutral-300));
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+}
+
+.dark .sidenote-text {
+  color: rgb(var(--color-neutral-200));
+  background: rgb(var(--color-neutral-800));
+  border-color: rgb(var(--color-neutral-600));
+}
+
+@supports (position-area: bottom) {
+  .sidenote-text {
+    inset: auto;
+    width: max-content;
+    max-width: min(24rem, calc(100vw - 2rem));
+    margin: 0.375rem 0;
+    position-area: bottom;
+    position-try-fallbacks: flip-block;
+  }
+}
+
+@media print {
+  .sidenote-button {
+    display: none;
+  }
+
+  .sidenote-text {
+    position: static;
+    display: inline;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .sidenote-paren {
+    display: inline;
+  }
+}

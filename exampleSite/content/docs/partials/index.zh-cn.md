@@ -1,7 +1,7 @@
 ---
 title: "局部模板(Partials)"
 featureimage: "images/v3/partials.png"
-weight: 9
+weight: 90
 draft: false
 description: "所有 Blowfish 可以配置的 Partials"
 slug: "partials"
@@ -16,8 +16,8 @@ Blowfish 支持了 Fathom、Google 和 Umami。Fathom 和 Umami 都是开源、�
 
 ### Fathom
 
-要启用 Fathom Analytics 支持，只需在 `config/_default/params.toml` 文件中提供您的 Fathom 站点代码。如果您还使用 Fathom 的自定义域功能，并希望从您的域中提供脚本，还可以额外提供 `domain` 配置值。如果不提供 `domain` 值，脚本将直接从 Fath只需要在 `config/_default/params.toml` 文件提供你的 Fathom 站点代码，就可以快速支持 Fathom 站点分析。
-如果你想使用自定义域名来获取跟踪脚本， 那么需要提供 `domain` 参数，否则会从 Fathom 云服务版的地址 (＜cdn.usefathom.com＞) 获取脚本。
+只需要在 `config/_default/params.toml` 文件提供你的 Fathom 站点代码，就可以快速支持 Fathom 站点分析。
+如果你想使用自定义域名来获取跟踪脚本， 那么需要提供 `domain` 参数，否则会从 Fathom 的 DNS 直接加载脚本。
 
 ```toml
 # config/_default/params.toml
@@ -48,6 +48,8 @@ googleAnalytics = "G-MEASUREMENT_ID"
 如果你想使用自定义域名来获取跟踪脚本， 那么需要提供 `domain` 参数，否则会从 Umami 云服务版的地址 (analytics.umami.is) 获取脚本。
 如果你只想在特别的数个域名中使用 tracker 功能，那么需要提供 `dataDomains` 参数。否则任何一个匹配了 `websiteid` 和 `domain` 参数值的网站，Umami 脚本都会执行。如果环境变量配置了 `TRACKER_SCRIPT_NAME` 可以填写自定义的脚本名称 `scriptName`，如果没有配置就注释掉或者填写默认的 `script.js` 。
 
+如果你想遵循用户浏览器的“请勿跟踪”（Do Not Track）设置，需要将 `doNotTrack` 设置为 `true`。Blowfish 默认不遵循该设置。
+
 要启用子资源完整性（SRI），可以通过可选的 `integrity` 参数设置 SHA-256、SHA-384 或 SHA-512 哈希值。Blowfish 会自动添加 `crossorigin="anonymous"` 属性。
 
 {{< alert >}}
@@ -65,6 +67,7 @@ googleAnalytics = "G-MEASUREMENT_ID"
   dataDomains = "yoursite.com,yoursite2.com"
   scriptName = "TRACKER_SCRIPT_NAME"
   enableTrackEvent = true
+  doNotTrack = false
   # integrity = "sha384-YOUR_HASH"
   # beforeSend = "umamiBeforeSend"
 ```
@@ -104,13 +107,31 @@ googleAnalytics = "G-MEASUREMENT_ID"
 如果你想在你的网站提供其他站点分析，你可以自己提供脚本，并覆盖 Blowfish 主题中内置的 partial。
 只需要创建 `layouts/partials/extend-head.html` 文件并在内容中提供脚本即可，Blowfish 主题会自动将 `extend-head.html` 中的内容添加到整个站点的 `<head>` 中。
 
+### 征求同意
+
+设置 `requireConsent` 后，在读者同意之前不会加载上述分析服务和 Firebase。Blowfish 不自带横幅，请在你使用的横幅中调用 `window.blowfishConsent`。
+
+```toml
+# config/_default/params.toml
+requireConsent = true
+```
+
+```js
+window.blowfishConsent.grant();
+window.blowfishConsent.revoke();
+```
+
+选择保存在浏览器中，并适用于以后的访问。`status()` 返回 `"granted"`、`"denied"` 或 `null`，每次选择都会发送 `blowfish:consent` 事件。调用 `revoke()` 后，已在运行的脚本会在打开下一个页面时停止。
+
+这些脚本的类型为 `text/plain`，并带有 `data-category="analytics"`，因此识别这些属性的横幅也可以直接运行它们。`extend-head.html` 中你自己的脚本加上同样的两个属性后也会被拦截。
+
 ## 评论
 
 Blowfish 支持了在每篇文章底部添加一个评论功能。只需要提供一个 `layouts/partials/comments.html` 文件，并在其中添加显示评论的代码即可。
 
 你可以使用 Hugo 中内置的 Disqus 模板，也可以提供自定义代码。更多内容和细节可以参考 [Hugo 文档](https://gohugo.io/content-management/comments/).
 
-一旦提供了评论的 partial，你就可以使用 `showComments` 更细致地控制评论的显隐。此参数可以在 `params.toml` [配置文件]({{< ref "configuration#theme-parameters" >}}) 中全局设置，也可以在每篇文章的 [扉页参数]({{< ref "front-matter" >}}) 中单独针对特定文章设置。该参数默认为  `false`，因此需要在上面两个位置设置为 `true` 才能显示评论。
+一旦提供了评论的 partial，你就可以使用 `showComments` 更细致地控制评论的显隐。此参数可以在 `params.toml` [配置文件]({{< ref "configuration#主题参数" >}}) 中全局设置，也可以在每篇文章的 [扉页参数]({{< ref "front-matter" >}}) 中单独针对特定文章设置。该参数默认为  `false`，因此需要在上面两个位置设置为 `true` 才能显示评论。
 
 ## 网站图标（Favicons）
 
@@ -133,7 +154,7 @@ static/
 
 ## Icon 图标
 
-与 [图标简码]（{{< ref "shortcodes#icon" >}}）类似，您也可以通过使用 Blowfish 的 `icon.html` partial，在自己的模板和 partial 中加入图标。该部分包含一个参数，即要包含的图标名称。
+与 [图标简码]({{< ref "shortcodes-text#图标" >}})类似，您也可以通过使用 Blowfish 的 `icon.html` partial，在自己的模板和 partial 中加入图标。该部分包含一个参数，即要包含的图标名称。
 
 **示例：**
 
@@ -141,11 +162,11 @@ static/
   {{ partial "icon.html" "github" }}
 ```
 
-图标使用 Hugo 管道填充，因此非常灵活。Blowfish 内置了大量用于社交、链接和其他用途的图标。请查看[图标示例]（{{< ref "samples/icons" >}}）页面，查看支持图标的完整列表。
+图标使用 Hugo 管道填充，因此非常灵活。Blowfish 内置了大量用于社交、链接和其他用途的图标。请查看[图标示例]({{< ref "samples/icons" >}})页面，查看支持图标的完整列表。
 
 可以通过在项目的 `assets/icons/` 目录中提供自己的图标资源来添加自定义图标。然后，可以通过使用 SVG 文件名（不含`.svg`扩展名）在局部中引用图标。
 
-图标还可通过调用[图标简码]（{{< ref "shortcodes#icon" >}}）在文章内容中使用。
+图标还可通过调用[图标简码]({{< ref "shortcodes-text#图标" >}})在文章内容中使用。
 
 ## 扩展
 
@@ -153,7 +174,7 @@ Blowfish 还提供了许多扩展 partial，可以扩展基本功能。
 
 ### 文章链接
 
-如果您希望在文章链接后插入附加代码，请创建一个 `layouts/partials/extend-article-link.html` 文件。如果与[`badge`]({{< ref "shortcodes#badge" >}})简码结合使用，该功能将尤为强大，可用于突出显示某些文章的元数据。
+如果您希望在文章链接后插入附加代码，请创建一个 `layouts/partials/extend-article-link.html` 文件。如果与[`badge`]({{< ref "shortcodes-text#徽章" >}})简码结合使用，该功能将尤为强大，可用于突出显示某些文章的元数据。
 
 ### 头部和尾部
 

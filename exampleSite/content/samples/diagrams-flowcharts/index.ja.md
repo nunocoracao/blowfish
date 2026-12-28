@@ -7,11 +7,11 @@ tags: ["mermaid", "sample", "diagram", "shortcodes"]
 type: 'sample'
 ---
 
-Mermaid 図は `mermaid` ショートコードを使うことで Blowfish でサポートされています。ダイヤグラムのマークアップをショートコードを囲むだけです。 Blowfish は設定された `colorScheme` パラメータに合うように自動T系に Mermaid ダイヤグラムをテーマ化します。
+Mermaid 図は `mermaid` ショートコードを使うことで Blowfish でサポートされています。ダイヤグラムのマークアップをショートコードで囲むだけです。 Blowfish は設定された `colorScheme` パラメータに合うように自動的に Mermaid ダイヤグラムをテーマ化します。
 
-[mermaid ショートコード]({{< ref "docs/shortcodes#mermaid" >}})資料にてより詳細を参照できます。
+[mermaid ショートコード]({{< ref "docs/shortcodes-code#mermaid" >}})資料にてより詳細を参照できます。
 
-以下の例は [Mermaid 公式資料](https://mermaid-js.github.io/mermaid/)から抜粋した一分です。GitHub の[ページソース](https://raw.githubusercontent.com/nunocoracao/blowfish/main/exampleSite/content/samples/diagrams-flowcharts/index.md)でマークアップを確認することができます。
+以下の例は [Mermaid 公式資料](https://mermaid-js.github.io/mermaid/)から抜粋した一部です。GitHub の[ページソース](https://raw.githubusercontent.com/nunocoracao/blowfish/main/exampleSite/content/samples/diagrams-flowcharts/index.md)でマークアップを確認することができます。
 
 ## フローチャート
 

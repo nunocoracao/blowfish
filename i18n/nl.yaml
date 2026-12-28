@@ -1,4 +1,5 @@
 global:
+  learn_more: "Meer informatie"
   language: "NL"
   language_menu: "Taal"
 
@@ -32,6 +33,10 @@ article:
     enable: "Zenmodus inschakelen"
     disable: "Zenmodus uitschakelen"
   opens_new_tab: "opent in een nieuw tabblad"
+  views_title: "Weergaven"
+  likes_title: "Vind-ik-leuks"
+  like: "Vind ik leuk"
+  remove_like: "Vind ik niet meer leuk"
 
 a11y:
   title: "Toegankelijkheidsinstellingen"
@@ -123,3 +128,16 @@ cookie_notice:
 
 kofi:
   support_me: "Steun mij"
+
+carousel:
+  previous: "Vorige dia"
+  next: "Volgende dia"
+  pause: "Pauzeren"
+  play: "Afspelen"
+  label: "Afbeeldingencarrousel"
+
+layout_switcher:
+  eyebrow: "Thema uitproberen"
+  title: "Probeer een indeling voor de homepage"
+  intro: "Dezelfde inhoud in elke ingebouwde Blowfish-indeling. Kies er een om die hier te bekijken."
+  docs: "Documentatie over indelingen"
