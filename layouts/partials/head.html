@@ -223,6 +223,9 @@
   {{ $jsResources = $jsResources | append (resources.Get "js/print-support.js") }}
   {{ $jsResources = $jsResources | append (resources.Get "js/email.js") }}
   {{ if $jsResources }}
+    {{/* For numbers that scripts fill in: the separator, and the digits a number needs to get one */}}
+    {{ $numberSeparator := substr (partial "functions/format-number.html" 11111) 2 1 }}
+    {{ $numberMinDigits := cond (eq (partial "functions/format-number.html" 1111) "1111") 5 4 }}
     {{ $bundleJS := $jsResources | resources.Concat "js/main.bundle.js" | resources.Minify | resources.Fingerprint $alg }}
     <script
       defer
@@ -230,6 +233,8 @@
       id="script-bundle"
       src="{{ $bundleJS.RelPermalink }}"
       integrity="{{ $bundleJS.Data.Integrity }}"
+      data-number-separator="{{ $numberSeparator }}"
+      data-number-min-digits="{{ $numberMinDigits }}"
       data-copy="{{ i18n "code.copy" }}"
       data-copied="{{ i18n "code.copied" }}"></script>
   {{ end }}

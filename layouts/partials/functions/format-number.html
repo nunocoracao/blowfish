@@ -1,0 +1,6 @@
+{{- /* A whole number with the thousands separators of the page's language, like 1,341,123 */ -}}
+{{- $number := "" -}}
+{{- if ne . nil -}}
+  {{- $number = lang.FormatNumber 0 . -}}
+{{- end -}}
+{{- return $number -}}
