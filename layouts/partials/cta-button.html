@@ -8,7 +8,9 @@
     {{- with .Value -}}
       {{- with .Content | transform.Unmarshal -}}
         {{- $count := int .stargazers_count -}}
-        {{- if ge $count 1000 -}}
+        {{- if ge $count 999950 -}}
+          {{- $stars = replace (printf "%.1fM" (div (float $count) 1000000)) ".0M" "M" -}}
+        {{- else if ge $count 1000 -}}
           {{- $stars = replace (printf "%.1fk" (div (float $count) 1000)) ".0k" "k" -}}
         {{- else -}}
           {{- $stars = printf "%d" $count -}}
