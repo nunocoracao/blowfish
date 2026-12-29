@@ -67,6 +67,7 @@ list:
   no_articles: "Không có bài viết nào để liệt kê ở đây."
 
 nav:
+  breadcrumb: "Đường dẫn điều hướng"
   scroll_to_top_title: "Cuộn lên trên cùng"
   skip_to_main: "Chuyển đến nội dung chính"
 

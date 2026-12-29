@@ -58,6 +58,7 @@ list:
   no_articles: "Det finns ännu inga artiklar listade här."
 
 nav:
+  breadcrumb: "Brödsmulor"
   scroll_to_top_title: "Tillbaka upp"
   skip_to_main: "Hoppa till huvudinnehållet"
 

@@ -66,6 +66,7 @@ list:
   no_articles: "Intet innhold å vise ennå."
 
 nav:
+  breadcrumb: "Brødsmulesti"
   scroll_to_top_title: "Gå til toppen"
   skip_to_main: "Gå til hovedinnhold"
 

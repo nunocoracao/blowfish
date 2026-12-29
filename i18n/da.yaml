@@ -67,6 +67,7 @@ list:
   no_articles: "Der er ikke nogle artikler her, endnu."
 
 nav:
+  breadcrumb: "Brødkrummesti"
   scroll_to_top_title: "scrol til top"
   skip_to_main: "Gå til hovedindhold"
 

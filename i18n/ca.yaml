@@ -67,6 +67,7 @@ list:
   no_articles: "Encara no hi ha cap article per mostrar."
 
 nav:
+  breadcrumb: "Ruta de navegació"
   scroll_to_top_title: "Torna a l'inici"
   skip_to_main: "Ves al contingut"
 

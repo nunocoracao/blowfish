@@ -71,6 +71,7 @@ list:
   no_articles: "Дописів поки що немає"
 
 nav:
+  breadcrumb: "Навігаційний ланцюжок"
   scroll_to_top_title: "Повернутися на початок сторінки"
   skip_to_main: "До тексту"
 

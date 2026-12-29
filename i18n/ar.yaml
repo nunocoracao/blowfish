@@ -64,6 +64,7 @@ list:
   no_articles: "لا توجد مقالات لسردها هنا حتى الآن."
 
 nav:
+  breadcrumb: "مسار التنقل"
   scroll_to_top_title: "انتقل إلى أعلى"
   skip_to_main: "التخطى الى المحتوى الأساسى"
 

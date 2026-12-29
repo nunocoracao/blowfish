@@ -67,6 +67,7 @@ list:
   no_articles: "Ankoraŭ ne estas artikoloj ĉi tie listendaj."
 
 nav:
+  breadcrumb: "Navigada vojo"
   scroll_to_top_title: "Rulumi al supro"
   skip_to_main: "Salti al ĉefa enhavo"
 

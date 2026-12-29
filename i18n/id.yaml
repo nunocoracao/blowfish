@@ -64,6 +64,7 @@ list:
   no_articles: "Belum ada artikel untuk dicantumkan di sini."
 
 nav:
+  breadcrumb: "Jejak navigasi"
   scroll_to_top_title: "Gulir ke atas"
   skip_to_main: "Lewati ke konten utama"
 

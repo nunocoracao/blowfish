@@ -65,6 +65,7 @@ list:
   no_articles: "Nie ma jeszcze artykułów do wyświetlenia"
 
 nav:
+  breadcrumb: "Ścieżka nawigacji"
   scroll_to_top_title: "Przewiń do góry"
   skip_to_main: "Przewiń do głównej treści"
 

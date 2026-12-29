@@ -68,6 +68,7 @@ list:
   no_articles: "Er zijn nog geen artikelen om hier te vermelden."
 
 nav:
+  breadcrumb: "Kruimelpad"
   close_menu: "Menu sluiten"
   footer_menu: "Footermenu"
   main_menu: "Hoofdmenu"

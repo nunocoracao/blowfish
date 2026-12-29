@@ -61,6 +61,7 @@ list:
   no_articles: "Il n'y a pas encore d'article ici."
 
 nav:
+  breadcrumb: "Fil d'Ariane"
   scroll_to_top_title: "Faire défiler jusqu'au bas de la page"
   skip_to_main: "Aller au contenu"
 

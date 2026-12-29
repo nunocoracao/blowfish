@@ -60,6 +60,7 @@ list:
   no_articles: "এখানে তালিকাভুক্ত করার মতো আপাতত কিছুই নেই।"
 
 nav:
+  breadcrumb: "ব্রেডক্রাম্ব"
   scroll_to_top_title: "পেজের উপরের দিকে যান"
   skip_to_main: "মূল বিষয়ে যান"
 

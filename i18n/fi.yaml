@@ -58,6 +58,7 @@ list:
   no_articles: "Täällä ei vielä ole listattavia artikkeleita, vielä."
 
 nav:
+  breadcrumb: "Murupolku"
   scroll_to_top_title: "Takaisin ylös"
   skip_to_main: "Siirry pääsisältöön"
 

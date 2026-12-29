@@ -64,6 +64,7 @@ list:
   no_articles: "아직 게시된 글이 없습니다."
 
 nav:
+  breadcrumb: "탐색 경로"
   scroll_to_top_title: "맨 위로 스크롤"
   skip_to_main: "본문으로 건너뛰기"
 

@@ -58,6 +58,7 @@ list:
   no_articles: "Non ci sono ancora articoli da elencare"
 
 nav:
+  breadcrumb: "Percorso di navigazione"
   scroll_to_top_title: "Torna in cima"
   skip_to_main: "Salta al contenuto principale"
 

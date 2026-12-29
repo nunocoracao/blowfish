@@ -1,6 +1,11 @@
-<ol class="text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
-  {{ template "crumb" (dict "p1" . "p2" .) }}
-</ol>
+{{/* The home page and the current page are hidden, so directly below home there is nothing to show */}}
+{{ if and .Parent (not .Parent.IsHome) }}
+  <nav aria-label="{{ i18n "nav.breadcrumb" }}" class="print:hidden">
+    <ol class="text-sm text-neutral-500 dark:text-neutral-400">
+      {{ template "crumb" (dict "p1" . "p2" .) }}
+    </ol>
+  </nav>
+{{ end }}
 {{ define "crumb" }}
   {{ if .p1.Parent }}
     {{ template "crumb" (dict "p1" .p1.Parent "p2" .p2 ) }}
@@ -14,6 +19,6 @@
       {{ else }}
         {{- .p1.Section -}}
       {{ end }}</a
-    ><span class="px-1 text-primary-500">/</span>
+    ><span class="px-1 text-primary-500" aria-hidden="true">/</span>
   </li>
 {{ end }}

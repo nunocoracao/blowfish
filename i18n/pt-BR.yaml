@@ -61,6 +61,7 @@ list:
   no_articles: "Não tem artigos para listar aqui ainda."
 
 nav:
+  breadcrumb: "Trilha de navegação"
   scroll_to_top_title: "Ir para o topo"
   skip_to_main: "Ir para o conteúdo principal"
 
