@@ -40,7 +40,7 @@
     "@tailwindcss/typography": "^0.5.20",
     "chart.js": "^4.6.3",
     "fuse.js": "~7.5.0",
-    "katex": "^0.19.1",
+    "katex": "^0.19.3",
     "lite-youtube-embed": "^0.4.0",
     "medium-zoom": "^1.1.2",
     "mermaid": "^13.0.0",
