@@ -93,7 +93,8 @@
   margin: 0;
 }
 
-.gallery img {
+/* :where keeps this weaker than a class on the image, so sites can size their own */
+:where(.gallery) img {
   height: auto;
   border-radius: 0.375rem;
 }

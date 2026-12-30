@@ -58,6 +58,14 @@ function _enableKeyboardZoom(nodeGallery) {
       nodeGallery.querySelectorAll("img:not([width])").forEach((image) => {
         image.addEventListener("load", () => packery.layout());
       });
+
+      // In a closed tab or accordion there is nothing to measure until it opens.
+      let width = nodeGallery.offsetWidth;
+      new ResizeObserver(() => {
+        const wasHidden = width === 0;
+        width = nodeGallery.offsetWidth;
+        if (wasHidden && width > 0) packery.layout();
+      }).observe(nodeGallery);
     });
   });
 })();
