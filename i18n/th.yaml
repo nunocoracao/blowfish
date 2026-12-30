@@ -67,6 +67,7 @@ list:
   no_articles: "ยังไม่มีบทความให้แสดงในส่วนนี้"
 
 nav:
+  breadcrumb: "เส้นทางนำทาง"
   scroll_to_top_title: "เลื่อนขึ้นด้านบน"
   skip_to_main: "ข้ามไปยังเนื้อหาหลัก"
 

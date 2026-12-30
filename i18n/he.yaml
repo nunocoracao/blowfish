@@ -58,6 +58,7 @@ list:
   no_articles: "אין כרגע מאמרים ברשימה זו."
 
 nav:
+  breadcrumb: "נתיב ניווט"
   scroll_to_top_title: "חזרה למעלה"
   skip_to_main: "דילוג לתוכן"
 

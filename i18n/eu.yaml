@@ -63,6 +63,7 @@ list:
   no_articles: "Oraindik ez dago artikulurik hemen zerrendatzeko."
 
 nav:
+  breadcrumb: "Nabigazio-bidea"
   scroll_to_top_title: "Joan gora"
   skip_to_main: "Joan edukira"
 

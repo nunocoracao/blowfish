@@ -67,6 +67,7 @@ list:
   no_articles: "这里还没有任何文章可以列出。"
 
 nav:
+  breadcrumb: "面包屑导航"
   scroll_to_top_title: "返回顶部"
   skip_to_main: "跳到正文"
 

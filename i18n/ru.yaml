@@ -64,6 +64,7 @@ list:
   no_articles: "Здесь пока нет статей."
 
 nav:
+  breadcrumb: "Навигационная цепочка"
   scroll_to_top_title: "Пролистать наверх"
   skip_to_main: "Перейти к основному содержимому"
 

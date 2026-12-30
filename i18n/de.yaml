@@ -67,6 +67,7 @@ list:
   no_articles: "Es gibt hier noch keine Beiträge."
 
 nav:
+  breadcrumb: "Brotkrümelnavigation"
   scroll_to_top_title: "Zum Anfang scrollen"
   skip_to_main: "Zum Hauptinhalt springen"
 

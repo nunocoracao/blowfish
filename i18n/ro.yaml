@@ -58,6 +58,7 @@ list:
   no_articles: "Nu avem încă niciun articol."
 
 nav:
+  breadcrumb: "Cale de navigare"
   scroll_to_top_title: "Înapoi sus"
   skip_to_main: "Sari la conținut"
 

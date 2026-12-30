@@ -64,6 +64,7 @@ list:
   no_articles: "Tato sekce zatím neobsahuje žádné články."
 
 nav:
+  breadcrumb: "Drobečková navigace"
   scroll_to_top_title: "Nahoru"
   skip_to_main: "Přeskočit na hlavní obsah"
 

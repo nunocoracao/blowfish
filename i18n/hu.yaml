@@ -58,6 +58,7 @@ list:
   no_articles: "Itt még nincsenek tartalmak."
 
 nav:
+  breadcrumb: "Morzsamenü"
   scroll_to_top_title: "Görgess fel"
   skip_to_main: "Ugrás a tartalomra"
 

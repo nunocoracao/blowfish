@@ -67,6 +67,7 @@ list:
   no_articles: "這裡還沒有任何文章。"
 
 nav:
+  breadcrumb: "麵包屑導覽"
   scroll_to_top_title: "捲動到頁頂"
   skip_to_main: "快轉到主要內容"
 

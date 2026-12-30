@@ -60,6 +60,7 @@ list:
   no_articles: "Ovdje još nema članaka"
 
 nav:
+  breadcrumb: "Navigacijski put"
   scroll_to_top_title: "Otiđi na vrh"
   skip_to_main: "Otiđi na glavni sadržaj"
 

@@ -67,6 +67,7 @@ list:
   no_articles: "هیچ مقاله‌ای برای نمایش وجود ندارد."
 
 nav:
+  breadcrumb: "مسیر راهنما"
   scroll_to_top_title: "بازگشت به بالا"
   skip_to_main: "رفتن به محتوای اصلی"
 
