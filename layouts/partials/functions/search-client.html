@@ -1,6 +1,9 @@
 {{- /*
   URL of Hugo's search client, or "" to search with Fuse. The client exists when
   the site sets search.enable in hugo.toml, which needs Hugo 0.173 or later.
+
+  Assign the result to a variable first. Hugo treats "with partial" as a partial
+  decorator, which writes ZgotmplZ into the tag when the result is empty.
   */ -}}
 {{- $url := "" -}}
 {{- if ge hugo.Version "0.173.0" -}}

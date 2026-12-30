@@ -5,7 +5,7 @@
       {{ .Page.Title | emojify }}
     </a>
     {{ if site.Params.taxonomy.showTermCount | default true }}
-      <span class="text-sm font-medium text-neutral-500 dark:text-neutral-400">{{ .Count }}</span>
+      <span class="text-sm font-medium text-neutral-500 dark:text-neutral-400">{{ partial "functions/format-number.html" .Count }}</span>
     {{ end }}
   </h2>
   <ul class="mt-3 space-y-2">

@@ -37,8 +37,12 @@ const id_likes = oids?.likes?.replaceAll("/", "-");
 let liked = false;
 let authReady = false;
 
+// Same separators as Hugo's lang.FormatNumber, see head.html
 function formatNumber(n) {
-  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const { numberSeparator = ",", numberMinDigits = 4 } =
+    document.getElementById("script-bundle")?.dataset ?? {};
+  const digits = n.toString();
+  return digits.length < numberMinDigits ? digits : digits.replace(/\B(?=(\d{3})+(?!\d))/g, numberSeparator);
 }
 
 function toggleLoaders(node) {

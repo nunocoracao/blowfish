@@ -71,14 +71,14 @@
               {{ partial "icon.html" "heart-empty" }}
             </span>
             <div id="{{ $id }}-likes" class="m-0 mr-5 text-md text-neutral-800 dark:text-neutral">
-              {{ if .likes }}{{ .likes }}{{ else }}0{{ end }}
+              {{ partial "functions/format-number.html" (.likes | default 0) }}
             </div>
 
             <span class="text-md mr-1 text-neutral-800 dark:text-neutral">
               {{ partial "icon.html" "download" }}
             </span>
             <div id="{{ $id }}-downloads" class="m-0 mr-5 text-md text-neutral-800 dark:text-neutral">
-              {{ if .downloads }}{{ .downloads }}{{ else }}0{{ end }}
+              {{ partial "functions/format-number.html" (.downloads | default 0) }}
             </div>
           </div>
         </div>

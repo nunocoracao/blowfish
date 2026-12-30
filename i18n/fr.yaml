@@ -62,7 +62,7 @@ list:
 
 nav:
   breadcrumb: "Fil d'Ariane"
-  scroll_to_top_title: "Faire défiler jusqu'au bas de la page"
+  scroll_to_top_title: "Faire défiler jusqu'en haut de la page"
   skip_to_main: "Aller au contenu"
 
 search:

@@ -3,6 +3,8 @@
   href="{{ .Page.RelPermalink }}">
   {{ .Page.Title }}
   {{ if site.Params.taxonomy.showTermCount | default true }}
-    <span class="text-sm text-neutral-500 dark:text-neutral-400">{{ .Count }}</span>
+    <span class="text-sm text-neutral-500 dark:text-neutral-400"
+      >{{ partial "functions/format-number.html" .Count }}</span
+    >
   {{ end }}
 </a>

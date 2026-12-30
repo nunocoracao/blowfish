@@ -60,14 +60,14 @@
               {{ partial "icon.html" "star" }}
             </span>
             <div id="{{ $id }}-stargazers" class="m-0 mr-5 text-md text-neutral-800 dark:text-neutral">
-              {{ .stargazers_count }}
+              {{ partial "functions/format-number.html" .stargazers_count }}
             </div>
 
             <span class="text-md mr-1 text-neutral-800 dark:text-neutral">
               {{ partial "icon.html" "fork" }}
             </span>
             <div id="{{ $id }}-forks" class="m-0 mr-5 text-md text-neutral-800 dark:text-neutral">
-              {{ .forks }}
+              {{ partial "functions/format-number.html" .forks }}
             </div>
           </div>
         </div>

@@ -55,6 +55,14 @@
     },
   };
 
+  // Same separators as Hugo's lang.FormatNumber, see head.html
+  function formatNumber(n) {
+    const { numberSeparator = ",", numberMinDigits = 4 } =
+      document.getElementById("script-bundle")?.dataset ?? {};
+    const digits = n.toString();
+    return digits.length < numberMinDigits ? digits : digits.replace(/\B(?=(\d{3})+(?!\d))/g, numberSeparator);
+  }
+
   const platform = Object.keys(platforms).find((p) => repoId.startsWith(p)) || "github";
   const mapping = platforms[platform];
 
@@ -82,7 +90,7 @@
           value = processors[platform][dataField](value);
         }
         if (value != null && value !== "") {
-          element.innerHTML = value;
+          element.innerHTML = typeof value === "number" ? formatNumber(value) : value;
         }
       }
     });
