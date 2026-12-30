@@ -68,7 +68,7 @@ list:
 
 nav:
   scroll_to_top_title: "返回顶部"
-  skip_to_main: "跳过正文"
+  skip_to_main: "跳到正文"
 
 search:
   open_button_title: "搜索 (/)"
