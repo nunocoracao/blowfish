@@ -47,14 +47,14 @@
             {{ partial "icon.html" "star" }}
           </span>
           <div id="{{ $id }}-stars_count" class="m-0 mr-5 text-md text-neutral-800 dark:text-neutral">
-            {{ .stars_count }}
+            {{ partial "functions/format-number.html" .stars_count }}
           </div>
 
           <span class="text-md mr-1 text-neutral-800 dark:text-neutral">
             {{ partial "icon.html" "fork" }}
           </span>
           <div id="{{ $id }}-forks_count" class="m-0 mr-5 text-md text-neutral-800 dark:text-neutral">
-            {{ .forks_count }}
+            {{ partial "functions/format-number.html" .forks_count }}
           </div>
         </div>
       </div>

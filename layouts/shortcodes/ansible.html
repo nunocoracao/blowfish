@@ -32,23 +32,6 @@
 {{- $license := "" -}}
 {{- $dataAvailable := false -}}
 
-{{- /* Formats an integer with comma thousand separators (lang.NumFmt is unavailable in this template context). */ -}}
-{{- define "_format-int" -}}
-  {{- $n := printf "%d" (int .) -}}
-  {{- $out := "" -}}
-  {{- $len := len $n -}}
-  {{- range $i := seq $len -}}
-    {{- $idx := sub $i 1 -}}
-    {{- $c := substr $n $idx 1 -}}
-    {{- if and (gt $idx 0) (eq (mod (sub $len $idx) 3) 0) -}}
-      {{- $out = print $out "," $c -}}
-    {{- else -}}
-      {{- $out = print $out $c -}}
-    {{- end -}}
-  {{- end -}}
-  {{- $out -}}
-{{- end -}}
-
 {{- /* Hugo retries failed requests until its page timeout. Cap each one, and don't repeat it on other pages or in other languages, so an outage of Galaxy does not fail or stall the build. */ -}}
 {{- $requestOptions := dict "timeout" "10s" -}}
 {{- $failedKey := print "ansible-failed-" $apiURL -}}
@@ -138,7 +121,7 @@
             {{ partial "icon.html" "download" }}
           </span>
           <div class="m-0 mr-5 text-md text-neutral-800 dark:text-neutral">
-            {{ template "_format-int" $downloads }}
+            {{ partial "functions/format-number.html" $downloads }}
           </div>
 
           {{- if $version }}
