@@ -1,30 +1,35 @@
 <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
-  {{ if .Site.Params.Logo }}
-    {{ $logo := resources.Get .Site.Params.Logo }}
-    {{ if $logo }}
-      <div>
-        <a href="{{ "" | relLangURL }}" class="flex">
-          <span class="sr-only">{{ .Site.Title | markdownify }}</span>
-          {{ if eq $logo.MediaType.SubType "svg" }}
-            <span class="logo object-scale-down object-left nozoom">
-              {{ $logo.Content | safeHTML }}
-            </span>
-          {{ else }}
-            {{ $image := partial "functions/responsive-image.html" (dict "resource" $logo "widths" (slice 240)) }}
-            <img
-              src="{{ $image.src }}"
-              width="{{ div $logo.Width 2 }}"
-              height="{{ div $logo.Height 2 }}"
-              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
-              alt="">
-          {{ end }}
-        </a>
-      </div>
-    {{ end }}
+  {{ $logo := false }}
+  {{ with .Site.Params.Logo }}
+    {{ $logo = resources.Get . }}
   {{ end }}
-  {{ if not .Site.Params.disableTextInHeader | default true }}
-    <a href="{{ "" | relLangURL }}" class="text-base font-medium truncate min-w-0 shrink">
-      {{ .Site.Title | markdownify }}
+  {{ $showTitle := not .Site.Params.disableTextInHeader }}
+  {{ if or $logo $showTitle }}
+    <a href="{{ "" | relLangURL }}" class="flex items-center gap-2 min-w-0">
+      {{ if $logo }}
+        {{ if not $showTitle }}
+          <span class="sr-only">{{ .Site.Title | markdownify }}</span>
+        {{ end }}
+        {{ if eq $logo.MediaType.SubType "svg" }}
+          <span aria-hidden="true" class="logo shrink-0 object-scale-down object-left nozoom">
+            {{ $logo.Content | safeHTML }}
+          </span>
+        {{ else }}
+          {{ $image := partial "functions/responsive-image.html" (dict "resource" $logo "widths" (slice 240)) }}
+          <img
+            src="{{ $image.src }}"
+            width="{{ div $logo.Width 2 }}"
+            height="{{ div $logo.Height 2 }}"
+            class="logo shrink-0 max-h-20 max-w-20 object-scale-down object-left nozoom"
+            alt="">
+        {{ end }}
+      {{ end }}
+      {{ if $showTitle }}
+        {{/* Not a span: highlightCurrentMenuArea underlines every span in a link to the current page */}}
+        <div class="text-base font-medium truncate">
+          {{ .Site.Title | markdownify }}
+        </div>
+      {{ end }}
     </a>
   {{ end }}
   <div class="flex items-center ms-auto">
