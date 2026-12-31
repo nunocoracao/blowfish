@@ -252,7 +252,7 @@ Blowfish implémente un sous-ensemble des fonctionnalités TypeIt en utilisant u
 | Paramètre | Description |
 | --- | --- |
 | `tag` | [String] Balise `html` qui sera utilisée pour rendre les chaînes. |
-| `classList` | [String] Liste de classes `css` à appliquer à l'élément `html`. |
+| `class` | [String] Liste de classes `css` à appliquer à l'élément `html`. |
 | `initialString` | [String] Chaîne initiale qui apparaîtra écrite et sera remplacée. |
 | `speed` | [number] Vitesse de frappe, mesurée en millisecondes entre chaque étape. |
 | `lifeLike` | [boolean] Rend le rythme de frappe irrégulier, comme si une vraie personne le faisait. |

@@ -252,7 +252,7 @@ Blowfish implementa un sottoinsieme delle funzionalità di TypeIt tramite uno `s
 | Parametro | Descrizione |
 | --- | --- |
 | `tag` | [String] Tag `html` da usare per renderizzare le stringhe. |
-| `classList` | [String] Elenco di classi `css` da applicare all'elemento `html`. |
+| `class` | [String] Elenco di classi `css` da applicare all'elemento `html`. |
 | `initialString` | [String] Stringa iniziale che appare già scritta e che verrà sostituita. |
 | `speed` | [number] Velocità di digitazione, misurata in millisecondi tra un passaggio e l'altro. |
 | `lifeLike` | [boolean] Rende irregolare il ritmo di digitazione, come se scrivesse una persona reale. |

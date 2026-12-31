@@ -252,7 +252,7 @@ Blowfish implementiert eine Teilmenge der TypeIt-Funktionen mit einem `Shortcode
 | Parameter | Beschreibung |
 | --- | --- |
 | `tag` | [String] `html`-Tag, das zum Rendern der Strings verwendet wird. |
-| `classList` | [String] Liste von `css`-Klassen, die auf das `html`-Element angewendet werden sollen. |
+| `class` | [String] Liste von `css`-Klassen, die auf das `html`-Element angewendet werden sollen. |
 | `initialString` | [String] Anfangsstring, der geschrieben erscheint und ersetzt wird. |
 | `speed` | [number] Tippgeschwindigkeit, gemessen in Millisekunden zwischen jedem Schritt. |
 | `lifeLike` | [boolean] Macht das Tipptempo unregelmäßig, als ob eine echte Person es tut. |

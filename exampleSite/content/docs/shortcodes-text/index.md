@@ -252,7 +252,7 @@ Blowfish implements a sub-set of TypeIt features using a `shortcode`. Write your
 | Parameter | Description |
 | --- | --- |
 | `tag` | [String] `html` tag that will be used to render the strings. |
-| `classList` | [String] List of `css` classes to apply to the `html` element. |
+| `class` | [String] List of `css` classes to apply to the `html` element. |
 | `initialString` | [String] Initial string that will appear written and will be replaced. |
 | `speed` | [number] Typing speed, measured in milliseconds between each step. |
 | `lifeLike` | [boolean] Makes the typing pace irregular, as if a real person is doing it. |
