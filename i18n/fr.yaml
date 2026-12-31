@@ -17,6 +17,12 @@ article:
   word_count:
     one: "{{ .Count }} mot"
     other: "{{ .Count }} mots"
+  views:
+    one: "{{ .Count }} vue"
+    other: "{{ .Count }} vues"
+  likes:
+    one: "{{ .Count }} j'aime"
+    other: "{{ .Count }} j'aime"
   part_of_series: "Cet article fait partie d'une série."
   part: "Partie"
   this_article: "Cet article"
@@ -50,6 +56,7 @@ error:
   404_title: "Cette page n'existe pas :confused:"
   404_error: "Erreur 404"
   404_description: "Il semble que la page que vous cherchez n'existe pas."
+  404_home: "Retour à l'accueil"
 
 footer:
   dark_appearance: "Passer au thème sombre"
@@ -62,8 +69,13 @@ list:
 
 nav:
   breadcrumb: "Fil d'Ariane"
+  close_menu: "Fermer le menu"
+  footer_menu: "Menu de pied de page"
+  main_menu: "Menu principal"
+  mobile_menu: "Menu mobile"
   scroll_to_top_title: "Faire défiler jusqu'en haut de la page"
   skip_to_main: "Aller au contenu"
+  toggle_submenu: "Afficher ou masquer le sous-menu"
 
 search:
   open_button_title: "Rechercher (/)"
@@ -80,12 +92,33 @@ sharing:
   pinterest: "Poster sur Pinterest"
   reddit: "Poster sur Reddit"
   twitter: "Tweeter"
+  bluesky: "Poster sur Bluesky"
+  whatsapp: "Partager via WhatsApp"
+  telegram: "Partager via Telegram"
+  mastodon: "Partager via Mastodon"
 
 shortcode:
   recent_articles: "Articles récents"
 
 recent:
   show_more: "Voir plus"
+
+admonition:
+  abstract: "Résumé"
+  bug: "Bug"
+  caution: "Prudence"
+  danger: "Danger"
+  example: "Exemple"
+  failure: "Échec"
+  important: "Important"
+  info: "Info"
+  note: "Note"
+  question: "Question"
+  quote: "Citation"
+  success: "Succès"
+  tip: "Astuce"
+  todo: "À faire"
+  warning: "Avertissement"
 
 cookie_notice:
   message_with_link: "Ce site utilise des cookies et des technologies similaires. Lisez notre politique de confidentialité"
