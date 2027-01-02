@@ -7,6 +7,14 @@
 {{- $waitUntilVisible := .Get "waitUntilVisible" | default true -}}
 {{- $loop := .Get "loop" | default false -}}
 {{- $randomLines := .Get "randomLines" | default false -}}
+{{- /* Quoted values arrive as strings, and "false" is true in both Go templates and JavaScript */ -}}
+{{- $speed = float $speed -}}
+{{- $startDelay = float $startDelay -}}
+{{- $lifeLike = or (eq $lifeLike true) (eq $lifeLike "true") -}}
+{{- $breakLines = or (eq $breakLines true) (eq $breakLines "true") -}}
+{{- $waitUntilVisible = or (eq $waitUntilVisible true) (eq $waitUntilVisible "true") -}}
+{{- $loop = or (eq $loop true) (eq $loop "true") -}}
+{{- $randomLines = or (eq $randomLines true) (eq $randomLines "true") -}}
 {{- $classList := slice -}}
 {{- with .Get "class" -}}
   {{- $classList = $classList | append . -}}
